@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="pt" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <script>
       (function () {
         try {
-          var currentFetch = window.fetch;
+          var currentFetch =
+            typeof window.fetch === 'function' ? window.fetch.bind(window) : window.fetch;
           Object.defineProperty(window, 'fetch', {
             get: function () {
               return currentFetch;
             },
             set: function (fn) {
-              currentFetch = fn;
+              if (typeof fn === 'function') {
+                currentFetch = fn;
+              }
             },
             configurable: true,
             enumerable: true
@@ -19,40 +22,59 @@
         } catch (e) {
           /* ignore */
         }
+        try {
+          window.addEventListener(
+            'error',
+            function (event) {
+              if (
+                event &&
+                typeof event.message === 'string' &&
+                (event.message.indexOf('ResizeObserver loop completed with undelivered notifications') !== -1 ||
+                  event.message.indexOf('ResizeObserver loop limit exceeded') !== -1)
+              ) {
+                event.stopImmediatePropagation();
+                event.preventDefault();
+              }
+            },
+            true
+          );
+        } catch (e) {
+          /* ignore */
+        }
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0F172A" />
+    <meta name="theme-color" content="#1E2229" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <meta name="author" content="Armandino Seixas - OpEx Lean" />
     <meta name="geo.region" content="PT-11" />
     <meta name="geo.placename" content="Oeiras, Lisboa, Portugal" />
 
-    <title>OpEx Lean | Consultoria Lean, Rentabilidade &amp; Equipas</title>
+    <title>OpEx Lean | Produtividade &amp; Margem EBITDA em 90 Dias</title>
     <meta
       name="description"
-      content="Consultoria em Lean Management, melhoria de resultados, rentabilidade EBITDA e gestão de equipas para diretores industriais em Portugal e França em 90 dias."
+      content="Consultoria Lean no terreno em espaço lusófono e francófono (Portugal, França, Brasil, Angola, Bélgica, Magrebe) e internacional. Ganhos EBITDA em 90 dias."
     />
     <meta
       name="keywords"
-      content="consultoria lean management Portugal, melhoria de resultados industriais, aumento de rentabilidade EBITDA, gestão de equipas produção, excelência operacional, consultor lean diretor industrial, responsável de fábrica, melhoria contínua Kaizen Gemba, Lisboa Porto Aveiro Leiria Braga, conseil en lean management France, cabinet conseil excellence opérationnelle, amélioration des résultats rentabilité industrielle, gestion d'équipe terrain management production, directeur industriel responsable de site dirigeant PME, réduction des coûts SMED 5S SQCDP OEE TRS"
+      content="consultoria lean management Portugal Brasil Angola Moçambique, melhoria de resultados industriais, aumento de rentabilidade EBITDA, gestão de equipas produção, excelência operacional, consultor lean diretor industrial, melhoria contínua Kaizen Gemba, conseil en lean management France Belgique Maroc Tunisie, cabinet conseil excellence opérationnelle, amélioration des résultats rentabilité industrielle, gestion d'équipe terrain management production, directeur industriel responsable de site dirigeant PME, réduction des coûts SMED 5S SQCDP OEE TRS"
     />
 
     <link id="canonical-link" rel="canonical" href="https://opex-lean.eu/" />
-    <link id="hreflang-pt" rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/" />
-    <link id="hreflang-fr" rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/?lang=fr" />
+    <link id="hreflang-pt" rel="alternate" hreflang="pt" href="https://opex-lean.eu/" />
+    <link id="hreflang-fr" rel="alternate" hreflang="fr" href="https://opex-lean.eu/?lang=fr" />
     <link id="hreflang-default" rel="alternate" hreflang="x-default" href="https://opex-lean.eu/" />
 
     <!-- OpenGraph Social Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OpEx Lean" />
     <meta id="og-url" property="og:url" content="https://opex-lean.eu/" />
-    <meta id="og-title" property="og:title" content="OpEx Lean | Consultoria Lean, Rentabilidade &amp; Equipas" />
+    <meta id="og-title" property="og:title" content="OpEx Lean | Produtividade &amp; Margem EBITDA em 90 Dias" />
     <meta
       id="og-description"
       property="og:description"
-      content="Consultoria em Lean Management, melhoria de resultados, rentabilidade EBITDA e gestão de equipas para diretores industriais em Portugal e França em 90 dias."
+      content="Consultoria Lean no terreno em espaço lusófono e francófono (Portugal, França, Brasil, Angola, Bélgica, Magrebe) e internacional. Ganhos EBITDA em 90 dias."
     />
     <meta id="og-image" property="og:image" content="https://opex-lean.eu/src/assets/images/hero_gemba_factory_1795511926506.jpg" />
     <meta property="og:image:width" content="1280" />
@@ -64,14 +86,15 @@
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta id="twitter-title" name="twitter:title" content="OpEx Lean | Consultoria Lean, Rentabilidade &amp; Equipas" />
+    <meta id="twitter-title" name="twitter:title" content="OpEx Lean | Produtividade &amp; Margem EBITDA em 90 Dias" />
     <meta
       id="twitter-description"
       name="twitter:description"
-      content="Consultoria em Lean Management, melhoria de resultados, rentabilidade EBITDA e gestão de equipas para diretores industriais em Portugal e França em 90 dias."
+      content="Consultoria Lean no terreno em espaço lusófono e francófono (Portugal, França, Brasil, Angola, Bélgica, Magrebe) e internacional. Ganhos EBITDA em 90 dias."
     />
     <meta id="twitter-image" name="twitter:image" content="https://opex-lean.eu/src/assets/images/hero_gemba_factory_1795511926506.jpg" />
 
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/assets/aistudio/logo-opex-lean_d2b62a02.png" />
     <link rel="apple-touch-icon" href="/assets/aistudio/logo-opex-lean_d2b62a02.png" />
     <link rel="dns-prefetch" href="https://wa.me" />
@@ -82,15 +105,24 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org Structured Data (ProfessionalService, Person, WebApplication, FAQPage, BreadcrumbList) -->
+    <!-- Schema.org Structured Data (WebSite, ProfessionalService, Person, WebApplication, FAQPage, BreadcrumbList) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "ProfessionalService",
+            "@type": "WebSite",
+            "@id": "https://opex-lean.eu/#website",
+            "url": "https://opex-lean.eu/",
+            "name": "OpEx Lean",
+            "description": "Consultoria em Lean Manufacturing, Supply Chain, Lean Services e Excelência Operacional nos espaços lusófono, francófono e internacional.",
+            "inLanguage": ["pt-PT", "fr-FR"],
+            "publisher": { "@id": "https://opex-lean.eu/#organization" }
+          },
+          {
+            "@type": ["ProfessionalService", "ConsultingService"],
             "@id": "https://opex-lean.eu/#organization",
-            "name": "OpEx Lean — Consultoria Lean Management & Excelência Operacional",
+            "name": "OpEx Lean — Consultoria Lean Management & Conseil Excellence Opérationnelle",
             "alternateName": [
               "OpEx Lean",
               "OpEx Lean Cabinet Conseil Excellence Opérationnelle",
@@ -100,24 +132,33 @@
             "logo": "https://opex-lean.eu/assets/aistudio/logo-opex-lean_d2b62a02.png",
             "image": "https://opex-lean.eu/assets/aistudio/armandino_3d0f8cc6.png",
             "telephone": "+351912771681",
-            "email": "geral@opex-lean.eu",
+            "email": "contact@opex-lean.eu",
             "priceRange": "$$",
-            "description": "Consultoria prática em Lean Management, melhoria de resultados, rentabilidade EBITDA e gestão de equipas no terreno (Gemba) para dirigentes, diretores industriais e responsáveis de unidade em Portugal e França.",
+            "description": "Consultoria prática em Lean Manufacturing, Supply Chain, Lean Services e Direção de Transição no terreno (Portugal e França · 90% Gemba). Conseil opérationnel terrain en France et au Portugal : gains de productivité, flux et marge EBITDA en 90 jours.",
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "consulting inquiries",
+                "email": "contact@opex-lean.eu",
+                "telephone": "+351912771681",
+                "areaServed": ["FR", "PT"],
+                "availableLanguage": ["French", "Portuguese"]
+              }
+            ],
             "audience": {
               "@type": "BusinessAudience",
               "audienceType": "Dirigeants PME, Directeurs Industriels, Responsables de Site, Diretores Industriais, Diretores de Operações"
             },
             "areaServed": [
-              { "@type": "Country", "name": "Portugal" },
               { "@type": "Country", "name": "France" },
-              { "@type": "City", "name": "Lisboa" },
-              { "@type": "City", "name": "Porto" },
-              { "@type": "City", "name": "Aveiro" },
-              { "@type": "City", "name": "Leiria" },
-              { "@type": "City", "name": "Braga" },
-              { "@type": "AdministrativeArea", "name": "Île-de-France" },
-              { "@type": "AdministrativeArea", "name": "Auvergne-Rhône-Alpes" },
-              { "@type": "AdministrativeArea", "name": "Grand Est" }
+              { "@type": "Country", "name": "Portugal" },
+              { "@type": "Country", "name": "Belgium" },
+              { "@type": "Country", "name": "Morocco" },
+              { "@type": "Country", "name": "Tunisia" },
+              { "@type": "Country", "name": "Brazil" },
+              { "@type": "Country", "name": "Angola" },
+              { "@type": "Country", "name": "Mozambique" },
+              { "@type": "AdministrativeArea", "name": "France, Portugal, Europe, Francophonie & Lusophonie" }
             ],
             "address": {
               "@type": "PostalAddress",
@@ -129,30 +170,38 @@
             "founder": { "@id": "https://opex-lean.eu/#founder" },
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
-              "name": "Serviços de Consultoria Lean Management, Rentabilidade & Gestão de Equipas",
+              "name": "Serviços de Consultoria Lean, Rentabilidade & Direção de Transição",
               "itemListElement": [
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Diagnóstico Flash Gemba (2h Gratuito)",
-                    "description": "Auditoria presencial no chão de fábrica para identificar oportunidades rápidas de ganho de rentabilidade, redução de custos e tesouraria."
+                    "name": "Conversa Executiva (20 min) & Visita Gemba Inicial (2h Gratuita)",
+                    "description": "Qualificação rápida sem compromisso para avaliar o potencial de ganho e preparar o diagnóstico operacional de 15 dias no terreno."
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Transformação Lean & Rentabilidade 90 Dias",
-                    "description": "Implementação no terreno (90% Gemba) de rituais de gestão de equipas SQCDP, Kaizen, SMED, 5S e melhoria contínua com garantia contratual de reembolso de 50%."
+                    "name": "Diagnóstico Flash no Terreno (15 Dias) & Contrato 3 KPI",
+                    "description": "Imersão física no Gemba (VSM, cronometragem real e identificação de gargalos) com entrega ao D15 de um contrato quantificado sobre 3 KPI-alvo."
                   }
                 },
                 {
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Gestão de Equipas Industriais & Liderança de Proximidade",
-                    "description": "Coaching prático de chefes de equipa, supervisores e responsáveis de unidade em rotinas diárias, matrizes RACI e resolução de problemas A3."
+                    "name": "Transformação Lean & Ganhos de EBITDA em 90 Dias (Garantia 50%)",
+                    "description": "Implementação no terreno (90% Gemba) de 5S, rituais SQCDP, Kaizen, SMED e supervisão ativa com garantia contratual de reembolso de 50% aos 90 dias."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Direção de Transição (Gap Management) & Compras / Supply Chain",
+                    "description": "Direção operacional interina de unidade ou compras para estabilização de P&L, reestruturação ágil e gestão da mudança nos espaços lusófono, francófono e internacional."
                   }
                 }
               ]
@@ -173,7 +222,7 @@
             "@type": "Person",
             "@id": "https://opex-lean.eu/#founder",
             "name": "Armandino Seixas",
-            "jobTitle": "Senior Advisor — Lean Management, Rentabilidade & Excelência Operacional",
+            "jobTitle": "Fundador OpEx Lean · Ex-DG, DRH & Diretor de Compras · Lean Six Sigma Green Belt",
             "url": "https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/",
             "sameAs": [
               "https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/"
@@ -182,10 +231,11 @@
           },
           {
             "@type": "WebApplication",
-            "name": "OpEx Lean — Simulador ROI Industrial & Autodiagnóstico Lean 1–9",
+            "name": "OpEx Lean — Hub de Diagnósticos, Simulador Cash & TRS e Matriz 6 Eixos",
+            "url": "https://opex-lean.eu/?view=hub",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "All",
-            "description": "Calculateur interactif de ROI Lean en 90 jours et Radar de Maturité Opérationnelle 1–9 pour dirigeants et directeurs industriels.",
+            "description": "Suite gratuita bilingue (PT/FR) com 6 auditorias de maturidade operacional (Lean, Liderança, Planeamento, Compras, Manutenção TPM & TRS, Qualidade), Simulador Cash & TRS e 73 Fichas Técnicas de Terreno.",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -197,82 +247,66 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Em quanto tempo vemos os primeiros resultados e qual é o retorno sobre o investimento (ROI)?",
+                "name": "Qual é a diferença entre a conversa inicial gratuita (20 min / visita 2h) e o Diagnóstico Flash de 15 dias?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "As primeiras vitórias rápidas surgem entre a 2.ª e a 4.ª semana com o desbloqueio de estrangulamentos visíveis, 5S e rituais no terreno. Aos 90 dias os ganhos operacionais são consolidados e auditados. O retorno médio medido é de 1:3 nos primeiros 12 meses."
+                  "text": "A conversa executiva de 20 minutos (ou visita Gemba inicial de 2h) é gratuita e sem compromisso: serve para validar prioridades e elegibilidade. O Diagnóstico Flash no Terreno (Dias 1 a 15) é a primeira fase operacional da missão, com observação física, cronometragem real e contrato de 3 KPI-alvo ao 15.º dia."
                 }
               },
               {
                 "@type": "Question",
-                "name": "O Lean aplica-se apenas a fábricas ou também a Serviços, Logística e Escritórios (Lean Services)?",
+                "name": "Em quanto tempo surgem os primeiros resultados e qual é o retorno sobre o investimento (ROI)?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "O Lean Services adapta ferramentas Kaizen, VSM e Kanban a funções de suporte (logística, supply chain, compras, orçamentação e faturação), gerando 30% a 50% de redução nos tempos de espera e 60% de melhoria na satisfação do cliente."
+                  "text": "As primeiras vitórias rápidas (eliminação de irritantes, organização 5S, rituais SQCDP) surgem entre a 2.ª e a 4.ª semana. Os ganhos consolidados de produtividade, prazos e EBITDA validam-se aos 90 dias, com retorno médio histórico de 1:3 a 12 meses."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Por que motivo cerca de 70% das iniciativas Lean tradicionais falham nas PMEs?",
+                "name": "Como funciona exatamente a garantia contratual de reembolso de 50 %?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A causa principal é o distanciamento do terreno: o modelo convencional passa 80% do tempo em salas de reunião com apresentações teóricas de slides. Na OpEx Lean estamos 90% no chão de fábrica ao lado dos operadores, resolvendo problemas reais."
+                  "text": "Ao 15.º dia do diagnóstico inicial no terreno, definimos 3 KPI mensuráveis sobre base histórica (produtividade, nível de serviço/prazos, margem/custos). Se aos 90 dias os objetivos acordados não forem atingidos por nossa responsabilidade, reembolsamos 50 % dos honorários."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Como garantem a sustentabilidade das mudanças após a conclusão da missão?",
+                "name": "É necessário comprar software (ERP/MES) ou máquinas caras (CAPEX)?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Através de rotinas diárias de 15 minutos (SQCDP) e formação prática de chefes de equipa e supervisores nas metodologias A3 e PDCA, criando autonomia organizacional duradoura."
+                  "text": "Não. Priorizamos sempre a melhoria direta da margem e fluidez dos fluxos existentes através de gestão visual física (quadros SQCDP), balanceamento de postos, SMED e eliminação de esperas antes de qualquer investimento CAPEX."
                 }
               },
               {
                 "@type": "Question",
-                "name": "O que é o Gemba Walk e que perguntas-chave faz o dirigente no terreno?",
+                "name": "Como garantem que as mudanças não regridem após a conclusão da missão?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Gemba é o local onde o valor é criado. O Gemba Walk é uma ronda estruturada da chefia focada em 3 perguntas: Qual é o padrão? Qual é a realidade observada? De que ajuda precisa para resolver o obstáculo?"
+                  "text": "Passamos 90 % do tempo junto às equipas no terreno, formando os supervisores em supervisão ativa, rituais diários de 15 minutos, resolução de problemas A3 e auditorias Gemba semanais conduzidas pela própria liderança interna."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Como envolvem os operadores e como lidam com a resistência à mudança (Respeito pelas Pessoas)?",
+                "name": "Qual é o tempo exigido à Direção-Geral durante os 90 dias?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Respeito pelas pessoas é um princípio operacional: atacar o problema, nunca a pessoa. Ouvimos em primeiro lugar quem faz o trabalho diariamente e eliminamos de imediato os seus irritantes e perigos."
+                  "text": "Apenas 15 a 30 minutos semanais no terreno e uma revisão periódica sobre a folha de rota dos 3 KPI, libertando a agenda executiva das reuniões de crise."
                 }
               },
               {
                 "@type": "Question",
-                "name": "É necessário comprar algum software específico (ERP/MES) ou máquinas caras (CAPEX)?",
+                "name": "O Lean aplica-se apenas a fábricas ou também a Serviços, Logística e Compras?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Não. Filosofia Zero CAPEX: otimizamos os equipamentos e processos existentes através de Gestão Visual física (quadros SQCDP, marcações no piso, quadros 5S e Kanban) de eficácia imediata."
+                  "text": "Aplica-se a toda a cadeia de valor: adaptamos o VSM, Kanban e os rituais de gestão visual a logística, compras, retalho, banca, RH e administração de vendas (Lean Services), gerando 30 % a 50 % de redução nos prazos internos."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Qual é o tempo e o envolvimento exigido à Direção Geral e aos quadros executivos?",
+                "name": "Em que países atuam e em que consiste a Direção de Transição?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Cerca de 15 a 30 minutos por semana no Gemba e uma revisão mensal Hoshin Kanri, libertando a agenda dos dirigentes ao reduzir reuniões de emergência."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Como funciona exatamente a garantia de reembolso de 50%?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No 15.º dia de intervenção no Gemba, definimos conjuntamente com a gerência 3 indicadores mensuráveis. Se passados 90 dias esses objetivos não forem atingidos, reembolsamos 50% do valor pago pelo acompanhamento."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Como se desenrola o Diagnóstico Flash no terreno e em que regiões atuam?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Visita presencial de 2 horas ou imersão de 15 dias para identificar os 7 desperdícios Muda e calcular o potencial de EBITDA a libertar. Intervenções em todo o território de Portugal e em França."
+                  "text": "Atuamos diretamente no terreno nos países de língua portuguesa e francesa — nomeadamente Portugal, França, Bélgica, Marrocos, Tunísia, Brasil, Angola e Moçambique — e também noutros países internacionais sob consulta, em português, francês ou inglês. Em Direção de Transição (Gap Management), assumimos operacionalmente a direção de unidade, operações ou compras até estabilizar o P&L e recrutar/formar o sucessor."
                 }
               }
             ]
@@ -289,7 +323,19 @@
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Autodiagnóstico Lean & Radar de Maturidade 1–9",
+                "name": "Hub de Ferramentas de Diagnóstico (6 Auditorias)",
+                "item": "https://opex-lean.eu/?view=hub"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Fundador · Armandino Seixas",
+                "item": "https://opex-lean.eu/?view=founder"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Autodiagnóstico 6 Eixos & Evolução Temporal",
                 "item": "https://opex-lean.eu/?view=principles"
               }
             ]
@@ -298,7 +344,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F8F9FA] text-slate-900 antialiased selection:bg-[#D96B43] selection:text-white">
+  <body class="bg-opex-bg text-opex-dark antialiased selection:bg-opex-orange selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

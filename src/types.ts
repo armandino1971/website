@@ -1,6 +1,6 @@
 export type Language = 'pt' | 'fr';
 
-export type AppView = 'home' | 'principles' | 'privacy';
+export type AppView = 'home' | 'founder' | 'principles' | 'hub' | 'privacy';
 
 export type ToolCategory = 'all' | 'prod' | 'qual' | 'man';
 
@@ -59,6 +59,8 @@ export interface CaseStudyItem {
   context: string;
   duration: string;
   teamScope: string;
+  objective?: string;
+  sustain?: string;
   beforeItems: string[];
   interventionItems: string[];
   kpis: { value: string; label: string; delta: string }[];
@@ -67,9 +69,9 @@ export interface CaseStudyItem {
 export interface TestimonialItem {
   initials: string;
   quote: string;
-  author: string;
+  author?: string;
   role: string;
-  org: string;
+  org?: string;
   sector: string;
   focus: string;
 }

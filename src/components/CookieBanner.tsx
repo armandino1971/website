@@ -17,14 +17,14 @@ export function CookieBanner({ visible, lang, onChoice, onNavigate }: CookieBann
     <div
       role="region"
       aria-label={ck.title}
-      className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md z-50 bg-[#0F172A] text-white border border-slate-700 rounded-xl p-5 shadow-2xl space-y-4 no-print"
+      className="fixed bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md z-50 bg-opex-dark text-white border border-slate-700 rounded-xl p-5 shadow-2xl space-y-4 no-print"
     >
       <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-lg bg-slate-800 text-[#D96B43] flex items-center justify-center shrink-0 mt-0.5">
+        <div className="w-8 h-8 rounded-lg bg-slate-800 text-opex-orange-glow flex items-center justify-center shrink-0 mt-0.5">
           <Lock className="w-4 h-4" />
         </div>
         <div className="space-y-1">
-          <h4 className="font-display font-bold text-sm text-white">{ck.title}</h4>
+          <p className="font-display font-bold text-sm text-white">{ck.title}</p>
           <p className="text-xs text-slate-300 leading-relaxed">{ck.desc}</p>
         </div>
       </div>
@@ -47,7 +47,7 @@ export function CookieBanner({ visible, lang, onChoice, onNavigate }: CookieBann
           <button
             type="button"
             onClick={() => onChoice('all')}
-            className="px-4 py-2 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+            className="px-4 py-2 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
           >
             {ck.accept}
           </button>

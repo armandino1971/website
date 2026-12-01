@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpEx Lean | Simulador de Impacto Financeiro: Cash &amp; TRS (OEE)</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              orange: '#D75700',
+              orangeHover: '#B84900',
+              orangeBright: '#F97300',
+              orangeLight: '#FFF5EE',
+              charcoal: '#1E2229',
+              slate: '#333333',
+              slateMid: '#424B5A',
+              muted: '#64748B',
+              bg: '#EAEAEA',
+              border: '#D4D6DA',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #EAEAEA;
+      color: #1E2229;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Custom Tech-Industrial Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #D4D6DA;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #D75700;
+      border: 2px solid #1E2229;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #F97300;
+      transform: scale(1.08);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #D75700;
+      border: 2px solid #1E2229;
+      cursor: pointer;
+    }
+
+    /* Interactive Contextual Financial Tooltips (?) */
+    .help-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .help-tip-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: #1E2229;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .help-tip:hover .help-tip-btn,
+    .help-tip:focus-within .help-tip-btn {
+      background: #D75700;
+    }
+    .help-tip-popover {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      max-width: 82vw;
+      background: #1E2229;
+      color: #FFFFFF;
+      border: 1px solid #424B5A;
+      border-left: 3px solid #D75700;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.45;
+      font-weight: 400;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+      z-index: 45;
+      pointer-events: none;
+    }
+    .help-tip:hover .help-tip-popover,
+    .help-tip:focus-within .help-tip-popover {
+      display: block;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAEAEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333333;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D75700;
+    }
+
+    @media print {
+      header, footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #1E2229 !important;
+      }
+      section, article, div {
+        break-inside: avoid;
+      }
+      .print-full {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange shadow-2xl font-mono text-xs no-print">
+    <span class="text-brand-orange font-bold">✓</span>
+    <span id="toast-message">Ação concluída</span>
+  </div>
+
+  <!-- Debriefing Modal -->
+  <div id="debrief-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-xl border border-brand-border max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-brand-charcoal text-white p-5 border-b-4 border-brand-orange flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-brand-orange font-bold" data-i18n="modalKicker">
+            OPEX LEAN • DIAGNÓSTICO DE TERRENO
+          </span>
+          <h3 id="modal-title" class="text-lg font-extrabold mt-0.5" data-i18n="modalTitle">
+            Agendar Debriefing Gemba &amp; Validação ROI
+          </h3>
+        </div>
+        <button type="button" onclick="closeDebriefModal()" class="w-8 h-8 rounded bg-brand-slateMid hover:bg-brand-orange text-white font-mono text-sm font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="modalDesc">
+          Envie os resultados desta simulação diretamente para a equipa OpEx Lean para preparar uma sessão de diagnóstico no terreno (Gemba Walk) e validar o plano de libertação de Cash &amp; TRS.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modal-company" class="block text-[11px] font-mono font-semibold text-brand-muted mb-1" data-i18n="modalCompanyLabel">
+              Empresa / Unidade Industrial
+            </label>
+            <input id="modal-company" type="text" oninput="updateDebriefMailto()" placeholder="Ex: Indústria Ibérica S.A."
+              class="w-full px-3 py-2 rounded-lg border border-brand-border bg-brand-bg/50 focus:bg-white focus:border-brand-orange focus:outline-none text-sm text-brand-charcoal" />
+          </div>
+          <div>
+            <label for="modal-contact" class="block text-[11px] font-mono font-semibold text-brand-muted mb-1" data-i18n="modalContactLabel">
+              Nome &amp; Cargo
+            </label>
+            <input id="modal-contact" type="text" oninput="updateDebriefMailto()" placeholder="Ex: João Silva — Diretor Industrial"
+              class="w-full px-3 py-2 rounded-lg border border-brand-border bg-brand-bg/50 focus:bg-white focus:border-brand-orange focus:outline-none text-sm text-brand-charcoal" />
+          </div>
+        </div>
+
+        <div id="modal-summary-preview" class="p-3.5 rounded-lg bg-brand-bg border border-brand-border font-mono text-xs text-brand-charcoal whitespace-pre-line leading-relaxed max-h-56 overflow-y-auto"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-brand-border">
+          <button type="button" onclick="copyExecutiveSummary()" class="px-4 py-2 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal border border-brand-border font-mono text-xs font-bold cursor-pointer" data-i18n="btnCopyModal">
+            📋 Copiar Texto
+          </button>
+          <a id="modal-mailto-btn" href="mailto:geral@opex-lean.eu" class="px-5 py-2 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono text-xs font-bold transition-colors flex items-center gap-1.5">
+            <span data-i18n="btnSendEmail">✉ Abrir Email (geral@opex-lean.eu)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. STICKY HEADER (#1E2229 WITH #D75700 ACCENT & PRESETS)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-brand-charcoal text-white border-b-2 border-brand-orange shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand Logo & Title -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-md bg-brand-orange flex items-center justify-center font-extrabold text-white text-base tracking-tighter">
+            OX
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">OpEx <span class="text-brand-orange">Lean</span></span>
+              <span class="hidden sm:inline-block text-[10px] font-mono tracking-wider px-2 py-0.5 rounded bg-brand-slateMid text-gray-200 border border-gray-600">
+                opex-lean.eu
+              </span>
+            </div>
+            <p class="text-[11px] text-gray-400 font-mono" data-i18n="headerSubtitle">Simulador de Impacto Financeiro: Cash &amp; TRS (OEE)</p>
+          </div>
+        </div>
+
+        <!-- Scenario Presets & PT-PT / FR Switcher -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-brand-slate p-1 rounded-lg border border-gray-700 overflow-x-auto" role="group" aria-label="Industry presets">
+            <span class="hidden lg:inline-block text-[10px] font-mono uppercase tracking-wider text-gray-400 px-2" data-i18n="presetsLabel">
+              Cenário:
+            </span>
+            <button type="button" onclick="applyPreset('pme')" data-preset="pme" class="preset-btn px-2.5 py-1 rounded text-xs font-mono font-semibold transition cursor-pointer bg-brand-orange text-white" data-i18n="presetPme">
+              PME Industrial Típica
+            </button>
+            <button type="button" onclick="applyPreset('metal')" data-preset="metal" class="preset-btn px-2.5 py-1 rounded text-xs font-mono font-semibold transition cursor-pointer text-gray-300 hover:text-white" data-i18n="presetMetal">
+              Metalomecânica / Pesada
+            </button>
+            <button type="button" onclick="applyPreset('agro')" data-preset="agro" class="preset-btn px-2.5 py-1 rounded text-xs font-mono font-semibold transition cursor-pointer text-gray-300 hover:text-white" data-i18n="presetAgro">
+              Agroalimentar / FMCG
+            </button>
+          </div>
+
+          <div class="inline-flex rounded-md bg-brand-slate p-1 border border-gray-600" role="group" aria-label="Language switcher">
+            <button id="btn-pt" type="button" onclick="setLanguage('pt')" aria-pressed="true" class="px-2.5 py-1 rounded text-xs font-mono font-bold transition-all bg-brand-orange text-white cursor-pointer">
+              PT-PT
+            </button>
+            <button id="btn-fr" type="button" onclick="setLanguage('fr')" aria-pressed="false" class="px-2.5 py-1 rounded text-xs font-mono font-bold transition-all text-gray-300 hover:text-white cursor-pointer">
+              FR
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. MAIN EXECUTIVE SIMULATOR CONTENT
+  ====================================================================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7 print-full">
+
+    <!-- Executive Hero & Live Top KPI Banner -->
+    <section class="rounded-xl overflow-hidden border border-brand-border shadow-sm bg-white">
+      <div class="bg-brand-charcoal text-white tech-grid-bg p-6 sm:p-8 border-b-4 border-brand-orange">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-slateMid border border-gray-600 text-xs font-mono uppercase tracking-widest text-gray-200">
+              <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
+              <span data-i18n="heroBadge">FINANÇAS OPERACIONAIS • ROI GEMBA-FIRST</span>
+            </div>
+            <h1 class="font-extrabold text-2xl sm:text-3xl lg:text-[34px] leading-tight tracking-tight text-white" data-i18n="heroTitle">
+              Simulador de Impacto Financeiro: Cash &amp; TRS (OEE)
+            </h1>
+            <p class="text-xs sm:text-sm text-gray-200 border-l-4 border-brand-orange pl-3.5 leading-relaxed" data-i18n="heroSubtitle">
+              Quantifique em tempo real o potencial financeiro escondido na sua operação: margem e capacidade libertadas pelo ganho de TRS (OEE) e tesouraria imediata desbloqueada pela redução de stocks (DIO / BFR).
+            </p>
+          </div>
+
+          <!-- Top Live Summary Strip (Strict Separation: P&L EBITDA vs. Cash BFR) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 shrink-0 lg:min-w-[460px]">
+            <div class="p-4 rounded-xl bg-brand-slateMid/95 border border-gray-600 border-l-4 border-l-white">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-gray-300" data-i18n="heroKpiEbitdaLabel">
+                1. CONTA DE EXPLORAÇÃO (EBITDA / ANO)
+              </span>
+              <div id="hero-annual-gain" class="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1">
+                427 740 €/ano
+              </div>
+              <span id="hero-annual-mode-tag" class="text-[11px] font-mono text-orange-300">
+                Ganho TRS + Poupança Posse Stock
+              </span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-brand-slateMid/95 border border-gray-600 border-l-4 border-l-brand-orange">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-gray-300" data-i18n="heroKpiCashLabel">
+                2. TESOURARIA (CASH BFR ONE-SHOT)
+              </span>
+              <div id="hero-cash-freed" class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-orangeBright mt-1">
+                462 500 €
+              </div>
+              <span class="text-[11px] font-mono text-gray-300" data-i18n="heroKpiCashSub">
+                Caixa libertada dos stocks (90–180d)
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Scenario Preset Bar -->
+      <div class="px-5 py-3 bg-white flex flex-wrap items-center justify-between gap-3 text-xs border-b border-brand-border no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono font-bold text-brand-charcoal uppercase" data-i18n="quickPresetTitle">Predefinições Setoriais:</span>
+          <button type="button" onclick="applyPreset('pme')" class="px-3 py-1 rounded-md border border-brand-border hover:border-brand-orange bg-brand-bg/60 font-mono text-xs font-semibold text-brand-charcoal cursor-pointer" data-i18n="presetPme">
+            PME Industrial Típica
+          </button>
+          <button type="button" onclick="applyPreset('metal')" class="px-3 py-1 rounded-md border border-brand-border hover:border-brand-orange bg-brand-bg/60 font-mono text-xs font-semibold text-brand-charcoal cursor-pointer" data-i18n="presetMetal">
+            Metalomecânica / Pesada
+          </button>
+          <button type="button" onclick="applyPreset('agro')" class="px-3 py-1 rounded-md border border-brand-border hover:border-brand-orange bg-brand-bg/60 font-mono text-xs font-semibold text-brand-charcoal cursor-pointer" data-i18n="presetAgro">
+            Agroalimentar / FMCG
+          </button>
+        </div>
+
+        <button type="button" onclick="resetToDefault()" class="font-mono text-xs text-brand-muted hover:text-brand-orange underline cursor-pointer" data-i18n="btnResetDefault">
+          Repor Valores Padrão
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TWO SYNCHRONIZED INTERACTIVE MODULES (2-COLUMN ON DESKTOP)
+    ==================================================================== -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- =================================================================
+           MODULE A: SIMULADOR DE CAPACIDADE & MARGEM OCULTA NO TRS (OEE)
+      ================================================================== -->
+      <section class="xl:col-span-6 bg-white rounded-xl border border-brand-border shadow-xs overflow-hidden flex flex-col">
+        <!-- Module A Header -->
+        <div class="bg-brand-charcoal text-white p-5 sm:p-6 border-b-4 border-brand-orange flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="modAKicker">
+              MÓDULO A • EFICIÊNCIA GLOBAL DE EQUIPAMENTOS
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5" data-i18n="modATitle">
+              Simulador de Capacidade &amp; Margem Oculta no TRS (OEE)
+            </h2>
+          </div>
+          <span id="modA-delta-badge" class="shrink-0 px-2.5 py-1 rounded bg-brand-orange text-white font-mono text-xs font-bold">
+            +15 pts TRS
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- Inputs Grid -->
+          <div class="space-y-4">
+            <!-- Row 1: Lines, Hours/week, Weeks/year -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="inp-lines" class="text-[11px] font-mono font-bold text-brand-charcoal" data-i18n="lblLines">
+                    Linhas / Gargalos
+                  </label>
+                  <span class="text-[10px] font-mono text-brand-muted">un.</span>
+                </div>
+                <input id="inp-lines" type="number" min="1" max="50" step="1" value="3" oninput="syncFromInput('lines', this.value)"
+                  class="w-full px-2.5 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-lines" type="range" min="1" max="20" step="1" value="3" oninput="syncFromRange('lines', this.value)" />
+              </div>
+
+              <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="inp-hoursWeek" class="text-[11px] font-mono font-bold text-brand-charcoal" data-i18n="lblHoursWeek">
+                    Horas / Semana
+                  </label>
+                  <span class="text-[10px] font-mono text-brand-muted">h/sem</span>
+                </div>
+                <input id="inp-hoursWeek" type="number" min="20" max="168" step="1" value="80" oninput="syncFromInput('hoursWeek', this.value)"
+                  class="w-full px-2.5 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-hoursWeek" type="range" min="35" max="168" step="1" value="80" oninput="syncFromRange('hoursWeek', this.value)" />
+              </div>
+
+              <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="inp-weeksYear" class="text-[11px] font-mono font-bold text-brand-charcoal" data-i18n="lblWeeksYear">
+                    Semanas / Ano
+                  </label>
+                  <span class="text-[10px] font-mono text-brand-muted">sem/ano</span>
+                </div>
+                <input id="inp-weeksYear" type="number" min="30" max="52" step="1" value="47" oninput="syncFromInput('weeksYear', this.value)"
+                  class="w-full px-2.5 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-weeksYear" type="range" min="40" max="52" step="1" value="47" oninput="syncFromRange('weeksYear', this.value)" />
+              </div>
+            </div>
+
+            <!-- Row 2: TRS Atual % & TRS Alvo Lean % -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="inp-trsCurrent" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblTrsCurrent">
+                    TRS / OEE Atual (%)
+                  </label>
+                  <span class="text-xs font-mono font-bold text-brand-slate">%</span>
+                </div>
+                <input id="inp-trsCurrent" type="number" min="15" max="92" step="1" value="58" oninput="syncFromInput('trsCurrent', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-border bg-white font-mono text-base font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-trsCurrent" type="range" min="20" max="90" step="1" value="58" oninput="syncFromRange('trsCurrent', this.value)" />
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-brand-orangeLight/60 border border-brand-orange/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="inp-trsTarget" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblTrsTarget">
+                    TRS / OEE Alvo Lean (%)
+                  </label>
+                  <span id="trs-gain-pill" class="text-xs font-mono font-bold text-brand-orange">+15 pts</span>
+                </div>
+                <input id="inp-trsTarget" type="number" min="20" max="98" step="1" value="73" oninput="syncFromInput('trsTarget', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-orange bg-white font-mono text-base font-bold text-brand-orange focus:outline-none" />
+                <input id="rng-trsTarget" type="range" min="25" max="95" step="1" value="73" oninput="syncFromRange('trsTarget', this.value)" />
+              </div>
+            </div>
+
+            <!-- Row 3: Hourly Line Cost & Contribution Margin per Sold Hour -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5">
+                    <label for="inp-hourlyCost" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblHourlyCost">
+                      Custo Horário Linha/Equipa
+                    </label>
+                    <span class="help-tip">
+                      <button type="button" class="help-tip-btn" aria-label="Ajuda Custo Horário">?</button>
+                      <span class="help-tip-popover" data-i18n="tipHourlyCost">
+                        Custo direto de operar a linha durante 1 hora (operadores, energia, manutenção corrente, horas extras). Ex: 3 operadores × 28 €/h + energia = 145 €/h.
+                      </span>
+                    </span>
+                  </div>
+                  <span class="text-xs font-mono text-brand-muted">€/h</span>
+                </div>
+                <input id="inp-hourlyCost" type="number" min="20" max="2000" step="5" value="145" oninput="syncFromInput('hourlyCost', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-hourlyCost" type="range" min="40" max="600" step="5" value="145" oninput="syncFromRange('hourlyCost', this.value)" />
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5">
+                    <label for="inp-marginHour" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblMarginHour">
+                      Margem Contribuição / Hora
+                    </label>
+                    <span class="help-tip">
+                      <button type="button" class="help-tip-btn" aria-label="Ajuda Margem Contribuição">?</button>
+                      <span class="help-tip-popover" data-i18n="tipMarginHour">
+                        Faturação gerada em 1 hora útil menos matérias-primas e custos variáveis. Ex: 200 peças/h × (4,10 € venda − 3,00 € matéria) = 220 €/h que caem direto no EBITDA.
+                      </span>
+                    </span>
+                  </div>
+                  <span class="text-xs font-mono text-brand-muted">€/h</span>
+                </div>
+                <input id="inp-marginHour" type="number" min="20" max="5000" step="10" value="220" oninput="syncFromInput('marginHour', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-marginHour" type="range" min="50" max="1000" step="10" value="220" oninput="syncFromRange('marginHour', this.value)" />
+              </div>
+            </div>
+
+            <!-- Demand Mode Toggle -->
+            <div class="p-3.5 rounded-lg bg-brand-charcoal text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-mono font-bold text-brand-orange" data-i18n="demandModeTitle">
+                  HIPÓTESE DE ABSORÇÃO DE CAPACIDADE PELO MERCADO
+                </div>
+                <p id="demand-mode-desc" class="text-[11px] text-gray-300 mt-0.5">
+                  Procura absorve a capacidade extra (valorizada pela Margem de Contribuição €/h).
+                </p>
+              </div>
+              <div class="inline-flex rounded-md bg-brand-slate p-1 border border-gray-600 shrink-0 self-start sm:self-center">
+                <button id="btn-mode-sold" type="button" onclick="setDemandMode('sold')" class="px-2.5 py-1 rounded text-xs font-mono font-bold bg-brand-orange text-white cursor-pointer" data-i18n="modeSold">
+                  Capacidade Vendida
+                </button>
+                <button id="btn-mode-cost" type="button" onclick="setDemandMode('cost')" class="px-2.5 py-1 rounded text-xs font-mono font-bold text-gray-300 hover:text-white cursor-pointer" data-i18n="modeCost">
+                  Só Redução Custos
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module A Real-Time KPI Outputs -->
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-brand-border">
+            <div class="p-3.5 rounded-xl bg-brand-bg/70 border border-brand-border">
+              <span class="text-[11px] font-mono uppercase text-brand-muted" data-i18n="outHoursGained">
+                Horas Produtivas Ganhas / Ano
+              </span>
+              <div id="out-hours-gained" class="text-xl sm:text-2xl font-extrabold font-mono text-brand-charcoal mt-1">
+                1 692 h/ano
+              </div>
+              <div id="out-capacity-equiv" class="text-[11px] font-mono text-brand-orange font-semibold mt-0.5">
+                +25.9% capacidade (+0.45 turno)
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-brand-bg/70 border border-brand-border">
+              <span class="text-[11px] font-mono uppercase text-brand-muted" data-i18n="outCostAvoided">
+                Economia Custos / H. Extras Evitadas
+              </span>
+              <div id="out-cost-avoided" class="text-xl sm:text-2xl font-extrabold font-mono text-brand-charcoal mt-1">
+                245 340 €/ano
+              </div>
+              <div class="text-[11px] font-mono text-brand-muted mt-0.5" data-i18n="outCostAvoidedSub">
+                A mesma produção em menos horas
+              </div>
+            </div>
+
+            <div class="col-span-2 p-4 rounded-xl bg-brand-orangeLight border-2 border-brand-orange flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono font-bold uppercase text-brand-orange" data-i18n="outTrsFinancialTitle">
+                  GANHO ANUAL TRS (OEE) CONSIDERADO NO EBITDA
+                </span>
+                <p id="out-trs-formula" class="text-xs font-mono text-brand-slate mt-0.5">
+                  1 692 h × 220 €/h (Margem Contribuição)
+                </p>
+              </div>
+              <div id="out-trs-ebitda" class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-charcoal shrink-0">
+                372 240 €/ano
+              </div>
+            </div>
+          </div>
+
+          <!-- Module A Live Step-by-Step Formula Breakdown Box -->
+          <div class="p-4 rounded-xl bg-brand-charcoal text-white border-l-4 border-l-brand-orange space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="calcBoxATitle">
+                DETALHE DO CÁLCULO EM DIRETO (PASSO A PASSO)
+              </span>
+              <span class="text-[10px] font-mono text-gray-400">OEE / TRS</span>
+            </div>
+            <ol id="calc-steps-modA" class="space-y-1.5 font-mono text-xs text-gray-200 leading-relaxed"></ol>
+          </div>
+
+          <!-- Module A Visual SVG Breakdown: Total Opening Time Waterfall -->
+          <div class="p-4 rounded-xl bg-brand-bg/40 border border-brand-border space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold uppercase text-brand-charcoal" data-i18n="chartATitle">
+                Decomposição do Tempo de Abertura Total
+              </span>
+              <span id="out-total-opening-hours" class="text-xs font-mono font-bold text-brand-slate">
+                11 280 h/ano totais
+              </span>
+            </div>
+
+            <svg id="svg-trs-breakdown" viewBox="0 0 520 110" class="w-full h-auto" role="img" aria-label="Decomposição visual do tempo útil e perdas TRS"></svg>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono pt-1">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-xs bg-brand-charcoal inline-block shrink-0"></span>
+                <span id="leg-trs-useful" class="text-brand-charcoal font-semibold">Útil Atual: 58%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-xs bg-brand-orange inline-block shrink-0"></span>
+                <span id="leg-trs-recovered" class="text-brand-orange font-bold">Recuperável: +15%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-xs bg-gray-400 inline-block shrink-0"></span>
+                <span id="leg-trs-residual" class="text-brand-muted">Perdas Residuais: 27%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODULE B: SIMULADOR DE CASH LIBÉRABLE SOBRE STOCKS (BFR / DIO)
+      ================================================================== -->
+      <section class="xl:col-span-6 bg-white rounded-xl border border-brand-border shadow-xs overflow-hidden flex flex-col">
+        <!-- Module B Header -->
+        <div class="bg-brand-charcoal text-white p-5 sm:p-6 border-b-4 border-brand-orange flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="modBKicker">
+              MÓDULO B • TESOURARIA &amp; FUNDO DE MANEIO (BFR / DIO)
+            </span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5" data-i18n="modBTitle">
+              Simulador de Cash Libertável sobre Stocks (DIO)
+            </h2>
+          </div>
+          <span id="modB-delta-badge" class="shrink-0 px-2.5 py-1 rounded bg-brand-orange text-white font-mono text-xs font-bold">
+            -25% Stock
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-6">
+          <!-- Inputs Grid -->
+          <div class="space-y-4">
+            <!-- Row 1: Annual Revenue & COGS % -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="inp-revenue" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblRevenue">
+                    Faturação Anual (VN)
+                  </label>
+                  <span class="text-xs font-mono text-brand-muted">€</span>
+                </div>
+                <input id="inp-revenue" type="number" min="500000" max="500000000" step="250000" value="12000000" oninput="syncFromInput('revenue', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-revenue" type="range" min="1000000" max="60000000" step="500000" value="12000000" oninput="syncFromRange('revenue', this.value)" />
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5">
+                    <label for="inp-cogsPct" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblCogsPct">
+                      Custo Prod. / CMV (COGS)
+                    </label>
+                    <span class="help-tip">
+                      <button type="button" class="help-tip-btn" aria-label="Ajuda COGS">?</button>
+                      <span class="help-tip-popover" data-i18n="tipCogs">
+                        COGS (Cost of Goods Sold): custo direto das vendas (compras de matérias-primas, embalagens e mão-de-obra direta). Serve para converter o stock em dias de consumo (DIO).
+                      </span>
+                    </span>
+                  </div>
+                  <span class="text-xs font-mono text-brand-muted">% VN</span>
+                </div>
+                <input id="inp-cogsPct" type="number" min="25" max="90" step="1" value="62" oninput="syncFromInput('cogsPct', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-cogsPct" type="range" min="30" max="85" step="1" value="62" oninput="syncFromRange('cogsPct', this.value)" />
+              </div>
+            </div>
+
+            <!-- Row 2: Current Inventory Value & Target Reduction % -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="inp-inventory" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblInventory">
+                    Stocks Totais (MP + WIP + PA)
+                  </label>
+                  <span class="text-xs font-mono text-brand-muted">€</span>
+                </div>
+                <input id="inp-inventory" type="number" min="50000" max="100000000" step="25000" value="1850000" oninput="syncFromInput('inventory', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-inventory" type="range" min="100000" max="12000000" step="50000" value="1850000" oninput="syncFromRange('inventory', this.value)" />
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-brand-orangeLight/60 border border-brand-orange/40 space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5">
+                    <label for="inp-stockRedPct" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblStockRedPct">
+                      Redução Alvo DIO (Kanban/SMED)
+                    </label>
+                    <span class="help-tip">
+                      <button type="button" class="help-tip-btn" aria-label="Ajuda DIO">?</button>
+                      <span class="help-tip-popover" data-i18n="tipDio">
+                        DIO (Days Inventory Outstanding): número médio de dias de consumo imobilizados em stock. Reduzir lotes via SMED e fluxo puxado Kanban encurta o DIO e transforma stock parado em caixa.
+                      </span>
+                    </span>
+                  </div>
+                  <span id="stock-red-pill" class="text-xs font-mono font-bold text-brand-orange">-25%</span>
+                </div>
+                <input id="inp-stockRedPct" type="number" min="5" max="60" step="1" value="25" oninput="syncFromInput('stockRedPct', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-orange bg-white font-mono text-base font-bold text-brand-orange focus:outline-none" />
+                <input id="rng-stockRedPct" type="range" min="5" max="50" step="1" value="25" oninput="syncFromRange('stockRedPct', this.value)" />
+              </div>
+            </div>
+
+            <!-- Row 3: Annual Carrying Cost % & COGS Info -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-lg bg-brand-bg/50 border border-brand-border space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <div class="flex items-center gap-1.5">
+                    <label for="inp-carryingPct" class="text-xs font-mono font-bold text-brand-charcoal" data-i18n="lblCarryingPct">
+                      Custo Anual Posse de Stock
+                    </label>
+                    <span class="help-tip">
+                      <button type="button" class="help-tip-btn" aria-label="Ajuda Custo Posse">?</button>
+                      <span class="help-tip-popover" data-i18n="tipCarrying">
+                        Custo recorrente de manter 1 € em armazém (10% a 18%/ano na indústria): m² ocupados, seguros, movimentação interna, juros de financiamento e risco de obsolescência/sucata.
+                      </span>
+                    </span>
+                  </div>
+                  <span class="text-xs font-mono text-brand-muted">%/ano</span>
+                </div>
+                <input id="inp-carryingPct" type="number" min="4" max="30" step="1" value="12" oninput="syncFromInput('carryingPct', this.value)"
+                  class="w-full px-3 py-1.5 rounded border border-brand-border bg-white font-mono text-sm font-bold text-brand-charcoal focus:border-brand-orange focus:outline-none" />
+                <input id="rng-carryingPct" type="range" min="5" max="25" step="1" value="12" oninput="syncFromRange('carryingPct', this.value)" />
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-brand-charcoal text-white flex flex-col justify-between">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-brand-orange font-bold" data-i18n="cogsBoxKicker">
+                  BASE DE CÁLCULO DIO (365 DIAS)
+                </span>
+                <div class="mt-1">
+                  <div class="text-xs text-gray-300" data-i18n="cogsBoxLabel">CMV / COGS Anual Estimado:</div>
+                  <div id="out-cogs-annual" class="text-base font-extrabold font-mono text-white mt-0.5">
+                    7 440 000 €/ano
+                  </div>
+                </div>
+                <div class="text-[10px] font-mono text-gray-400 mt-1">
+                  DIO = (Stock ÷ CMV) × 365
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Module B Real-Time KPI Outputs -->
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-brand-border">
+            <div class="p-3.5 rounded-xl bg-brand-bg/70 border border-brand-border">
+              <span class="text-[11px] font-mono uppercase text-brand-muted" data-i18n="outDioTransition">
+                Cobertura de Stock (DIO)
+              </span>
+              <div id="out-dio-values" class="text-xl sm:text-2xl font-extrabold font-mono text-brand-charcoal mt-1">
+                91 d → 68 d
+              </div>
+              <div id="out-dio-saved" class="text-[11px] font-mono text-brand-orange font-semibold mt-0.5">
+                -23 dias de imobilização
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-brand-bg/70 border border-brand-border">
+              <span class="text-[11px] font-mono uppercase text-brand-muted" data-i18n="outCarryingSaved">
+                Poupança Anual Posse Stock
+              </span>
+              <div id="out-carrying-saved" class="text-xl sm:text-2xl font-extrabold font-mono text-brand-charcoal mt-1">
+                55 500 €/ano
+              </div>
+              <div class="text-[11px] font-mono text-brand-muted mt-0.5" data-i18n="outCarryingSavedSub">
+                Armazenagem, capital &amp; obsolescência
+              </div>
+            </div>
+
+            <div class="col-span-2 p-4 rounded-xl bg-brand-orangeLight border-2 border-brand-orange flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono font-bold uppercase text-brand-orange" data-i18n="outCashFreedTitle">
+                  CASH LÍQUIDO LIBERTADO NA TESOURARIA (ONE-OFF)
+                </span>
+                <p id="out-stock-target-line" class="text-xs font-mono text-brand-slate mt-0.5">
+                  Stock: 1 850 000 € → 1 387 500 €
+                </p>
+              </div>
+              <div id="out-cash-freed" class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-charcoal shrink-0">
+                462 500 €
+              </div>
+            </div>
+          </div>
+
+          <!-- Module B Live Step-by-Step Formula Breakdown Box -->
+          <div class="p-4 rounded-xl bg-brand-charcoal text-white border-l-4 border-l-brand-orange space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="calcBoxBTitle">
+                DETALHE DO CÁLCULO EM DIRETO (PASSO A PASSO)
+              </span>
+              <span class="text-[10px] font-mono text-gray-400">BFR / DIO</span>
+            </div>
+            <ol id="calc-steps-modB" class="space-y-1.5 font-mono text-xs text-gray-200 leading-relaxed"></ol>
+          </div>
+
+          <!-- Module B Visual SVG Chart: Before vs After Inventory & Cash Freed -->
+          <div class="p-4 rounded-xl bg-brand-bg/40 border border-brand-border space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono font-bold uppercase text-brand-charcoal" data-i18n="chartBTitle">
+                Comparativo Antes vs. Depois (Stock &amp; Cash Libertado)
+              </span>
+              <span id="out-cash-pct-rev" class="text-xs font-mono font-bold text-brand-orange">
+                3.9% da Faturação
+              </span>
+            </div>
+
+            <svg id="svg-stock-comparison" viewBox="0 0 520 110" class="w-full h-auto" role="img" aria-label="Gráfico comparativo Antes vs Depois Stock e Cash Libertado"></svg>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono pt-1">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-xs bg-brand-charcoal inline-block"></span>
+                <span class="text-brand-charcoal font-semibold" data-i18n="legStockTarget">Stock Alvo Lean</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-xs bg-brand-orange inline-block"></span>
+                <span class="text-brand-orange font-bold" data-i18n="legCashFreed">Cash Libertado (Tesouraria)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================================================================
+         3. EXECUTIVE COMBINED IMPACT BANNER & 90-DAY GEMBA-FIRST ROADMAP
+    ==================================================================== -->
+    <section class="bg-white rounded-xl border border-brand-border border-t-4 border-t-brand-orange p-6 sm:p-8 shadow-xs space-y-6">
+      <!-- Top Summary Header & Export Buttons -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-brand-border">
+        <div>
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
+            SÍNTESE EXECUTIVA &amp; ROTEIRO GEMBA-FIRST (90 DIAS)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-brand-charcoal mt-0.5" data-i18n="roadmapTitle">
+            Impacto Financeiro Consolidado &amp; Plano de Execução no Terreno
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button type="button" onclick="copyExecutiveSummary()" class="px-3.5 py-2 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal border border-brand-border font-mono text-xs font-bold transition cursor-pointer" data-i18n="btnCopySummary">
+            Copiar Resumo Executivo
+          </button>
+          <button type="button" onclick="printOrDownloadReport()" class="px-3.5 py-2 rounded-lg bg-brand-charcoal hover:bg-brand-slateMid text-white font-mono text-xs font-bold transition cursor-pointer" data-i18n="btnPrintPdf">
+            Imprimir / Guardar PDF
+          </button>
+          <button type="button" onclick="openDebriefModal()" class="px-4 py-2 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono text-xs font-bold transition cursor-pointer" data-i18n="btnDebrief">
+            Agendar Debriefing Gemba
+          </button>
+        </div>
+      </div>
+
+      <!-- Strict Financial Separation: P&L (EBITDA) vs. Balance Sheet Cash (BFR) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Block 1: Conta de Exploração (EBITDA Recorrente Anual) -->
+        <div class="p-5 sm:p-6 rounded-xl bg-brand-charcoal text-white border-l-4 border-l-white flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-orange-300" data-i18n="combEbitdaLabel">
+                1. IMPACTO NA CONTA DE EXPLORAÇÃO (EBITDA / ANO)
+              </span>
+              <span class="px-2 py-0.5 rounded bg-brand-slateMid text-gray-200 font-mono text-[10px]" data-i18n="badgeRecurring">
+                RECORRENTE ANUAL
+              </span>
+            </div>
+            <div id="comb-ebitda-val" class="text-3xl sm:text-4xl font-extrabold font-mono text-white">
+              427 740 €/ano
+            </div>
+            <p class="text-xs text-gray-300" data-i18n="combEbitdaNote">
+              Melhoria estrutural da rentabilidade operacional todos os anos:
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-gray-700 space-y-1.5 font-mono text-xs">
+            <div class="flex items-center justify-between text-gray-200">
+              <span id="comb-ebitda-trs-lbl">• Ganho TRS (+15 pts):</span>
+              <span id="comb-ebitda-trs-val" class="font-bold text-white">+372 240 €/ano</span>
+            </div>
+            <div class="flex items-center justify-between text-gray-200">
+              <span id="comb-ebitda-carry-lbl">• Poupança Posse Stock (12%):</span>
+              <span id="comb-ebitda-carry-val" class="font-bold text-white">+55 500 €/ano</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 2: Tesouraria / Balanço (Cash Libertado One-Shot do BFR) -->
+        <div class="p-5 sm:p-6 rounded-xl bg-brand-orangeLight border-2 border-brand-orange flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="combCashLabel">
+                2. IMPACTO NA TESOURARIA (CASH LIBERTADO BFR)
+              </span>
+              <span class="px-2 py-0.5 rounded bg-brand-orange text-white font-mono text-[10px] font-bold" data-i18n="badgeOneShot">
+                CAIXA ONE-SHOT
+              </span>
+            </div>
+            <div id="comb-cash-val" class="text-3xl sm:text-4xl font-extrabold font-mono text-brand-charcoal">
+              462 500 €
+            </div>
+            <p class="text-xs text-brand-slate" data-i18n="combCashNote">
+              Liquidez imediata convertida de stock imobilizado para conta bancária (sem dívida):
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-brand-orange/30 space-y-1.5 font-mono text-xs">
+            <div class="flex items-center justify-between text-brand-charcoal">
+              <span data-i18n="combCashStockLbl">• Redução de Stock:</span>
+              <span id="comb-cash-stock-val" class="font-bold">1 850 000 € → 1 387 500 €</span>
+            </div>
+            <div class="flex items-center justify-between text-brand-charcoal">
+              <span data-i18n="combCashDioLbl">• Cobertura DIO:</span>
+              <span id="comb-cash-dio-val" class="font-bold text-brand-orange">91d → 68d (-23 dias)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic 90-Day Gemba-First Action Roadmap -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-extrabold text-brand-charcoal" data-i18n="dynamicRoadmapHeading">
+            Alavancas Prioritárias Recomendadas para o Seu Perfil Operacional
+          </h3>
+          <span id="roadmap-profile-tag" class="px-2.5 py-1 rounded bg-brand-bg border border-brand-border font-mono text-xs font-bold text-brand-slate">
+            Diagnóstico Dinâmico Ativo
+          </span>
+        </div>
+
+        <div id="dynamic-roadmap-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       4. EXECUTIVE FOOTER (BRANDED OPEX LEAN)
+  ====================================================================== -->
+  <footer class="bg-brand-charcoal text-white border-t-4 border-brand-orange mt-14 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-gray-800">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-brand-orange flex items-center justify-center font-extrabold text-white text-sm">
+              OX
+            </div>
+            <span class="font-extrabold text-lg tracking-tight">
+              OpEx <span class="text-brand-orange">Lean</span>
+            </span>
+            <span class="px-2 py-0.5 rounded bg-brand-slateMid text-gray-200 font-mono text-[11px] border border-gray-600">
+              opex-lean.eu
+            </span>
+          </div>
+          <p class="text-sm text-gray-200 font-medium" data-i18n="footerTagline">
+            Simulador de Impacto Financeiro: Cash &amp; TRS (OEE).
+          </p>
+          <p class="text-xs text-gray-400">
+            <strong class="text-white">OpEx Lean</strong> • <span data-i18n="footerRole">Excelência Operacional, Performance Industrial &amp; Tesouraria Lean</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+          <a href="https://www.opex-lean.eu" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-brand-orange hover:bg-brand-orangeHover text-white font-bold transition-colors">
+            opex-lean.eu ↗
+          </a>
+          <a href="mailto:geral@opex-lean.eu" class="px-4 py-2 rounded bg-brand-slateMid hover:bg-brand-orange text-white border border-gray-600 transition-colors">
+            geral@opex-lean.eu
+          </a>
+          <a href="https://www.linkedin.com/company/opex-lean/?viewAsMember=true" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded bg-brand-slateMid hover:bg-brand-orange text-white border border-gray-600 transition-colors">
+            LinkedIn OpEx Lean ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
+        <p>© 2026 OpEx Lean • opex-lean.eu • geral@opex-lean.eu</p>
+        <p class="font-mono text-[11px] text-gray-500">SIMULADOR CASH &amp; TRS (OEE) • ROI GEMBA-FIRST • PT-PT / FR</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       5. COMPLETE JAVASCRIPT SIMULATION ENGINE (PT-PT / FR, SVG, EXPORT)
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEY_SIM = 'opex_lean_cash_trs_simulator_v1';
+    const STORAGE_KEY_LANG = 'opex_lean_cash_trs_lang_v1';
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeStorageSet(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
+
+    function formatEuro(val) {
+      const rounded = Math.round(Number(val) || 0);
+      return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+    }
+
+    function formatInt(val) {
+      const rounded = Math.round(Number(val) || 0);
+      return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    // =========================================================================
+    // INDUSTRY PRESETS
+    // =========================================================================
+    const PRESETS = {
+      pme: {
+        lines: 3,
+        hoursWeek: 80,
+        weeksYear: 47,
+        trsCurrent: 58,
+        trsTarget: 73,
+        hourlyCost: 145,
+        marginHour: 220,
+        demandMode: 'sold',
+        revenue: 12000000,
+        cogsPct: 62,
+        inventory: 1850000,
+        stockRedPct: 25,
+        carryingPct: 12,
+      },
+      metal: {
+        lines: 4,
+        hoursWeek: 112,
+        weeksYear: 48,
+        trsCurrent: 52,
+        trsTarget: 68,
+        hourlyCost: 185,
+        marginHour: 290,
+        demandMode: 'sold',
+        revenue: 24000000,
+        cogsPct: 65,
+        inventory: 4400000,
+        stockRedPct: 28,
+        carryingPct: 14,
+      },
+      agro: {
+        lines: 5,
+        hoursWeek: 120,
+        weeksYear: 50,
+        trsCurrent: 64,
+        trsTarget: 78,
+        hourlyCost: 165,
+        marginHour: 260,
+        demandMode: 'sold',
+        revenue: 32000000,
+        cogsPct: 68,
+        inventory: 3100000,
+        stockRedPct: 22,
+        carryingPct: 15,
+      },
+    };
+
+    // =========================================================================
+    // STATE INITIALIZATION
+    // =========================================================================
+    let currentLang = safeStorageGet(STORAGE_KEY_LANG) === 'fr' ? 'fr' : 'pt';
+    let activePreset = 'pme';
+
+    let simState = (() => {
+      try {
+        const saved = JSON.parse(safeStorageGet(STORAGE_KEY_SIM));
+        if (saved && typeof saved === 'object') {
+          return { ...PRESETS.pme, ...saved };
+        }
+      } catch (e) {}
+      return { ...PRESETS.pme };
+    })();
+
+    // =========================================================================
+    // BILINGUAL DICTIONARY (PT-PT / FR)
+    // =========================================================================
+    const i18n = {
+      pt: {
+        headerSubtitle: 'Simulador de Impacto Financeiro: Cash & TRS (OEE)',
+        presetsLabel: 'Cenário:',
+        presetPme: 'PME Industrial Típica',
+        presetMetal: 'Metalomecânica / Pesada',
+        presetAgro: 'Agroalimentar / FMCG',
+        heroBadge: 'FINANÇAS OPERACIONAIS • ROI GEMBA-FIRST',
+        heroTitle: 'Simulador de Impacto Financeiro: Cash & TRS (OEE)',
+        heroSubtitle: 'Quantifique em tempo real o potencial financeiro escondido na sua operação: margem e capacidade libertadas pelo ganho de TRS (OEE) e tesouraria imediata desbloqueada pela redução de stocks (DIO / BFR).',
+        heroKpiEbitdaLabel: '1. CONTA DE EXPLORAÇÃO (EBITDA / ANO)',
+        heroKpiCashLabel: '2. TESOURARIA (CASH BFR ONE-SHOT)',
+        heroKpiCashSub: 'Caixa libertada dos stocks (90–180d)',
+        quickPresetTitle: 'Predefinições Setoriais:',
+        btnResetDefault: 'Repor Valores Padrão',
+        modAKicker: 'MÓDULO A • EFICIÊNCIA GLOBAL DE EQUIPAMENTOS',
+        modATitle: 'Simulador de Capacidade & Margem Oculta no TRS (OEE)',
+        lblLines: 'Linhas / Gargalos',
+        lblHoursWeek: 'Horas / Semana',
+        lblWeeksYear: 'Semanas / Ano',
+        lblTrsCurrent: 'TRS / OEE Atual (%)',
+        lblTrsTarget: 'TRS / OEE Alvo Lean (%)',
+        lblHourlyCost: 'Custo Horário Linha/Equipa',
+        tipHourlyCost: 'Custo direto de operar a linha durante 1 hora (operadores, energia, manutenção corrente, horas extras). Ex: 3 operadores × 28 €/h + energia = 145 €/h.',
+        lblMarginHour: 'Margem Contribuição / Hora',
+        tipMarginHour: 'Faturação gerada em 1 hora útil menos matérias-primas e custos variáveis. Ex: 200 peças/h × (4,10 € venda − 3,00 € matéria) = 220 €/h que caem direto no EBITDA.',
+        demandModeTitle: 'HIPÓTESE DE ABSORÇÃO DE CAPACIDADE PELO MERCADO',
+        modeSold: 'Capacidade Vendida',
+        modeCost: 'Só Redução Custos',
+        outHoursGained: 'Horas Produtivas Ganhas / Ano',
+        outCostAvoided: 'Economia Custos / H. Extras Evitadas',
+        outCostAvoidedSub: 'A mesma produção em menos horas',
+        outTrsFinancialTitle: 'GANHO ANUAL TRS (OEE) CONSIDERADO NO EBITDA',
+        calcBoxATitle: 'DETALHE DO CÁLCULO EM DIRETO (PASSO A PASSO)',
+        chartATitle: 'Decomposição do Tempo de Abertura Total',
+        modBKicker: 'MÓDULO B • TESOURARIA & FUNDO DE MANEIO (BFR / DIO)',
+        modBTitle: 'Simulador de Cash Libertável sobre Stocks (DIO)',
+        lblRevenue: 'Faturação Anual (VN)',
+        lblCogsPct: 'Custo Prod. / CMV (COGS)',
+        tipCogs: 'COGS (Cost of Goods Sold): custo direto das vendas (compras de matérias-primas, embalagens e mão-de-obra direta). Serve para converter o stock em dias de consumo (DIO).',
+        lblInventory: 'Stocks Totais (MP + WIP + PA)',
+        lblStockRedPct: 'Redução Alvo DIO (Kanban/SMED)',
+        tipDio: 'DIO (Days Inventory Outstanding): número médio de dias de consumo imobilizados em stock. Reduzir lotes via SMED e fluxo puxado Kanban encurta o DIO e transforma stock parado em caixa.',
+        lblCarryingPct: 'Custo Anual Posse de Stock',
+        tipCarrying: 'Custo recorrente de manter 1 € em armazém (10% a 18%/ano na indústria): m² ocupados, seguros, movimentação interna, juros de financiamento e risco de obsolescência/sucata.',
+        cogsBoxKicker: 'BASE DE CÁLCULO DIO (365 DIAS)',
+        cogsBoxLabel: 'CMV / COGS Anual Estimado:',
+        outDioTransition: 'Cobertura de Stock (DIO)',
+        outCarryingSaved: 'Poupança Anual Posse Stock',
+        outCarryingSavedSub: 'Armazenagem, capital & obsolescência',
+        outCashFreedTitle: 'CASH LÍQUIDO LIBERTADO NA TESOURARIA (ONE-OFF)',
+        calcBoxBTitle: 'DETALHE DO CÁLCULO EM DIRETO (PASSO A PASSO)',
+        chartBTitle: 'Comparativo Antes vs. Depois (Stock & Cash Libertado)',
+        legStockTarget: 'Stock Alvo Lean',
+        legCashFreed: 'Cash Libertado (Tesouraria)',
+        roadmapKicker: 'SÍNTESE EXECUTIVA & ROTEIRO GEMBA-FIRST (90 DIAS)',
+        roadmapTitle: 'Impacto Financeiro Consolidado & Plano de Execução no Terreno',
+        btnCopySummary: 'Copiar Resumo Executivo',
+        btnPrintPdf: 'Imprimir / Guardar PDF',
+        btnDebrief: 'Agendar Debriefing Gemba',
+        combEbitdaLabel: '1. IMPACTO NA CONTA DE EXPLORAÇÃO (EBITDA / ANO)',
+        badgeRecurring: 'RECORRENTE ANUAL',
+        combEbitdaNote: 'Melhoria estrutural da rentabilidade operacional todos os anos:',
+        combCashLabel: '2. IMPACTO NA TESOURARIA (CASH LIBERTADO BFR)',
+        badgeOneShot: 'CAIXA ONE-SHOT',
+        combCashNote: 'Liquidez imediata convertida de stock imobilizado para conta bancária (sem dívida):',
+        combCashStockLbl: '• Redução de Stock:',
+        combCashDioLbl: '• Cobertura DIO:',
+        dynamicRoadmapHeading: 'Alavancas Prioritárias Recomendadas para o Seu Perfil Operacional',
+        modalKicker: 'OPEX LEAN • DIAGNÓSTICO DE TERRENO',
+        modalTitle: 'Agendar Debriefing Gemba & Validação ROI',
+        modalDesc: 'Envie os resultados desta simulação diretamente para a equipa OpEx Lean para preparar uma sessão de diagnóstico no terreno (Gemba Walk) e validar o plano de libertação de Cash & TRS.',
+        modalCompanyLabel: 'Empresa / Unidade Industrial',
+        modalContactLabel: 'Nome & Cargo',
+        btnCopyModal: '📋 Copiar Texto',
+        btnSendEmail: '✉ Abrir Email (geral@opex-lean.eu)',
+        footerTagline: 'Simulador de Impacto Financeiro: Cash & TRS (OEE).',
+        footerRole: 'Excelência Operacional, Performance Industrial & Tesouraria Lean',
+      },
+      fr: {
+        headerSubtitle: 'Simulateur d’Impact Financier : Cash & TRS (OEE)',
+        presetsLabel: 'Scénario :',
+        presetPme: 'PME Industrielle Type',
+        presetMetal: 'Métallurgie / Industrie Lourde',
+        presetAgro: 'Agroalimentaire / FMCG',
+        heroBadge: 'FINANCE OPÉRATIONNELLE • ROI GEMBA-FIRST',
+        heroTitle: 'Simulateur d’Impact Financier : Cash & TRS (OEE)',
+        heroSubtitle: 'Chiffrez en temps réel le potentiel financier caché dans vos opérations : marge et capacité libérées par le gain de TRS (OEE) et trésorerie immédiate débloquée par la baisse des stocks (DIO / BFR).',
+        heroKpiEbitdaLabel: '1. COMPTE DE RÉSULTAT (EBITDA / AN)',
+        heroKpiCashLabel: '2. TRÉSORERIE (CASH BFR ONE-SHOT)',
+        heroKpiCashSub: 'Cash libéré des stocks (90–180j)',
+        quickPresetTitle: 'Préréglages Sectoriels :',
+        btnResetDefault: 'Réinitialiser Valeurs',
+        modAKicker: 'MODULE A • RENDEMENT SYNTHÉTIQUE DES ÉQUIPEMENTS',
+        modATitle: 'Simulateur de Capacité & Marge Cachée sur le TRS (OEE)',
+        lblLines: 'Lignes / Goulots',
+        lblHoursWeek: 'Heures / Semaine',
+        lblWeeksYear: 'Semaines / An',
+        lblTrsCurrent: 'TRS / OEE Actuel (%)',
+        lblTrsTarget: 'TRS / OEE Cible Lean (%)',
+        lblHourlyCost: 'Coût Horaire Ligne/Équipe',
+        tipHourlyCost: 'Coût direct de fonctionnement de la ligne pendant 1 heure (opérateurs, énergie, maintenance courante, heures sup.). Ex : 3 opérateurs × 28 €/h + énergie = 145 €/h.',
+        lblMarginHour: 'Marge sur Coûts Variables / h',
+        tipMarginHour: 'Chiffre d’affaires généré en 1 heure utile moins matières premières et coûts variables. Ex : 200 pièces/h × (4,10 € vente − 3,00 € matière) = 220 €/h qui tombent directement en EBITDA.',
+        demandModeTitle: 'HYPOTHÈSE D’ABSORPTION DE CAPACITÉ PAR LE MARCHÉ',
+        modeSold: 'Capacité Vendue',
+        modeCost: 'Économie Coûts Seule',
+        outHoursGained: 'Heures Productives Gagnées / An',
+        outCostAvoided: 'Économie Coûts / Heures Sup. Évitées',
+        outCostAvoidedSub: 'Même production en moins d’heures',
+        outTrsFinancialTitle: 'GAIN ANNUEL TRS (OEE) INTÉGRÉ À L’EBITDA',
+        calcBoxATitle: 'DÉTAIL DU CALCUL EN DIRECT (ÉTAPE PAR ÉTAPE)',
+        chartATitle: 'Décomposition du Temps d’Ouverture Total',
+        modBKicker: 'MODULE B • TRÉSORERIE & BESOIN EN FONDS DE ROULEMENT (BFR / DIO)',
+        modBTitle: 'Simulateur de Cash Libérable sur Stocks (DIO)',
+        lblRevenue: 'Chiffre d’Affaires Annuel (CA)',
+        lblCogsPct: 'Coût des Ventes / Achats (COGS)',
+        tipCogs: 'COGS (Cost of Goods Sold) : coût de revient direct des ventes (achats matières, emballages et main-d’œuvre directe). Sert à convertir le stock en jours de consommation (DIO).',
+        lblInventory: 'Stocks Totaux (MP + Encours + PF)',
+        lblStockRedPct: 'Réduction Cible DIO (Kanban/SMED)',
+        tipDio: 'DIO (Days Inventory Outstanding) : nombre moyen de jours de consommation immobilisés en stock. Réduire les tailles de lots via SMED et flux tiré Kanban raccourcit le DIO et transforme le stock dormant en cash.',
+        lblCarryingPct: 'Coût Annuel Possession Stock',
+        tipCarrying: 'Coût récurrent de détention de 1 € en entrepôt (10 % à 18 %/an dans l’industrie) : surface m², assurances, manutention interne, frais financiers et risque d’obsolescence/rebut.',
+        cogsBoxKicker: 'BASE DE CALCUL DIO (365 JOURS)',
+        cogsBoxLabel: 'COGS Annuel Estimé :',
+        outDioTransition: 'Couverture de Stock (DIO)',
+        outCarryingSaved: 'Économie Annuelle Possession Stock',
+        outCarryingSavedSub: 'Stockage, coût du capital & obsolescence',
+        outCashFreedTitle: 'CASH NET LIBÉRÉ EN TRÉSORERIE (ONE-OFF)',
+        calcBoxBTitle: 'DÉTAIL DU CALCUL EN DIRECT (ÉTAPE PAR ÉTAPE)',
+        chartBTitle: 'Comparatif Avant vs Après (Stock & Cash Libéré)',
+        legStockTarget: 'Stock Cible Lean',
+        legCashFreed: 'Cash Libéré (Trésorerie)',
+        roadmapKicker: 'SYNTHÈSE EXÉCUTIVE & FEUILLE DE ROUTE GEMBA-FIRST (90 JOURS)',
+        roadmapTitle: 'Impact Financier Consolidé & Plan d’Exécution Terrain',
+        btnCopySummary: 'Copier le Résumé Exécutif',
+        btnPrintPdf: 'Imprimer / Enregistrer PDF',
+        btnDebrief: 'Planifier Débriefing Gemba',
+        combEbitdaLabel: '1. IMPACT COMPTE DE RÉSULTAT (EBITDA / AN)',
+        badgeRecurring: 'RÉCURRENT ANNUEL',
+        combEbitdaNote: 'Amélioration structurelle de la rentabilité opérationnelle chaque année :',
+        combCashLabel: '2. IMPACT TRÉSORERIE (CASH LIBÉRÉ BFR)',
+        badgeOneShot: 'CASH ONE-SHOT',
+        combCashNote: 'Liquidité immédiate convertie du stock immobilisé vers le compte bancaire (sans dette) :',
+        combCashStockLbl: '• Réduction de Stock :',
+        combCashDioLbl: '• Couverture DIO :',
+        dynamicRoadmapHeading: 'Leviers Prioritaires Recommandés pour Votre Profil Opérationnel',
+        modalKicker: 'OPEX LEAN • DIAGNOSTIC TERRAIN',
+        modalTitle: 'Planifier un Débriefing Gemba & Validation ROI',
+        modalDesc: 'Transmettez les résultats de cette simulation à l’équipe OpEx Lean pour préparer un diagnostic terrain (Gemba Walk) et valider votre plan de libération de Cash & TRS.',
+        modalCompanyLabel: 'Entreprise / Site Industriel',
+        modalContactLabel: 'Nom & Fonction',
+        btnCopyModal: '📋 Copier le Texte',
+        btnSendEmail: '✉ Ouvrir Email (geral@opex-lean.eu)',
+        footerTagline: 'Simulateur d’Impact Financier : Cash & TRS (OEE).',
+        footerRole: 'Excellence Opérationnelle, Performance Industrielle & Trésorerie Lean',
+      },
+    };
+
+    // =========================================================================
+    // TOAST & LANGUAGE & INPUT SYNC
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-message');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      safeStorageSet(STORAGE_KEY_LANG, lang);
+      document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'fr';
+
+      const btnPt = document.getElementById('btn-pt');
+      const btnFr = document.getElementById('btn-fr');
+      if (lang === 'pt') {
+        btnPt.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold transition-all bg-brand-orange text-white cursor-pointer';
+        btnPt.setAttribute('aria-pressed', 'true');
+        btnFr.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold transition-all text-gray-300 hover:text-white cursor-pointer';
+        btnFr.setAttribute('aria-pressed', 'false');
+      } else {
+        btnFr.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold transition-all bg-brand-orange text-white cursor-pointer';
+        btnFr.setAttribute('aria-pressed', 'true');
+        btnPt.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold transition-all text-gray-300 hover:text-white cursor-pointer';
+        btnPt.setAttribute('aria-pressed', 'false');
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      recalculateAll();
+    }
+
+    function populateDomFromState() {
+      const numericKeys = [
+        'lines', 'hoursWeek', 'weeksYear', 'trsCurrent', 'trsTarget',
+        'hourlyCost', 'marginHour', 'revenue', 'cogsPct', 'inventory',
+        'stockRedPct', 'carryingPct',
+      ];
+      numericKeys.forEach((key) => {
+        const inp = document.getElementById(`inp-${key}`);
+        const rng = document.getElementById(`rng-${key}`);
+        if (inp) inp.value = simState[key];
+        if (rng) {
+          const minR = Number(rng.min);
+          const maxR = Number(rng.max);
+          rng.value = Math.min(Math.max(simState[key], minR), maxR);
+        }
+      });
+      updateDemandModeButtons();
+    }
+
+    function syncFromRange(key, rawVal) {
+      const val = Number(rawVal) || 0;
+      simState[key] = val;
+
+      // Ensure TRS target stays >= TRS current when sliding
+      if (key === 'trsCurrent' && simState.trsTarget <= val) {
+        simState.trsTarget = Math.min(98, val + 5);
+      }
+      if (key === 'trsTarget' && val < simState.trsCurrent) {
+        simState.trsTarget = simState.trsCurrent;
+      }
+
+      populateDomFromState();
+      saveAndRecalc();
+    }
+
+    function syncFromInput(key, rawVal) {
+      const parsed = parseFloat(rawVal);
+      if (isNaN(parsed)) return;
+      simState[key] = Math.max(0, parsed);
+
+      const rng = document.getElementById(`rng-${key}`);
+      if (rng) {
+        const minR = Number(rng.min);
+        const maxR = Number(rng.max);
+        rng.value = Math.min(Math.max(simState[key], minR), maxR);
+      }
+      saveAndRecalc();
+    }
+
+    function setDemandMode(mode) {
+      simState.demandMode = mode;
+      updateDemandModeButtons();
+      saveAndRecalc();
+    }
+
+    function updateDemandModeButtons() {
+      const btnSold = document.getElementById('btn-mode-sold');
+      const btnCost = document.getElementById('btn-mode-cost');
+      if (!btnSold || !btnCost) return;
+
+      if (simState.demandMode === 'sold') {
+        btnSold.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold bg-brand-orange text-white cursor-pointer';
+        btnCost.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold text-gray-300 hover:text-white cursor-pointer';
+      } else {
+        btnCost.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold bg-brand-orange text-white cursor-pointer';
+        btnSold.className = 'px-2.5 py-1 rounded text-xs font-mono font-bold text-gray-300 hover:text-white cursor-pointer';
+      }
+    }
+
+    function applyPreset(presetKey) {
+      if (!PRESETS[presetKey]) return;
+      activePreset = presetKey;
+      simState = { ...PRESETS[presetKey] };
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-preset') === presetKey;
+        btn.className = isMatch
+          ? 'preset-btn px-2.5 py-1 rounded text-xs font-mono font-semibold transition cursor-pointer bg-brand-orange text-white'
+          : 'preset-btn px-2.5 py-1 rounded text-xs font-mono font-semibold transition cursor-pointer text-gray-300 hover:text-white';
+      });
+
+      populateDomFromState();
+      saveAndRecalc();
+
+      const names = {
+        pme: currentLang === 'pt' ? 'PME Industrial Típica' : 'PME Industrielle Type',
+        metal: currentLang === 'pt' ? 'Metalomecânica / Pesada' : 'Métallurgie / Industrie Lourde',
+        agro: currentLang === 'pt' ? 'Agroalimentar / FMCG' : 'Agroalimentaire / FMCG',
+      };
+      showToast(`${currentLang === 'pt' ? 'Cenário aplicado:' : 'Scénario appliqué :'} ${names[presetKey]}`);
+    }
+
+    function resetToDefault() {
+      applyPreset('pme');
+    }
+
+    function saveAndRecalc() {
+      safeStorageSet(STORAGE_KEY_SIM, JSON.stringify(simState));
+      recalculateAll();
+    }
+
+    // =========================================================================
+    // CORE FINANCIAL SIMULATION CALCULATIONS (MODULE A + MODULE B)
+    // =========================================================================
+    function computeMetrics() {
+      // Module A: TRS / OEE
+      const lines = Math.max(1, Number(simState.lines) || 1);
+      const hoursWeek = Math.max(1, Number(simState.hoursWeek) || 1);
+      const weeksYear = Math.max(1, Number(simState.weeksYear) || 1);
+      const trsCurrent = Math.min(99, Math.max(1, Number(simState.trsCurrent) || 1));
+      const trsTarget = Math.min(100, Math.max(trsCurrent, Number(simState.trsTarget) || trsCurrent));
+      const hourlyCost = Math.max(0, Number(simState.hourlyCost) || 0);
+      const marginHour = Math.max(0, Number(simState.marginHour) || 0);
+
+      const totalOpeningHours = lines * hoursWeek * weeksYear;
+      const trsGainPts = Number((trsTarget - trsCurrent).toFixed(1));
+      const hoursGained = totalOpeningHours * (trsGainPts / 100);
+      const relativeCapIncreasePct = (trsGainPts / trsCurrent) * 100;
+      const shiftEquivalent = hoursGained / (lines * 40 * weeksYear);
+
+      const costAvoidedAnnual = hoursGained * hourlyCost;
+      const marginSoldAnnual = hoursGained * marginHour;
+      const trsEbitdaGain = simState.demandMode === 'sold' ? marginSoldAnnual : costAvoidedAnnual;
+
+      // Module B: Cash / Stocks (DIO)
+      const revenue = Math.max(1000, Number(simState.revenue) || 1000);
+      const cogsPct = Math.min(99, Math.max(1, Number(simState.cogsPct) || 50));
+      const inventory = Math.max(0, Number(simState.inventory) || 0);
+      const stockRedPct = Math.min(80, Math.max(0, Number(simState.stockRedPct) || 0));
+      const carryingPct = Math.min(50, Math.max(0, Number(simState.carryingPct) || 0));
+
+      const cogsAnnual = revenue * (cogsPct / 100);
+      const dioCurrent = cogsAnnual > 0 ? (inventory / cogsAnnual) * 365 : 0;
+      const targetInventory = inventory * (1 - stockRedPct / 100);
+      const dioTarget = cogsAnnual > 0 ? (targetInventory / cogsAnnual) * 365 : 0;
+      const dioSavedDays = Math.max(0, dioCurrent - dioTarget);
+
+      const cashFreed = inventory - targetInventory;
+      const carryingSavedAnnual = cashFreed * (carryingPct / 100);
+      const cashPctRevenue = (cashFreed / revenue) * 100;
+
+      // Consolidated
+      const totalRecurringEbitda = trsEbitdaGain + carryingSavedAnnual;
+      const totalYear1Impact = cashFreed + totalRecurringEbitda;
+
+      return {
+        lines,
+        hoursWeek,
+        weeksYear,
+        trsCurrent,
+        trsTarget,
+        hourlyCost,
+        marginHour,
+        totalOpeningHours,
+        trsGainPts,
+        hoursGained,
+        relativeCapIncreasePct,
+        shiftEquivalent,
+        costAvoidedAnnual,
+        marginSoldAnnual,
+        trsEbitdaGain,
+        revenue,
+        cogsPct,
+        cogsAnnual,
+        inventory,
+        targetInventory,
+        stockRedPct,
+        carryingPct,
+        dioCurrent,
+        dioTarget,
+        dioSavedDays,
+        cashFreed,
+        carryingSavedAnnual,
+        cashPctRevenue,
+        totalRecurringEbitda,
+        totalYear1Impact,
+      };
+    }
+
+    function recalculateAll() {
+      const lang = currentLang;
+      const m = computeMetrics();
+
+      // Top Hero KPIs (Strict Separation: EBITDA vs. Cash BFR)
+      document.getElementById('hero-cash-freed').textContent = formatEuro(m.cashFreed);
+      document.getElementById('hero-annual-gain').textContent = `${formatEuro(m.totalRecurringEbitda)}/${lang === 'pt' ? 'ano' : 'an'}`;
+      document.getElementById('hero-annual-mode-tag').textContent = simState.demandMode === 'sold'
+        ? (lang === 'pt' ? 'Ganho TRS + Poupança Posse Stock' : 'Gain TRS + Possession Stock')
+        : (lang === 'pt' ? 'Custos Evitados + Poupança Stock' : 'Coûts Évités + Possession Stock');
+
+      // Module A Outputs
+      document.getElementById('modA-delta-badge').textContent = `+${m.trsGainPts} pts TRS`;
+      document.getElementById('trs-gain-pill').textContent = `+${m.trsGainPts} pts`;
+      document.getElementById('demand-mode-desc').textContent = simState.demandMode === 'sold'
+        ? (lang === 'pt'
+            ? 'Procura absorve a capacidade extra (valorizada pela Margem de Contribuição €/h).'
+            : 'La demande absorbe la capacité libérée (valorisée par la Marge sur Coûts Variables €/h).')
+        : (lang === 'pt'
+            ? 'Procura estável: o ganho evita horas extras, subcontratação ou turnos (Custo Horário €/h).'
+            : 'Demande stable : le gain évite heures sup., sous-traitance ou équipes (Coût Horaire €/h).');
+
+      document.getElementById('out-hours-gained').textContent = `${formatInt(m.hoursGained)} h/${lang === 'pt' ? 'ano' : 'an'}`;
+      document.getElementById('out-capacity-equiv').textContent = lang === 'pt'
+        ? `+${m.relativeCapIncreasePct.toFixed(1)}% capacidade (+${m.shiftEquivalent.toFixed(2)} turno)`
+        : `+${m.relativeCapIncreasePct.toFixed(1)}% capacité (+${m.shiftEquivalent.toFixed(2)} équipe)`;
+
+      document.getElementById('out-cost-avoided').textContent = `${formatEuro(m.costAvoidedAnnual)}/${lang === 'pt' ? 'ano' : 'an'}`;
+      document.getElementById('out-trs-ebitda').textContent = `${formatEuro(m.trsEbitdaGain)}/${lang === 'pt' ? 'ano' : 'an'}`;
+
+      const unitRate = simState.demandMode === 'sold' ? m.marginHour : m.hourlyCost;
+      const rateLabel = simState.demandMode === 'sold'
+        ? (lang === 'pt' ? 'Margem Contribuição' : 'Marge Variable')
+        : (lang === 'pt' ? 'Custo Horário' : 'Coût Horaire');
+      document.getElementById('out-trs-formula').textContent = `${formatInt(m.hoursGained)} h × ${formatInt(unitRate)} €/h (${rateLabel})`;
+
+      // Module A Step-by-Step Live Calculation Breakdown
+      const stepsAEl = document.getElementById('calc-steps-modA');
+      if (stepsAEl) {
+        const step1 = lang === 'pt'
+          ? `1. Horas Abertura: ${m.lines} linhas × ${m.hoursWeek}h/sem × ${m.weeksYear} sem = <strong class="text-white">${formatInt(m.totalOpeningHours)} h/ano</strong>`
+          : `1. Heures d’Ouverture : ${m.lines} lignes × ${m.hoursWeek}h/sem × ${m.weeksYear} sem = <strong class="text-white">${formatInt(m.totalOpeningHours)} h/an</strong>`;
+        const step2 = lang === 'pt'
+          ? `2. Horas Úteis Ganhas: ${formatInt(m.totalOpeningHours)} h × (${m.trsTarget}% − ${m.trsCurrent}%) = <strong class="text-brand-orangeBright">+${formatInt(m.hoursGained)} h/ano</strong>`
+          : `2. Heures Utiles Gagnées : ${formatInt(m.totalOpeningHours)} h × (${m.trsTarget}% − ${m.trsCurrent}%) = <strong class="text-brand-orangeBright">+${formatInt(m.hoursGained)} h/an</strong>`;
+        const step3 = lang === 'pt'
+          ? `3. Valorização (${rateLabel}): ${formatInt(m.hoursGained)} h × ${formatInt(unitRate)} €/h = <strong class="text-brand-orangeBright">+${formatEuro(m.trsEbitdaGain)}/ano</strong>`
+          : `3. Valorisation (${rateLabel}) : ${formatInt(m.hoursGained)} h × ${formatInt(unitRate)} €/h = <strong class="text-brand-orangeBright">+${formatEuro(m.trsEbitdaGain)}/an</strong>`;
+        stepsAEl.innerHTML = `<li>${step1}</li><li>${step2}</li><li>${step3}</li>`;
+      }
+
+      // Module A Waterfall SVG
+      document.getElementById('out-total-opening-hours').textContent = `${formatInt(m.totalOpeningHours)} h/${lang === 'pt' ? 'ano totais' : 'an au total'}`;
+      const residualPct = Math.max(0, 100 - m.trsTarget);
+      document.getElementById('leg-trs-useful').textContent = lang === 'pt'
+        ? `Útil Atual: ${m.trsCurrent}%`
+        : `Utile Actuel : ${m.trsCurrent}%`;
+      document.getElementById('leg-trs-recovered').textContent = lang === 'pt'
+        ? `Recuperável: +${m.trsGainPts}%`
+        : `Récupérable : +${m.trsGainPts}%`;
+      document.getElementById('leg-trs-residual').textContent = lang === 'pt'
+        ? `Perdas Residuais: ${residualPct.toFixed(0)}%`
+        : `Pertes Résiduelles : ${residualPct.toFixed(0)}%`;
+      drawTrsSvg(m);
+
+      // Module B Outputs
+      document.getElementById('modB-delta-badge').textContent = `-${m.stockRedPct}% Stock`;
+      document.getElementById('stock-red-pill').textContent = `-${m.stockRedPct}%`;
+      document.getElementById('out-cogs-annual').textContent = `${formatEuro(m.cogsAnnual)}/${lang === 'pt' ? 'ano' : 'an'}`;
+
+      const dUnit = lang === 'pt' ? 'd' : 'j';
+      document.getElementById('out-dio-values').textContent = `${Math.round(m.dioCurrent)} ${dUnit} → ${Math.round(m.dioTarget)} ${dUnit}`;
+      document.getElementById('out-dio-saved').textContent = lang === 'pt'
+        ? `-${Math.round(m.dioSavedDays)} dias de imobilização`
+        : `-${Math.round(m.dioSavedDays)} jours d’immobilisation`;
+
+      document.getElementById('out-carrying-saved').textContent = `${formatEuro(m.carryingSavedAnnual)}/${lang === 'pt' ? 'ano' : 'an'}`;
+      document.getElementById('out-cash-freed').textContent = formatEuro(m.cashFreed);
+      document.getElementById('out-stock-target-line').textContent = `Stock: ${formatEuro(m.inventory)} → ${formatEuro(m.targetInventory)}`;
+      document.getElementById('out-cash-pct-rev').textContent = lang === 'pt'
+        ? `${m.cashPctRevenue.toFixed(1)}% da Faturação`
+        : `${m.cashPctRevenue.toFixed(1)}% du CA Annuel`;
+
+      // Module B Step-by-Step Live Calculation Breakdown
+      const stepsBEl = document.getElementById('calc-steps-modB');
+      if (stepsBEl) {
+        const s1 = lang === 'pt'
+          ? `1. COGS Anual: ${formatEuro(m.revenue)} × ${m.cogsPct}% = <strong class="text-white">${formatEuro(m.cogsAnnual)}/ano</strong>`
+          : `1. COGS Annuel : ${formatEuro(m.revenue)} × ${m.cogsPct}% = <strong class="text-white">${formatEuro(m.cogsAnnual)}/an</strong>`;
+        const s2 = lang === 'pt'
+          ? `2. Cobertura DIO: (${formatEuro(m.inventory)} ÷ ${formatEuro(m.cogsAnnual)}) × 365d = <strong class="text-white">${Math.round(m.dioCurrent)}d</strong> → Alvo: <strong class="text-brand-orangeBright">${Math.round(m.dioTarget)}d (−${Math.round(m.dioSavedDays)}d)</strong>`
+          : `2. Couverture DIO : (${formatEuro(m.inventory)} ÷ ${formatEuro(m.cogsAnnual)}) × 365j = <strong class="text-white">${Math.round(m.dioCurrent)}j</strong> → Cible : <strong class="text-brand-orangeBright">${Math.round(m.dioTarget)}j (−${Math.round(m.dioSavedDays)}j)</strong>`;
+        const s3 = lang === 'pt'
+          ? `3. Cash Libertado (BFR): ${formatEuro(m.inventory)} × ${m.stockRedPct}% = <strong class="text-brand-orangeBright">+${formatEuro(m.cashFreed)}</strong>`
+          : `3. Cash Libéré (BFR) : ${formatEuro(m.inventory)} × ${m.stockRedPct}% = <strong class="text-brand-orangeBright">+${formatEuro(m.cashFreed)}</strong>`;
+        const s4 = lang === 'pt'
+          ? `4. Poupança Posse Stock: ${formatEuro(m.cashFreed)} × ${m.carryingPct}% = <strong class="text-white">+${formatEuro(m.carryingSavedAnnual)}/ano</strong>`
+          : `4. Économie Possession : ${formatEuro(m.cashFreed)} × ${m.carryingPct}% = <strong class="text-white">+${formatEuro(m.carryingSavedAnnual)}/an</strong>`;
+        stepsBEl.innerHTML = `<li>${s1}</li><li>${s2}</li><li>${s3}</li><li>${s4}</li>`;
+      }
+
+      drawStockSvg(m);
+
+      // Executive Consolidated Banner (Strict Separation: P&L EBITDA vs. Balance Sheet Cash)
+      document.getElementById('comb-ebitda-val').textContent = `${formatEuro(m.totalRecurringEbitda)}/${lang === 'pt' ? 'ano' : 'an'}`;
+      document.getElementById('comb-ebitda-trs-lbl').textContent = lang === 'pt'
+        ? `• Ganho TRS (+${m.trsGainPts} pts):`
+        : `• Gain TRS (+${m.trsGainPts} pts) :`;
+      document.getElementById('comb-ebitda-trs-val').textContent = `+${formatEuro(m.trsEbitdaGain)}/${lang === 'pt' ? 'ano' : 'an'}`;
+      document.getElementById('comb-ebitda-carry-lbl').textContent = lang === 'pt'
+        ? `• Poupança Posse Stock (${m.carryingPct}%):`
+        : `• Économie Possession (${m.carryingPct}%) :`;
+      document.getElementById('comb-ebitda-carry-val').textContent = `+${formatEuro(m.carryingSavedAnnual)}/${lang === 'pt' ? 'ano' : 'an'}`;
+
+      document.getElementById('comb-cash-val').textContent = formatEuro(m.cashFreed);
+      document.getElementById('comb-cash-stock-val').textContent = `${formatEuro(m.inventory)} → ${formatEuro(m.targetInventory)}`;
+      document.getElementById('comb-cash-dio-val').textContent = lang === 'pt'
+        ? `${Math.round(m.dioCurrent)}d → ${Math.round(m.dioTarget)}d (-${Math.round(m.dioSavedDays)} dias)`
+        : `${Math.round(m.dioCurrent)}j → ${Math.round(m.dioTarget)}j (-${Math.round(m.dioSavedDays)} jours)`;
+
+      // Dynamic 90-Day Gemba-First Roadmap
+      renderDynamicRoadmap(m);
+      updateDebriefMailto();
+    }
+
+    // =========================================================================
+    // SVG CHARTS (MODULE A WATERFALL BAR & MODULE B BEFORE/AFTER BAR)
+    // =========================================================================
+    function drawTrsSvg(m) {
+      const svg = document.getElementById('svg-trs-breakdown');
+      if (!svg) return;
+
+      const totalW = 500;
+      const x0 = 10;
+      const barY = 34;
+      const barH = 38;
+
+      const wUseful = (m.trsCurrent / 100) * totalW;
+      const wGain = (m.trsGainPts / 100) * totalW;
+      const wResidual = Math.max(0, totalW - wUseful - wGain);
+
+      const usefulHours = Math.round(m.totalOpeningHours * (m.trsCurrent / 100));
+      const gainHours = Math.round(m.hoursGained);
+      const residualHours = Math.max(0, Math.round(m.totalOpeningHours - usefulHours - gainHours));
+
+      svg.innerHTML = `
+        <!-- Top annotations -->
+        <text x="${x0}" y="20" fill="#1E2229" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">
+          0%
+        </text>
+        <text x="${(x0 + wUseful).toFixed(1)}" y="20" text-anchor="middle" fill="#1E2229" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">
+          ${m.trsCurrent}%
+        </text>
+        <text x="${(x0 + wUseful + wGain).toFixed(1)}" y="20" text-anchor="middle" fill="#D75700" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">
+          ${m.trsTarget}%
+        </text>
+        <text x="${x0 + totalW}" y="20" text-anchor="end" fill="#64748B" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">
+          100%
+        </text>
+
+        <!-- Useful Time Bar -->
+        <rect x="${x0}" y="${barY}" width="${wUseful.toFixed(1)}" height="${barH}" rx="4" fill="#1E2229" />
+        ${wUseful > 75 ? `<text x="${(x0 + wUseful / 2).toFixed(1)}" y="${barY + 23}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">${formatInt(usefulHours)}h</text>` : ''}
+
+        <!-- Recovered Gain Bar -->
+        <rect x="${(x0 + wUseful).toFixed(1)}" y="${barY}" width="${wGain.toFixed(1)}" height="${barH}" fill="#D75700" />
+        ${wGain > 48 ? `<text x="${(x0 + wUseful + wGain / 2).toFixed(1)}" y="${barY + 23}" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">+${formatInt(gainHours)}h</text>` : ''}
+
+        <!-- Residual Losses Bar -->
+        <rect x="${(x0 + wUseful + wGain).toFixed(1)}" y="${barY}" width="${wResidual.toFixed(1)}" height="${barH}" rx="4" fill="#CBD5E1" />
+        ${wResidual > 75 ? `<text x="${(x0 + wUseful + wGain + wResidual / 2).toFixed(1)}" y="${barY + 23}" text-anchor="middle" fill="#333333" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${formatInt(residualHours)}h</text>` : ''}
+
+        <!-- Bottom Target Marker -->
+        <line x1="${(x0 + wUseful + wGain).toFixed(1)}" y1="${barY - 6}" x2="${(x0 + wUseful + wGain).toFixed(1)}" y2="${barY + barH + 8}" stroke="#D75700" stroke-width="2" stroke-dasharray="3 2" />
+        <text x="${(x0 + wUseful + wGain).toFixed(1)}" y="${barY + barH + 22}" text-anchor="middle" fill="#D75700" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">
+          ${currentLang === 'pt' ? 'Alvo Lean' : 'Cible Lean'} (${m.trsTarget}%)
+        </text>
+      `;
+    }
+
+    function drawStockSvg(m) {
+      const svg = document.getElementById('svg-stock-comparison');
+      if (!svg) return;
+
+      const lang = currentLang;
+      const maxBarW = 340;
+      const xStart = 125;
+      const targetRatio = m.inventory > 0 ? m.targetInventory / m.inventory : 0;
+      const wTarget = targetRatio * maxBarW;
+      const wFreed = Math.max(0, maxBarW - wTarget);
+
+      svg.innerHTML = `
+        <!-- Row 1: Antes / Avant -->
+        <text x="8" y="34" fill="#1E2229" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">
+          ${lang === 'pt' ? 'ANTES (ATUAL)' : 'AVANT (ACTUEL)'}
+        </text>
+        <rect x="${xStart}" y="14" width="${maxBarW}" height="28" rx="4" fill="#333333" />
+        <text x="${xStart + maxBarW - 10}" y="32" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">
+          ${formatEuro(m.inventory)} (${Math.round(m.dioCurrent)}${lang === 'pt' ? 'd' : 'j'})
+        </text>
+
+        <!-- Row 2: Depois / Après (Stock Alvo + Cash Libertado) -->
+        <text x="8" y="80" fill="#D75700" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">
+          ${lang === 'pt' ? 'DEPOIS (LEAN)' : 'APRÈS (LEAN)'}
+        </text>
+        <rect x="${xStart}" y="60" width="${wTarget.toFixed(1)}" height="28" rx="4" fill="#1E2229" />
+        ${wTarget > 115 ? `<text x="${xStart + 10}" y="78" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">${formatEuro(m.targetInventory)}</text>` : ''}
+
+        <rect x="${(xStart + wTarget).toFixed(1)}" y="60" width="${wFreed.toFixed(1)}" height="28" rx="4" fill="#D75700" />
+        ${wFreed > 85 ? `<text x="${(xStart + wTarget + wFreed / 2).toFixed(1)}" y="78" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="JetBrains Mono, monospace">+${formatEuro(m.cashFreed)}</text>` : ''}
+      `;
+    }
+
+    // =========================================================================
+    // DYNAMIC 90-DAY GEMBA-FIRST ACTION ROADMAP
+    // =========================================================================
+    function renderDynamicRoadmap(m) {
+      const grid = document.getElementById('dynamic-roadmap-grid');
+      const tagEl = document.getElementById('roadmap-profile-tag');
+      if (!grid) return;
+      const lang = currentLang;
+
+      const isLowTrs = m.trsCurrent < 60;
+      const isHighDio = m.dioCurrent > 60;
+
+      if (tagEl) {
+        if (isLowTrs && isHighDio) {
+          tagEl.textContent = lang === 'pt'
+            ? `Perfil Duplo: TRS Baixo (${m.trsCurrent}%) + Stock Elevado (${Math.round(m.dioCurrent)}d DIO)`
+            : `Profil Double : TRS Faible (${m.trsCurrent}%) + Stock Élevé (${Math.round(m.dioCurrent)}j DIO)`;
+        } else if (isLowTrs) {
+          tagEl.textContent = lang === 'pt'
+            ? `Prioridade TRS (${m.trsCurrent}% → ${m.trsTarget}%)`
+            : `Priorité TRS (${m.trsCurrent}% → ${m.trsTarget}%)`;
+        } else if (isHighDio) {
+          tagEl.textContent = lang === 'pt'
+            ? `Prioridade Cash / DIO (${Math.round(m.dioCurrent)}d → ${Math.round(m.dioTarget)}d)`
+            : `Priorité Cash / DIO (${Math.round(m.dioCurrent)}j → ${Math.round(m.dioTarget)}j)`;
+        } else {
+          tagEl.textContent = lang === 'pt'
+            ? `Otimização Fina (+${m.trsGainPts} pts TRS & -${m.stockRedPct}% Stock)`
+            : `Optimisation Fine (+${m.trsGainPts} pts TRS & -${m.stockRedPct}% Stock)`;
+        }
+      }
+
+      const cards = [
+        {
+          horizon: lang === 'pt' ? 'DIAS 01 – 30 • ESTABILIZAÇÃO & VISIBILIDADE' : 'JOURS 01 – 30 • STABILISATION & VISIBILITÉ',
+          badgeClass: 'bg-brand-orange text-white',
+          title: isLowTrs
+            ? (lang === 'pt' ? 'Rituais AIC Diários & Ataque às Top 3 Perdas TRS' : 'Rituels AIC Quotidiens & Attaque du Top 3 Pertes TRS')
+            : (lang === 'pt' ? 'Gestão Visual SQCDP & Segregação de Gargalos' : 'Management Visuel SQCDP & Pilotage des Goulots'),
+          bullets: isLowTrs
+            ? [
+                lang === 'pt'
+                  ? `Instalar acompanhamento hora-a-hora nas ${m.lines} linhas gargalo para tornar visíveis micro-paragens e avarias.`
+                  : `Déployer le suivi heure par heure sur les ${m.lines} lignes goulots pour rendre visibles micro-arrêts et pannes.`,
+                lang === 'pt'
+                  ? 'Lançar Limpeza-Inspeção (TPM Autónoma Passo 1) e eliminar causas imediatas de paragem não planeada.'
+                  : 'Lancer Nettoyage-Inspection (TPM Autonome Étape 1) et éliminer les causes immédiates d’arrêt non planifié.',
+              ]
+            : [
+                lang === 'pt'
+                  ? `Padronizar rituais Top 5 / Top 15 junto aos quadros das ${m.lines} linhas para proteger a cadência nominal.`
+                  : `Standardiser les rituels Top 5 / Top 15 devant les tableaux des ${m.lines} lignes pour tenir la cadence.`,
+                lang === 'pt'
+                  ? 'Auditar os desvios de velocidade e qualidade na fonte para captar rapidamente os primeiros pontos de TRS.'
+                  : 'Auditer les dérives de cadence et qualité à la source pour capter les premiers points de TRS.',
+              ],
+        },
+        {
+          horizon: lang === 'pt' ? 'DIAS 31 – 60 • FLUXO PUXADO & SMED' : 'JOURS 31 – 60 • FLUX TIRÉ & SMED',
+          badgeClass: 'bg-brand-charcoal text-white',
+          title: isHighDio
+            ? (lang === 'pt' ? 'VSM, Kanban & Purga de Stocks Obsoletos (DIO)' : 'VSM, Kanban & Purge des Stocks Dormants (DIO)')
+            : (lang === 'pt' ? 'SMED nos Setups & Dimensionamento de Supermercados' : 'SMED sur Changements de Série & Supermarchés'),
+          bullets: isHighDio
+            ? [
+                lang === 'pt'
+                  ? `Atacar os ${Math.round(m.dioCurrent)} dias de stock: mapear o VSM, segregar referências ABC/XYZ e purgar mono-lotes parados.`
+                  : `Attaquer les ${Math.round(m.dioCurrent)} jours de stock : cartographier le VSM, segmenter ABC/XYZ et purger les dormants.`,
+                lang === 'pt'
+                  ? `Reduzir lotes mínimos via SMED (-40% tempo setup) para libertar os primeiros ${formatEuro(m.cashFreed * 0.5)} de cash.`
+                  : `Réduire les tailles de lots via SMED (-40 % temps réglage) pour libérer les premiers ${formatEuro(m.cashFreed * 0.5)} de cash.`,
+              ]
+            : [
+                lang === 'pt'
+                  ? 'Executar chantiers SMED nas mudanças de série críticas para converter tempo de setup em horas produtivas.'
+                  : 'Mener des chantiers SMED sur les changements de série critiques pour convertir le réglage en heures utiles.',
+                lang === 'pt'
+                  ? `Ajustar parâmetros MRP/Kanban (pontos de encomenda e stocks de segurança) rumo aos ${Math.round(m.dioTarget)} dias DIO.`
+                  : `Recalibrer paramètres MRP/Kanban (points de commande et stocks sécurité) vers ${Math.round(m.dioTarget)} jours DIO.`,
+              ],
+        },
+        {
+          horizon: lang === 'pt' ? 'DIAS 61 – 90 • NIVELAMENTO & CONSOLIDAÇÃO ROI' : 'JOURS 61 – 90 • LISSAGE & CONSOLIDATION ROI',
+          badgeClass: 'bg-brand-slateMid text-white',
+          title: lang === 'pt'
+            ? 'Nivelamento Heijunka, S&OP & Sustento Financeiro'
+            : 'Lissage Heijunka, S&OP & Pérennisation Financière',
+          bullets: [
+            lang === 'pt'
+              ? `Instaurar planeamento nivelado (Heijunka) sincronizado com a procura real para estabilizar o TRS em ${m.trsTarget}% e stocks em ${formatEuro(m.targetInventory)}.`
+              : `Instaurer un ordonnancement lissé (Heijunka) synchronisé avec la demande pour ancrer le TRS à ${m.trsTarget}% et les stocks à ${formatEuro(m.targetInventory)}.`,
+            lang === 'pt'
+              ? `Validar em comité mensal Controlo de Gestão + Operações a captura efetiva dos ${formatEuro(m.totalYear1Impact)} no Ano 1.`
+              : `Valider en revue mensuelle Contrôle de Gestion + Opérations la capture effective des ${formatEuro(m.totalYear1Impact)} sur l’Année 1.`,
+          ],
+        },
+      ];
+
+      grid.innerHTML = cards.map((c) => `
+        <div class="rounded-xl border border-brand-border bg-brand-bg/40 p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider ${c.badgeClass}">
+              ${c.horizon}
+            </span>
+            <h4 class="font-bold text-base text-brand-charcoal border-b border-brand-border pb-2">
+              ${c.title}
+            </h4>
+            <ul class="space-y-2 pt-1">
+              ${c.bullets.map((b) => `
+                <li class="flex items-start gap-2 text-xs sm:text-sm text-brand-slate leading-relaxed">
+                  <span class="text-brand-orange font-bold mt-0.5">▸</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // EXECUTIVE SUMMARY BUILDER, CLIPBOARD COPY, PRINT/PDF & DEBRIEF MODAL
+    // =========================================================================
+    function buildExecutiveText(company = '', contact = '') {
+      const lang = currentLang;
+      const m = computeMetrics();
+
+      const headerInfo = [
+        company ? `${lang === 'pt' ? 'Empresa' : 'Entreprise'}: ${company}` : '',
+        contact ? `${lang === 'pt' ? 'Contacto' : 'Contact'}: ${contact}` : '',
+      ].filter(Boolean).join('\n');
+
+      if (lang === 'pt') {
+        return `SIMULAÇÃO OPEX LEAN — IMPACTO FINANCEIRO: CASH & TRS (OEE)
+Fonte: opex-lean.eu | geral@opex-lean.eu
+${headerInfo ? headerInfo + '\n' : ''}
+1. SÍNTESE EXECUTIVA (SEPARAÇÃO CONTA DE EXPLORAÇÃO VS. TESOURARIA):
+- Impacto Conta de Exploração (EBITDA Recorrente): +${formatEuro(m.totalRecurringEbitda)}/ano
+  (Ganho TRS: +${formatEuro(m.trsEbitdaGain)}/ano + Poupança Posse Stock: +${formatEuro(m.carryingSavedAnnual)}/ano)
+- Impacto Tesouraria (Cash Libertado BFR One-Shot): +${formatEuro(m.cashFreed)}
+
+2. MÓDULO A — CAPACIDADE & MARGEM OCULTA NO TRS (OEE):
+- Perímetro: ${m.lines} linhas × ${m.hoursWeek}h/sem × ${m.weeksYear} sem/ano (${formatInt(m.totalOpeningHours)} h/ano)
+- Evolução TRS: ${m.trsCurrent}% → ${m.trsTarget}% (+${m.trsGainPts} pts)
+- Horas Produtivas Ganhas: +${formatInt(m.hoursGained)} h/ano (+${m.relativeCapIncreasePct.toFixed(1)}% capacidade)
+- Economia de Custos Operacionais: ${formatEuro(m.costAvoidedAnnual)}/ano
+- Ganho Anual TRS considerado no EBITDA: ${formatEuro(m.trsEbitdaGain)}/ano
+
+3. MÓDULO B — CASH LIBERTÁVEL SOBRE STOCKS (DIO / BFR):
+- Faturação Anual: ${formatEuro(m.revenue)} | CMV (COGS): ${m.cogsPct}% (${formatEuro(m.cogsAnnual)}/ano)
+- Stock Atual → Alvo (-${m.stockRedPct}%): ${formatEuro(m.inventory)} → ${formatEuro(m.targetInventory)}
+- Cobertura DIO: ${Math.round(m.dioCurrent)} dias → ${Math.round(m.dioTarget)} dias (-${Math.round(m.dioSavedDays)} dias)
+- Cash Libertado Imediato (One-Shot BFR): ${formatEuro(m.cashFreed)}
+- Poupança Anual Custos de Posse (${m.carryingPct}%): ${formatEuro(m.carryingSavedAnnual)}/ano`;
+      }
+
+      return `SIMULATION OPEX LEAN — IMPACT FINANCIER : CASH & TRS (OEE)
+Source : opex-lean.eu | geral@opex-lean.eu
+${headerInfo ? headerInfo + '\n' : ''}
+1. SYNTHÈSE EXÉCUTIVE (SÉPARATION COMPTE DE RÉSULTAT VS. TRÉSORERIE) :
+- Impact Compte de Résultat (EBITDA Récurrent) : +${formatEuro(m.totalRecurringEbitda)}/an
+  (Gain TRS : +${formatEuro(m.trsEbitdaGain)}/an + Économie Possession Stock : +${formatEuro(m.carryingSavedAnnual)}/an)
+- Impact Trésorerie (Cash Libéré BFR One-Shot) : +${formatEuro(m.cashFreed)}
+
+2. MODULE A — CAPACITÉ & MARGE CACHÉE SUR LE TRS (OEE) :
+- Périmètre : ${m.lines} lignes × ${m.hoursWeek}h/sem × ${m.weeksYear} sem/an (${formatInt(m.totalOpeningHours)} h/an)
+- Évolution TRS : ${m.trsCurrent}% → ${m.trsTarget}% (+${m.trsGainPts} pts)
+- Heures Productives Gagnées : +${formatInt(m.hoursGained)} h/an (+${m.relativeCapIncreasePct.toFixed(1)}% capacité)
+- Économie de Coûts Opérationnels : ${formatEuro(m.costAvoidedAnnual)}/an
+- Gain Annuel TRS intégré à l’EBITDA : ${formatEuro(m.trsEbitdaGain)}/an
+
+3. MODULE B — CASH LIBÉRABLE SUR STOCKS (DIO / BFR) :
+- Chiffre d’Affaires Annuel : ${formatEuro(m.revenue)} | COGS : ${m.cogsPct}% (${formatEuro(m.cogsAnnual)}/an)
+- Stock Actuel → Cible (-${m.stockRedPct}%) : ${formatEuro(m.inventory)} → ${formatEuro(m.targetInventory)}
+- Couverture DIO : ${Math.round(m.dioCurrent)} jours → ${Math.round(m.dioTarget)} jours (-${Math.round(m.dioSavedDays)} jours)
+- Cash Libéré Immédiat (One-Shot BFR) : ${formatEuro(m.cashFreed)}
+- Économie Annuelle Possession Stock (${m.carryingPct}%) : ${formatEuro(m.carryingSavedAnnual)}/an`;
+    }
+
+    function copyExecutiveSummary() {
+      const comp = document.getElementById('modal-company')?.value.trim() || '';
+      const cont = document.getElementById('modal-contact')?.value.trim() || '';
+      const fullText = buildExecutiveText(comp, cont);
+
+      const textArea = document.createElement('textarea');
+      textArea.value = fullText;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'pt'
+          ? 'Resumo executivo copiado para a área de transferência!'
+          : 'Résumé exécutif copié dans le presse-papiers !');
+      } catch (e) {}
+      document.body.removeChild(textArea);
+    }
+
+    function openDebriefModal() {
+      const modal = document.getElementById('debrief-modal');
+      if (!modal) return;
+      updateDebriefMailto();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDebriefModal() {
+      const modal = document.getElementById('debrief-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateDebriefMailto() {
+      const comp = document.getElementById('modal-company')?.value.trim() || '';
+      const cont = document.getElementById('modal-contact')?.value.trim() || '';
+      const previewEl = document.getElementById('modal-summary-preview');
+      const mailtoBtn = document.getElementById('modal-mailto-btn');
+      const m = computeMetrics();
+
+      const summaryText = buildExecutiveText(comp, cont);
+      if (previewEl) {
+        previewEl.textContent = summaryText;
+      }
+      if (mailtoBtn) {
+        const subject = encodeURIComponent(
+          currentLang === 'pt'
+            ? `Debriefing Gemba OpEx Lean — Simulação Cash (${formatEuro(m.cashFreed)}) & TRS (+${m.trsGainPts} pts)`
+            : `Débriefing Gemba OpEx Lean — Simulation Cash (${formatEuro(m.cashFreed)}) & TRS (+${m.trsGainPts} pts)`
+        );
+        const body = encodeURIComponent(summaryText);
+        mailtoBtn.href = `mailto:geral@opex-lean.eu?subject=${subject}&body=${body}`;
+      }
+    }
+
+    function printOrDownloadReport() {
+      const lang = currentLang;
+      const m = computeMetrics();
+
+      try {
+        window.print();
+      } catch (e) {}
+
+      try {
+        const reportHtml = `<!DOCTYPE html>
+<html lang="${lang === 'pt' ? 'pt-PT' : 'fr'}">
+<head>
+<meta charset="UTF-8" />
+<title>OpEx Lean — Simulação Cash &amp; TRS (${formatEuro(m.totalYear1Impact)})</title>
+<style>
+  body { font-family: Arial, sans-serif; color: #1E2229; max-width: 860px; margin: 32px auto; padding: 0 20px; line-height: 1.5; }
+  .header { background: #1E2229; color: #FFF; padding: 24px; border-bottom: 4px solid #D75700; border-radius: 8px; }
+  .badge { color: #D75700; font-weight: bold; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  h1 { margin: 6px 0 6px; font-size: 22px; }
+  .grid { display: flex; gap: 14px; margin: 20px 0; }
+  .kpi { flex: 1; background: #F8FAFC; border: 1px solid #D4D6DA; border-left: 4px solid #D75700; padding: 14px; border-radius: 6px; }
+  .kpi-val { font-size: 20px; font-weight: bold; color: #D75700; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { border: 1px solid #D4D6DA; padding: 9px 12px; text-align: left; font-size: 13px; }
+  th { background: #1E2229; color: #FFF; }
+  .footer { margin-top: 28px; font-size: 12px; color: #64748B; border-top: 1px solid #D4D6DA; padding-top: 12px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="badge">OPEX LEAN • OPEX-LEAN.EU</div>
+    <h1>${lang === 'pt' ? 'Simulação de Impacto Financeiro: Cash & TRS (OEE)' : 'Simulation d’Impact Financier : Cash & TRS (OEE)'}</h1>
+    <div>${new Date().toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'fr-FR')}</div>
+  </div>
+  <div class="grid">
+    <div class="kpi">
+      <div>${lang === 'pt' ? 'Conta de Exploração (EBITDA / Ano)' : 'Compte de Résultat (EBITDA / An)'}</div>
+      <div class="kpi-val">+${formatEuro(m.totalRecurringEbitda)}/${lang === 'pt' ? 'ano' : 'an'}</div>
+    </div>
+    <div class="kpi">
+      <div>${lang === 'pt' ? 'Tesouraria (Cash BFR One-Shot)' : 'Trésorerie (Cash BFR One-Shot)'}</div>
+      <div class="kpi-val">+${formatEuro(m.cashFreed)}</div>
+    </div>
+  </div>
+  <h2>${lang === 'pt' ? 'Módulo A — Capacidade & Margem Oculta no TRS (OEE)' : 'Module A — Capacité & Marge Cachée sur le TRS (OEE)'}</h2>
+  <table>
+    <tr><th>Parâmetro</th><th>Valor</th></tr>
+    <tr><td>Perímetro</td><td>${m.lines} linhas × ${m.hoursWeek}h/sem × ${m.weeksYear} sem/ano (${formatInt(m.totalOpeningHours)} h/ano)</td></tr>
+    <tr><td>TRS Atual → Alvo Lean</td><td>${m.trsCurrent}% → ${m.trsTarget}% (+${m.trsGainPts} pts)</td></tr>
+    <tr><td>Horas Produtivas Ganhas</td><td>+${formatInt(m.hoursGained)} h/ano (+${m.relativeCapIncreasePct.toFixed(1)}%)</td></tr>
+    <tr><td>Economia Custos Operacionais</td><td>${formatEuro(m.costAvoidedAnnual)}/ano</td></tr>
+    <tr><td>Ganho Anual TRS no EBITDA</td><td><strong>${formatEuro(m.trsEbitdaGain)}/ano</strong></td></tr>
+  </table>
+  <h2>${lang === 'pt' ? 'Módulo B — Cash Libertável sobre Stocks (DIO / BFR)' : 'Module B — Cash Libérable sur Stocks (DIO / BFR)'}</h2>
+  <table>
+    <tr><th>Parâmetro</th><th>Valor</th></tr>
+    <tr><td>Faturação Anual / CMV (COGS)</td><td>${formatEuro(m.revenue)} / ${m.cogsPct}% (${formatEuro(m.cogsAnnual)}/ano)</td></tr>
+    <tr><td>Stock Atual → Stock Alvo (-${m.stockRedPct}%)</td><td>${formatEuro(m.inventory)} → ${formatEuro(m.targetInventory)}</td></tr>
+    <tr><td>Cobertura DIO</td><td>${Math.round(m.dioCurrent)} dias → ${Math.round(m.dioTarget)} dias (-${Math.round(m.dioSavedDays)} dias)</td></tr>
+    <tr><td>Poupança Anual Posse Stock (${m.carryingPct}%)</td><td>${formatEuro(m.carryingSavedAnnual)}/ano</td></tr>
+    <tr><td>Cash Líquido Libertado (Tesouraria)</td><td><strong>${formatEuro(m.cashFreed)}</strong></td></tr>
+  </table>
+  <div class="footer">OpEx Lean • opex-lean.eu • geral@opex-lean.eu</div>
+</body>
+</html>`;
+
+        const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `OpEx-Lean-Simulador-Cash-TRS-${Math.round(m.totalYear1Impact)}.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (e) {}
+
+      showToast(lang === 'pt'
+        ? 'Impressão PDF iniciada e resumo financeiro descarregado.'
+        : 'Impression PDF lancée et synthèse financière téléchargée.');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      populateDomFromState();
+      setLanguage(currentLang);
+    });
+  </script>
+</body>
+</html>

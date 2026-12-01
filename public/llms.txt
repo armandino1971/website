@@ -1,39 +1,46 @@
-# OpEx Lean Solutions (opex-lean.eu)
+# OpEx Lean (opex-lean.eu)
 
-> Field-first Operational Excellence, Lean Transformation, and Interim Management consultancy operating across France and Portugal. Founded by Armandino Seixas, Senior Business Transformation Advisor with 25+ years of executive and shop-floor leadership ("0 slide, 100% terrain").
+> Field-first Operational Excellence, Lean Manufacturing, Supply Chain, Lean Services, and Interim Management consultancy serving primarily Francophone and Lusophone markets (France, Portugal, Belgium, Morocco, Tunisia, Brazil, Angola, Mozambique) as well as international mandates. Founded by Armandino Seixas, Senior Business Transformation Advisor with 25+ years of operational and executive leadership ("0 slide, 100% terrain").
 
-OpEx Lean Solutions helps industrial SMEs, mid-caps, and service organizations eliminate operational waste, restore P&L margins, and build autonomous daily management routines directly on the shop floor (Gemba). Engagements are structured around a rapid 15-day diagnostic baseline backed by a contractual performance guarantee (50% fee refund if mutually agreed objectives are not met).
+OpEx Lean helps industrial SMEs, mid-caps, and service organizations unlock productivity and EBITDA margin in 90 days without theory or heavy CAPEX. Engagements start with a free 20-minute executive call (or 2-hour Gemba visit), followed by a structured 15-day on-site Field Flash Diagnostic establishing a contractual 3-KPI target backed by a 50% fee refund guarantee at Day 90.
 
 ## Core Services & Offerings
 
-- [Operational Excellence & Lean Transformation](https://www.opex-lean.eu/): End-to-end deployment of Lean Manufacturing and Lean Services methodologies (VSM, 5S, SMED, TPM, Kanban, Visual Management, Obeya, Hoshin Kanri).
-- [Interim Management & Site Turnaround](https://www.opex-lean.eu/): Hands-on interim Site Director, Operations Director, and turnaround leadership in France and Portugal to stabilize production, recover productivity, and restructure underperforming units.
-- [Active Supervision & Gemba Coaching](https://www.opex-lean.eu/): Coaching plant managers, supervisors, and team leaders to implement short interval control (SIC), daily stand-up rituals, and actionable KPI boards.
-- [15-Day Field Diagnostic](https://www.opex-lean.eu/): Rapid on-site operational and financial baseline audit identifying root causes and quantifying P&L recovery potential, backed by a 50% fee refund commitment on agreed targets.
+- [Operational Excellence & Lean Transformation (90 Days)](https://opex-lean.eu/): 4-step field cadence (J1–J15 Flash Diagnostic & 3 KPIs, J16–J45 5S & SQCDP visual rituals, J46–J75 Kaizen/SMED/Kanban pull flow, J76–J90 A3/Poka-Yoke autonomy & EBITDA validation).
+- [Interim Management & Turnaround (Gap Management)](https://opex-lean.eu/?view=founder): Hands-on interim Site Director, Operations Director, or Purchasing/HR Director across Francophone, Lusophone, and international sites to stabilize operations and turn around P&L performance.
+- [Active Supervision & Gemba Coaching](https://opex-lean.eu/): Coaching plant managers and supervisors in short interval control (AIC 15 min/day), daily SQCDP boards, and ILUO skills matrices.
 
 ## Interactive Tools & Knowledge Base
 
-- [Lean Maturity Self-Diagnostic](https://www.opex-lean.eu/): Interactive assessment tool allowing industrial and service leaders to evaluate their operational maturity and identify priority improvement levers.
-- [70 Practical Lean & OpEx Tool Sheets](https://www.opex-lean.eu/): Comprehensive bilingual (French / European Portuguese) field reference library covering Lean tools, root-cause problem solving, flow optimization, and shop-floor management.
+- [Diagnostic Hub — 6 Free Operational Maturity Audits](https://opex-lean.eu/?view=hub): Complete bilingual (PT-PT / FR-FR) assessment suite with instant Radar charting vs. 3.50 industrial benchmark:
+  - [01. Lean & Operational Maturity (6 Axes / 30 Questions)](https://opex-lean.eu/?view=hub&tool=maturidade-lean)
+  - [02. Leadership & Management Style (5 Pillars / 25 Questions)](https://opex-lean.eu/?view=hub&tool=lideranca)
+  - [03. Integrated Planning & S&OP (5 Pillars / 25 Questions)](https://opex-lean.eu/?view=hub&tool=planeamento)
+  - [04. Procurement & TCO Supply Maturity (5 Pillars / 25 Questions)](https://opex-lean.eu/?view=hub&tool=compras)
+  - [05. TPM Maintenance & OEE/TRS (5 Pillars / 30 Questions)](https://opex-lean.eu/?view=hub&tool=manutencao)
+  - [06. Field Quality & Cost of Poor Quality CNQ (5 Pillars / 25 Questions)](https://opex-lean.eu/?view=hub&tool=qualidade)
+- [6-Axis Lean Maturity Workshop (30 Questions + Evolution Tracker)](https://opex-lean.eu/?view=principles): Interactive PT-PT / FR-FR self-assessment workspace with Before/After temporal curve tracking, JSON import/export, and 3-horizon action plans.
+- [73 Illustrated Lean & OpEx Field Sheets](https://opex-lean.eu/#ferramentas): Comprehensive bilingual field reference library across 6 operational families (Lean Fundamentals, Operations Management, Production, Supply Chain & Logistics, Procurement, Strategy & Governance).
+- [Cash & TRS (OEE) Interactive Simulator](https://opex-lean.eu/#simulador): Real-time financial estimator quantifying recoverable productive capacity, SMED gains, CNQ scrap reduction, and quarterly EBITDA cash impact.
 
-## Founder & Track Record
+## Founder & Showcase Track Record
 
-- **Armandino Seixas**: Founder & Senior Business Transformation Advisor (MBA in Lean Services Management, Master in Management from Université Paris-Saclay, Six Sigma Green Belt, Certified Professional Trainer).
-- **Proven Industrial & Commercial Results**:
-  - **Groupe Eureden (France)**: 8-month production and maintenance transformation, establishing daily management rituals and supervisor coaching.
-  - **Aubert & Duval (France)**: +30% workshop performance improvement via flow optimization and management routines.
-  - **Eramet (France)**: +300% production output increase in 6 months.
-  - **Hermès & Action (Europe)**: Hoshin Kanri flow analysis and multi-country retail productivity optimization across 6 European countries.
-  - **Vitarmonyl Portugal (Groupe Ponroy)**: Built and led the Portuguese subsidiary from scratch as Managing Director (Directeur Général) with full P&L responsibility (2010–2017).
-  - **F. Lima S.A. (Portugal)**: Executive Committee (CODIR) member, Purchasing & HR Director, achieving 20% cost reduction on an €8M procurement budget.
+- **Armandino Seixas** ([Founder Profile](https://opex-lean.eu/?view=founder)): 25+ years of experience combining 17 years of operational leadership (Subsidiary Managing Director with full P&L, CODIR Purchasing, Organization & HR Director) and 10+ years of field consulting. Bilingual French–Portuguese; MBA in Lean Services Management & Postgraduate Diploma in Lean Management (Porto), Master in Management (Université Paris-Saclay), Lean Six Sigma Green Belt, Certified Professional Trainer (CCP).
+- **Top 6 Anonymized Showcase Case Studies (Strict NDA)**:
+  - **Aerospace & Metallurgy (Manufacturing, Lab & Maintenance)**: **+27% Production & EBITDA** (exceeding +25% target) via laboratory pull-flow debottlenecking, weekly S&OP, Kaizen, and supervisor Gemba walks.
+  - **Precision Aerospace & Metallurgy (Rolling Mills)**: **+30% workshop productivity** via clear operational ownership, short daily performance rituals, and active supervision coaching.
+  - **FMCG & Industry Turnaround**: **+€6.5M P&L turnaround (-€3.5M loss to +€3M profit)**, downsizing 150 → 100 staff, >30% cost reduction, and agile Time-to-Market governance.
+  - **FMCG & Distribution Procurement**: **-20% purchasing cost reduction** across an €8M annual spend portfolio, recruiting and structuring a 5-buyer category organization.
+  - **Fine Chemicals — Seveso Industrial Site (130 staff, €10M budget)**: **+25% production capacity** via structured maintenance reliability (GMAO/TPM), operational KPIs, and cross-functional interface resolution.
+  - **National Retail Network (6-country program)**: **+5% store productivity** (exceeding +3% target) with simultaneous improvement in team engagement via active supervision and internal trainer network.
 
 ## Languages & Geographic Coverage
 
-- **Languages**: French (`fr-FR`), European Portuguese (`pt-PT`), English (`en`).
-- **Markets**: France, Portugal, and Western Europe (on-site interventions and executive advisory).
+- **Languages**: French (`fr-FR`), Portuguese (`pt-PT` / Lusophone world), English (`en`).
+- **Markets**: Primarily Francophone and Lusophone countries — France, Portugal, Belgium, Morocco, Tunisia, Brazil, Angola, Mozambique, and CPLP — plus other international locations on request.
 
 ## Contact & Official Profiles
 
-- **Website**: https://www.opex-lean.eu/
+- **Website (PT-PT / FR-FR)**: https://opex-lean.eu/
 - **Email**: geral@opex-lean.eu
-- **LinkedIn Company**: https://www.linkedin.com/company/opex-lean
+- **LinkedIn**: https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/

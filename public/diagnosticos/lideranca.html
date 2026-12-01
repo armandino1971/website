@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPEX LEAN · ESTILO DE GESTAO &amp; CULTURA DE LIDERANCA (5 EIXOS · 25 PERGUNTAS)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              orange: 'rgb(var(--opex-orange-rgb) / <alpha-value>)',
+              orangeHover: 'rgb(var(--opex-orange-hover-rgb) / <alpha-value>)',
+              orangeBright: 'rgb(var(--opex-orange-bright-rgb) / <alpha-value>)',
+              orangeLight: 'rgb(var(--opex-orange-soft-rgb) / <alpha-value>)',
+              charcoal: 'rgb(var(--opex-dark-rgb) / <alpha-value>)',
+              slate: 'rgb(var(--opex-slate-rgb) / <alpha-value>)',
+              muted: 'rgb(var(--opex-muted-rgb) / <alpha-value>)',
+              bg: 'rgb(var(--opex-bg-rgb) / <alpha-value>)',
+              border: 'rgb(var(--opex-border-rgb) / <alpha-value>)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --opex-bg: #F4F4F5;
+      --opex-bg-rgb: 244 244 245;
+      --opex-surface: #FFFFFF;
+      --opex-dark: #1E2229;
+      --opex-dark-rgb: 30 34 41;
+      --opex-slate: #424B5A;
+      --opex-slate-rgb: 66 75 90;
+      --opex-muted: #64748B;
+      --opex-muted-rgb: 100 116 139;
+      --opex-orange: #D75700;
+      --opex-orange-rgb: 215 87 0;
+      --opex-orange-hover: #B84800;
+      --opex-orange-hover-rgb: 184 72 0;
+      --opex-orange-bright: #F97300;
+      --opex-orange-bright-rgb: 249 115 0;
+      --opex-orange-soft: #FFF5EE;
+      --opex-orange-soft-rgb: 255 245 238;
+      --opex-orange-soft-hover: #FFFBF7;
+      --opex-border: #D5D8DE;
+      --opex-border-rgb: 213 216 222;
+      --opex-text-on-dark-muted: #CBD2D9;
+    }
+
+    body {
+      background-color: var(--opex-bg);
+      color: var(--opex-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-waves {
+      background-color: var(--opex-dark);
+      background-image:
+        radial-gradient(circle at 12% 85%, rgb(var(--opex-orange-rgb) / 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgb(var(--opex-orange-bright-rgb) / 0.08) 0%, transparent 40%),
+        repeating-radial-gradient(circle at 0% 100%, transparent 0, transparent 28px, rgb(255 255 255 / 0.03) 29px, transparent 30px);
+    }
+
+    .option-card {
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft-hover);
+      transform: translateX(2px);
+    }
+    .option-card.selected {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft);
+      box-shadow: 0 0 0 1px var(--opex-orange);
+    }
+
+    .view-fade {
+      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background-color: var(--opex-surface) !important; }
+      section, article { break-inside: avoid; box-shadow: none !important; }
+    }
+  
+    .topbar {
+      background-color: var(--opex-dark);
+      color: var(--opex-surface);
+      border-bottom: 3px solid var(--opex-orange);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--opex-surface);
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      background-color: var(--opex-orange);
+      color: var(--opex-surface);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .brand-text {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--opex-surface);
+    }
+    .nav-link {
+      color: var(--opex-text-on-dark-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: var(--opex-orange-bright);
+    }
+    .nav-link.active {
+      color: var(--opex-orange-bright);
+      border-bottom-color: var(--opex-orange);
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 959px) {
+      .topbar-steps {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 10px 16px;
+      }
+      .topbar-left {
+        gap: 12px;
+      }
+      .brand-text {
+        font-size: 14px;
+      }
+      .nav-link {
+        font-size: 12.5px;
+      }
+    }
+
+  
+    .is-embedded .topbar { display: none !important; }
+    .is-embedded .embedded-hide { display: none !important; }
+    .is-embedded a[href="index.html"] { display: none !important; }
+
+  </style>
+  <script>
+    if (window.location.search.indexOf('embedded=1') !== -1 || window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange shadow-2xl font-mono text-xs no-print">
+    <span class="text-brand-orange font-bold">✓</span>
+    <span id="toast-message">Ação concluída</span>
+  </div>
+
+  <!-- =====================================================================
+       1. BARRA SUPERIOR COMPACTA (IDENTIDADE OPEX LEAN + ETAPAS + PT/FR)
+  ====================================================================== -->
+  <header class="topbar sticky top-0 z-40 shadow-md no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">OX</span>
+          <span class="brand-text">OPEX LEAN</span>
+        </a>
+        <a href="index.html" class="nav-link active" data-pt="Diagnósticos" data-fr="Outils de diagnostic">Diagnósticos</a>
+      </div>
+
+      <!-- Navegação fluida 3 etapas -->
+      <nav aria-label="Etapas do diagnóstico" class="topbar-steps flex items-center gap-1 sm:gap-2 bg-brand-slate/60 p-1 rounded-lg border border-gray-600">
+        <button type="button" onclick="navigateTo('overview')" data-view-tab="overview"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer" data-i18n="navIntro">
+          01. Apresentação
+        </button>
+        <button type="button" onclick="navigateTo('assessment')" data-view-tab="assessment"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+          <span data-i18n="navQuiz">02. Questionário</span>
+          <span id="header-progress-pill" class="px-1.5 py-0.2 rounded bg-brand-charcoal text-brand-orangeBright text-[10px] font-bold">0/25</span>
+        </button>
+        <button type="button" onclick="navigateTo('results')" data-view-tab="results"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer" data-i18n="navRadar">
+          03. Radar &amp; Plano
+        </button>
+      </nav>
+
+      <!-- Seletor idioma PT / FR -->
+      <div class="lang-switch bg-brand-slate p-0.5 rounded border border-gray-600" role="group" aria-label="Idioma">
+        <button id="btn-pt" type="button" onclick="setLanguage('pt')" aria-pressed="true"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer">
+          PT
+        </button>
+        <button id="btn-fr" type="button" onclick="setLanguage('fr')" aria-pressed="false"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer">
+          FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. CONTEUDO PRINCIPAL (3 VISTAS FLUIDAS)
+  ====================================================================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================
+         VISTA 1 : APRESENTACAO DEPURADA
+    ==================================================================== -->
+    <section id="view-overview" class="view-fade space-y-6">
+      
+      <!-- Ligação de regresso ao Hub dos diagnósticos -->
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-orange hover:text-brand-orangeHover transition-colors">
+          <span>←</span>
+          <span data-i18n="backLink">Avaliações de Maturidade</span>
+        </a>
+      </div>
+
+      <!-- Banner principal depurado (Hero Card) -->
+      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+        <div class="max-w-3xl space-y-4">
+          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          </div>
+
+          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            ESTILO DE GESTAO &amp; CULTURA DE LIDERANCA
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
+            Avaliação estruturada da postura de liderança no terreno (Gemba), animacao a intervalo curto (AIC), resolução de problemas na origem, autonomia das equipas (ILUO) e alinhamento estratégico. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
+          </p>
+
+          <!-- 4 Numeros Chave -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">EIXOS LIDERANCA</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">25</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat2">PERGUNTAS</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+            </div>
+          </div>
+
+          <!-- Botoes de acao imediatos -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <button type="button" onclick="navigateTo('assessment')"
+              class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
+              <span data-i18n="btnStart">Iniciar Diagnóstico (25 Perguntas)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="loadSampleDiagnostic()"
+              class="px-5 py-3 rounded-lg bg-brand-slate/80 hover:bg-brand-slate text-white border border-gray-500 font-semibold text-sm transition cursor-pointer" data-i18n="btnDemo">
+              Ver Exemplo Radar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escala de Maturidade Lideranca — Friso horizontal Niveis 1 a 5 -->
+      <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
+          ESCALA DE MATURIDADE GERENCIAL — NIVEIS 1 A 5
+        </div>
+
+        <div class="relative pt-2">
+          <div class="hidden lg:block absolute top-6 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand-slate via-brand-orange to-brand-orangeBright z-0"></div>
+          <div id="maturity-stepper-grid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 3 Cartoes Metodologicos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card1Title">Questionário</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card1Desc">
+            25 comportamentos observáveis no terreno (5 perguntas por cada um dos 5 eixos de Liderança &amp; Gemba). Para cada questão, selecione a afirmação de 1 a 5 que reflete a prática real.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-charcoal p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card2Title">Pontuação</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card2Desc">
+            Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do eixo e a média global posiciona a cultura gerencial face ao benchmark.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card3Title">Radar &amp; Plano</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card3Desc">
+            O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de rituais AIC, causa raiz e autonomia operacional.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         VISTA 2 : QUESTIONARIO FLUIDO (5 EIXOS x 5 PERGUNTAS = 25)
+    ==================================================================== -->
+    <section id="view-assessment" class="hidden view-fade space-y-5">
+      
+      <!-- Cabecalho de progressao + Separadores dos 5 eixos -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 sm:p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-brand-charcoal text-white font-mono text-xs font-bold" id="axis-step-badge">EIXO 01/05</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-charcoal" id="axis-header-title">Presença no Terreno (Gemba) &amp; Postura</h2>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="global-progress-text" class="text-xs font-mono font-bold text-brand-orange">0 / 25 (0%)</span>
+            <button type="button" onclick="resetAssessment()" class="text-xs font-mono text-brand-muted hover:text-brand-orange underline cursor-pointer" data-i18n="btnReset">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progressao -->
+        <div class="w-full h-2 bg-brand-bg rounded-full overflow-hidden border border-brand-border">
+          <div id="global-progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Seletor rapido dos 5 eixos -->
+        <div id="axis-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-1"></div>
+      </div>
+
+      <!-- Lista das 5 perguntas do eixo ativo -->
+      <div id="active-axis-content" class="space-y-4"></div>
+
+      <!-- Barra de navegacao inferior -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <button id="btn-prev-axis" type="button" onclick="prevAxis()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-bold text-xs sm:text-sm border border-brand-border transition disabled:opacity-40 cursor-pointer">
+          ← Eixo Anterior
+        </button>
+
+        <div id="axis-status-hint" class="text-xs font-mono text-brand-muted text-center"></div>
+
+        <button id="btn-next-axis" type="button" onclick="nextAxis()"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Próximo Eixo →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA 3 : RESULTADOS, RADAR 5 EIXOS & PLANO DE ACAO GEMBA
+    ==================================================================== -->
+    <section id="view-results" class="hidden view-fade space-y-6">
+      
+      <!-- Alerta se questionario incompleto -->
+      <div id="incomplete-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-amber-900 text-xs sm:text-sm">
+          <span class="font-bold text-base">⚠️</span>
+          <span id="incomplete-warning-text">Respondeu a apenas parte das 25 perguntas.</span>
+        </div>
+        <button type="button" onclick="navigateTo('assessment')"
+          class="shrink-0 px-3.5 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-mono font-bold hover:bg-amber-800 transition cursor-pointer" data-i18n="btnCompleteNow">
+          Completar Questionário
+        </button>
+      </div>
+
+      <!-- Barra de acoes do relatorio -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+          <span class="text-sm font-extrabold text-brand-charcoal" data-i18n="repReadyTitle">
+            Resultado do Diagnóstico de Estilo de Gestão &amp; Liderança
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('assessment')"
+            class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
+            ✎ Rever Respostas
+          </button>
+          <button type="button" onclick="copyReportSummary()"
+            class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
+            📋 Copiar Resumo
+          </button>
+          <button type="button" onclick="exportPrintableReport()"
+            class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
+            🖨 Exportar / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Radar 5 Eixos (Esquerda) + Detalhe por Eixo (Direita) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Radar SVG Pentagonal -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
+                <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
+              </div>
+              <div class="mt-2">
+                <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
+                  NIVEL 1
+                </span>
+              </div>
+            </div>
+
+            <button id="btn-toggle-benchmark" type="button" onclick="toggleBenchmark()"
+              class="px-2.5 py-1.5 rounded border border-brand-border bg-brand-bg text-xs font-mono font-semibold text-brand-charcoal hover:border-brand-orange transition cursor-pointer no-print">
+              Benchmark: ON
+            </button>
+          </div>
+
+          <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
+
+          <div class="relative flex flex-col items-center pt-1">
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Grafico Radar 5 Eixos Lideranca OpEx Lean"></svg>
+            <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-brand-orange/30 border-2 border-brand-orange inline-block"></span>
+                <span class="text-brand-charcoal font-bold" data-i18n="legendOrg">A Sua Liderança</span>
+              </div>
+              <div id="legend-benchmark" class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-slate-500/20 border-2 border-dashed border-brand-slate inline-block"></span>
+                <span class="text-brand-muted" data-i18n="legendBench">Benchmark (3.50)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score par Eixo -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <h3 class="text-lg font-extrabold text-brand-charcoal" data-i18n="axesBreakdownTitle">
+              Análise de Gaps nos 5 Eixos
+            </h3>
+            <span class="text-xs font-mono text-brand-muted" data-i18n="axesAvgHint">Média de 5 perguntas / eixo</span>
+          </div>
+
+          <div id="axes-breakdown-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Plano de acao prioritario em 3 horizontes -->
+      <div class="bg-white rounded-xl border border-brand-border border-t-4 border-t-brand-orange p-6 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
+              ROTEIRO PRATICO GEMBA-FIRST
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
+              Plano de Ação Prioritário por Horizonte
+            </h3>
+          </div>
+          <span class="text-[11px] font-mono text-brand-muted" data-i18n="toolHint">Clique nas ferramentas para ver a ficha prática</span>
+        </div>
+
+        <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       3. MODAL FICHA FERRAMENTA LIDERANCA & GEMBA
+  ====================================================================== -->
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
+      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+        <div>
+          <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Alavanca Liderança</span>
+          <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">Gemba Walk</h3>
+        </div>
+        <button id="drawer-close-x" type="button" onclick="closeToolDrawer()" class="w-8 h-8 rounded bg-brand-slate hover:bg-brand-orange text-white font-mono font-bold flex items-center justify-center transition cursor-pointer" aria-label="Fechar">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-sm text-brand-slate">
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
+          <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+          <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">IMPACTO NO TERRENO &amp; P&amp;L</div>
+          <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="bg-brand-bg px-5 py-3 border-t border-brand-border flex justify-end">
+        <button type="button" onclick="closeToolDrawer()" class="px-4 py-1.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-xs font-bold transition cursor-pointer" data-i18n="drawerCloseBtn">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. RODAPE SOBRIO
+  ====================================================================== -->
+  <footer class="bg-brand-charcoal text-gray-400 border-t-2 border-brand-orange py-4 px-4 text-center text-xs font-mono no-print">
+    OPEX LEAN · <a href="https://opex-lean.eu" target="_blank" rel="noopener noreferrer" class="text-brand-orangeBright hover:underline">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu" class="text-gray-300 hover:text-white">geral@opex-lean.eu</a>
+  </footer>
+
+  <!-- =====================================================================
+       5. JAVASCRIPT (DADOS + LOGICA FLUIDA)
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEY_ANSWERS = 'opex_lean_leadership_25q_v1';
+    const STORAGE_KEY_LANG = 'opex_lean_leadership_lang_v1';
+
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // 5 Niveis de Maturidade Gerencial
+    const MATURITY_LEVELS = [
+      {
+        level: 1,
+        range: '1.00 – 1.80',
+        name: { pt: 'Reativo', fr: 'Réactif' },
+        subtitle: { pt: 'Comando & Controlo', fr: 'Commandement & Contrôle' },
+        description: {
+          pt: 'Liderança distante do terreno, centrada em ordens verticais, reuniões longas em sala e procura de culpados perante os problemas.',
+          fr: 'Leadership éloigné du terrain, centré sur les ordres descendants, les longues réunions en salle et la recherche de coupables.',
+        },
+        cardStyle: 'bg-brand-charcoal text-white border-brand-charcoal',
+        badgeStyle: 'bg-brand-slate text-white',
+      },
+      {
+        level: 2,
+        range: '1.81 – 2.60',
+        name: { pt: 'Estruturado', fr: 'Structuré' },
+        subtitle: { pt: 'Modo Bombeiro', fr: 'Mode Pompier' },
+        description: {
+          pt: 'Supervisores presentes no terreno mas absorvidos a «apagar fogos» operacionais em vez de estruturar padrões e desenvolver equipas.',
+          fr: 'Superviseurs présents sur le terrain mais absorbés à « éteindre des feux » plutôt qu’à structurer des standards et coacher.',
+        },
+        cardStyle: 'bg-brand-slate text-white border-brand-slate',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 3,
+        range: '2.61 – 3.40',
+        name: { pt: 'Integrado', fr: 'Intégré' },
+        subtitle: { pt: 'Liderança de Proximidade', fr: 'Leadership de Proximité' },
+        description: {
+          pt: 'Rituais diários curtos (Top 5 / Top 15) instalados no Gemba, quadros visuais atualizados e envolvimento inicial na causa raiz.',
+          fr: 'Rituels quotidiens courts (Top 5 / Top 15) ancrés au Gemba, tableaux visuels à jour et début d’implication sur la cause racine.',
+        },
+        cardStyle: 'bg-white text-brand-charcoal border-2 border-brand-charcoal',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 4,
+        range: '3.41 – 4.20',
+        name: { pt: 'Otimizado', fr: 'Optimisé' },
+        subtitle: { pt: 'Cultura Coaching & Autonomia', fr: 'Culture Coaching & Autonomie' },
+        description: {
+          pt: 'Gestores atuam como coaches através de perguntas abertas, empoderam equipas polivalentes (ILUO) e garantem resolução na origem.',
+          fr: 'Les managers agissent en coachs par le questionnement ouvert, responsabilisent des équipes polyvalentes (ILUO) et traitent à la source.',
+        },
+        cardStyle: 'bg-brand-orange text-white border-brand-orange',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 5,
+        range: '4.21 – 5.00',
+        name: { pt: 'Orquestrado', fr: 'Orchestré' },
+        subtitle: { pt: 'Organizacao Aprendente', fr: 'Organisation Apprenante' },
+        description: {
+          pt: 'Cultura de melhoria continua autossustentada: alinhamento Hoshin Kanri do topo ao posto, zero silos e autonomia disciplinada.',
+          fr: 'Culture d’amélioration continue auto-entretenue : alignement Hoshin Kanri du sommet au poste, zéro silo et autonomie disciplinée.',
+        },
+        cardStyle: 'bg-brand-orangeBright text-white border-brand-orangeBright',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+    ];
+
+    // 5 Eixos x 5 Perguntas = 25 Situacoes Observaveis
+    const AXES_DATA = [
+      {
+        id: '01',
+        short: { pt: '01. Gemba & Postura', fr: '01. Gemba & Posture' },
+        title: { pt: 'Presença no Terreno (Gemba) & Postura de Liderança', fr: 'Présence sur le Terrain (Gemba) & Posture de Leadership' },
+        questions: [
+          {
+            id: 'L01',
+            principle: { pt: 'Eixo 1 • Gemba Walks Estruturados', fr: 'Axe 1 • Gemba Walks Structurés' },
+            text: {
+              pt: 'Como os gestores e diretores realizam as suas idas ao terreno (Gemba Walks)?',
+              fr: 'Comment les managers et directeurs réalisent-ils leurs tournées terrain (Gemba Walks) ?',
+            },
+            action: {
+              pt: 'Instituir um calendario semanal de Gemba Walks estruturados (30 min com guiao de observacao de processo, sem telemovel) para toda a linha hierarquica.',
+              fr: 'Instaurer un calendrier hebdomadaire de Gemba Walks structurés (30 min avec grille d’observation processus, sans téléphone) pour toute la ligne managériale.',
+            },
+            tool: 'Gemba Walk',
+            options: [
+              { pt: 'Os gestores raramente saem dos gabinetes ou salas de reunião; o terreno só e visitado em crises graves.', fr: 'Les managers sortent rarement des bureaux ou salles de réunion ; le terrain n’est visité qu’en crise grave.' },
+              { pt: 'Passagens rápidas e informais pelos corredores apenas para cumprimentar ou cobrar atrasos.', fr: 'Passages rapides et informels dans les allées uniquement pour saluer ou relancer des retards.' },
+              { pt: 'Visitas regulares ao terreno, mas sem objetivo definido nem foco sistemático nos padrões.', fr: 'Visites régulières sur le terrain, mais sans objectif précis ni focus systématique sur les standards.' },
+              { pt: 'Gemba Walks semanais agendados com roteiro de perguntas abertas para compreender obstaculos reais.', fr: 'Gemba Walks hebdomadaires planifiés avec trame de questions ouvertes pour comprendre les obstacles réels.' },
+              { pt: 'Rotina disciplinada de Gemba Walks em todos os níveis, observando o processo real e removendo entraves.', fr: 'Routine disciplinée de Gemba Walks à tous les niveaux, observant le processus réel et levant les freins.' },
+            ],
+          },
+          {
+            id: 'L02',
+            principle: { pt: 'Eixo 1 • Escuta Ativa vs. Monologo Vertical', fr: 'Axe 1 • Écoute Active vs Monologue' },
+            text: {
+              pt: 'Qual e a postura predominante dos lideres quando dialogam com operadores ou técnicos no posto?',
+              fr: 'Quelle est la posture dominante des leaders lorsqu’ils échangent avec les opérateurs ou techniciens au poste ?',
+            },
+            action: {
+              pt: 'Treinar chefias na regra 80/20 do Gemba: 80% do tempo a ouvir e fazer perguntas abertas («O que dificulta o teu trabalho hoje?») e 20% a sintetizar.',
+              fr: 'Former l’encadrement à la règle 80/20 du Gemba : 80 % d’écoute et de questions ouvertes (« Qu’est-ce qui freine ton travail ? ») et 20 % de synthèse.',
+            },
+            tool: 'Gemba Walk',
+            options: [
+              { pt: 'Comunicação unilateral («eu mando, tu executas»); opinioes do terreno são ignoradas ou interrompidas.', fr: 'Communication unilatérale (« je commande, tu exécutes ») ; les avis du terrain sont ignorés ou coupés.' },
+              { pt: 'O gestor fala a maior parte do tempo dando instrucoes longas sem verificar compreensao.', fr: 'Le manager parle la majorité du temps en donnant de longues consignes sans vérifier la compréhension.' },
+              { pt: 'Escuta pontual quando o colaborador levanta a mao, mas com tendência rápida para dar a resposta.', fr: 'Écoute ponctuelle quand le collaborateur interpelle, mais tendance rapide à imposer la solution.' },
+              { pt: 'Lideres praticam escuta ativa, fazem perguntas de diagnóstico e valorizam o conhecimento do posto.', fr: 'Les leaders pratiquent l’écoute active, posent des questions de diagnostic et valorisent l’expertise du poste.' },
+              { pt: 'Postura de humildade e curiosidade genuina: lideres ouvem primeiro os factos de quem cria valor.', fr: 'Posture d’humilité et de curiosité authentique : les leaders écoutent d’abord les faits de ceux qui créent la valeur.' },
+            ],
+          },
+          {
+            id: 'L03',
+            principle: { pt: 'Eixo 1 • Exemplaridade nos Padrões', fr: 'Axe 1 • Exemplarité sur les Standards' },
+            text: {
+              pt: 'Os gestores dao o exemplo no cumprimento rigoroso das regras de segurança, 5S e padrões visuais?',
+              fr: 'Les managers montrent-ils l’exemple dans le respect strict des règles de sécurité, 5S et standards visuels ?',
+            },
+            action: {
+              pt: 'Estabelecer o compromisso de exemplaridade visivel: EPIs completos, respeito pelos corredores pedonais e 5S exemplar nas mesas e gabinetes de gestão.',
+              fr: 'Établir un pacte d’exemplarité visible : EPI complets, respect des allées piétonnes et 5S irréprochable dans les bureaux et salles de pilotage.',
+            },
+            tool: 'Gemba Walk',
+            options: [
+              { pt: '«Faz o que eu digo, não o que eu faco»: gestores atravessam zonas sem EPI ou ignoram regras 5S.', fr: '« Fais ce que je dis, pas ce que je fais » : managers circulant sans EPI ou ignorant les règles 5S.' },
+              { pt: 'Regras exigidas com rigor aos operadores, mas relativizadas quando se trata de chefias ou visitas.', fr: 'Règles exigées strictement aux opérateurs, mais assouplies pour l’encadrement ou les visiteurs.' },
+              { pt: 'Cumprimento das regras básicas de segurança, mas fraca exemplaridade na organizacao e pontualidade.', fr: 'Respect des règles basiques de sécurité, mais faible exemplarité sur l’organisation et la ponctualité.' },
+              { pt: 'Chefias cumprem escrupulosamente todos os padrões do terreno e corrigem desvios com respeito.', fr: 'L’encadrement respecte scrupuleusement tous les standards terrain et recadre les écarts avec respect.' },
+              { pt: 'Exemplaridade total do topo a base: o comportamento visivel dos lideres e a principal referência cultural.', fr: 'Exemplarité totale du sommet à la base : le comportement visible des leaders est la référence culturelle.' },
+            ],
+          },
+          {
+            id: 'L04',
+            principle: { pt: 'Eixo 1 • Tempo no Terreno vs. Emails/Slides', fr: 'Axe 1 • Temps Terrain vs Emails/Slides' },
+            text: {
+              pt: 'Como se reparte o tempo diário da linha hierarquica entre o terreno (Gemba) e o trabalho administrativo/reuniões?',
+              fr: 'Comment se répartit le temps quotidien de la ligne managériale entre le terrain (Gemba) et l’administratif/réunions ?',
+            },
+            action: {
+              pt: 'Auditar a agenda dos supervisores, eliminar relatorios redundantes e proteger blocos diários obrigatórios («No-Meeting Zones») no chao de fábrica.',
+              fr: 'Auditer l’agenda des superviseurs, supprimer les reportings redondants et sanctuariser des créneaux quotidiens (« No-Meeting Zones ») sur le terrain.',
+            },
+            tool: 'Gemba Walk',
+            options: [
+              { pt: 'Mais de 80% do tempo gasto em emails, Excel e reuniões internas longe da operação real.', fr: 'Plus de 80 % du temps passé sur emails, Excel et réunions internes loin de l’opération réelle.' },
+              { pt: 'Supervisores sobrecarregados com tarefas burocraticas que os impedem de acompanhar as equipas.', fr: 'Superviseurs submergés par des tâches administratives qui les empêchent d’accompagner les équipes.' },
+              { pt: 'Presença equilibrada apenas para supervisores de 1ª linha; gestão intermédia presa em relatorios.', fr: 'Présence équilibrée uniquement pour les chefs d’équipe ; managers intermédiaires bloqués en reporting.' },
+              { pt: 'Blocos horarios protegidos garantem presença diária relevante de toda a gestão no Gemba.', fr: 'Créneaux horaires protégés garantissant une présence quotidienne significative de tout le management au Gemba.' },
+              { pt: 'Organizacao desenhada para servir o Gemba: burocracia mínima e liderança presente onde o valor nasce.', fr: 'Organisation conçue pour servir le Gemba : bureaucratie minimale et leadership présent là où naît la valeur.' },
+            ],
+          },
+          {
+            id: 'L05',
+            principle: { pt: 'Eixo 1 • Decisões Junto aos Factos Reais', fr: 'Axe 1 • Décisions Près des Faits Réels' },
+            text: {
+              pt: 'Onde e como são tomadas as decisões operacionais perante um desvio de qualidade, prazo ou segurança?',
+              fr: 'Où et comment sont prises les décisions opérationnelles face à un écart de qualité, délai ou sécurité ?',
+            },
+            action: {
+              pt: 'Aplicar a regra dos «3 Reais» (Genchi Genbutsu): ir ao local real, ver a peça/situacao real e verificar os dados reais antes de decidir.',
+              fr: 'Appliquer la règle des « 3 Réels » (Genchi Genbutsu) : aller sur le lieu réel, voir la pièce/situation réelle et vérifier les faits avant de décider.',
+            },
+            tool: 'Gemba Walk',
+            options: [
+              { pt: 'Decisões tomadas em sala de reuniões com base em opinioes, suposicoes ou graficos desatualizados.', fr: 'Décisions prises en salle de réunion sur la base d’opinions, suppositions ou graphiques obsolètes.' },
+              { pt: 'Decisões reativas tomadas por telefone sem observar fisicamente o problema no posto.', fr: 'Décisions réactives prises par téléphone sans observer physiquement le problème au poste.' },
+              { pt: 'Verificação no terreno feita apenas quando há divergência entre departamentos.', fr: 'Vérification sur le terrain faite uniquement lorsqu’il y a désaccord entre services.' },
+              { pt: 'Prática habitual de ir ao posto observar o fenomeno real (Genchi Genbutsu) antes de arbitrar.', fr: 'Pratique habituelle d’aller au poste observer le phénomène réel (Genchi Genbutsu) avant d’arbitrer.' },
+              { pt: 'Cultura factual absoluta: nenhuma decisão crítica e tomada longe do Gemba e sem evidencia objetiva.', fr: 'Culture factuelle absolue : aucune décision critique n’est prise loin du Gemba ni sans preuve objective.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '02',
+        short: { pt: '02. Rituais AIC', fr: '02. Rituels AIC' },
+        title: { pt: 'Rituais de Gestão & Animacao a Intervalo Curto (AIC)', fr: 'Rituels de Management & Animation à Intervalle Court (AIC)' },
+        questions: [
+          {
+            id: 'L06',
+            principle: { pt: 'Eixo 2 • Rituais Diários Top 5 / Top 15', fr: 'Axe 2 • Rituels Quotidiens Top 5 / Top 15' },
+            text: {
+              pt: 'Existem rituais diários curtos (5 a 15 min), de pe e estruturados junto aos quadros visuais da equipa?',
+              fr: 'Existe-t-il des rituels quotidiens courts (5 à 15 min), debout et structurés devant les tableaux visuels d’équipe ?',
+            },
+            action: {
+              pt: 'Lancar rituais AIC diários de pe (Top 5 na equipa as 08h00, Top 15 de area as 08h30) com agenda fixa SQCDP (Segurança, Qualidade, Custo, Prazo, Pessoas).',
+              fr: 'Lancer des rituels AIC quotidiens debout (Top 5 équipe à 08h00, Top 15 secteur à 08h30) avec trame fixe SQCDP.',
+            },
+            tool: 'Rituais AIC',
+            options: [
+              { pt: 'Não existem rituais diários estruturados; o dia arranca no improviso ou apenas com ordens avulsas.', fr: 'Aucun rituel quotidien structuré ; la journée démarre dans l’improvisation ou par ordres dispersés.' },
+              { pt: 'Reuniões matinais irregulares que frequentemente se transformam em conversas longas de 45 minutos.', fr: 'Points matinaux irréguliers qui dégénèrent souvent en discussions longues de 45 minutes.' },
+              { pt: 'Ritual diário instalado na maioria das areas, mas ainda dependente da presença do chefe.', fr: 'Rituel quotidien installé dans la majorité des zones, mais encore dépendant de la présence du chef.' },
+              { pt: 'Top 5 / Top 15 diários pontuais, de pe, seguindo sequência clara SQCDP com participacao ativa.', fr: 'Top 5 / Top 15 quotidiens ponctuels, debout, suivant une trame claire SQCDP avec participation active.' },
+              { pt: 'Cadência de rituais sincronizada em cascata (equipa → area → direção) em menos de 45 min totais.', fr: 'Cadence de rituels synchronisée en cascade (équipe → secteur → direction) en moins de 45 min au total.' },
+            ],
+          },
+          {
+            id: 'L07',
+            principle: { pt: 'Eixo 2 • Gestão Visual & Regra dos 5 Segundos', fr: 'Axe 2 • Management Visuel & Règle 5s' },
+            text: {
+              pt: 'Os quadros de gestão visual permitem compreender em 5 segundos se a equipa esta a ganhar ou a perder o dia?',
+              fr: 'Les tableaux de management visuel permettent-ils de savoir en 5 secondes si l’équipe gagne ou perd sa journée ?',
+            },
+            action: {
+              pt: 'Redesenhar os quadros visuais do Gemba com códigos simples Verde/Vermelho (meta vs. real hora a hora) legiveis a 3 metros de distancia.',
+              fr: 'Refondre les tableaux visuels au Gemba avec codes simples Vert/Rouge (cible vs réel heure par heure) lisibles à 3 mètres.',
+            },
+            tool: 'Gestão Visual SQCDP',
+            options: [
+              { pt: 'Não há quadros visuais no terreno ou estão cobertos de papeis antigos e ilegiveis.', fr: 'Pas de tableaux visuels sur le terrain ou tableaux recouverts de documents anciens et illisibles.' },
+              { pt: 'Quadros existem com tabelas complexas em letra pequena que ninguém le nem atualiza.', fr: 'Tableaux présents avec tableaux complexes en petits caractères que personne ne lit ni ne met à jour.' },
+              { pt: 'Indicadores atualizados semanalmente, mas sem acompanhamento horario ou diário do fluxo.', fr: 'Indicateurs mis à jour chaque semaine, mais sans suivi horaire ou quotidien du flux.' },
+              { pt: 'Quadros SQCDP atualizados manualmente pela equipa revelam desvios Verde/Vermelho em 5 segundos.', fr: 'Tableaux SQCDP renseignés manuellement par l’équipe révélant les écarts Vert/Rouge en 5 secondes.' },
+              { pt: 'Gestão visual viva: qualquer desvio dispara imediatamente uma contramedida visivel no quadro.', fr: 'Management visuel vivant : tout écart déclenche immédiatement une contre-mesure visible au tableau.' },
+            ],
+          },
+          {
+            id: 'L08',
+            principle: { pt: 'Eixo 2 • Velocidade de Escalada de Bloqueios', fr: 'Axe 2 • Vitesse d’Escalade des Blocages' },
+            text: {
+              pt: 'Quando surge um bloqueio que a equipa não consegue resolver sozinha, com que rapidez e escalado e tratado?',
+              fr: 'Lorsqu’un blocage survient et dépasse l’équipe, à quelle vitesse est-il escaladé et traité ?',
+            },
+            action: {
+              pt: 'Definir regras explicitas de escalada (ex: paragem > 15 min escala ao supervisor; > 1h escala ao gerente) com compromisso de resposta rápida.',
+              fr: 'Définir des règles explicites d’escalade (ex : arrêt > 15 min escalade superviseur ; > 1h manager) avec engagement de réponse.',
+            },
+            tool: 'Rituais AIC',
+            options: [
+              { pt: 'Bloqueios arrastam-se durante dias ou semanas porque ninguém sabe a quem pedir ajuda ou há medo.', fr: 'Les blocages traînent des jours ou semaines car personne ne sait qui solliciter ou par crainte.' },
+              { pt: 'A escalada acontece tarde demais, apenas quando o cliente já reclamou ou o prazo falhou.', fr: 'L’escalade intervient trop tard, uniquement quand le client réclame ou que le délai est dépassé.' },
+              { pt: 'Os problemas sobem na reunião semanal, mas perdem urgência entre turnos.', fr: 'Les problèmes remontent en réunion hebdomadaire, mais perdent en réactivité entre équipes.' },
+              { pt: 'Cadeia de ajuda (Andon / escalada AIC) leva os bloqueios as funcoes de suporte no proprio dia.', fr: 'Chaîne d’aide (Andon / escalade AIC) portant les blocages aux fonctions support dans la journée.' },
+              { pt: 'Escalada instantanea e sem atrito: funcoes de suporte respondem com prioridade máxima ao Gemba.', fr: 'Escalade instantanée et fluide : les fonctions support répondent en priorité absolue au Gemba.' },
+            ],
+          },
+          {
+            id: 'L09',
+            principle: { pt: 'Eixo 2 • Foco em Ação vs. Justificacoes', fr: 'Axe 2 • Focus Action vs Justifications' },
+            text: {
+              pt: 'Nos rituais de gestão, o tempo e gasto a definir ações concretas (Quem / O que / Quando) ou a ouvir desculpas?',
+              fr: 'Lors des rituels de pilotage, le temps sert-il à décider des actions (Qui / Quoi / Quand) ou à écouter des justifications ?',
+            },
+            action: {
+              pt: 'Impor a regra «Facto → Causa → Ação (Quem + Data)» nos quadros AIC e limitar a 30 segundos a explicacao de qualquer desvio.',
+              fr: 'Imposer la règle « Fait → Cause → Action (Qui + Date) » sur les tableaux AIC et limiter à 30 secondes l’exposé d’un écart.',
+            },
+            tool: 'Gestão Visual SQCDP',
+            options: [
+              { pt: 'Reuniões dominadas por longas justificacoes, atribuicao de culpas entre areas e zero ações.', fr: 'Réunions dominées par de longues justifications, renvois de balle entre services et zéro action.' },
+              { pt: 'Listas enormes de ações vagas sem responsavel único nem data realista de fecho.', fr: 'Listes interminables d’actions vagues sans pilote unique ni échéance réaliste.' },
+              { pt: 'Ações registadas nos rituais, mas taxa de conclusao semanal abaixo de 50%.', fr: 'Actions notées lors des rituels, mais taux de réalisation hebdomadaire inférieur à 50 %.' },
+              { pt: 'Foco objetivo nos desvios vermelhos com plano de ação claro (Quem/Quando) e fecho > 80%.', fr: 'Focus objectif sur les écarts rouges avec plan d’action clair (Qui/Quand) et clôture > 80 %.' },
+              { pt: 'Disciplina de execução exemplar: rituais curtos, zero desculpas e > 90% das ações fechadas no prazo.', fr: 'Discipline d’exécution exemplaire : rituels courts, zéro excuse et > 90 % des actions closes à temps.' },
+            ],
+          },
+          {
+            id: 'L10',
+            principle: { pt: 'Eixo 2 • Eliminacao de Reuniões Estereis', fr: 'Axe 2 • Élimination des Réunions Stériles' },
+            text: {
+              pt: 'A organizacao controla o número e a eficácia das reuniões internas (eliminando apresentacoes de slides improdutivas)?',
+              fr: 'L’organisation maîtrise-t-elle le volume et l’efficacité des réunions internes (suppression des slides improductifs) ?',
+            },
+            action: {
+              pt: 'Fazer uma «purga de reuniões»: cancelar encontros sem pauta/decisão, banir slides nos rituais operacionais e usar quadros visuais.',
+              fr: 'Mener une « purge des réunions » : supprimer les réunions sans ordre du jour, bannir les slides en pilotage terrain et utiliser les tableaux visuels.',
+            },
+            tool: 'Rituais AIC',
+            options: [
+              { pt: 'Cultura de «reunionite»: gestores passam o dia a preparar e assistir a PowerPoints sem impacto.', fr: 'Culture de « réunionite » : managers passant la journée à préparer et subir des PowerPoints sans impact.' },
+              { pt: 'Reuniões comecam atrasadas, sem pauta clara e terminam sem ata nem decisões firmes.', fr: 'Réunions démarrant en retard, sans ordre du jour clair et se terminant sans décisions fermes.' },
+              { pt: 'Reuniões operacionais mais curtas, mas ainda excesso de comites semanais redundantes.', fr: 'Points opérationnels plus courts, mais encore trop de comités hebdomadaires redondants.' },
+              { pt: 'Reuniões enxutas com pauta rigorosa, timeboxing e apoio direto em quadros visuais.', fr: 'Réunions sobres avec ordre du jour strict, timeboxing et appui direct sur les tableaux visuels.' },
+              { pt: 'Zero reuniões estereis: cada encontro tem proposito claro, comeca a hora e gera valor imediato.', fr: 'Zéro réunion stérile : chaque point a un objectif clair, démarre à l’heure et génère de la valeur.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '03',
+        short: { pt: '03. Causa Raiz', fr: '03. Cause Racine' },
+        title: { pt: 'Cultura de Resolução de Problemas & Direito ao Erro', fr: 'Culture de Résolution de Problèmes & Droit à l’Erreur' },
+        questions: [
+          {
+            id: 'L11',
+            principle: { pt: 'Eixo 3 • Reação Sem Culpa («Otimo! Um Problema»)', fr: 'Axe 3 • Réaction Sans Blâme' },
+            text: {
+              pt: 'Qual e a reação imediata da liderança quando um colaborador reporta um erro, anomalia ou paragem?',
+              fr: 'Quelle est la réaction immédiate du leadership lorsqu’un collaborateur signale une erreur, anomalie ou arrêt ?',
+            },
+            action: {
+              pt: 'Instaurar o principio da «Segurança Psicológica Operacional»: agradecer sempre quem reporta um problema e focar a análise no processo, nunca na pessoa.',
+              fr: 'Instaurer le principe de « Sécurité Psychologique Opérationnelle » : remercier celui qui remonte un problème et analyser le processus, jamais la personne.',
+            },
+            tool: '5 Porquês & PDCA',
+            options: [
+              { pt: 'Reação punitiva ou crítica: colaboradores escondem erros por medo de repreensao.', fr: 'Réaction punitive ou critique : les collaborateurs cachent les erreurs par peur de sanction.' },
+              { pt: 'Busca imediata de «quem fez asneira» antes de compreender porque o processo permitiu o erro.', fr: 'Recherche immédiate de « qui a fait la faute » avant de comprendre pourquoi le système l’a permise.' },
+              { pt: 'Problemas de segurança são aceites sem culpa, mas erros de qualidade/prazo geram tensao.', fr: 'Les alertes sécurité sont acceptées sans blâme, mais les erreurs qualité/délai créent des tensions.' },
+              { pt: 'Lideres agradecem a transparência, vao ver o processo e protegem quem sinaliza anomalias.', fr: 'Les leaders remercient la transparence, vont voir le processus et protègent ceux qui alertent.' },
+              { pt: 'Cultura «Otimo! Um problema»: cada anomalia visivel e celebrada como oportunidade de melhoria.', fr: 'Culture « Super ! Un problème » : chaque anomalie visible est accueillie comme levier de progrès.' },
+            ],
+          },
+          {
+            id: 'L12',
+            principle: { pt: 'Eixo 3 • Análise Estruturada (5 Porquês / Ishikawa)', fr: 'Axe 3 • Analyse Structurée (5 Pourquoi)' },
+            text: {
+              pt: 'Como são analisados os problemas recorrentes: metodo estruturado de causa raiz ou solucoes rápidas tipo «bombeiro»?',
+              fr: 'Comment sont analysés les problèmes récurrents : méthode structurée cause racine ou rustines en mode « pompier » ?',
+            },
+            action: {
+              pt: 'Exigir uma ficha de 5 Porquês no Gemba (1 folha A4) para qualquer desvio que se repita 2 vezes ou ultrapasse o limiar definido.',
+              fr: 'Exiger une fiche 5 Pourquoi au Gemba (1 page A4) pour tout écart qui se répète 2 fois ou dépasse le seuil critique.',
+            },
+            tool: '5 Porquês & PDCA',
+            options: [
+              { pt: 'Modo bombeiro permanente: aplica-se um remendo rápido para despachar sem nunca procurar a causa.', fr: 'Mode pompier permanent : on pose une rustine rapide pour repartir sans chercher la cause.' },
+              { pt: 'Analises superficiais que terminam quase sempre em «falta de atenção do operador — dar formação».', fr: 'Analyses superficielles concluant presque toujours à « manque d’attention — refaire une sensibilisation ».' },
+              { pt: '5 Porquês ou 8D usados apenas em reclamações graves de clientes externos.', fr: '5 Pourquoi ou 8D utilisés uniquement sur les réclamations graves de clients externes.' },
+              { pt: 'Prática regular de 5 Porquês / Ishikawa no terreno pela equipa para atacar causas sistémicas.', fr: 'Pratique régulière des 5 Pourquoi / Ishikawa sur le terrain par l’équipe sur les causes systémiques.' },
+              { pt: 'Dominio rigoroso da resolução cientifica de problemas (PDCA / A3) erradica causas na origem.', fr: 'Maîtrise rigoureuse de la résolution scientifique de problèmes (PDCA / A3) éradiquant les causes.' },
+            ],
+          },
+          {
+            id: 'L13',
+            principle: { pt: 'Eixo 3 • Padronização Pos-PDCA (Verificação)', fr: 'Axe 3 • Standardisation Post-PDCA' },
+            text: {
+              pt: 'Após resolver um problema, a solucao e transformada em padrão (standard) e verificada no terreno semanas depois?',
+              fr: 'Après résolution d’un problème, la solution est-elle figée en standard et vérifiée sur le terrain quelques semaines plus tard ?',
+            },
+            action: {
+              pt: 'Criar o passo obrigatório «Check & Act» a 30 dias em todos os planos de ação para confirmar que o padrão esta vivo e o problema não voltou.',
+              fr: 'Instaurer l’étape obligatoire « Check & Act » à 30 jours sur tous les plans d’action pour vérifier la tenue du standard.',
+            },
+            tool: '5 Porquês & PDCA',
+            options: [
+              { pt: 'As ações são fechadas assim que se envia um email ou se faz uma reunião, sem mudar padrões.', fr: 'Les actions sont closes dès l’envoi d’un email ou d’une réunion, sans mise à jour des standards.' },
+              { pt: 'Padrões escritos em dossies arquivados que ninguém consulta nem verifica no posto.', fr: 'Standards rédigés dans des classeurs archivés que personne ne consulte ni ne vérifie au poste.' },
+              { pt: 'Atualização de instrucoes feita pontualmente, mas sem auditoria de eficácia a 30 dias.', fr: 'Mise à jour des instructions ponctuelle, mais sans vérification d’efficacité à 30 jours.' },
+              { pt: 'Toda causa raiz eliminada atualiza o padrão visual/Poka-Yoke e e auditada após 30 dias.', fr: 'Toute cause racine éliminée met à jour le standard visuel/Poka-Yoke et est auditée à 30 jours.' },
+              { pt: 'Ciclo PDCA completo e disciplinado: os problemas resolvidos nunca mais regressam.', fr: 'Cycle PDCA complet et discipliné : les problèmes résolus ne reviennent jamais.' },
+            ],
+          },
+          {
+            id: 'L14',
+            principle: { pt: 'Eixo 3 • Intolerancia a Desenrascancos (Workarounds)', fr: 'Axe 3 • Intolérance aux Bricolages' },
+            text: {
+              pt: 'Como a gestão lida com «desenrascancos» cronicos (ferramentas improvisadas, ajustes manuais constantes, retrabalho oculto)?',
+              fr: 'Comment le management réagit-il face aux bricolages chroniques (outils improvisés, réglages constants, retouches cachées) ?',
+            },
+            action: {
+              pt: 'Fazer uma «caca aos desenrascancos» durante os Gemba Walks: listar cada ajuste improvisado e transforma-lo numa melhoria técnica definitiva.',
+              fr: 'Mener une « chasse aux bricolages » lors des Gemba Walks : lister chaque ajustement improvisé pour le traiter techniquement.',
+            },
+            tool: '5 Porquês & PDCA',
+            options: [
+              { pt: 'O «desenrascanco» e elogiado como criatividade, normalizando processos instaveis e precarios.', fr: 'Le « système D » est valorisé comme de la débrouillardise, normalisant des processus instables.' },
+              { pt: 'Chefias conhecem os problemas cronicos mas toleram-nos por falta de tempo para resolver.', fr: 'Les managers connaissent les irritants chroniques mais les tolèrent faute de temps.' },
+              { pt: 'Apenas os workarounds que afetam diretamente o cliente externo são atacados.', fr: 'Seuls les contournements impactant directement le client externe sont traités.' },
+              { pt: 'Irritantes operacionais e ajustes improvisados são visiveis nos quadros e eliminados progressivamente.', fr: 'Irritants opérationnels et ajustements improvisés sont affichés et éliminés progressivement.' },
+              { pt: 'Intolerancia construtiva a anormalidade: qualquer desvio ao padrão dispara ação imediata.', fr: 'Intolérance constructive à l’anormalité : tout écart au standard déclenche une action immédiate.' },
+            ],
+          },
+          {
+            id: 'L15',
+            principle: { pt: 'Eixo 3 • Partilha Transversal (Yokoten)', fr: 'Axe 3 • Partage Transverse (Yokoten)' },
+            text: {
+              pt: 'As lições aprendidas numa linha ou turno são partilhadas transversalmente (Yokoten) para evitar repetir o erro noutra area?',
+              fr: 'Les leçons apprises sur une ligne ou équipe sont-elles déployées transversalement (Yokoten) pour éviter la répétition ailleurs ?',
+            },
+            action: {
+              pt: 'Instituir o reflexo «Yokoten» nos rituais semanais de liderança: perguntar sempre «Onde mais na fábrica este mesmo problema pode acontecer?».',
+              fr: 'Instaurer le réflexe « Yokoten » en revue hebdomadaire : demander systématiquement « Où ailleurs ce problème peut-il survenir ? ».',
+            },
+            tool: 'Yokoten & OPL',
+            options: [
+              { pt: 'Cada linha ou turno vive isolado; o mesmo erro repete-se em máquinas irmas meses depois.', fr: 'Chaque ligne ou équipe vit en vase clos ; la même erreur se répète sur des machines sœurs.' },
+              { pt: 'Partilha informal apenas entre colegas proximos sem registo visual.', fr: 'Partage informel uniquement entre collègues proches sans support visuel.' },
+              { pt: 'Comunicados pontuais em caso de acidente grave de segurança.', fr: 'Communications ponctuelles uniquement en cas d’accident grave de sécurité.' },
+              { pt: 'Lições de Um Ponto (OPL) e alertas visuais replicam boas práticas entre linhas e turnos.', fr: 'Leçons Ponctuelles (OPL) et alertes visuelles répliquent les bonnes pratiques entre lignes.' },
+              { pt: 'Prática sistemática de Yokoten: uma melhoria num posto multiplica-se rapidamente por toda a operação.', fr: 'Pratique systématique du Yokoten : un progrès sur un poste se déploie vite sur tout le site.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '04',
+        short: { pt: '04. Autonomia & ILUO', fr: '04. Autonomie & ILUO' },
+        title: { pt: 'Autonomia, Delegação & Desenvolvimento de Competências', fr: 'Autonomie, Délégation & Développement des Compétences' },
+        questions: [
+          {
+            id: 'L16',
+            principle: { pt: 'Eixo 4 • Papeis Claros (RACI) vs. Microgestao', fr: 'Axe 4 • Rôles Clairs (RACI) vs Micro-Management' },
+            text: {
+              pt: 'Os papeis e níveis de decisão estão claros (RACI), permitindo autonomia sem microgestao constante?',
+              fr: 'Les rôles et niveaux de décision sont-ils clairs (RACI), permettant l’autonomie sans micro-management constant ?',
+            },
+            action: {
+              pt: 'Clarificar por escrito o perímetro de decisão de cada nível (Operador, Team Leader, Supervisor, Gerente) para eliminar validacoes desnecessarias.',
+              fr: 'Clarifier par écrit le périmètre de décision de chaque niveau (Opérateur, Team Leader, Superviseur, Manager) pour supprimer les validations inutiles.',
+            },
+            tool: 'Toyota Kata',
+            options: [
+              { pt: 'Centralizacao total: até pequenas decisões do dia a dia exigem aprovacao da direção.', fr: 'Centralisation totale : même les petites décisions quotidiennes exigent l’aval de la direction.' },
+              { pt: 'Sobreposicao de ordens entre chefias gera confusao sobre quem decide o que no terreno.', fr: 'Chevauchement d’ordres entre responsables créant de la confusion sur qui décide quoi.' },
+              { pt: 'Descricoes de funcao existem em RH, mas no dia a dia persiste microgestao em momentos de pressao.', fr: 'Fiches de poste existantes aux RH, mais micro-management récurrent sous pression.' },
+              { pt: 'Papeis e limites de autonomia claros (RACI) permitem decisões rápidas no nível mais próximo do facto.', fr: 'Rôles et seuils d’autonomie clairs (RACI) permettant des décisions rapides au plus près du terrain.' },
+              { pt: 'Autonomia disciplinada: cada nível exerce plenamente o seu papel com confiança mutua.', fr: 'Autonomie disciplinée : chaque niveau exerce pleinement son rôle avec confiance mutuelle.' },
+            ],
+          },
+          {
+            id: 'L17',
+            principle: { pt: 'Eixo 4 • Matriz de Polivalencia (ILUO)', fr: 'Axe 4 • Matrice de Polyvalence (ILUO)' },
+            text: {
+              pt: 'A polivalencia das equipas e gerida visualmente através de uma Matriz ILUO atualizada e ativa?',
+              fr: 'La polyvalence des équipes est-elle pilotée visuellement via une Matrice ILUO à jour et active ?',
+            },
+            action: {
+              pt: 'Expor a Matriz ILUO no quadro visual da equipa com meta mínima de 3 pessoas nível «U/O» por posto crítico e plano semanal de treino.',
+              fr: 'Afficher la Matrice ILUO au tableau d’équipe avec cible minimum de 3 personnes niveau « U/O » par poste critique et plan hebdo.',
+            },
+            tool: 'Matriz ILUO',
+            options: [
+              { pt: 'Forte dependencia de pessoas-chave; uma falta ou ferias paralisa postos críticos.', fr: 'Forte dépendance à quelques personnes clés ; une absence ou des congés paralysent des postes.' },
+              { pt: 'Polivalencia informal sem registo visual nem criterios objetivos de validação.', fr: 'Polyvalence informelle sans affichage visuel ni critères objectifs de validation.' },
+              { pt: 'Matriz de competências preenchida anualmente para auditoria, mas sem uso no planeamento diário.', fr: 'Matrice remplie une fois par an pour audit, mais inutilisée dans le pilotage quotidien.' },
+              { pt: 'Matriz ILUO visivel no Gemba orienta rotacoes de posto e planos de formação cruzada.', fr: 'Matrice ILUO affichée au Gemba pilotant les rotations de poste et plans de formation croisée.' },
+              { pt: 'Polivalencia robusta e dinâmica garante flexibilidade total de fluxo e crescimento profissional.', fr: 'Polyvalence robuste et dynamique garantissant flexibilité totale du flux et évolution des équipes.' },
+            ],
+          },
+          {
+            id: 'L18',
+            principle: { pt: 'Eixo 4 • Integração Estruturada (Onboarding TWI)', fr: 'Axe 4 • Intégration Structurée (Onboarding TWI)' },
+            text: {
+              pt: 'Como são integrados e formados os novos colaboradores antes de assumirem autonomia num posto?',
+              fr: 'Comment sont intégrés et formés les nouveaux arrivants avant de prendre un poste en autonomie ?',
+            },
+            action: {
+              pt: 'Criar um percurso padrão de integração (Tutor certificado + padrões visuais + validação prática em 4 etapas TWI) antes da autonomia.',
+              fr: 'Créer un parcours standard d’intégration (Tuteur certifié + standards visuels + validation pratique en 4 étapes TWI) avant autonomie.',
+            },
+            tool: 'Matriz ILUO',
+            options: [
+              { pt: '«Atirar para a agua»: o novo colaborador e colocado no posto sem treino estruturado.', fr: '« Jeté à l’eau » : le nouvel arrivant est mis au poste sans formation structurée.' },
+              { pt: 'Acompanhamento informal ao lado de um colega ocupado, sem padrões escritos.', fr: 'Doublon informel aux côtés d’un collègue occupé, sans standards écrits.' },
+              { pt: 'Acolhimento inicial de segurança, mas treino técnico variavel conforme o turno.', fr: 'Accueil sécurité initial, mais formation technique variable selon l’équipe.' },
+              { pt: 'Percurso estruturado com tutor formado, padrões visuais e validação formal de competência.', fr: 'Parcours structuré avec tuteur formé, standards visuels et validation formelle des acquis.' },
+              { pt: 'Onboarding de excelencia (metodo TWI) acelera a curva de aprendizagem com zero defeitos.', fr: 'Onboarding d’excellence (méthode TWI) accélérant la montée en compétence avec zéro défaut.' },
+            ],
+          },
+          {
+            id: 'L19',
+            principle: { pt: 'Eixo 4 • Ideias Kaizen Testadas em 48 Horas', fr: 'Axe 4 • Idées Kaizen Testées sous 48h' },
+            text: {
+              pt: 'Com que rapidez as ideias de melhoria dos operadores são avaliadas e testadas no terreno?',
+              fr: 'À quelle vitesse les idées d’amélioration des opérateurs sont-elles évaluées et testées sur le terrain ?',
+            },
+            action: {
+              pt: 'Substituir caixas de sugestoes burocraticas por cartoes Kaizen visuais no quadro AIC com compromisso de teste rápido em 48 horas.',
+              fr: 'Remplacer les boîtes à idées bureaucratiques par des cartes Kaizen visuelles au tableau AIC avec test rapide sous 48 heures.',
+            },
+            tool: 'Gestão Visual SQCDP',
+            options: [
+              { pt: 'Não há canal para ideias ou as sugestoes ficam meses numa caixa sem qualquer resposta.', fr: 'Aucun canal pour les idées ou suggestions bloquées des mois dans une boîte sans réponse.' },
+              { pt: 'Processo burocrático com comites lentos que desmotivam quem propoe melhorias simples.', fr: 'Processus bureaucratique avec comités lents qui découragent ceux qui proposent des progrès simples.' },
+              { pt: 'Ideias recolhidas em campanhas pontuais, mas com baixo acompanhamento de execução.', fr: 'Idées recueillies lors de campagnes ponctuelles, mais faible suivi de mise en œuvre.' },
+              { pt: 'Quadro visual de ideias na equipa permite testar melhorias simples em menos de 48–72 horas.', fr: 'Tableau visuel d’idées en équipe permettant de tester les améliorations simples sous 48–72 heures.' },
+              { pt: 'Fluxo continuo de micro-melhorias (Kaizen diário) impulsionado pelas proprias equipas.', fr: 'Flux continu de micro-améliorations (Kaizen quotidien) porté par les équipes elles-mêmes.' },
+            ],
+          },
+          {
+            id: 'L20',
+            principle: { pt: 'Eixo 4 • Coaching por Perguntas (Toyota Kata)', fr: 'Axe 4 • Coaching par Questions (Kata)' },
+            text: {
+              pt: 'Quando um colaborador traz um problema, o lider da logo a solucao pronta ou faz perguntas de coaching?',
+              fr: 'Lorsqu’un collaborateur apporte un problème, le leader donne-t-il la solution toute faite ou pose-t-il des questions de coaching ?',
+            },
+            action: {
+              pt: 'Adotar o guiao Toyota Kata nas interacoes diárias: «Qual e o estado alvo? Qual e o estado atual? Que obstaculo impede? Qual o próximo passo?».',
+              fr: 'Adopter la trame Toyota Kata au quotidien : « Quelle est la cible ? Quel est l’état actuel ? Quel obstacle bloque ? Quel prochain pas ? ».',
+            },
+            tool: 'Toyota Kata',
+            options: [
+              { pt: 'O gestor da sempre a ordem imediata ou resolve ele mesmo para «não perder tempo».', fr: 'Le manager donne toujours l’ordre immédiat ou résout lui-même pour « ne pas perdre de temps ».' },
+              { pt: 'Tendência para dizer exatamente como fazer, criando equipas passivas que esperam instrucoes.', fr: 'Tendance à dicter exactement comment faire, créant des équipes passives en attente d’ordres.' },
+              { pt: 'Alguns gestores fazem perguntas, mas perante urgências voltam ao comando diretivo.', fr: 'Certains managers questionnent, mais face à l’urgence reviennent au mode directif.' },
+              { pt: 'Lideres usam perguntas abertas para desenvolver o raciocinio crítico e a autonomia da equipa.', fr: 'Les leaders utilisent des questions ouvertes pour développer l’esprit critique et l’autonomie.' },
+              { pt: 'Cultura coaching enraizada (estilo Kata): cada lider forma novos resolvedores de problemas todos os dias.', fr: 'Culture coaching ancrée (style Kata) : chaque leader développe des résolveurs de problèmes chaque jour.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '05',
+        short: { pt: '05. Alinhamento', fr: '05. Alignement' },
+        title: { pt: 'Alinhamento Estratégico, Coerencia & Transparência', fr: 'Alignement Stratégique, Cohérence & Transparence' },
+        questions: [
+          {
+            id: 'L21',
+            principle: { pt: 'Eixo 5 • Desdobramento Hoshin Kanri ao Posto', fr: 'Axe 5 • Déploiement Hoshin Kanri' },
+            text: {
+              pt: 'Os objetivos estrategicos da empresa estão desdobrados de forma clara até aos indicadores diários das equipas?',
+              fr: 'Les objectifs stratégiques de l’entreprise sont-ils déclinés clairement jusqu’aux indicateurs quotidiens des équipes ?',
+            },
+            action: {
+              pt: 'Construir a arvore de alinhamento (Hoshin Kanri / Catchball) ligando cada KPI de linha a um objetivo estratégico visivel no quadro.',
+              fr: 'Construire l’arbre d’alignement (Hoshin Kanri / Catchball) reliant chaque KPI de ligne à un objectif stratégique affiché au tableau.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'A estrategia fica fechada na administracao; as equipas não sabem para onde a empresa caminha.', fr: 'La stratégie reste confinée à la direction ; les équipes ignorent le cap de l’entreprise.' },
+              { pt: 'Comunicação anual vaga em formato discurso sem ligacao aos indicadores do dia a dia.', fr: 'Communication annuelle vague sous forme de discours sans lien avec les indicateurs quotidiens.' },
+              { pt: 'Objetivos definidos por departamento, mas sem traducao clara para o trabalho do operador.', fr: 'Objectifs définis par service, mais sans traduction concrète pour le travail de l’opérateur.' },
+              { pt: 'Desdobramento visual liga as metas da fábrica aos quadros SQCDP de cada equipa.', fr: 'Déploiement visuel reliant les objectifs du site aux tableaux SQCDP de chaque équipe.' },
+              { pt: 'Alinhamento Hoshin Kanri vivo: cada colaborador sabe como a sua ação hoje impacta o cliente.', fr: 'Alignement Hoshin Kanri vivant : chaque collaborateur sait comment son action du jour sert le client.' },
+            ],
+          },
+          {
+            id: 'L22',
+            principle: { pt: 'Eixo 5 • Foco em 3 Prioridades Claras', fr: 'Axe 5 • Focus sur 3 Priorités Claires' },
+            text: {
+              pt: 'A liderança consegue manter foco disciplinado em poucas prioridades (max. 3) em vez de lancar projetos em excesso?',
+              fr: 'Le leadership maintient-il un focus discipliné sur peu de priorités (max. 3) plutôt que de lancer trop de chantiers ?',
+            },
+            action: {
+              pt: 'Fazer um inventário de todos os projetos em curso, congelar os secundarios e concentrar 80% da energia nas 3 prioridades críticas do trimestre.',
+              fr: 'Inventorier tous les projets en cours, geler les secondaires et concentrer 80 % de l’énergie sur les 3 priorités critiques du trimestre.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: '«Tudo e urgente e prioritário»: novos projetos lancados todas as semanas sem concluir os anteriores.', fr: '« Tout est urgent et prioritaire » : nouveaux projets lancés chaque semaine sans finir les précédents.' },
+              { pt: 'Mudança constante de prioridades conforme a ultima urgência ou visita da direção.', fr: 'Changement permanent de priorités au gré de la dernière urgence ou visite de direction.' },
+              { pt: 'Prioridades definidas no inicio do ano, mas dispersao progressiva ao longo dos meses.', fr: 'Priorités fixées en début d’année, mais dispersion progressive au fil des mois.' },
+              { pt: 'Máximo de 3 prioridades claras por area, revistas mensalmente com foco na conclusao.', fr: 'Maximum de 3 priorités claires par secteur, revues mensuellement avec exigence d’achèvement.' },
+              { pt: 'Disciplina estratégica exemplar: saber dizer «não» ao acessorio garante execução superior.', fr: 'Discipline stratégique exemplaire : savoir dire « non » à l’accessoire garantit une exécution supérieure.' },
+            ],
+          },
+          {
+            id: 'L23',
+            principle: { pt: 'Eixo 5 • Coerencia entre Discurso e KPIs Diários', fr: 'Axe 5 • Cohérence Discours & KPI' },
+            text: {
+              pt: 'Existe coerencia total entre o discurso da direção (ex: «Segurança e Qualidade primeiro») e a pressao diária por volume?',
+              fr: 'Existe-t-il une cohérence totale entre le discours de direction (ex : « Sécurité et Qualité d’abord ») et la pression quotidienne sur le volume ?',
+            },
+            action: {
+              pt: 'Auditar as decisões em momentos de tensao: garantir que parar uma linha por risco de segurança ou defeito e sempre apoiado pela direção.',
+              fr: 'Auditer les arbitrages sous tension : garantir qu’arrêter une ligne pour risque sécurité ou défaut est toujours soutenu par la direction.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'Contradicao flagrante: fala-se de qualidade/segurança, mas exige-se expedir peças duvidosas no fim do mês.', fr: 'Contradiction flagrante : on prône la qualité/sécurité, mais on exige d’expédier des pièces douteuses en fin de mois.' },
+              { pt: 'Em momentos de atraso, os padrões de manutenção e qualidade são sacrificados pelo volume.', fr: 'En cas de retard, les standards de maintenance et qualité sont sacrifiés au profit du volume.' },
+              { pt: 'Coerencia mantida na segurança, mas ainda há pressao ambigua sobre produtividade vs. qualidade.', fr: 'Cohérence tenue sur la sécurité, mais pression encore ambiguë entre productivité et qualité.' },
+              { pt: 'Hierarquia de valores respeitada na prática: segurança e qualidade prevalecem sempre sobre volume.', fr: 'Hiérarchie des valeurs respectée en pratique : sécurité et qualité priment toujours sur le volume.' },
+              { pt: 'Integridade cultural total: nenhuma pressao de curto prazo compromete os principios da empresa.', fr: 'Intégrité culturelle totale : aucune pression court terme ne compromet les principes de l’entreprise.' },
+            ],
+          },
+          {
+            id: 'L24',
+            principle: { pt: 'Eixo 5 • Transparência Economica & Desempenho', fr: 'Axe 5 • Transparence Économique' },
+            text: {
+              pt: 'Os resultados operacionais, custos de não-qualidade e desafios economicos são partilhados com transparência com as equipas?',
+              fr: 'Les résultats opérationnels, coûts de non-qualité et enjeux économiques sont-ils partagés avec transparence aux équipes ?',
+            },
+            action: {
+              pt: 'Traduzir os indicadores financeiros em linguagem simples no Gemba (ex: custo de 1 hora parada, valor de uma peça refugada, margem do site).',
+              fr: 'Traduire les indicateurs financiers en langage concret au Gemba (ex : coût d’1 heure d’arrêt, valeur d’un rebut, marge du site).',
+            },
+            tool: 'Gestão Visual SQCDP',
+            options: [
+              { pt: 'Opacidade total: colaboradores desconhecem completamente custos de refugo, clientes ou resultados.', fr: 'Opacité totale : les collaborateurs ignorent totalement coûts de rebuts, clients ou résultats.' },
+              { pt: 'Informacao partilhada apenas quando há mas noticias para pedir sacrificios.', fr: 'Information partagée uniquement lors de mauvaises nouvelles pour demander des efforts.' },
+              { pt: 'Comunicação trimestral global, mas sem traducao prática para a realidade de cada equipa.', fr: 'Communication trimestrielle globale, mais sans traduction concrète pour chaque équipe.' },
+              { pt: 'Partilha regular e clara de desempenho, custos de perdas e feedback dos clientes nos rituais.', fr: 'Partage régulier et clair des performances, coûts des pertes et retours clients lors des rituels.' },
+              { pt: 'Transparência adulta e mobilizadora: equipas compreendem o negocio e celebram conquistas juntas.', fr: 'Transparence adulte et mobilisatrice : les équipes comprennent les enjeux et célèbrent les succès ensemble.' },
+            ],
+          },
+          {
+            id: 'L25',
+            principle: { pt: 'Eixo 5 • Colaboração Transversal vs. Silos', fr: 'Axe 5 • Collaboration Transverse vs Silos' },
+            text: {
+              pt: 'Como funcionam as interfaces entre departamentos (Produção, Manutenção, Qualidade, Logística, Comercial)?',
+              fr: 'Comment fonctionnent les interfaces entre services (Production, Maintenance, Qualité, Logistique, Commerce) ?',
+            },
+            action: {
+              pt: 'Substituir trocas de emails defensivos por rituais curtos de interface (Prod/Maint/Qual/Log) focados no fluxo ao cliente.',
+              fr: 'Remplacer les échanges d’emails défensifs par des rituels courts d’interface (Prod/Maint/Qual/Log) centrés sur le flux client.',
+            },
+            tool: 'Rituais AIC',
+            options: [
+              { pt: 'Guerra de silos: cada departamento protege os seus KPIs locais e culpa o setor vizinho.', fr: 'Guerre de silos : chaque service protège ses KPI locaux et rejette la faute sur le service voisin.' },
+              { pt: 'Comunicação formal por emails defensivos («para ficar registado») em vez de resolver juntos.', fr: 'Communication formelle par emails défensifs (« pour laisser une trace ») au lieu de résoudre ensemble.' },
+              { pt: 'Boa relacao pessoal entre chefias, mas falta de processos transversais padronizados.', fr: 'Bonnes relations personnelles entre chefs, mais manque de processus transverses standardisés.' },
+              { pt: 'Objetivos partilhados entre funcoes e rituais transversais rapidos orientados ao fluxo.', fr: 'Objectifs partagés entre fonctions et rituels transverses rapides orientés flux.' },
+              { pt: 'Espirito de equipa única («One Team»): todas as areas colaboram sem barreiras para servir o cliente.', fr: 'Esprit d’équipe unique (« One Team ») : tous les services coopèrent sans barrière pour servir le client.' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    // Fichas tecnicas ferramentas Lideranca & Gemba
+    const TOOLS_TECHNICAL_SPECS = {
+      'Gemba Walk': {
+        principleTag: { pt: 'Eixo 1 • Presença no Terreno', fr: 'Axe 1 • Présence Terrain' },
+        title: 'Gemba Walk & Regra dos 3 Reais (Genchi Genbutsu)',
+        pt: {
+          what: 'Ida estruturada e agendada dos lideres ao local onde o valor e criado para observar o processo real, ouvir os operadores e identificar entraves.',
+          when: 'Semanalmente em todos os níveis hierarquicos e imediatamente perante qualquer desvio crítico de segurança ou qualidade.',
+          impact: 'Substituir decisões baseadas em suposicoes por factos reais e demonstrar respeito visivel pelas equipas.',
+        },
+        fr: {
+          what: 'Tournée structurée et planifiée des leaders là où la valeur est créée pour observer le processus réel, écouter les équipes et identifier les freins.',
+          when: 'Chaque semaine à tous les niveaux managériaux et immédiatement face à tout écart critique sécurité ou qualité.',
+          impact: 'Remplacer les décisions fondées sur des suppositions par des faits réels et renforcer la confiance terrain.',
+        },
+      },
+      'Rituais AIC': {
+        principleTag: { pt: 'Eixo 2 • Animacao a Intervalo Curto', fr: 'Axe 2 • Animation à Intervalle Court' },
+        title: 'Rituais AIC em Cascata (Top 5 / Top 15 / Top 30)',
+        pt: {
+          what: 'Reuniões operacionais curtas, de pe e com hora fixa junto aos quadros visuais para analisar desvios do dia anterior e escalar bloqueios.',
+          when: 'Diariamente no arranque de cada turno ou manha (5 min na equipa, 15 min na area, 30 min na direção).',
+          impact: 'Acelerar a resolução de problemas no proprio dia e eliminar reuniões longas e improdutivas de gabinete.',
+        },
+        fr: {
+          what: 'Points opérationnels courts, debout et à heure fixe devant les tableaux visuels pour traiter les écarts de la veille et escalader les blocages.',
+          when: 'Quotidiennement au démarrage de chaque équipe (5 min équipe, 15 min secteur, 30 min direction).',
+          impact: 'Accélérer la levée des blocages dans la journée et supprimer les réunions longues et stériles.',
+        },
+      },
+      'Gestão Visual SQCDP': {
+        principleTag: { pt: 'Eixo 2 & 4 • Pilotagem Visual', fr: 'Axe 2 & 4 • Pilotage Visuel' },
+        title: 'Quadro SQCDP & Regra dos 5 Segundos',
+        pt: {
+          what: 'Painel físico de equipa organizando Segurança, Qualidade, Custo, Prazo e Pessoas com indicadores simples Verde/Vermelho atualizados manualmente.',
+          when: 'Atualizado hora a hora ou turno a turno pela propria equipa e revisto em cada ritual AIC.',
+          impact: 'Tornar qualquer anormalidade visivel em menos de 5 segundos e disparar ações corretivas imediatas.',
+        },
+        fr: {
+          what: 'Tableau physique d’équipe structurant Sécurité, Qualité, Coût, Délai et Personnel avec codes simples Vert/Rouge renseignés manuellement.',
+          when: 'Mis à jour heure par heure ou par équipe et passé en revue lors de chaque rituel AIC.',
+          impact: 'Rendre toute anomalie visible en moins de 5 secondes et déclencher des contre-mesures immédiates.',
+        },
+      },
+      '5 Porquês & PDCA': {
+        principleTag: { pt: 'Eixo 3 • Resolução de Problemas', fr: 'Axe 3 • Résolution de Problèmes' },
+        title: 'Análise 5 Porquês & Ciclo PDCA Padronizado',
+        pt: {
+          what: 'Metodo prático de interrogacao sucessiva no terreno para identificar a causa raiz sistémica de um desvio e validar a eficácia da solucao a 30 dias.',
+          when: 'Sempre que um problema se repete ou ultrapassa o limiar definido no quadro SQCDP.',
+          impact: 'Erradicar o «modo bombeiro» e os remendos provisorios, garantindo que o mesmo problema não regressa.',
+        },
+        fr: {
+          what: 'Méthode pratique de questionnement successif sur le terrain pour identifier la cause racine systémique et vérifier le standard à 30 jours.',
+          when: 'Dès qu’un problème se répète ou franchit le seuil critique défini au tableau SQCDP.',
+          impact: 'Éradiquer le « mode pompier » et les rustines provisoires afin que le problème ne revienne plus.',
+        },
+      },
+      'Yokoten & OPL': {
+        principleTag: { pt: 'Eixo 3 • Partilha Transversal', fr: 'Axe 3 • Partage Transverse' },
+        title: 'Yokoten & Lição de Um Ponto (OPL)',
+        pt: {
+          what: 'Ficha visual sintetica (1 pagina com foto/esquema) para replicar transversalmente uma boa prática ou prevenção de erro noutras linhas e turnos.',
+          when: 'Após cada melhoria relevante ou resolução de falha que possa ocorrer em postos semelhantes.',
+          impact: 'Multiplicar rapidamente os ganhos por toda a fábrica e acelerar a aprendizagem coletiva.',
+        },
+        fr: {
+          what: 'Fiche visuelle synthétique (1 page avec photo/schéma) permettant de déployer transversalement une bonne pratique sur les lignes sœurs.',
+          when: 'Après chaque amélioration significative ou résolution d’incident transposable à d’autres postes.',
+          impact: 'Démultiplier rapidement les gains sur l’ensemble du site et accélérer l’apprentissage collectif.',
+        },
+      },
+      'Matriz ILUO': {
+        principleTag: { pt: 'Eixo 4 • Polivalencia & Autonomia', fr: 'Axe 4 • Polyvalence & Autonomie' },
+        title: 'Matriz de Polivalencia ILUO & Formação TWI',
+        pt: {
+          what: 'Grelha visual que mapeia o dominio de cada colaborador por posto em 4 níveis: I (Iniciado), L (Limita-se a executar com apoio), U (Autónomo), O (Capaz de formar).',
+          when: 'Exposta no quadro da equipa e revista mensalmente para planear rotacoes e integração de novos colaboradores.',
+          impact: 'Eliminar a dependencia de pessoas unicas, absorver faltas sem perda de cadência e estruturar o onboarding.',
+        },
+        fr: {
+          what: 'Grille visuelle cartographiant la maîtrise de chaque équipier par poste sur 4 niveaux : I (Initié), L (En cours), U (Autonome), O (Formateur).',
+          when: 'Affichée au tableau d’équipe et revue chaque mois pour piloter les rotations et l’intégration des nouveaux.',
+          impact: 'Supprimer la dépendance aux personnes clés, absorber les absences sans perte de cadence et fiabiliser l’onboarding.',
+        },
+      },
+      'Toyota Kata': {
+        principleTag: { pt: 'Eixo 4 • Liderança Coaching', fr: 'Axe 4 • Leadership Coaching' },
+        title: 'Rotina de Coaching Toyota Kata',
+        pt: {
+          what: 'Guiao estruturado de 5 perguntas abertas usado pelo gestor para desenvolver a capacidade analitica da equipa sem dar respostas prontas.',
+          when: 'Nas interacoes diárias de acompanhamento de melhorias e resolução de obstaculos no posto.',
+          impact: 'Transformar chefias diretivas em lideres-coaches e desenvolver autonomia real na linha de frente.',
+        },
+        fr: {
+          what: 'Trame structurée de 5 questions ouvertes utilisée par le manager pour développer l’autonomie analytique sans imposer la solution.',
+          when: 'Lors des échanges quotidiens de suivi des progrès et de levée d’obstacles au poste.',
+          impact: 'Transformer les managers directifs en leaders-coachs et développer l’autonomie durable des équipes.',
+        },
+      },
+      'Hoshin Kanri': {
+        principleTag: { pt: 'Eixo 5 • Alinhamento Estratégico', fr: 'Axe 5 • Alignement Stratégique' },
+        title: 'Desdobramento Hoshin Kanri & Foco em 3 Prioridades',
+        pt: {
+          what: 'Metodo de desdobramento visual que liga as 3 prioridades estratégicas da empresa aos indicadores diários de cada equipa através de dialogo (Catchball).',
+          when: 'No planeamento anual e nas revisoes mensais de alinhamento entre direção, chefias e equipas.',
+          impact: 'Acabar com a dispersao de projetos e garantir que cada colaborador sabe como o seu trabalho contribui para o cliente.',
+        },
+        fr: {
+          what: 'Méthode de déploiement visuel reliant les 3 priorités stratégiques de l’entreprise aux indicateurs quotidiens de chaque équipe (Catchball).',
+          when: 'Lors du cadrage annuel et des revues mensuelles d’alignement entre direction, encadrement et équipes.',
+          impact: 'Stopper la dispersion des chantiers et donner à chacun une visibilité claire sur sa contribution au client.',
+        },
+      },
+    };
+
+    // Estado global
+    let currentLang = (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get('lang') || '').toLowerCase();
+        if (urlLang === 'fr' || urlLang === 'pt') return urlLang;
+        var hubLang = safeStorageGet('opex_lean_hub_lang');
+        if (hubLang === 'fr' || hubLang === 'pt') return hubLang;
+      } catch (e) {}
+      return safeStorageGet(STORAGE_KEY_LANG) === 'fr' ? 'fr' : 'pt';
+    })();
+    let currentView = 'overview';
+    let activeAxisIndex = 0;
+    let showBenchmark = true;
+
+    let answers = (() => {
+      try {
+        const saved = JSON.parse(safeStorageGet(STORAGE_KEY_ANSWERS));
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return {};
+    })();
+
+    const i18n = {
+      pt: {
+        navIntro: '01. Apresentação',
+        navQuiz: '02. Questionário',
+        navRadar: '03. Radar & Plano',
+        backLink: 'Avaliações de Maturidade',
+        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
+        heroTitle: 'ESTILO DE GESTAO & CULTURA DE LIDERANCA',
+        heroDesc: 'Avaliação estruturada da postura de liderança no terreno (Gemba), animacao a intervalo curto (AIC), resolução de problemas na origem, autonomia das equipas (ILUO) e alinhamento estratégico. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
+        stat1: 'EIXOS LIDERANCA',
+        stat2: 'PERGUNTAS',
+        stat3: 'DURACAO',
+        stat4: 'NIVEIS MATURIDADE',
+        btnStart: 'Iniciar Diagnóstico (25 Perguntas)',
+        btnDemo: 'Ver Exemplo Radar',
+        scaleHeader: 'ESCALA DE MATURIDADE GERENCIAL — NIVEIS 1 A 5',
+        card1Title: 'Questionário',
+        card1Desc: '25 comportamentos observáveis no terreno (5 perguntas por cada um dos 5 eixos de Liderança & Gemba). Para cada questão, selecione a afirmação de 1 a 5 que reflete a prática real.',
+        card2Title: 'Pontuação',
+        card2Desc: 'Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do eixo e a média global posiciona a cultura gerencial face ao benchmark.',
+        card3Title: 'Radar & Plano',
+        card3Desc: 'O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de rituais AIC, causa raiz e autonomia operacional.',
+        btnReset: 'Reiniciar',
+        btnCompleteNow: 'Completar Questionário',
+        repReadyTitle: 'Resultado do Diagnóstico de Estilo de Gestão & Liderança',
+        btnEditAnswers: '✎ Rever Respostas',
+        radarCopyBtn: '📋 Copiar Resumo',
+        radarPrintBtn: '🖨 Exportar / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        legendOrg: 'A Sua Liderança',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Análise de Gaps nos 5 Eixos',
+        axesAvgHint: 'Média de 5 perguntas / eixo',
+        roadmapKicker: 'ROTEIRO PRATICO GEMBA-FIRST',
+        roadmapTitle: 'Plano de Ação Prioritário por Horizonte',
+        toolHint: 'Clique nas ferramentas para ver a ficha prática',
+        drawerWhatLabel: 'O QUE E',
+        drawerWhenLabel: 'QUANDO APLICAR',
+        drawerImpactLabel: 'IMPACTO NO TERRENO & P&L',
+        drawerCloseBtn: 'Fechar',
+      },
+      fr: {
+        navIntro: '01. Présentation',
+        navQuiz: '02. Questionnaire',
+        navRadar: '03. Radar & Plan',
+        backLink: 'Évaluations de Maturité',
+        heroKicker: 'OUTIL DE DIAGNOSTIC OPEX LEAN',
+        heroTitle: 'STYLE DE MANAGEMENT & CULTURE MANAGÉRIALE',
+        heroDesc: 'Évaluation structurée de la posture de leadership sur le terrain (Gemba), de l’animation à intervalle court (AIC), de la résolution de problèmes à la source, de l’autonomie des équipes (ILUO) et de l’alignement stratégique. Recevez un diagnostic visuel à 5 axes, une analyse des écarts et un plan d’action Gemba-First.',
+        stat1: 'AXES LEADERSHIP',
+        stat2: 'QUESTIONS',
+        stat3: 'DURÉE',
+        stat4: 'NIVEAUX MATURITÉ',
+        btnStart: 'Démarrer le Diagnostic (25 Questions)',
+        btnDemo: 'Voir Exemple Radar',
+        scaleHeader: 'ÉCHELLE DE MATURITÉ MANAGÉRIALE — NIVEAUX 1 À 5',
+        card1Title: 'Questionnaire',
+        card1Desc: '25 comportements observables sur le terrain (5 questions pour chacun des 5 axes Leadership & Gemba). Pour chaque question, sélectionnez l’affirmation de 1 à 5 reflétant la réalité actuelle.',
+        card2Title: 'Notation',
+        card2Desc: 'Chaque réponse vaut de 1 à 5 points. La moyenne des 5 questions détermine le niveau de l’axe et la moyenne globale positionne la culture managériale face au benchmark.',
+        card3Title: 'Radar & Plan',
+        card3Desc: 'Le graphique Radar à 5 axes met en évidence les écarts face au benchmark (3.50) et génère des priorités concrètes de rituels AIC, cause racine et autonomie opérationnelle.',
+        btnReset: 'Réinitialiser',
+        btnCompleteNow: 'Compléter le Questionnaire',
+        repReadyTitle: 'Résultat du Diagnostic Style de Management & Leadership',
+        btnEditAnswers: '✎ Revoir les Réponses',
+        radarCopyBtn: '📋 Copier le Résumé',
+        radarPrintBtn: '🖨 Exporter / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURITÉ',
+        legendOrg: 'Votre Leadership',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Analyse des Gaps sur les 5 Axes',
+        axesAvgHint: 'Moyenne de 5 questions / axe',
+        roadmapKicker: 'FEUILLE DE ROUTE GEMBA-FIRST',
+        roadmapTitle: 'Plan d’Action Prioritaire par Horizon',
+        toolHint: 'Cliquez sur les outils pour voir la fiche pratique',
+        drawerWhatLabel: 'QU’EST-CE QUE C’EST',
+        drawerWhenLabel: 'QUAND L’APPLIQUER',
+        drawerImpactLabel: 'IMPACT TERRAIN & P&L',
+        drawerCloseBtn: 'Fermer',
+      },
+    };
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-message');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    let answerScrollTimer = null;
+
+    function notifyParentScroll(offsetTop) {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage(
+            { type: 'OPEX_IFRAME_SCROLL', offsetTop: Math.max(0, Math.round(offsetTop || 0)) },
+            '*'
+          );
+        } catch (e) {}
+      }
+    }
+
+    function scrollToAxisStart() {
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      requestAnimationFrame(() => {
+        const assessmentEl = document.getElementById('view-assessment');
+        const firstQuestion = document.querySelector('#active-axis-content > div');
+        const targetEl = assessmentEl || firstQuestion;
+        const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          const docTop = rect.top + window.scrollY;
+          if (isEmbedded) {
+            notifyParentScroll(docTop);
+          } else {
+            window.scrollTo({ top: Math.max(0, docTop - 76), behavior: 'smooth' });
+          }
+        } else if (isEmbedded) {
+          notifyParentScroll(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function navigateTo(view) {
+      currentView = view;
+      ['overview', 'assessment', 'results'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('[data-view-tab]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-view-tab') === view;
+        btn.className = isActive
+          ? 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer flex items-center gap-1.5'
+          : 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+      });
+
+      if (view === 'assessment') {
+        renderAssessment();
+        scrollToAxisStart();
+        return;
+      }
+      if (view === 'results') renderResults();
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded) notifyParentScroll(0);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'fr' ? 'fr' : 'pt';
+      safeStorageSet(STORAGE_KEY_LANG, currentLang);
+      safeStorageSet('opex_lean_hub_lang', currentLang);
+      safeStorageSet('opex_lean_lang_v3', currentLang);
+      document.querySelectorAll('[data-pt][data-fr]').forEach(function(el) {
+        var txt = el.getAttribute('data-' + currentLang);
+        if (txt !== null) el.textContent = txt;
+      });
+      document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'fr';
+
+      const btnPt = document.getElementById('btn-pt');
+      const btnFr = document.getElementById('btn-fr');
+      btnPt.className = lang === 'pt'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+      btnFr.className = lang === 'fr'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+
+      renderOverview();
+      updateGlobalProgress();
+      if (currentView === 'assessment') renderAssessment();
+      if (currentView === 'results') renderResults();
+    }
+
+    // =========================================================================
+    // VISTA 1 : FRISO DOS 5 NIVEIS DE MATURIDADE
+    // =========================================================================
+    function renderOverview() {
+      const grid = document.getElementById('maturity-stepper-grid');
+      if (!grid) return;
+      const lang = currentLang;
+
+      grid.innerHTML = MATURITY_LEVELS.map((m) => `
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="w-10 h-10 rounded-full ${m.badgeStyle} border-4 border-white shadow font-mono font-extrabold text-sm flex items-center justify-center">
+            ${m.level}
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-brand-charcoal">${m.name[lang]}</div>
+            <div class="text-[11px] text-brand-muted">${m.subtitle[lang]}</div>
+          </div>
+          <div class="w-full flex-grow rounded-xl p-4 text-left border shadow-xs ${m.cardStyle} flex flex-col justify-between space-y-2">
+            <div>
+              <div class="font-mono text-[10px] opacity-80">${m.range}</div>
+              <div class="font-extrabold text-sm mt-0.5">${lang === 'pt' ? 'Nível' : 'Niveau'} ${m.level} — ${m.name[lang]}</div>
+              <p class="text-xs leading-relaxed mt-2 opacity-95">${m.description[lang]}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // VISTA 2 : QUESTIONARIO FLUIDO (AUTO-FOCUS PERGUNTA SEGUINTE)
+    // =========================================================================
+    function updateGlobalProgress() {
+      const count = Object.keys(answers).length;
+      const pct = Math.round((count / 25) * 100);
+      const pill = document.getElementById('header-progress-pill');
+      const txt = document.getElementById('global-progress-text');
+      const bar = document.getElementById('global-progress-bar');
+
+      if (pill) pill.textContent = `${count}/25`;
+      if (txt) txt.textContent = `${count} / 25 (${pct}%)`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function renderAssessment() {
+      updateGlobalProgress();
+      const lang = currentLang;
+      const ax = AXES_DATA[activeAxisIndex];
+
+      const stepBadge = document.getElementById('axis-step-badge');
+      const headerTitle = document.getElementById('axis-header-title');
+      if (stepBadge) stepBadge.textContent = `${lang === 'pt' ? 'EIXO' : 'AXE'} ${ax.id}/05`;
+      if (headerTitle) headerTitle.textContent = ax.title[lang];
+
+      const tabsContainer = document.getElementById('axis-tabs-container');
+      if (tabsContainer) {
+        tabsContainer.innerHTML = AXES_DATA.map((item, idx) => {
+          const answeredCount = item.questions.filter((q) => answers[q.id]).length;
+          const isComplete = answeredCount === 5;
+          const isActive = idx === activeAxisIndex;
+
+          let style = 'bg-brand-bg text-brand-slate border-brand-border hover:border-brand-orange';
+          if (isActive) style = 'bg-brand-charcoal text-white border-brand-charcoal ring-2 ring-brand-orange/40';
+          else if (isComplete) style = 'bg-brand-orangeLight text-brand-charcoal border-brand-orange';
+
+          return `
+            <button type="button" onclick="selectAxis(${idx})"
+              class="p-2 rounded-lg border text-left transition flex items-center justify-between cursor-pointer ${style}">
+              <span class="text-[11px] font-mono font-bold truncate">${item.short[lang]}</span>
+              <span class="text-[11px] font-mono font-bold ${isActive || isComplete ? 'text-brand-orange' : 'text-brand-muted'}">
+                ${answeredCount}/5${isComplete ? ' ✓' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const content = document.getElementById('active-axis-content');
+      if (content) {
+        content.innerHTML = ax.questions.map((q, qIdx) => {
+          const currentVal = answers[q.id] || 0;
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            const score = optIdx + 1;
+            const isSelected = currentVal === score;
+            return `
+              <button type="button" onclick="selectAnswer('${q.id}', ${score}, ${qIdx})"
+                class="option-card w-full text-left p-3 rounded-lg border border-brand-border bg-white flex items-start gap-3 cursor-pointer ${isSelected ? 'selected' : ''}">
+                <span class="w-6 h-6 rounded font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                  isSelected ? 'bg-brand-orange text-white' : 'bg-brand-bg text-brand-charcoal border border-brand-border'
+                }">
+                  ${score}
+                </span>
+                <span class="text-xs sm:text-sm leading-snug ${isSelected ? 'font-bold text-brand-charcoal' : 'text-brand-slate'}">
+                  ${opt[lang]}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div id="card-${q.id}" class="bg-white rounded-xl border ${currentVal ? 'border-brand-orange/50' : 'border-brand-border'} p-5 shadow-xs space-y-3.5 transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${q.id}</span>
+                    <span class="text-[11px] font-mono text-brand-muted">${q.principle[lang]}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-brand-charcoal">${q.text[lang]}</h3>
+                </div>
+                ${
+                  currentVal
+                    ? `<span class="shrink-0 text-xs font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${currentVal}/5</span>`
+                    : ''
+                }
+              </div>
+              <div class="space-y-2">${optionsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const btnPrev = document.getElementById('btn-prev-axis');
+      const btnNext = document.getElementById('btn-next-axis');
+      const statusHint = document.getElementById('axis-status-hint');
+
+      if (btnPrev) {
+        btnPrev.disabled = activeAxisIndex === 0;
+        btnPrev.textContent = lang === 'pt' ? '← Eixo Anterior' : '← Axe Précédent';
+      }
+
+      if (btnNext) {
+        if (activeAxisIndex === AXES_DATA.length - 1) {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Ver Radar &amp; Plano</span><span>✓</span>' : '<span>Voir Radar &amp; Plan</span><span>✓</span>';
+        } else {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Próximo Eixo</span><span>→</span>' : '<span>Axe Suivant</span><span>→</span>';
+        }
+      }
+
+      if (statusHint) {
+        const done = ax.questions.filter((q) => answers[q.id]).length;
+        statusHint.textContent = lang === 'pt'
+          ? `${done} de 5 perguntas respondidas neste eixo`
+          : `${done} sur 5 questions répondues sur cet axe`;
+      }
+    }
+
+    function selectAxis(idx) {
+      activeAxisIndex = idx;
+      renderAssessment();
+      scrollToAxisStart();
+    }
+
+    function selectAnswer(questionId, score, qIdx) {
+      answers[questionId] = score;
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      renderAssessment();
+
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+
+      const ax = AXES_DATA[activeAxisIndex];
+      if (qIdx < ax.questions.length - 1) {
+        const nextQ = ax.questions[qIdx + 1];
+        const nextEl = document.getElementById(`card-${nextQ.id}`);
+        if (nextEl) {
+          answerScrollTimer = setTimeout(() => {
+            nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 140);
+        }
+      } else {
+        const btnNext = document.getElementById('btn-next-axis');
+        if (btnNext) {
+          answerScrollTimer = setTimeout(() => {
+            btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 140);
+        }
+      }
+    }
+
+    function prevAxis() {
+      if (activeAxisIndex > 0) {
+        activeAxisIndex--;
+        renderAssessment();
+        scrollToAxisStart();
+      }
+    }
+
+    function nextAxis() {
+      if (activeAxisIndex < AXES_DATA.length - 1) {
+        activeAxisIndex++;
+        renderAssessment();
+        scrollToAxisStart();
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    function resetAssessment() {
+      answers = {};
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      activeAxisIndex = 0;
+      renderAssessment();
+      showToast(currentLang === 'pt' ? 'Questionário reiniciado.' : 'Questionnaire réinitialisé.');
+    }
+
+    function loadSampleDiagnostic() {
+      answers = {
+        L01: 3, L02: 3, L03: 4, L04: 2, L05: 3,
+        L06: 3, L07: 3, L08: 2, L09: 3, L10: 2,
+        L11: 3, L12: 2, L13: 2, L14: 2, L15: 2,
+        L16: 3, L17: 3, L18: 3, L19: 2, L20: 2,
+        L21: 3, L22: 2, L23: 4, L24: 3, L25: 3,
+      };
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      updateGlobalProgress();
+      navigateTo('results');
+    }
+
+    // =========================================================================
+    // VISTA 3 : CALCULOS, RADAR PENTAGONAL (5 EIXOS) & PLANO DE ACAO
+    // =========================================================================
+    function computeMetrics() {
+      const axisResults = AXES_DATA.map((ax) => {
+        let sum = 0;
+        let answered = 0;
+        ax.questions.forEach((q) => {
+          if (answers[q.id]) {
+            sum += answers[q.id];
+            answered++;
+          } else {
+            sum += 1;
+          }
+        });
+        return {
+          ...ax,
+          score: Number((sum / ax.questions.length).toFixed(2)),
+          answered,
+        };
+      });
+
+      const globalScore = Number((axisResults.reduce((acc, a) => acc + a.score, 0) / axisResults.length).toFixed(2));
+
+      let levelObj = MATURITY_LEVELS[0];
+      if (globalScore > 4.2) levelObj = MATURITY_LEVELS[4];
+      else if (globalScore > 3.4) levelObj = MATURITY_LEVELS[3];
+      else if (globalScore > 2.6) levelObj = MATURITY_LEVELS[2];
+      else if (globalScore > 1.8) levelObj = MATURITY_LEVELS[1];
+
+      const allQuestions = [];
+      AXES_DATA.forEach((ax) => {
+        ax.questions.forEach((q) => {
+          allQuestions.push({
+            ...q,
+            axisShort: ax.short[currentLang],
+            score: answers[q.id] || 1,
+          });
+        });
+      });
+      allQuestions.sort((a, b) => a.score - b.score);
+
+      return {
+        axisResults,
+        globalScore,
+        levelObj,
+        totalAnswered: Object.keys(answers).length,
+        priorities: allQuestions.slice(0, 6),
+      };
+    }
+
+    function toggleBenchmark() {
+      showBenchmark = !showBenchmark;
+      const btn = document.getElementById('btn-toggle-benchmark');
+      const legend = document.getElementById('legend-benchmark');
+      if (btn) btn.textContent = showBenchmark ? 'Benchmark: ON' : 'Benchmark: OFF';
+      if (legend) legend.style.opacity = showBenchmark ? '1' : '0.35';
+      renderResults();
+    }
+
+    function renderResults() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+
+      const warningEl = document.getElementById('incomplete-warning');
+      const warningText = document.getElementById('incomplete-warning-text');
+      if (warningEl) {
+        if (metrics.totalAnswered < 25) {
+          warningEl.classList.remove('hidden');
+          if (warningText) {
+            warningText.textContent = lang === 'pt'
+              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              : `Vous avez répondu à ${metrics.totalAnswered} sur 25 questions. Les questions en attente prennent la valeur minimale (1.00).`;
+          }
+        } else {
+          warningEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
+
+      drawRadarChart(metrics.axisResults);
+
+      // Breakdown por eixo com desvio (Gap) vs Benchmark 3.50
+      const breakdownEl = document.getElementById('axes-breakdown-list');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = metrics.axisResults.map((ax, idx) => {
+          const pct = (ax.score / 5) * 100;
+          const diff = (ax.score - 3.5).toFixed(2);
+          const diffLabel = diff >= 0
+            ? (lang === 'pt' ? `Acima (+${diff})` : `Au-dessus (+${diff})`)
+            : (lang === 'pt' ? `Gap (${diff})` : `Écart (${diff})`);
+
+          return `
+            <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-charcoal text-white">${ax.id}</span>
+                  <span class="font-bold text-xs sm:text-sm text-brand-charcoal">${ax.title[lang]}</span>
+                </div>
+                <div class="flex items-center gap-2.5 font-mono text-xs">
+                  <span class="${diff >= 0 ? 'text-emerald-700' : 'text-brand-orange'} font-semibold">${diffLabel}</span>
+                  <span class="font-extrabold text-brand-charcoal">${ax.score.toFixed(2)} / 5.00</span>
+                </div>
+              </div>
+              <div class="relative w-full h-2 bg-white rounded-full overflow-hidden border border-brand-border">
+                <div class="h-full bg-brand-orange rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-brand-charcoal" style="left: 70%;"></div>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="selectAxisAndGo(${idx})" class="text-[11px] font-mono font-bold text-brand-slate hover:text-brand-orange cursor-pointer">
+                  ${lang === 'pt' ? 'Ajustar perguntas →' : 'Ajuster questions →'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Plano de acao 3 horizontes
+      const actionGrid = document.getElementById('action-plan-grid');
+      if (actionGrid) {
+        const horizons = [
+          {
+            title: lang === 'pt' ? '0–30 Dias · Choque de Terreno & Rituais' : '0–30 Jours · Choc Terrain & Rituels',
+            badge: 'PRIORIDADE 1',
+            badgeClass: 'bg-brand-orange text-white',
+            items: metrics.priorities.slice(0, 2),
+          },
+          {
+            title: lang === 'pt' ? '30–90 Dias · Padrões, ILUO & Coaching' : '30–90 Jours · Standards, ILUO & Coaching',
+            badge: 'PRIORIDADE 2',
+            badgeClass: 'bg-brand-charcoal text-white',
+            items: metrics.priorities.slice(2, 4),
+          },
+          {
+            title: lang === 'pt' ? '90+ Dias · Hoshin & Cultura Aprendente' : '90+ Jours · Hoshin & Culture Apprenante',
+            badge: 'PRIORIDADE 3',
+            badgeClass: 'bg-brand-slate text-white',
+            items: metrics.priorities.slice(4, 6),
+          },
+        ];
+
+        actionGrid.innerHTML = horizons.map((h) => `
+          <div class="rounded-xl border border-brand-border bg-brand-bg/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${h.badgeClass}">${h.badge}</span>
+            </div>
+            <h4 class="font-bold text-sm text-brand-charcoal border-b border-brand-border pb-2">${h.title}</h4>
+            <div class="space-y-2.5">
+              ${h.items.map((item) => `
+                <div class="p-3 rounded-lg bg-white border border-brand-border space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-brand-orange font-bold">${item.axisShort} · ${item.id}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-brand-bg text-brand-charcoal font-bold">${item.score}/5</span>
+                  </div>
+                  <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
+                  <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
+                  <div class="pt-1">
+                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${item.tool}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectAxisAndGo(idx) {
+      activeAxisIndex = idx;
+      navigateTo('assessment');
+    }
+
+    // Radar Pentagonal (5 Eixos)
+    function drawRadarChart(axisResults) {
+      const svg = document.getElementById('radar-svg');
+      if (!svg) return;
+
+      const cx = 190;
+      const cy = 175;
+      const maxR = 110;
+      const numAxes = 5;
+      const levels = [1, 2, 3, 4, 5];
+
+      const getPoint = (index, value) => {
+        const angle = (Math.PI * 2 * index) / numAxes - Math.PI / 2;
+        const r = (value / 5) * maxR;
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+      };
+
+      let html = '';
+      levels.forEach((lvl) => {
+        const pts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, lvl);
+          pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--opex-border)" stroke-width="${lvl === 5 ? '1.5' : '1'}" stroke-dasharray="${lvl === 5 ? 'none' : '3 3'}" />`;
+        html += `<text x="${cx + 4}" y="${(cy - (lvl / 5) * maxR + 10).toFixed(1)}" fill="var(--opex-muted)" font-size="9" font-family="JetBrains Mono, monospace">${lvl}</text>`;
+      });
+
+      for (let i = 0; i < numAxes; i++) {
+        const pEnd = getPoint(i, 5);
+        html += `<line x1="${cx}" y1="${cy}" x2="${pEnd.x.toFixed(1)}" y2="${pEnd.y.toFixed(1)}" stroke="var(--opex-border)" stroke-width="1" />`;
+
+        const pLabel = getPoint(i, 6.0);
+        let anchor = 'middle';
+        if (pLabel.x < cx - 15) anchor = 'end';
+        else if (pLabel.x > cx + 15) anchor = 'start';
+
+        html += `<text x="${pLabel.x.toFixed(1)}" y="${(pLabel.y + 3).toFixed(1)}" text-anchor="${anchor}" fill="var(--opex-dark)" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">${axisResults[i].short[currentLang]}</text>`;
+      }
+
+      if (showBenchmark) {
+        const benchPts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, 3.5);
+          benchPts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${benchPts.join(' ')}" fill="rgb(var(--opex-slate-rgb) / 0.10)" stroke="var(--opex-slate)" stroke-width="1.5" stroke-dasharray="5 3" />`;
+      }
+
+      const orgPts = axisResults.map((ax, i) => getPoint(i, ax.score));
+      const orgPolygon = orgPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      html += `<polygon points="${orgPolygon}" fill="rgb(var(--opex-orange-rgb) / 0.25)" stroke="var(--opex-orange)" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      orgPts.forEach((p, i) => {
+        const safeName = escapeHtml(axisResults[i].title[currentLang]);
+        const scoreVal = axisResults[i].score.toFixed(2);
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="var(--opex-orange)" stroke="var(--opex-dark)" stroke-width="1.5" class="cursor-pointer"
+          onmouseenter="showRadarTooltip(event, '${safeName}', '${scoreVal}')" onmouseleave="hideRadarTooltip()" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function showRadarTooltip(event, name, score) {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (!tooltip) return;
+      tooltip.innerHTML = `<div class="font-bold text-orange-300">${name}</div><div class="font-mono text-xs mt-0.5">${score} / 5.00</div>`;
+      tooltip.classList.remove('hidden');
+      const rect = event.target.ownerSVGElement.parentElement.getBoundingClientRect();
+      tooltip.style.left = `${Math.min(event.clientX - rect.left + 12, rect.width - 150)}px`;
+      tooltip.style.top = `${Math.max(event.clientY - rect.top - 10, 10)}px`;
+    }
+
+    function hideRadarTooltip() {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (tooltip) tooltip.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODAL FERRAMENTA LIDERANCA
+    // =========================================================================
+    function openToolDrawer(toolKey) {
+      const spec = TOOLS_TECHNICAL_SPECS[toolKey];
+      if (!spec) return;
+      const content = spec[currentLang];
+      document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
+      document.getElementById('drawer-tool-title').textContent = spec.title;
+      document.getElementById('drawer-what-text').textContent = content.what;
+      document.getElementById('drawer-when-text').textContent = content.when;
+      document.getElementById('drawer-impact-text').textContent = content.impact;
+      document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+    }
+
+    function closeToolDrawer(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('tool-drawer-overlay').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // EXPORTACAO (COPIAR & PDF)
+    // =========================================================================
+    function copyReportSummary() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const lines = [
+        `OPEX LEAN · ESTILO DE GESTAO & CULTURA DE LIDERANCA (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+        '',
+        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        '',
+        `${lang === 'pt' ? 'Top 3 Prioridades Gemba-First:' : 'Top 3 Priorités Gemba-First :'}`,
+        ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
+      ];
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function exportPrintableReport() {
+      window.print();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+      navigateTo('overview');
+    });
+  </script>
+</body>
+</html>

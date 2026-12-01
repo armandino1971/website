@@ -1,0 +1,1113 @@
+{
+  "site": "opex-lean.eu",
+  "version": "v10-11-cas-enrichis-anonymises-bilingue",
+  "regle_confidentialite": "100 % anonymisé : aucun nom d'entreprise cliente, aucun groupe, aucun nom de personne physique, aucun lieu et aucune date.",
+  "design_system": {
+    "style": "Tech-Industrial OpEx Lean",
+    "couleurs": {
+      "primary_accent": "#D75700",
+      "dark_bg": "#1E2229",
+      "light_bg": "#EAEAEA",
+      "surface": "#FFFFFF"
+    }
+  },
+  "positionnement_et_secteurs": {
+    "accroche_fr": "Je transforme les entreprises en améliorant leurs comportements, leurs routines et leurs résultats. Pas en ajoutant des slides.",
+    "accroche_pt": "Transformo as empresas melhorando os seus comportamentos, as suas rotinas e os seus resultados. Não acrescentando slides.",
+    "manifeste_fr": "Ni un super-héros ni un prestidigitateur : j'ai dirigé, restructuré, redressé, négocié, acheté, encadré, recruté, formé et transformé. J'intègre vos équipes sur le terrain pour créer une dynamique autonome qui perdure après mon départ.",
+    "manifeste_pt": "Nem super-herói nem prestidigitador: dirigi, reestruturei, recuperei, negociei, comprei, geri, recrutei, formei e transformei. Integro as suas equipas no terreno para criar uma dinâmica autónoma que perdura após a minha saída.",
+    "piliers_offre": [
+      {
+        "titre_fr": "Excellence Opérationnelle & Lean",
+        "desc_fr": "Diagnostic terrain, flux tendus, chantiers Kaizen, routines de pilotage et réduction des gaspillages.",
+        "titre_pt": "Excelência Operacional & Lean",
+        "desc_pt": "Diagnóstico no terreno, fluxos tensos, projetos Kaizen, rotinas de pilotagem e redução de desperdícios."
+      },
+      {
+        "titre_fr": "Gap Management & Transition",
+        "desc_fr": "Carence de dirigeant, continuité opérationnelle, redressement de site et création de poste clé.",
+        "titre_pt": "Gap Management & Transição",
+        "desc_pt": "Substituição temporária de direção, continuidade operacional, recuperação de unidade e criação de função."
+      },
+      {
+        "titre_fr": "Achats, Supply Chain & RH",
+        "desc_fr": "Structuration des achats, externalisation logistique, alignement organisationnel et accompagnement du changement.",
+        "titre_pt": "Compras, Supply Chain & RH",
+        "desc_pt": "Estruturação de compras, externalização logística, alinhamento organizacional e gestão da mudança."
+      }
+    ],
+    "secteurs_intervention": {
+      "fr": [
+        "Aéronautique & Spatial",
+        "Métallurgie & Fonderies",
+        "Chimie & Sites Seveso",
+        "Luxe & Agencement",
+        "Grande Distribution & Retail",
+        "FMCG & Bio / Compléments alimentaires",
+        "Cimenteries & Industrie lourde",
+        "Banque & Assurances",
+        "Services hospitaliers & IT"
+      ],
+      "pt": [
+        "Aeronáutica & Espacial",
+        "Metalurgia & Fundições",
+        "Química & Unidades Seveso",
+        "Luxo & Mobiliário de gama alta",
+        "Retalho & Grande Distribuição",
+        "FMCG & Bio / Suplementos alimentares",
+        "Cimenteiras & Indústria pesada",
+        "Banca & Seguros",
+        "Serviços hospitalares & IT"
+      ]
+    }
+  },
+  "pied_de_fiche": {
+    "disclaimer_fr": "*Résultat d'un projet sélectionné. Les gains varient selon le contexte, la maturité et le périmètre.",
+    "disclaimer_pt": "*Resultado de um projeto selecionado. Os ganhos variam consoante o contexto, a maturidade e o perímetro.",
+    "cta_fr": "Demander un diagnostic",
+    "cta_pt": "Pedir um diagnóstico",
+    "cta_url": "https://opex-lean.eu/#diagnostic"
+  },
+  "etudes_de_cas": [
+    {
+      "id": "cas-01-aerospatiale-logistique-flux-clients",
+      "typologie_secteur": {
+        "fr": "Industrie aérospatiale & métallurgie de pointe · Logistique & Aménagement",
+        "pt": "Indústria aeroespacial e metalurgia de ponta · Logística e Infraestruturas"
+      },
+      "titre_metrique": {
+        "fr": "Flux clients & pilotage logistique",
+        "pt": "Fluxos de clientes e pilotagem logística"
+      },
+      "kpi_hero": {
+        "valeur": "Flux tirés",
+        "sous_titre_fr": "de pilotage en pôles flux clients & ateliers moteurs",
+        "sous_titre_pt": "de gestão em polos de fluxo de clientes e oficinas"
+      },
+      "focus": {
+        "fr": "Pôles flux clients · Rituels & Spécifications IT · Pilotage transformation locaux",
+        "pt": "Polos de fluxo de clientes · Rituais e Especificações IT · Gestão de novas instalações"
+      },
+      "format_mission": {
+        "fr": "Responsable par intérim · Structuration des flux · Pérennisation",
+        "pt": "Responsável interino · Estruturação de fluxos · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Basculer la logistique vers une gestion orientée client via des pôles de flux clients, structurer les rituels et spécifications IT, et piloter la transformation des nouveaux locaux.",
+        "pt": "Orientar a logística para o cliente através de polos de fluxo de clientes, estruturar rituais e especificações IT e gerir a transformação das novas instalações."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "100 %",
+          "categorie_fr": "Organisation",
+          "categorie_pt": "Organização",
+          "fr": "Périmètre structuré en pôles flux clients orientés service",
+          "pt": "Perímetro estruturado em polos de fluxo de clientes orientados para o serviço"
+        },
+        {
+          "valeur": "IT + Locaux",
+          "categorie_fr": "Infrastructure",
+          "categorie_pt": "Infraestrutura",
+          "fr": "Spécifications fonctionnelles IT validées et nouveaux espaces livrés",
+          "pt": "Especificações funcionais IT validadas e novos espaços entregues"
+        },
+        {
+          "valeur": "Rituels 100 %",
+          "categorie_fr": "Pilotage",
+          "categorie_pt": "Pilotagem",
+          "fr": "Animation quotidienne de performance déployée dans les ateliers moteurs",
+          "pt": "Animação diária de performance implementada nas oficinas"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Au sein d'un site industriel aéronautique et métallurgique, l'enjeu consistait à remplacer un fonctionnement cloisonné par une organisation orientée client. Il fallait structurer des pôles de flux clients, clarifier les responsabilités, définir les spécifications de nouveaux outils informatiques et coordonner l'aménagement de nouveaux locaux.",
+        "pt": "Numa unidade industrial aeronáutica e metalúrgica, o desafio passava por substituir uma organização compartimentada por uma gestão orientada para o cliente: criar polos de fluxo de clientes, clarificar responsabilidades, definir especificações informáticas e coordenar a transformação de novas instalações."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Installation des pôles « flux clients » & rituels ateliers",
+          "desc_fr": "Mise en place des pôles dédiés aux flux clients et déploiement de réunions de performance et d'indicateurs au cœur des ateliers.",
+          "levier_pt": "Instalação de polos de « fluxo de clientes » e rituais",
+          "desc_pt": "Implementação de polos dedicados aos fluxos de clientes e instalação de reuniões de performance e indicadores nas oficinas."
+        },
+        {
+          "levier_fr": "Clarté des rôles & spécifications outils IT",
+          "desc_fr": "Définition précise des rôles et responsabilités et aide à la formalisation des spécifications fonctionnelles des nouveaux outils informatiques.",
+          "levier_pt": "Clareza de funções e especificações de ferramentas IT",
+          "desc_pt": "Definição precisa de funções e responsabilidades e apoio na formalização das especificações funcionais das novas ferramentas informáticas."
+        },
+        {
+          "levier_fr": "Coordination des équipes externes (nouveaux locaux)",
+          "desc_fr": "Pilotage transverse des intervenants externes (architectes, génie civil, informatique) pour livrer les nouveaux espaces alignés avec les flux.",
+          "levier_pt": "Coordenação de equipas externas (novas instalações)",
+          "desc_pt": "Gestão transversal das equipas externas (arquitetura, engenharia civil, informática) para alinhar os novos espaços com os fluxos."
+        }
+      ],
+      "perennisation": {
+        "fr": "Pôles de flux clients intégrés à l'organisation, rituels de performance actifs et nouveaux espaces opérationnels livrés.",
+        "pt": "Polos de fluxo de clientes integrados na organização, rituais de performance ativos e novas instalações operacionais concluídas."
+      },
+      "tags": {
+        "pilier_fr": "Excellence Opérationnelle & Lean",
+        "pilier_pt": "Excelência Operacional & Lean",
+        "secteur_fr": "Aéronautique & Spatial",
+        "secteur_pt": "Aeronáutica & Espacial"
+      },
+      "avant_apres": {
+        "avant_fr": "Logistique cloisonnée sans visibilité client et outils IT inadaptés aux flux ateliers.",
+        "apres_fr": "Organisation structurée en pôles flux clients, rituels ateliers actifs et nouveaux locaux opérationnels.",
+        "avant_pt": "Logística compartimentada sem visibilidade para o cliente e ferramentas IT desajustadas aos fluxos.",
+        "apres_pt": "Organização estruturada em polos de fluxo de clientes, rituais de oficina ativos e novas instalações operacionais."
+      }
+    },
+    {
+      "id": "cas-02-aerospatiale-production-laminoir",
+      "typologie_secteur": {
+        "fr": "Industrie aérospatiale & métallurgie de pointe · Production (Laminoir)",
+        "pt": "Indústria aeroespacial e metalurgia de ponta · Produção (Laminagem)"
+      },
+      "titre_metrique": {
+        "fr": "Productivité atelier (Laminoir)",
+        "pt": "Produtividade de oficina (Laminagem)"
+      },
+      "kpi_hero": {
+        "valeur": "+30 %",
+        "sous_titre_fr": "de productivité sur le périmètre des laminoirs",
+        "sous_titre_pt": "de produtividade no perímetro das laminagens"
+      },
+      "focus": {
+        "fr": "Productivité laminoirs · Supervision active · Groupes de travail performance",
+        "pt": "Produtividade de laminagens · Supervisão ativa · Grupos de trabalho de performance"
+      },
+      "format_mission": {
+        "fr": "Diagnostic terrain · Coaching superviseurs · Pérennisation",
+        "pt": "Diagnóstico no terreno · Coaching de supervisores · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Augmenter de 30 % la productivité des laminoirs en clarifiant les responsabilités, en installant des rituels et en formant les superviseurs à la supervision active.",
+        "pt": "Aumentar em 30 % a produtividade das laminagens através da clarificação de responsabilidades, instalação de rituais e formação em supervisão ativa."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "+30 %",
+          "categorie_fr": "Opérationnel",
+          "categorie_pt": "Operacional",
+          "fr": "Productivité mesurée sur le périmètre des laminoirs",
+          "pt": "Produtividade medida no perímetro das laminagens"
+        },
+        {
+          "valeur": "100 %",
+          "categorie_fr": "Humain",
+          "categorie_pt": "Humano",
+          "fr": "Superviseurs formés et coachés à la supervision active terrain",
+          "pt": "Supervisores formados e acompanhados em supervisão ativa no terreno"
+        },
+        {
+          "valeur": "Rituels courts",
+          "categorie_fr": "Pilotage",
+          "categorie_pt": "Pilotagem",
+          "fr": "Animation quotidienne des écarts et groupes de travail performance",
+          "pt": "Gestão diária de desvios e grupos de trabalho de performance"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Sur des lignes de laminage à haute exigence technique, la performance était freinée par un manque de clarté dans les rôles opérationnels, l'absence de rituels de suivi réguliers et un encadrement de proximité insuffisamment outillé pour piloter les écarts au quotidien.",
+        "pt": "Em linhas de laminagem de elevada exigência técnica, o desempenho era limitado pela falta de clareza nas funções operacionais, ausência de rituais regulares e supervisão de proximidade pouco estruturada para gerir desvios diários."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Rituels opérationnels & clarté des responsabilités",
+          "desc_fr": "Clarification des rôles et responsabilités de chaque fonction et installation de rituels courts d'animation de la performance.",
+          "levier_pt": "Rituais operacionais e clareza de responsabilidades",
+          "desc_pt": "Clarificação de funções e responsabilidades e instalação de rituais curtos de acompanhamento da performance."
+        },
+        {
+          "levier_fr": "Formation & coaching à la supervision active",
+          "desc_fr": "Accompagnement individuel et collectif des superviseurs sur le terrain pour ancrer les réflexes de supervision active.",
+          "levier_pt": "Formação e coaching em supervisão ativa",
+          "desc_pt": "Acompanhamento prático dos supervisores no terreno para consolidar rotinas de supervisão ativa."
+        },
+        {
+          "levier_fr": "Animation des groupes de travail performance",
+          "desc_fr": "Conduite de groupes de travail ciblés permettant d'éliminer les pertes de cadence et d'atteindre +30 % de productivité.",
+          "levier_pt": "Dinamização de grupos de trabalho de performance",
+          "desc_pt": "Condução de grupos de trabalho focados na eliminação de perdas de cadência para alcançar +30 % de produtividade."
+        }
+      ],
+      "perennisation": {
+        "fr": "Gain durable de +30 % de productivité sur les laminoirs, superviseurs autonomes et rituels terrain ancrés.",
+        "pt": "Ganho sustentado de +30 % de produtividade nas laminagens, supervisores autónomos e rituais consolidados."
+      },
+      "tags": {
+        "pilier_fr": "Excellence Opérationnelle & Lean",
+        "pilier_pt": "Excelência Operacional & Lean",
+        "secteur_fr": "Métallurgie & Fonderies",
+        "secteur_pt": "Metalurgia & Fundições"
+      },
+      "avant_apres": {
+        "avant_fr": "Rôles flous sur lignes de laminage et encadrement de proximité réactif face aux pertes de cadence.",
+        "apres_fr": "+30 % de productivité laminoirs et supervision active autonome au quotidien.",
+        "avant_pt": "Funções pouco claras em linhas de laminagem e supervisão reativa perante perdas de cadência.",
+        "apres_pt": "+30 % de produtividade nas laminagens e supervisão ativa autónoma no dia a dia."
+      }
+    },
+    {
+      "id": "cas-03-industrie-ebitda",
+      "typologie_secteur": {
+        "fr": "Industrie aéronautique & métallurgie · Fabrication, Labo & Maintenance",
+        "pt": "Indústria aeronáutica e metalurgia · Fabrico, Laboratório e Manutenção"
+      },
+      "titre_metrique": {
+        "fr": "Production & EBITDA",
+        "pt": "Produção e EBITDA"
+      },
+      "kpi_hero": {
+        "valeur": "+27 %",
+        "sous_titre_fr": "de production et d'EBITDA (objectif +25 % dépassé)",
+        "sous_titre_pt": "de produção e EBITDA (meta de +25 % superada)"
+      },
+      "focus": {
+        "fr": "Dégoulottage laboratoire · Interfaces & Kaizen · Tours de terrain",
+        "pt": "Desbloqueio de laboratório · Interfaces e Kaizen · Rondas no terreno"
+      },
+      "format_mission": {
+        "fr": "Diagnostic terrain · Déploiement multi-services · Pérennisation",
+        "pt": "Diagnóstico no terreno · Implementação multi-serviços · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Dépasser l'objectif de +25 % d'EBITDA en fluidifiant les flux entre la fabrication, le laboratoire et la maintenance et en structurant le pilotage terrain.",
+        "pt": "Superar a meta de +25 % de EBITDA fluidificando os fluxos entre fabrico, laboratório e manutenção e estruturando a pilotagem no terreno."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "+27 %",
+          "categorie_fr": "Financier",
+          "categorie_pt": "Financeiro",
+          "fr": "Excédent Brut d'Exploitation (EBITDA) vs +25 % d'objectif initial",
+          "pt": "EBITDA vs +25 % de meta inicial"
+        },
+        {
+          "valeur": "+27 %",
+          "categorie_fr": "Opérationnel",
+          "categorie_pt": "Operacional",
+          "fr": "Volume de production grâce au dégoulottage complet du laboratoire",
+          "pt": "Volume de produção graças ao desbloqueio completo do laboratório"
+        },
+        {
+          "valeur": "S&OP + Terrain",
+          "categorie_fr": "Gouvernance",
+          "categorie_pt": "Governação",
+          "fr": "Synchronisation hebdomadaire interservices et tours de terrain ancrés",
+          "pt": "Sincronização semanal interdepartamental e rondas no terreno consolidadas"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Un site industriel devait accroître son EBITDA de 25 % en mobilisant la fabrication, le laboratoire et la maintenance. Le laboratoire constituait un goulet d'étranglement majeur, aggravé par le manque de réunions d'interface, d'indicateurs partagés et de tours de terrain structurés.",
+        "pt": "Uma unidade industrial precisava de aumentar o seu EBITDA em 25 % mobilizando fabrico, laboratório e manutenção. O laboratório constituía um gargalo crítico, agravado pela falta de reuniões de interface, indicadores partilhados e rondas estruturadas no terreno."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Dégoulottage du laboratoire & passage en flux",
+          "desc_fr": "Réorganisation de l'activité du laboratoire en flux tiré, mise en place du management visuel, d'indicateurs dédiés et d'une réunion d'interface labo/fabrication.",
+          "levier_pt": "Desbloqueio do laboratório e passagem a fluxo contínuo",
+          "desc_pt": "Reorganização do laboratório em fluxo contínuo, gestão visual, indicadores dedicados e reunião diária de interface laboratório/fabrico."
+        },
+        {
+          "levier_fr": "Synchronisation S&OP & chantiers Kaizen",
+          "desc_fr": "Instauration d'une réunion hebdomadaire de planification (logistique, commercial, fabrication, labo) et lancement de chantiers Kaizen ciblés.",
+          "levier_pt": "Sincronização semanal e projetos Kaizen",
+          "desc_pt": "Instalação de reunião semanal de planeamento (logística, comercial, fabrico, laboratório) e lançamento de projetos Kaizen."
+        },
+        {
+          "levier_fr": "Tours de terrain & coaching des superviseurs",
+          "desc_fr": "Redéfinition des rôles, formalisation des tours de terrain des superviseurs et coaching opérationnel générant +27 % de production et d'EBITDA.",
+          "levier_pt": "Rondas no terreno e coaching de supervisores",
+          "desc_pt": "Redefinição de funções, formalização das rondas no terreno dos supervisores e coaching que gerou +27 % de produção e EBITDA."
+        }
+      ],
+      "perennisation": {
+        "fr": "Gains de +27 % en production et EBITDA consolidés, laboratoire fluidifié et routines interservices pérennes.",
+        "pt": "Ganhos de +27 % em produção e EBITDA consolidados, laboratório fluidificado e rotinas interdepartamentais perenes."
+      },
+      "tags": {
+        "pilier_fr": "Excellence Opérationnelle & Lean",
+        "pilier_pt": "Excelência Operacional & Lean",
+        "secteur_fr": "Aéronautique & Spatial",
+        "secteur_pt": "Aeronáutica & Espacial"
+      },
+      "avant_apres": {
+        "avant_fr": "Laboratoire goulet freinant la fabrication et cloisonnement entre production, labo et maintenance.",
+        "apres_fr": "+27 % de production et d'EBITDA (objectif +25 % dépassé) grâce au passage en flux.",
+        "avant_pt": "Laboratório como gargalo a travar o fabrico e falta de sincronização entre produção, laboratório e manutenção.",
+        "apres_pt": "+27 % de produção e EBITDA (meta de +25 % superada) através da passagem a fluxo contínuo."
+      }
+    },
+    {
+      "id": "cas-04-chimie-transformation",
+      "typologie_secteur": {
+        "fr": "Industrie chimique & métallurgique · Unité de production",
+        "pt": "Indústria química e metalúrgica · Unidade de produção"
+      },
+      "titre_metrique": {
+        "fr": "Volume de production",
+        "pt": "Volume de produção"
+      },
+      "kpi_hero": {
+        "valeur": "+300 %",
+        "sous_titre_fr": "d'augmentation de la production & structure OpEx",
+        "sous_titre_pt": "de aumento na produção e estrutura OpEx"
+      },
+      "focus": {
+        "fr": "Redémarrage d'unité · Planification terrain · Feuille de route Lean",
+        "pt": "Arranque de unidade · Planeamento no terreno · Roteiro Lean"
+      },
+      "format_mission": {
+        "fr": "Redémarrage opérationnel · Structuration Lean · Pérennisation",
+        "pt": "Arranque operacional · Estruturação Lean · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Sécuriser et accélérer le redémarrage d'une unité de production pour multiplier les volumes, puis structurer la feuille de route Lean de la nouvelle organisation d'excellence opérationnelle.",
+        "pt": "Assegurar e acelerar o arranque de uma unidade de produção para multiplicar os volumes e definir o roteiro Lean da nova estrutura de excelência operacional."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "+300 %",
+          "categorie_fr": "Opérationnel",
+          "categorie_pt": "Operacional",
+          "fr": "Augmentation du volume de production lors du redémarrage de l'unité",
+          "pt": "Aumento do volume de produção no arranque da unidade"
+        },
+        {
+          "valeur": "Structure OpEx",
+          "categorie_fr": "Organisation",
+          "categorie_pt": "Organização",
+          "fr": "Accompagnement opérationnel de la nouvelle équipe d'excellence opérationnelle",
+          "pt": "Apoio operacional à nova equipa de excelência operacional"
+        },
+        {
+          "valeur": "Feuille de route",
+          "categorie_fr": "Standards",
+          "categorie_pt": "Padrões",
+          "fr": "Priorisation des chantiers Lean et alignement des procédures terrain",
+          "pt": "Priorização de projetos Lean e alinhamento dos procedimentos no terreno"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Un site industriel du secteur chimique devait relever un double défi : réussir le redémarrage d'une unité de production en revoyant des procédures de planification inadaptées au terrain, puis accompagner la nouvelle structure d'excellence opérationnelle.",
+        "pt": "Uma unidade industrial do setor químico enfrentava um duplo desafio: garantir o arranque de uma unidade de produção revendo procedimentos de planeamento desligados do terreno e apoiar a nova estrutura de excelência operacional."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Planification terrain & montée en cadence (+300 %)",
+          "desc_fr": "Redéfinition des rôles et responsabilités, refonte des procédures de planification sur le terrain et suivi opérationnel rapproché permettant de dépasser +300 % de production.",
+          "levier_pt": "Planeamento no terreno e subida de cadência (+300 %)",
+          "desc_pt": "Redefinição de funções e responsabilidades, revisão dos procedimentos de planeamento no terreno e acompanhamento operacional diário que permitiu superar +300 % de produção."
+        },
+        {
+          "levier_fr": "Structuration de la feuille de route Lean",
+          "desc_fr": "Définition de la feuille de route Lean pour prioriser les chantiers de transformation et aligner les standards opérationnels du site.",
+          "levier_pt": "Estruturação do roteiro Lean",
+          "desc_pt": "Definição do roteiro Lean para priorizar iniciativas de transformação e alinhar os padrões operacionais da unidade."
+        },
+        {
+          "levier_fr": "Appui à la nouvelle organisation OpEx",
+          "desc_fr": "Accompagnement opérationnel de la nouvelle structure d'excellence opérationnelle pour ancrer les pratiques sur le terrain.",
+          "levier_pt": "Apoio à nova estrutura de Excelência Operacional",
+          "desc_pt": "Acompanhamento direto da nova estrutura de excelência operacional para consolidar as práticas no terreno."
+        }
+      ],
+      "perennisation": {
+        "fr": "Unité stabilisée à haute cadence, procédures de planification terrain intégrées et feuille de route Lean pilotée par l'équipe OpEx.",
+        "pt": "Unidade estabilizada em alta cadência, procedimentos de planeamento consolidados e roteiro Lean gerido pela equipa de Excelência Operacional."
+      },
+      "tags": {
+        "pilier_fr": "Gap Management & Transition",
+        "pilier_pt": "Gap Management & Transição",
+        "secteur_fr": "Chimie & Sites Seveso",
+        "secteur_pt": "Química & Unidades Seveso"
+      },
+      "avant_apres": {
+        "avant_fr": "Redémarrage d'unité freiné par une planification déconnectée du terrain et absence de feuille de route Lean.",
+        "apres_fr": "+300 % de volume de production et nouvelle structure OpEx pilotée par une feuille de route Lean.",
+        "avant_pt": "Arranque de unidade travado por planeamento desligado do terreno e ausência de roteiro Lean.",
+        "apres_pt": "+300 % de volume de produção e nova estrutura OpEx gerida com roteiro Lean."
+      }
+    },
+    {
+      "id": "cas-05-retail-reseau",
+      "typologie_secteur": {
+        "fr": "Grande distribution & Retail · Réseau national",
+        "pt": "Retalho e grande distribuição · Rede nacional"
+      },
+      "titre_metrique": {
+        "fr": "Productivité magasin",
+        "pt": "Produtividade em loja"
+      },
+      "kpi_hero": {
+        "valeur": "+5 %",
+        "sous_titre_fr": "de productivité magasin (objectif initial +3 % dépassé)",
+        "sous_titre_pt": "de produtividade em loja (meta inicial de +3 % superada)"
+      },
+      "focus": {
+        "fr": "Productivité réseau · Supervision active · Formation de formateurs",
+        "pt": "Produtividade de rede · Supervisão ativa · Formação de formadores"
+      },
+      "format_mission": {
+        "fr": "Pilote terrain · Déploiement national · Pérennisation",
+        "pt": "Piloto no terreno · Implementação nacional · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Augmenter la productivité en magasin de 3 % sur l'ensemble d'un réseau national (au sein d'un programme mené dans 6 pays) tout en maintenant la satisfaction des clients et des équipes.",
+        "pt": "Aumentar a produtividade das lojas em 3 % numa rede nacional (no âmbito de um programa em 6 países), mantendo a satisfação de clientes e colaboradores."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "+5 %",
+          "categorie_fr": "Opérationnel",
+          "categorie_pt": "Operacional",
+          "fr": "Productivité magasin sur le réseau national (objectif +3 % dépassé)",
+          "pt": "Produtividade em loja na rede nacional (meta de +3 % superada)"
+        },
+        {
+          "valeur": "Double hausse",
+          "categorie_fr": "Client & Humain",
+          "categorie_pt": "Cliente & Humano",
+          "fr": "Satisfaction client maintenue à haut niveau et engagement équipes en hausse",
+          "pt": "Satisfação de clientes mantida em nível elevado e equipas mais motivadas"
+        },
+        {
+          "valeur": "100 % interne",
+          "categorie_fr": "Pérennisation",
+          "categorie_pt": "Perenização",
+          "fr": "Déploiement national assuré par un réseau de formateurs internes",
+          "pt": "Implementação nacional assegurada por rede de formadores internos"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Dans le cadre d'un programme déployé dans 6 pays avec responsabilité directe sur le réseau national, l'enjeu consistait à améliorer la productivité des magasins (+3 % visés) sans dégrader l'accueil client ni créer de surcharge pour les collaborateurs.",
+        "pt": "No âmbito de um programa implementado em 6 países, com responsabilidade direta pela rede nacional, o desafio consistia em elevar a produtividade das lojas (+3 % previstos) sem comprometer o serviço ao cliente nem sobrecarregar as equipas."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Outils de planification adaptés aux flux",
+          "desc_fr": "Définition et installation de nouveaux instruments de planification ajustant les ressources aux flux réels d'activité en magasin.",
+          "levier_pt": "Instrumentos de planeamento ajustados aos fluxos",
+          "desc_pt": "Definição e implementação de novas ferramentas de planeamento alinhadas com os picos reais de atividade em loja."
+        },
+        {
+          "levier_fr": "Supervision active sur le terrain",
+          "desc_fr": "Mise en place de routines de supervision active permettant aux responsables de magasin de piloter la journée en temps réel.",
+          "levier_pt": "Supervisão ativa no terreno",
+          "desc_pt": "Instalação de práticas de supervisão ativa para acompanhamento operacional contínuo pelas chefias de loja."
+        },
+        {
+          "levier_fr": "Déploiement par formateurs internes",
+          "desc_fr": "Formation de formateurs internes pour assurer le déploiement autonome et homogène de la méthode sur tout le réseau national.",
+          "levier_pt": "Implementação por formadores internos",
+          "desc_pt": "Formação de formadores internos para garantir a expansão autónoma e consistente em toda a rede nacional."
+        }
+      ],
+      "perennisation": {
+        "fr": "Réseau de formateurs internes autonome, gains de productivité de +5 % consolidés et amélioration simultanée de la satisfaction des collaborateurs.",
+        "pt": "Rede de formadores internos autónoma, ganhos de produtividade de +5 % consolidados e melhoria simultânea da satisfação dos colaboradores."
+      },
+      "tags": {
+        "pilier_fr": "Excellence Opérationnelle & Lean",
+        "pilier_pt": "Excelência Operacional & Lean",
+        "secteur_fr": "Grande Distribution & Retail",
+        "secteur_pt": "Retalho & Grande Distribuição"
+      },
+      "avant_apres": {
+        "avant_fr": "Planification magasin rigide et risque de dégradation de l'accueil client sous contrainte de coûts.",
+        "apres_fr": "+5 % de productivité réseau (vs +3 % cible) avec hausse simultanée de la satisfaction équipes.",
+        "avant_pt": "Planeamento de loja rígido e risco de degradação do serviço ao cliente sob pressão de custos.",
+        "apres_pt": "+5 % de produtividade na rede (vs +3 % meta) com aumento simultâneo da satisfação das equipas."
+      }
+    },
+    {
+      "id": "cas-06-banque-reseau",
+      "typologie_secteur": {
+        "fr": "Banque & Services financiers · Réseau d'agences",
+        "pt": "Setor bancário e serviços financeiros · Rede de agências"
+      },
+      "titre_metrique": {
+        "fr": "Volume de ventes",
+        "pt": "Volume de vendas"
+      },
+      "kpi_hero": {
+        "valeur": "+36 %",
+        "sous_titre_fr": "d'augmentation du volume de ventes & +20 % de rendez-vous",
+        "sous_titre_pt": "de aumento no volume de vendas e +20 % de marcações"
+      },
+      "focus": {
+        "fr": "Pilotage commercial · Autonomie des agences · Appui siège-réseau",
+        "pt": "Pilotagem comercial · Autonomia das agências · Apoio sede-rede"
+      },
+      "format_mission": {
+        "fr": "Diagnostic réseau · Déploiement commercial · Pérennisation",
+        "pt": "Diagnóstico de rede · Implementação comercial · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Dépasser l'objectif de +25 % de ventes dans un réseau d'agences bancaires en installant un système de gestion commerciale fondé sur l'autonomie locale et l'appui du siège.",
+        "pt": "Superar a meta de +25 % de vendas numa rede de agências bancárias através de um sistema de gestão comercial baseado na autonomia local e no apoio da sede."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "+36 %",
+          "categorie_fr": "Commercial",
+          "categorie_pt": "Comercial",
+          "fr": "Augmentation du volume de ventes (objectif +25 % largement dépassé)",
+          "pt": "Aumento do volume de vendas (meta de +25 % amplamente superada)"
+        },
+        {
+          "valeur": "+20 %",
+          "categorie_fr": "Activité",
+          "categorie_pt": "Atividade",
+          "fr": "Progression des rendez-vous commerciaux qualifiés en agence",
+          "pt": "Crescimento das marcações comerciais qualificadas em agência"
+        },
+        {
+          "valeur": "Siège / Réseau",
+          "categorie_fr": "Organisation",
+          "categorie_pt": "Organização",
+          "fr": "Autonomie locale renforcée et appui opérationnel du siège restructuré",
+          "pt": "Autonomia local reforçada e suporte operacional da sede reestruturado"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Un réseau d'agences bancaires visait +25 % de croissance commerciale tout en responsabilisant ses équipes locales, alors que les pratiques reposaient sur des habitudes hétérogènes et un appui insuffisamment structuré du siège.",
+        "pt": "Uma rede de agências bancárias tinha como meta +25 % de crescimento comercial reforçando a autonomia local, num contexto de práticas dispersas e apoio pouco estruturado por parte da sede."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Système unifié de gestion des ventes",
+          "desc_fr": "Définition et installation d'un nouveau système de pilotage commercial structurant le suivi des opportunités, des rendez-vous et des ventes.",
+          "levier_pt": "Sistema unificado de gestão de vendas",
+          "desc_pt": "Definição e instalação de um novo sistema de gestão comercial na rede para estruturar oportunidades, marcações e vendas."
+        },
+        {
+          "levier_fr": "Autonomie opérationnelle des agences",
+          "desc_fr": "Renforcement de la capacité d'action et de pilotage des directeurs d'agence et conseillers sur leur portefeuille local.",
+          "levier_pt": "Autonomia operacional das agências",
+          "desc_pt": "Reforço da capacidade de decisão e organização comercial ao nível de cada agência local."
+        },
+        {
+          "levier_fr": "Alignement Siège / Réseau",
+          "desc_fr": "Réorganisation de l'appui fourni par le siège pour soutenir concrètement la dynamique commerciale sur le terrain.",
+          "levier_pt": "Alinhamento Sede / Rede",
+          "desc_pt": "Melhoria do suporte operacional prestado pela sede às equipas comerciais no terreno."
+        }
+      ],
+      "perennisation": {
+        "fr": "Organisation clarifiée entre siège et réseau, routines commerciales installées et croissance durable des rendez-vous (+20 %) et des ventes (+36 %).",
+        "pt": "Organização clarificada entre sede e rede, rotinas comerciais consolidadas e crescimento sustentado de marcações (+20 %) e vendas (+36 %)."
+      },
+      "tags": {
+        "pilier_fr": "Excellence Opérationnelle & Lean",
+        "pilier_pt": "Excelência Operacional & Lean",
+        "secteur_fr": "Banque & Assurances",
+        "secteur_pt": "Banca & Seguros"
+      },
+      "avant_apres": {
+        "avant_fr": "Pratiques commerciales hétérogènes en agence et faible réactivité du support siège.",
+        "apres_fr": "+36 % de volume de ventes (vs +25 % cible) et +20 % de rendez-vous qualifiés.",
+        "avant_pt": "Práticas comerciais dispersas nas agências e fraco suporte operacional da sede.",
+        "apres_pt": "+36 % de volume de vendas (vs +25 % meta) e +20 % de marcações comerciais."
+      }
+    },
+    {
+      "id": "cas-07-chimie-fine",
+      "typologie_secteur": {
+        "fr": "Chimie fine · Site industriel classé Seveso (130 personnes)",
+        "pt": "Química fina · Unidade industrial Seveso (130 pessoas)"
+      },
+      "titre_metrique": {
+        "fr": "Capacité de production",
+        "pt": "Capacidade de produção"
+      },
+      "kpi_hero": {
+        "valeur": "+25 %",
+        "sous_titre_fr": "d'augmentation de la production sur site Seveso (budget 10 M€)",
+        "sous_titre_pt": "de aumento da produção em unidade Seveso (orçamento 10 M€)"
+      },
+      "focus": {
+        "fr": "Direction de site Seveso · Maintenance · Indicateurs & Groupes de travail",
+        "pt": "Gestão de unidade Seveso · Manutenção · Indicadores e Grupos de trabalho"
+      },
+      "format_mission": {
+        "fr": "Gestion opérationnelle · Structuration maintenance · Pérennisation",
+        "pt": "Gestão operacional · Estruturação manutenção · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Accroître la capacité de production de 25 % sur un site classé Seveso de 130 personnes (budget annuel 10 M€) en structurant la maintenance, les indicateurs et les interfaces.",
+        "pt": "Aumentar a capacidade de produção em 25 % numa unidade Seveso de 130 pessoas (orçamento anual 10 M€) estruturando a manutenção, os indicadores e as interfaces."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "+25 %",
+          "categorie_fr": "Opérationnel",
+          "categorie_pt": "Operacional",
+          "fr": "Augmentation de la capacité de production du site industriel",
+          "pt": "Aumento da capacidade de produção da unidade industrial"
+        },
+        {
+          "valeur": "130 pers. / 10 M€",
+          "categorie_fr": "Périmètre Seveso",
+          "categorie_pt": "Perímetro Seveso",
+          "fr": "Pilotage opérationnel et budgétaire sécurisé sur site classé Seveso",
+          "pt": "Gestão operacional e orçamental assegurada em unidade Seveso"
+        },
+        {
+          "valeur": "GMAO & KPI",
+          "categorie_fr": "Maintenance",
+          "categorie_pt": "Manutenção",
+          "fr": "Système de maintenance structuré et interfaces interservices résolues",
+          "pt": "Sistema de manutenção estruturado e interfaces interdepartamentais resolvidas"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Sur un site industriel classé Seveso de 130 personnes en chimie fine (budget annuel de 10 M€), la performance était bridée par des problèmes d'interface récurrents entre fonctions, un pilotage insuffisant de la maintenance et l'absence d'indicateurs opérationnels clairs.",
+        "pt": "Numa unidade industrial Seveso de 130 pessoas no setor da química fina (orçamento anual de 10 M€), o desempenho era limitado por problemas recorrentes de interface entre funções, gestão insuficiente da manutenção e falta de indicadores operacionais."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Fiabilisation de l'outil & gestion de la maintenance",
+          "desc_fr": "Installation d'un système structuré de gestion de la maintenance permettant d'optimiser la disponibilité et la performance de l'outil de production.",
+          "levier_pt": "Fiabilização e sistema de gestão da manutenção",
+          "desc_pt": "Instalação de um sistema estruturado de gestão da manutenção para otimizar a disponibilidade da ferramenta de produção."
+        },
+        {
+          "levier_fr": "Pilotage par indicateurs opérationnels",
+          "desc_fr": "Implémentation d'indicateurs opérationnels de production pour suivre la performance quotidienne et objectiver les écarts.",
+          "levier_pt": "Pilotagem por indicadores operacionais",
+          "desc_pt": "Implementação de indicadores operacionais de produção para monitorizar e gerir o desempenho diário."
+        },
+        {
+          "levier_fr": "Résolution des interfaces par groupes de travail",
+          "desc_fr": "Création et animation de groupes de travail transverses réunissant les fonctions opérationnelles pour éliminer les problèmes d'interface.",
+          "levier_pt": "Resolução de interfaces por grupos de trabalho",
+          "desc_pt": "Criação e gestão de grupos de trabalho transversais para eliminar bloqueios de interface entre funções."
+        }
+      ],
+      "perennisation": {
+        "fr": "Interfaces opérationnelles fluidifiées, système de maintenance ancré, outil de production optimisé et +25 % de production consolidés.",
+        "pt": "Interfaces operacionais resolvidas, sistema de manutenção consolidado, ferramenta industrial otimizada e +25 % de produção."
+      },
+      "tags": {
+        "pilier_fr": "Gap Management & Transition",
+        "pilier_pt": "Gap Management & Transição",
+        "secteur_fr": "Chimie & Sites Seveso",
+        "secteur_pt": "Química & Unidades Seveso"
+      },
+      "avant_apres": {
+        "avant_fr": "Problèmes d'interface récurrents, maintenance subie et absence de KPI sur site Seveso de 130 personnes.",
+        "apres_fr": "+25 % de capacité de production, maintenance fiabilisée et budget 10 M€ maîtrisé.",
+        "avant_pt": "Problemas recorrentes de interface, manutenção reativa e falta de KPI numa unidade Seveso de 130 pessoas.",
+        "apres_pt": "+25 % de capacidade de produção, manutenção fiabilizada e orçamento de 10 M€ controlado."
+      }
+    },
+    {
+      "id": "cas-08-luxe-flux-tendu-hoshin",
+      "typologie_secteur": {
+        "fr": "Industrie du Luxe · Maroquinerie & Agencement haut de gamme",
+        "pt": "Indústria do Luxo · Marroquinaria e Mobiliário de gama alta"
+      },
+      "titre_metrique": {
+        "fr": "Flux tendu & Gouvernance Gemba",
+        "pt": "Fluxo tenso e Governação Gemba"
+      },
+      "kpi_hero": {
+        "valeur": "Flux tendu",
+        "sous_titre_fr": "Feuille de route Hoshin des flux, rituels Gemba & CODIR",
+        "sous_titre_pt": "Roteiro Hoshin de fluxos, rituais Gemba e CODIR"
+      },
+      "focus": {
+        "fr": "Hoshin des flux · Superviseurs au Gemba · Gouvernance CODIR",
+        "pt": "Hoshin de fluxos · Supervisores no Gemba · Governação CODIR"
+      },
+      "format_mission": {
+        "fr": "Diagnostic flux · Feuille de route Lean · Pérennisation",
+        "pt": "Diagnóstico de fluxos · Roteiro Lean · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Transformer des ateliers de fabrication du secteur du luxe en installant une feuille de route Hoshin en flux tendu, des chantiers Kaizen et une gouvernance alignée du terrain au CODIR.",
+        "pt": "Transformar oficinas de fabrico do setor do luxo implementando um roteiro Hoshin em fluxo tenso, projetos Kaizen e uma governação alinhada do terreno ao CODIR."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "Hoshin Flux",
+          "categorie_fr": "Stratégie Flux",
+          "categorie_pt": "Estratégia Fluxo",
+          "fr": "Feuille de route opérationnelle de bascule en flux tendu déployée",
+          "pt": "Roteiro operacional de transição para fluxo tenso implementado"
+        },
+        {
+          "valeur": "Gemba + Kaizen",
+          "categorie_fr": "Terrain",
+          "categorie_pt": "Terreno",
+          "fr": "Superviseurs formés sur le Gemba et chantiers Kaizen lancés",
+          "pt": "Supervisores formados no Gemba e projetos Kaizen lançados"
+        },
+        {
+          "valeur": "CODIR ↔ Atelier",
+          "categorie_fr": "Gouvernance",
+          "categorie_pt": "Governação",
+          "fr": "Rituels quotidiens de production synchronisés avec les instances CODIR",
+          "pt": "Rituais diários de produção sincronizados com as reuniões de CODIR"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Dans l'univers du luxe (accessoires métalliques et agencement bois haut de gamme), la maîtrise des délais et de la qualité exigeait de sortir d'une logique de lots pour passer en flux tendu, tout en structurant les rituels de suivi de production et la formation des superviseurs au Gemba.",
+        "pt": "No setor do luxo (acessórios metálicos e mobiliário em madeira de gama alta), o domínio dos prazos e da qualidade exigia abandonar a lógica de lotes para operar em fluxo tenso, estruturando simultaneamente os rituais de produção e a formação dos supervisores no Gemba."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Analyse des flux & feuille de route Hoshin",
+          "desc_fr": "Cartographie terrain des flux de production, identification des leviers d'amélioration et construction de la feuille de route pour basculer en flux tendu.",
+          "levier_pt": "Análise de fluxos e roteiro Hoshin",
+          "desc_pt": "Mapeamento no terreno dos fluxos de produção, identificação de alavancas de melhoria e definição do roteiro para transição para fluxo tenso."
+        },
+        {
+          "levier_fr": "Formation des superviseurs au Gemba & Kaizen",
+          "desc_fr": "Initialisation des chantiers Kaizen et formation pratique des superviseurs à l'animation de proximité sur le Gemba.",
+          "levier_pt": "Formação de supervisores no Gemba e Kaizen",
+          "desc_pt": "Lançamento de projetos Kaizen e formação prática dos supervisores na gestão de proximidade no Gemba."
+        },
+        {
+          "levier_fr": "Alignement des rituels atelier et CODIR",
+          "desc_fr": "Installation des rituels quotidiens de suivi de production et formalisation des instances de direction (CODIR, réunions de planification).",
+          "levier_pt": "Alinhamento de rituais de oficina e CODIR",
+          "desc_pt": "Instalação de rituais diários de acompanhamento da produção e formalização das reuniões de direção (CODIR e planeamento)."
+        }
+      ],
+      "perennisation": {
+        "fr": "Feuille de route Hoshin opérationnelle, superviseurs formés au Gemba et gouvernance CODIR/atelier synchronisée.",
+        "pt": "Roteiro Hoshin operacional, supervisores formados no Gemba e governação CODIR/oficina sincronizada."
+      },
+      "tags": {
+        "pilier_fr": "Excellence Opérationnelle & Lean",
+        "pilier_pt": "Excelência Operacional & Lean",
+        "secteur_fr": "Luxe & Agencement",
+        "secteur_pt": "Luxo & Mobiliário de gama alta"
+      },
+      "avant_apres": {
+        "avant_fr": "Fabrication par lots générant encours et aléas de délais entre ateliers et pilotage CODIR.",
+        "apres_fr": "Feuille de route Hoshin en flux tendu, superviseurs formés au Gemba et gouvernance CODIR alignée.",
+        "avant_pt": "Fabrico por lotes gerando stocks intermédios e desvios de prazo entre oficinas e direção.",
+        "apres_pt": "Roteiro Hoshin em fluxo tenso, supervisores formados no Gemba e governação CODIR alinhada."
+      }
+    },
+    {
+      "id": "cas-09-fmcg-achats-supply-chain",
+      "tags": {
+        "pilier_fr": "Achats, Supply Chain & RH",
+        "pilier_pt": "Compras, Supply Chain & RH",
+        "secteur_fr": "FMCG & Bio / Compléments alimentaires",
+        "secteur_pt": "FMCG & Bio / Suplementos alimentares"
+      },
+      "typologie_secteur": {
+        "fr": "FMCG & Distribution · Direction Achats & Supply Chain",
+        "pt": "FMCG e Distribuição · Direção de Compras e Supply Chain"
+      },
+      "titre_metrique": {
+        "fr": "Coûts d'achats & Externalisation logistique",
+        "pt": "Custos de compras e Externalização logística"
+      },
+      "kpi_hero": {
+        "valeur": "-20 %",
+        "sous_titre_fr": "de réduction des coûts d'achats (portefeuille 8 M€) & logistique externalisée",
+        "sous_titre_pt": "de redução nos custos de compras (carteira 8 M€) e logística externalizada"
+      },
+      "avant_apres": {
+        "avant_fr": "Achats dispersés (8 M€), absence de méthodologie et logistique interne rigide et coûteuse.",
+        "apres_fr": "-20 % sur les coûts d'achats, équipe de 5 acheteurs structurée et logistique 100 % externalisée sans rupture.",
+        "avant_pt": "Compras dispersas (8 M€), ausência de metodologia e logística interna rígida e onerosa.",
+        "apres_pt": "-20 % nos custos de compras, equipa de 5 compradores estruturada e logística 100 % externalizada sem ruturas."
+      },
+      "focus": {
+        "fr": "Réduction coûts achats (-20 %) · Équipe de 5 acheteurs · Externalisation logistique",
+        "pt": "Redução custos compras (-20 %) · Equipa de 5 compradores · Externalização logística"
+      },
+      "format_mission": {
+        "fr": "Direction opérationnelle · Transformation achats & Supply Chain · Pérennisation",
+        "pt": "Direção operacional · Transformação compras e Supply Chain · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Réduire de 20 % un budget annuel d'achats de 8 M€ en structurant une équipe dédiée et piloter l'externalisation complète des opérations logistiques.",
+        "pt": "Reduzir em 20 % uma carteira anual de compras de 8 M€ estruturando uma equipa dedicada e liderar a externalização completa da operação logística."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "-20 %",
+          "categorie_fr": "Financier",
+          "categorie_pt": "Financeiro",
+          "fr": "Réduction des coûts d'achats sur un portefeuille annuel de 8 M€",
+          "pt": "Redução dos custos de compras numa carteira anual de 8 M€"
+        },
+        {
+          "valeur": "100 %",
+          "categorie_fr": "Supply Chain",
+          "categorie_pt": "Supply Chain",
+          "fr": "Externalisation logistique clé en main (cahier des charges, IT, KPI)",
+          "pt": "Externalização logística chave na mão (caderno de encargos, IT, KPI)"
+        },
+        {
+          "valeur": "5 acheteurs",
+          "categorie_fr": "Organisation",
+          "categorie_pt": "Organização",
+          "fr": "Équipe achats recrutée, formée et pilotée par catégories",
+          "pt": "Equipa de compras recrutada, formada e gerida por categorias"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Dans un environnement FMCG en forte évolution, l'entreprise devait professionnaliser une fonction achats de 8 M€ jusqu'alors fragmentée et externaliser ses opérations logistiques sans dégrader le taux de service client.",
+        "pt": "Num ambiente FMCG em rápida evolução, a empresa precisava de profissionalizar uma função compras de 8 M€ até então fragmentada e externalizar as suas operações logísticas sem comprometer o nível de serviço ao cliente."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Structuration de l'équipe achats (5 acheteurs)",
+          "desc_fr": "Recrutement, formation et encadrement d'une équipe de 5 acheteurs avec mise en place d'une méthodologie d'achat par famille.",
+          "levier_pt": "Estruturação da equipa de compras (5 compradores)",
+          "desc_pt": "Recrutamento, formação e liderança de uma equipa de 5 compradores com implementação de metodologia de compras por categoria."
+        },
+        {
+          "levier_fr": "Négociations internationales (-20 % de coûts)",
+          "desc_fr": "Massification des volumes, mise en concurrence des fournisseurs et négociations internationales générant -20 % sur le portefeuille de 8 M€.",
+          "levier_pt": "Negociações internacionais (-20 % de custos)",
+          "desc_pt": "Consolidação de volumes, consulta ao mercado e negociações internacionais que geraram -20 % na carteira de 8 M€."
+        },
+        {
+          "levier_fr": "Externalisation logistique clé en main",
+          "desc_fr": "Rédaction du cahier des charges, sélection du prestataire, définition des rôles, paramétrage du nouveau système IT et mise en place des KPI logistiques.",
+          "levier_pt": "Externalização logística chave na mão",
+          "desc_pt": "Elaboração do caderno de encargos, seleção do operador, definição de funções, parametrização do sistema IT e instalação de KPI logísticos."
+        }
+      ],
+      "perennisation": {
+        "fr": "Équipe de 5 acheteurs autonome sur ses portefeuilles et prestataire logistique piloté au quotidien par KPI.",
+        "pt": "Equipa de 5 compradores autónoma nas suas carteiras e operador logístico gerido diariamente por KPI."
+      }
+    },
+    {
+      "id": "cas-10-fmcg-lean-rh-dialogue-social",
+      "tags": {
+        "pilier_fr": "Achats, Supply Chain & RH",
+        "pilier_pt": "Compras, Supply Chain & RH",
+        "secteur_fr": "FMCG & Bio / Compléments alimentaires",
+        "secteur_pt": "FMCG & Bio / Suplementos alimentares"
+      },
+      "typologie_secteur": {
+        "fr": "FMCG & Distribution · Direction des Ressources Humaines (Lean RH)",
+        "pt": "FMCG e Distribuição · Direção de Recursos Humanos (Lean RH)"
+      },
+      "titre_metrique": {
+        "fr": "Transformation Lean RH & Grille salariale",
+        "pt": "Transformação Lean RH e Grelha salarial"
+      },
+      "kpi_hero": {
+        "valeur": "Lean RH",
+        "sous_titre_fr": "Refonte grille salariale, évaluation de performance & recrutement",
+        "sous_titre_pt": "Revisão grelha salarial, avaliação de desempenho e recrutamento"
+      },
+      "avant_apres": {
+        "avant_fr": "Système de rémunération opaque, évaluations subjectives et processus de recrutement non standardisés.",
+        "apres_fr": "Grille salariale équitable déployée, évaluation objective de la performance et recrutement Lean structuré.",
+        "avant_pt": "Sistema salarial opaco, avaliações subjetivas e processos de recrutamento sem critérios padronizados.",
+        "apres_pt": "Grelha salarial equitativa implementada, avaliação objetiva de desempenho e recrutamento Lean estruturado."
+      },
+      "focus": {
+        "fr": "Grille salariale · Évaluation du personnel · Processus de recrutement & Dialogue social",
+        "pt": "Grelha salarial · Avaliação de desempenho · Processus de recrutamento e Diálogo social"
+      },
+      "format_mission": {
+        "fr": "Direction opérationnelle RH · Alignement organisationnel · Pérennisation",
+        "pt": "Direção operacional RH · Alinhamento organizacional · Perenização"
+      },
+      "objectif_projet": {
+        "fr": "Moderniser et objectiver la gestion des ressources humaines via une approche Lean RH : refondre la politique salariale, instaurer un système d'évaluation équitable et fiabiliser le recrutement.",
+        "pt": "Modernizar e objetivar a gestão de recursos humanos através de uma abordagem Lean RH: rever a política salarial, instaurar um sistema de avaliação equitativo e estruturar o recrutamento."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "Grille 100 %",
+          "categorie_fr": "Équité & Rémunération",
+          "categorie_pt": "Equidade & Remuneração",
+          "fr": "Nouvelle grille salariale structurée par niveaux de compétences et responsabilités",
+          "pt": "Nova grelha salarial estruturada por níveis de competências e responsabilidades"
+        },
+        {
+          "valeur": "Évaluation KPI",
+          "categorie_fr": "Performance Humaine",
+          "categorie_pt": "Performance Humana",
+          "fr": "Système annuel d'évaluation du personnel fondé sur des critères objectifs",
+          "pt": "Sistema anual de avaliação de desempenho baseado em critérios objetivos"
+        },
+        {
+          "valeur": "Recrutement Lean",
+          "categorie_fr": "Processus RH",
+          "categorie_pt": "Processos RH",
+          "fr": "Refonte complète du parcours de recrutement et d'intégration des talents",
+          "pt": "Revisão integral do processo de recrutamento e integração de colaboradores"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Pour accompagner la montée en exigence opérationnelle de l'entreprise, les pratiques RH historiques devaient être refondues afin d'aligner les rémunérations, clarifier les parcours d'évolution et apaiser le dialogue social.",
+        "pt": "Para acompanhar o aumento da exigência operacional da empresa, as práticas históricas de RH precisavam de ser reformuladas para alinhar remunerações, clarificar percursos de evolução e consolidar o diálogo social."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Conception et déploiement d'une nouvelle grille salariale",
+          "desc_fr": "Cartographie des emplois, pesée des postes et instauration d'une grille salariale transparente garantissant l'équité interne.",
+          "levier_pt": "Conceção e implementação de nova grelha salarial",
+          "desc_pt": "Mapeamento de funções, avaliação de postos e instauração de uma grelha salarial transparente garantindo equidade interna."
+        },
+        {
+          "levier_fr": "Système d'évaluation objective du personnel",
+          "desc_fr": "Création et déploiement d'un référentiel d'évaluation reliant objectifs opérationnels, compétences terrain et évolution professionnelle.",
+          "levier_pt": "Sistema de avaliação objetiva de desempenho",
+          "desc_pt": "Criação e implementação de um referencial de avaliação ligando objetivos operacionais, competências e evolução profissional."
+        },
+        {
+          "levier_fr": "Refonte Lean des processus de recrutement & dialogue social",
+          "desc_fr": "Standardisation des étapes de sélection et d'intégration, et conduite d'un dialogue social constructif autour des nouveaux standards RH.",
+          "levier_pt": "Revisão Lean do recrutamento e diálogo social",
+          "desc_pt": "Padronização das etapas de seleção e integração, e condução de diálogo social construtivo em torno dos novos padrões de RH."
+        }
+      ],
+      "perennisation": {
+        "fr": "Politique salariale stabilisée, campagnes d'évaluation intégrées au management annuel et processus de recrutement standardisés.",
+        "pt": "Política salarial estabilizada, ciclos de avaliação integrados na gestão anual e processos de recrutamento padronizados."
+      }
+    },
+    {
+      "id": "cas-11-fmcg-downsizing-redressement-ebitda-ttm",
+      "tags": {
+        "pilier_fr": "Gap Management & Transition",
+        "pilier_pt": "Gap Management & Transição",
+        "secteur_fr": "FMCG & Bio / Compléments alimentaires",
+        "secteur_pt": "FMCG & Bio / Suplementos alimentares"
+      },
+      "typologie_secteur": {
+        "fr": "FMCG & Industrie · Redressement, Downsizing & Time-to-Market",
+        "pt": "FMCG e Indústria · Recuperação, Downsizing e Time-to-Market"
+      },
+      "titre_metrique": {
+        "fr": "Redressement (-3,5 M€ → +3 M€) & Downsizing",
+        "pt": "Recuperação (-3,5 M€ → +3 M€) e Downsizing"
+      },
+      "kpi_hero": {
+        "valeur": "+6,5 M€",
+        "sous_titre_fr": "de redressement résultat (-3,5 M€ à +3 M€) & -30 % de coûts",
+        "sous_titre_pt": "de recuperação de resultados (-3,5 M€ para +3 M€) e -30 % de custos"
+      },
+      "avant_apres": {
+        "avant_fr": "Structure lourde de 150 personnes, pertes de -3,5 M€ et lancements produits lents et cloisonnés.",
+        "apres_fr": "Organisation agile de 100 personnes, >30 % de baisse des coûts, résultat à +3 M€ et Time-to-Market accéléré.",
+        "avant_pt": "Estrutura pesada de 150 pessoas, prejuízos de -3,5 M€ e lançamentos de produtos lentos e compartimentados.",
+        "apres_pt": "Organização ágil de 100 pessoas, >30 % de corte nos custos, resultado em +3 M€ e Time-to-Market acelerado."
+      },
+      "focus": {
+        "fr": "Downsizing (150 → 100 pers.) · -30 % de coûts · Redressement P&L · Time-to-Market",
+        "pt": "Downsizing (150 → 100 pessoas) · -30 % de custos · Recuperação P&L · Time-to-Market"
+      },
+      "format_mission": {
+        "fr": "Direction opérationnelle & CODIR · Restructuration · Relance projets",
+        "pt": "Direção operacional e CODIR · Reestruturação · Relançamento de projetos"
+      },
+      "objectif_projet": {
+        "fr": "Redresser durablement la rentabilité d'une entreprise déficitaire (-3,5 M€) en redimensionnant l'organisation de 150 à 100 personnes, en coupant plus de 30 % des coûts et en accélérant le Time-to-Market.",
+        "pt": "Recuperar de forma sustentada a rentabilidade de uma empresa deficitária (-3,5 M€) redimensionando a organização de 150 para 100 pessoas, cortando mais de 30 % dos custos e acelerando o Time-to-Market."
+      },
+      "resultats_cles": [
+        {
+          "valeur": "-3,5 M€ → +3 M€",
+          "categorie_fr": "Financier (P&L)",
+          "categorie_pt": "Financeiro (P&L)",
+          "fr": "Retournement complet du résultat (+6,5 M€ d'amélioration nette)",
+          "pt": "Inversão completa de resultados (+6,5 M€ de melhoria líquida)"
+        },
+        {
+          "valeur": ">30 % / 150→100",
+          "categorie_fr": "Organisation & Coûts",
+          "categorie_pt": "Organização & Custos",
+          "fr": "Réduction de plus de 30 % des coûts et restructuration de 150 à 100 collaborateurs",
+          "pt": "Corte superior a 30 % nos custos e reestruturação de 150 para 100 colaboradores"
+        },
+        {
+          "valeur": "Time-to-Market",
+          "categorie_fr": "Gestion de Projets",
+          "categorie_pt": "Gestão de Projetos",
+          "fr": "Nouveau processus transversal de gestion de projet rapide et efficace",
+          "pt": "Novo processo transversal de gestão de projetos ágil e eficaz"
+        }
+      ],
+      "contexte_et_defi": {
+        "fr": "Confrontée à des pertes de -3,5 M€ et à une structure surdimensionnée de 150 personnes, l'entreprise devait exécuter un plan de redressement rapide tout en préservant sa capacité d'innovation et de mise sur le marché.",
+        "pt": "Confrontada com prejuízos de -3,5 M€ e uma estrutura sobredimensionada de 150 pessoas, a empresa precisava de executar um plano de recuperação rápido preservando a sua capacidade de inovação e lançamento no mercado."
+      },
+      "approche_et_impacts": [
+        {
+          "levier_fr": "Downsizing & nouvelle architecture organisationnelle (150 → 100 personnes)",
+          "desc_fr": "Conduite du plan de redimensionnement de 150 à 100 collaborateurs, redéfinition de l'organigramme, des périmètres de responsabilité et du dialogue social.",
+          "levier_pt": "Downsizing e nova arquitetura organizacional (150 → 100 pessoas)",
+          "desc_pt": "Condução do plano de redimensionamento de 150 para 100 colaboradores, redefinição do organograma, responsabilidades e diálogo social."
+        },
+        {
+          "levier_fr": "Plan de réduction de coûts (>30 %) & retournement P&L (-3,5 M€ → +3 M€)",
+          "desc_fr": "Suppression des dépenses non créatrices de valeur et pilotage serré de la structure de coûts générant plus de 30 % d'économies et un retour à +3 M€ de bénéfice.",
+          "levier_pt": "Plano de redução de custos (>30 %) e recuperação P&L (-3,5 M€ → +3 M€)",
+          "desc_pt": "Eliminação de custos sem valor acrescentado e controlo rigoroso da estrutura de gastos gerando mais de 30 % de poupança e retorno a +3 M€ de lucro."
+        },
+        {
+          "levier_fr": "Processus Time-to-Market & gestion de projet agile",
+          "desc_fr": "Mise en place d'une gouvernance projet transversale avec jalons courts, responsabilités claires et rituels de suivi pour accélérer les lancements.",
+          "levier_pt": "Processo Time-to-Market e gestão de projetos ágil",
+          "desc_pt": "Implementação de governação transversal de projetos com marcos curtos, responsabilidades claras e rituais de acompanhamento para acelerar lançamentos."
+        }
+      ],
+      "perennisation": {
+        "fr": "Entreprise profitable (+3 M€), structure allégée de 100 personnes pleinement opérationnelle et processus Time-to-Market ancré dans les routines projets.",
+        "pt": "Empresa rentável (+3 M€), estrutura ágil de 100 pessoas plenamente operacional e processo Time-to-Market consolidado nas rotinas de projeto."
+      }
+    }
+  ],
+  "contact": {
+    "site": "https://opex-lean.eu",
+    "email": "geral@opex-lean.eu",
+    "linkedin": "https://www.linkedin.com/company/opex-lean/",
+    "cta_url": "https://opex-lean.eu/#diagnostic"
+  },
+  "methode_intervention": {
+    "titre_fr": "Méthode d'intervention en 3 temps : 0 slide, 100 % terrain",
+    "titre_pt": "Método de intervenção em 3 fases: 0 slides, 100 % terreno",
+    "etapes": [
+      {
+        "phase": "01",
+        "duree_fr": "15 jours ouvrés",
+        "duree_pt": "15 dias úteis",
+        "titre_fr": "Diagnostic terrain & ligne de base",
+        "titre_pt": "Diagnóstico no terreno & linha de base",
+        "desc_fr": "Immersion opérationnelle au Gemba, mesure des écarts réels, identification des goulets et remise d'une feuille de route chiffrée avec objectifs validés.",
+        "desc_pt": "Imersão operacional no Gemba, medição dos desvios reais, identificação de gargalos e entrega de roteiro quantificado com metas validadas."
+      },
+      {
+        "phase": "02",
+        "duree_fr": "Déploiement opérationnel",
+        "duree_pt": "Implementação operacional",
+        "titre_fr": "Transformation & coaching de proximité",
+        "titre_pt": "Transformação & coaching de proximidade",
+        "desc_fr": "Installation des rituels courts, chantiers Kaizen, dégoulottage des flux et coaching individuel des superviseurs et managers sur le terrain.",
+        "desc_pt": "Instalação de rituais curtos, projetos Kaizen, desbloqueio de fluxos e coaching individual de supervisores e gestores no terreno."
+      },
+      {
+        "phase": "03",
+        "duree_fr": "Ancrage & engagement",
+        "duree_pt": "Consolidação & compromisso",
+        "titre_fr": "Autonomie durable & garantie sur résultats",
+        "titre_pt": "Autonomia duradoura & garantia de resultados",
+        "desc_fr": "Transfert complet des standards aux équipes internes pour pérenniser les gains après départ, adossé à un engagement contractuel sur les objectifs convenus.",
+        "desc_pt": "Transferência integral dos padrões para as equipas internas para perenizar os ganhos após a saída, apoiada num compromisso contratual sobre as metas acordadas."
+      }
+    ]
+  }
+}

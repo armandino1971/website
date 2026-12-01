@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPEX LEAN · MATURIDADE EM COMPRAS &amp; PROCUREMENT (5 EIXOS · 25 PERGUNTAS)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              orange: 'rgb(var(--opex-orange-rgb) / <alpha-value>)',
+              orangeHover: 'rgb(var(--opex-orange-hover-rgb) / <alpha-value>)',
+              orangeBright: 'rgb(var(--opex-orange-bright-rgb) / <alpha-value>)',
+              orangeLight: 'rgb(var(--opex-orange-soft-rgb) / <alpha-value>)',
+              charcoal: 'rgb(var(--opex-dark-rgb) / <alpha-value>)',
+              slate: 'rgb(var(--opex-slate-rgb) / <alpha-value>)',
+              muted: 'rgb(var(--opex-muted-rgb) / <alpha-value>)',
+              bg: 'rgb(var(--opex-bg-rgb) / <alpha-value>)',
+              border: 'rgb(var(--opex-border-rgb) / <alpha-value>)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --opex-bg: #F4F4F5;
+      --opex-bg-rgb: 244 244 245;
+      --opex-surface: #FFFFFF;
+      --opex-dark: #1E2229;
+      --opex-dark-rgb: 30 34 41;
+      --opex-slate: #424B5A;
+      --opex-slate-rgb: 66 75 90;
+      --opex-muted: #64748B;
+      --opex-muted-rgb: 100 116 139;
+      --opex-orange: #D75700;
+      --opex-orange-rgb: 215 87 0;
+      --opex-orange-hover: #B84800;
+      --opex-orange-hover-rgb: 184 72 0;
+      --opex-orange-bright: #F97300;
+      --opex-orange-bright-rgb: 249 115 0;
+      --opex-orange-soft: #FFF5EE;
+      --opex-orange-soft-rgb: 255 245 238;
+      --opex-orange-soft-hover: #FFFBF7;
+      --opex-border: #D5D8DE;
+      --opex-border-rgb: 213 216 222;
+      --opex-text-on-dark-muted: #CBD2D9;
+    }
+
+    body {
+      background-color: var(--opex-bg);
+      color: var(--opex-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-waves {
+      background-color: var(--opex-dark);
+      background-image:
+        radial-gradient(circle at 12% 85%, rgb(var(--opex-orange-rgb) / 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgb(var(--opex-orange-bright-rgb) / 0.08) 0%, transparent 40%),
+        repeating-radial-gradient(circle at 0% 100%, transparent 0, transparent 28px, rgb(255 255 255 / 0.03) 29px, transparent 30px);
+    }
+
+    .option-card {
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft-hover);
+      transform: translateX(2px);
+    }
+    .option-card.selected {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft);
+      box-shadow: 0 0 0 1px var(--opex-orange);
+    }
+
+    .view-fade {
+      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background-color: var(--opex-surface) !important; }
+      section, article { break-inside: avoid; box-shadow: none !important; }
+    }
+  
+    .topbar {
+      background-color: var(--opex-dark);
+      color: var(--opex-surface);
+      border-bottom: 3px solid var(--opex-orange);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--opex-surface);
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      background-color: var(--opex-orange);
+      color: var(--opex-surface);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .brand-text {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--opex-surface);
+    }
+    .nav-link {
+      color: var(--opex-text-on-dark-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: var(--opex-orange-bright);
+    }
+    .nav-link.active {
+      color: var(--opex-orange-bright);
+      border-bottom-color: var(--opex-orange);
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 959px) {
+      .topbar-steps {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 10px 16px;
+      }
+      .topbar-left {
+        gap: 12px;
+      }
+      .brand-text {
+        font-size: 14px;
+      }
+      .nav-link {
+        font-size: 12.5px;
+      }
+    }
+
+  
+    .is-embedded .topbar { display: none !important; }
+    .is-embedded .embedded-hide { display: none !important; }
+    .is-embedded a[href="index.html"] { display: none !important; }
+
+  </style>
+  <script>
+    if (window.location.search.indexOf('embedded=1') !== -1 || window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange shadow-2xl font-mono text-xs no-print">
+    <span class="text-brand-orange font-bold">✓</span>
+    <span id="toast-message">Ação concluída</span>
+  </div>
+
+  <!-- =====================================================================
+       1. BARRE SUPÉRIEURE COMPACTE (IDENTITÉ OPEX LEAN + ÉTAPES + PT/FR)
+  ====================================================================== -->
+  <header class="topbar sticky top-0 z-40 shadow-md no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">OX</span>
+          <span class="brand-text">OPEX LEAN</span>
+        </a>
+        <a href="index.html" class="nav-link active" data-pt="Diagnósticos" data-fr="Outils de diagnostic">Diagnósticos</a>
+      </div>
+
+      <!-- Navegação fluida 3 etapas -->
+      <nav aria-label="Etapas do diagnóstico" class="topbar-steps flex items-center gap-1 sm:gap-2 bg-brand-slate/60 p-1 rounded-lg border border-gray-600">
+        <button type="button" onclick="navigateTo('overview')" data-view-tab="overview"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer" data-i18n="navIntro">
+          01. Apresentação
+        </button>
+        <button type="button" onclick="navigateTo('assessment')" data-view-tab="assessment"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+          <span data-i18n="navQuiz">02. Questionário</span>
+          <span id="header-progress-pill" class="px-1.5 py-0.2 rounded bg-brand-charcoal text-brand-orangeBright text-[10px] font-bold">0/25</span>
+        </button>
+        <button type="button" onclick="navigateTo('results')" data-view-tab="results"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer" data-i18n="navRadar">
+          03. Radar &amp; Plano
+        </button>
+      </nav>
+
+      <!-- Seletor idioma PT / FR -->
+      <div class="lang-switch bg-brand-slate p-0.5 rounded border border-gray-600" role="group" aria-label="Idioma">
+        <button id="btn-pt" type="button" onclick="setLanguage('pt')" aria-pressed="true"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer">
+          PT
+        </button>
+        <button id="btn-fr" type="button" onclick="setLanguage('fr')" aria-pressed="false"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer">
+          FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. CONTENU PRINCIPAL (3 VUES FLUIDES)
+  ====================================================================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================
+         VUE 1 : PRÉSENTATION ÉPURÉE
+    ==================================================================== -->
+    <section id="view-overview" class="view-fade space-y-6">
+      
+      <!-- Lien de retour vers le Hub des diagnostics -->
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-orange hover:text-brand-orangeHover transition-colors">
+          <span>←</span>
+          <span data-i18n="backLink">Avaliações de Maturidade</span>
+        </a>
+      </div>
+
+      <!-- Bannière principale épurée (Hero Card) -->
+      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+        <div class="max-w-3xl space-y-4">
+          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          </div>
+
+          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            MATURIDADE EM COMPRAS &amp; PROCUREMENT
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
+            Avaliação estruturada da funcao Compras — da Estrategia de Categorias a Execução Operacional P2P e Gestão de Fornecedores. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação prioritário.
+          </p>
+
+          <!-- 4 Chiffres Clés -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">EIXOS COMPRAS</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">25</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat2">PERGUNTAS</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+            </div>
+          </div>
+
+          <!-- Boutons d'action immédiats -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <button type="button" onclick="navigateTo('assessment')"
+              class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
+              <span data-i18n="btnStart">Iniciar Diagnóstico (25 Perguntas)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="loadSampleDiagnostic()"
+              class="px-5 py-3 rounded-lg bg-brand-slate/80 hover:bg-brand-slate text-white border border-gray-500 font-semibold text-sm transition cursor-pointer" data-i18n="btnDemo">
+              Ver Exemplo Radar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Échelle de Maturité Compras — Frise horizontale Niveaux 1 à 5 -->
+      <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
+          ESCALA DE MATURIDADE PROCUREMENT — NIVEIS 1 A 5
+        </div>
+
+        <div class="relative pt-2">
+          <div class="hidden lg:block absolute top-6 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand-slate via-brand-orange to-brand-orangeBright z-0"></div>
+          <div id="maturity-stepper-grid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 3 Cartes Méthodologiques -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card1Title">Questionário</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card1Desc">
+            25 práticas observáveis (5 perguntas por cada um dos 5 eixos de Compras &amp; Procurement). Para cada questão, selecione a afirmação de 1 a 5 que reflete a operação atual.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-charcoal p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card2Title">Pontuação</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card2Desc">
+            Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do eixo e a média global posiciona a funcao face ao mercado.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card3Title">Radar &amp; Plano</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card3Desc">
+            O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de poupança (TCO), governanca e SRM.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         VUE 2 : QUESTIONNAIRE FLUIDE (5 AXES × 5 QUESTIONS = 25)
+    ==================================================================== -->
+    <section id="view-assessment" class="hidden view-fade space-y-5">
+      
+      <!-- En-tête de progression + Onglets des 5 axes -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 sm:p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-brand-charcoal text-white font-mono text-xs font-bold" id="axis-step-badge">EIXO 01/05</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-charcoal" id="axis-header-title">Estrategia de Categorias</h2>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="global-progress-text" class="text-xs font-mono font-bold text-brand-orange">0 / 25 (0%)</span>
+            <button type="button" onclick="resetAssessment()" class="text-xs font-mono text-brand-muted hover:text-brand-orange underline cursor-pointer" data-i18n="btnReset">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <!-- Barre de progression -->
+        <div class="w-full h-2 bg-brand-bg rounded-full overflow-hidden border border-brand-border">
+          <div id="global-progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Sélecteur rapide des 5 axes -->
+        <div id="axis-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-1"></div>
+      </div>
+
+      <!-- Liste des 5 questions de l'axe actif -->
+      <div id="active-axis-content" class="space-y-4"></div>
+
+      <!-- Barre de navigation inférieure -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <button id="btn-prev-axis" type="button" onclick="prevAxis()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-bold text-xs sm:text-sm border border-brand-border transition disabled:opacity-40 cursor-pointer">
+          ← Eixo Anterior
+        </button>
+
+        <div id="axis-status-hint" class="text-xs font-mono text-brand-muted text-center"></div>
+
+        <button id="btn-next-axis" type="button" onclick="nextAxis()"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Próximo Eixo →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VUE 3 : RÉSULTATS, RADAR 5 AXES & PLAN D'ACTION PROCUREMENT
+    ==================================================================== -->
+    <section id="view-results" class="hidden view-fade space-y-6">
+      
+      <!-- Alerte si questionnaire incomplet -->
+      <div id="incomplete-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-amber-900 text-xs sm:text-sm">
+          <span class="font-bold text-base">⚠️</span>
+          <span id="incomplete-warning-text">Respondeu a apenas parte das 25 perguntas.</span>
+        </div>
+        <button type="button" onclick="navigateTo('assessment')"
+          class="shrink-0 px-3.5 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-mono font-bold hover:bg-amber-800 transition cursor-pointer" data-i18n="btnCompleteNow">
+          Completar Questionário
+        </button>
+      </div>
+
+      <!-- Barre d'actions du rapport -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+          <span class="text-sm font-extrabold text-brand-charcoal" data-i18n="repReadyTitle">
+            Resultado do Diagnóstico de Maturidade em Compras
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('assessment')"
+            class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
+            ✎ Rever Respostas
+          </button>
+          <button type="button" onclick="copyReportSummary()"
+            class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
+            📋 Copiar Resumo
+          </button>
+          <button type="button" onclick="exportPrintableReport()"
+            class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
+            🖨 Exportar / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Radar 5 Axes (Gauche) + Détail par Axe (Droite) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Radar SVG Pentagonal -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
+                <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
+              </div>
+              <div class="mt-2">
+                <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
+                  NIVEL 1
+                </span>
+              </div>
+            </div>
+
+            <button id="btn-toggle-benchmark" type="button" onclick="toggleBenchmark()"
+              class="px-2.5 py-1.5 rounded border border-brand-border bg-brand-bg text-xs font-mono font-semibold text-brand-charcoal hover:border-brand-orange transition cursor-pointer no-print">
+              Benchmark: ON
+            </button>
+          </div>
+
+          <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
+
+          <div class="relative flex flex-col items-center pt-1">
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Grafico Radar 5 Eixos Compras OpEx Lean"></svg>
+            <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-brand-orange/30 border-2 border-brand-orange inline-block"></span>
+                <span class="text-brand-charcoal font-bold" data-i18n="legendOrg">A Sua Funcao Compras</span>
+              </div>
+              <div id="legend-benchmark" class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-slate-500/20 border-2 border-dashed border-brand-slate inline-block"></span>
+                <span class="text-brand-muted" data-i18n="legendBench">Benchmark (3.50)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score par Axe -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <h3 class="text-lg font-extrabold text-brand-charcoal" data-i18n="axesBreakdownTitle">
+              Análise de Gaps nos 5 Eixos
+            </h3>
+            <span class="text-xs font-mono text-brand-muted" data-i18n="axesAvgHint">Média de 5 perguntas / eixo</span>
+          </div>
+
+          <div id="axes-breakdown-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Plan d'action prioritaire en 3 horizons -->
+      <div class="bg-white rounded-xl border border-brand-border border-t-4 border-t-brand-orange p-6 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
+              ROTEIRO PRATICO PROCUREMENT
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
+              Plano de Ação Prioritário por Horizonte
+            </h3>
+          </div>
+          <span class="text-[11px] font-mono text-brand-muted" data-i18n="toolHint">Clique nas ferramentas para ver a ficha prática</span>
+        </div>
+
+        <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       3. MODALE FICHE OUTIL PROCUREMENT
+  ====================================================================== -->
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
+      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+        <div>
+          <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Alavanca Compras</span>
+          <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">Matriz Kraljic</h3>
+        </div>
+        <button id="drawer-close-x" type="button" onclick="closeToolDrawer()" class="w-8 h-8 rounded bg-brand-slate hover:bg-brand-orange text-white font-mono font-bold flex items-center justify-center transition cursor-pointer" aria-label="Fechar">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-sm text-brand-slate">
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
+          <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+          <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">IMPACTO NO TERRENO &amp; P&amp;L</div>
+          <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="bg-brand-bg px-5 py-3 border-t border-brand-border flex justify-end">
+        <button type="button" onclick="closeToolDrawer()" class="px-4 py-1.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-xs font-bold transition cursor-pointer" data-i18n="drawerCloseBtn">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. PIED DE PAGE SOBRE
+  ====================================================================== -->
+  <footer class="bg-brand-charcoal text-gray-400 border-t-2 border-brand-orange py-4 px-4 text-center text-xs font-mono no-print">
+    OPEX LEAN · <a href="https://opex-lean.eu" target="_blank" rel="noopener noreferrer" class="text-brand-orangeBright hover:underline">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu" class="text-gray-300 hover:text-white">geral@opex-lean.eu</a>
+  </footer>
+
+  <!-- =====================================================================
+       5. JAVASCRIPT (DONNÉES + LOGIQUE FLUIDE)
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEY_ANSWERS = 'opex_lean_procurement_25q_v1';
+    const STORAGE_KEY_LANG = 'opex_lean_procurement_lang_v1';
+
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // 5 Níveis de Maturidade Procurement
+    const MATURITY_LEVELS = [
+      {
+        level: 1,
+        range: '1.00 – 1.80',
+        name: { pt: 'Reativo', fr: 'Réactif' },
+        subtitle: { pt: 'Compras de Urgência', fr: 'Achats d’Urgence' },
+        description: {
+          pt: 'Foco exclusivo no preco unitario e urgências diárias, compras fora de contrato (Maverick Spend) e sem visibilidade de gastos.',
+          fr: 'Focus exclusif sur le prix unitaire et les urgences, achats hors contrat (Maverick Spend) et sans visibilité des dépenses.',
+        },
+        cardStyle: 'bg-brand-charcoal text-white border-brand-charcoal',
+        badgeStyle: 'bg-brand-slate text-white',
+      },
+      {
+        level: 2,
+        range: '1.81 – 2.60',
+        name: { pt: 'Transacional', fr: 'Transactionnel' },
+        subtitle: { pt: 'Processo Administrativo', fr: 'Processus Administratif' },
+        description: {
+          pt: 'Fluxo de encomendas e faturas organizado, consultas pontuais de cotacao, mas baixa participacao precoce com as areas internas.',
+          fr: 'Flux de commandes et factures structuré, appels d’offres ponctuels, mais faible implication amont avec les prescripteurs.',
+        },
+        cardStyle: 'bg-brand-slate text-white border-brand-slate',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 3,
+        range: '2.61 – 3.40',
+        name: { pt: 'Estruturado', fr: 'Structuré' },
+        subtitle: { pt: 'Categorias & TCO Ativos', fr: 'Catégories & TCO Actifs' },
+        description: {
+          pt: 'Spend Analysis consolidado, segmentação Kraljic aplicada, contratos-quadro ativos e avaliação regular de fornecedores.',
+          fr: 'Spend Analysis consolidé, segmentation Kraljic appliquée, contrats-cadres actifs et évaluation régulière des fournisseurs.',
+        },
+        cardStyle: 'bg-white text-brand-charcoal border-2 border-brand-charcoal',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 4,
+        range: '3.41 – 4.20',
+        name: { pt: 'Integrado', fr: 'Intégré' },
+        subtitle: { pt: 'Parceiro de Negocio & SRM', fr: 'Business Partner & SRM' },
+        description: {
+          pt: 'Compras envolvidas desde a especificação (Design-to-Cost), P2P digitalizado, gestão ativa de riscos e desenvolvimento SRM.',
+          fr: 'Achats impliqués dès le cahier des charges (Design-to-Cost), P2P digitalisé, gestion proactive des risques et SRM.',
+        },
+        cardStyle: 'bg-brand-orange text-white border-brand-orange',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 5,
+        range: '4.21 – 5.00',
+        name: { pt: 'Estratégico', fr: 'Stratégique' },
+        subtitle: { pt: 'Criação de Valor & Inovação', fr: 'Création de Valeur & Innovation' },
+        description: {
+          pt: 'Cadeia de fornecimento resiliente e colaborativa gerando inovação conjunta, otimização continua de TCO e vantagem competitiva.',
+          fr: 'Chaîne fournisseurs résiliente et collaborative générant co-innovation, optimisation continue du TCO et avantage compétitif.',
+        },
+        cardStyle: 'bg-brand-orangeBright text-white border-brand-orangeBright',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+    ];
+
+    // 5 Eixos × 5 Perguntas = 25 Situações Observáveis
+    const AXES_DATA = [
+      {
+        id: '01',
+        short: { pt: '01. Estrategia', fr: '01. Stratégie' },
+        title: { pt: 'Estrategia de Categorias & Spend', fr: 'Stratégie de Catégories & Spend' },
+        questions: [
+          {
+            id: 'C01',
+            principle: { pt: 'Eixo 1 • Visibilidade de Gastos', fr: 'Axe 1 • Visibilité des Dépenses' },
+            text: {
+              pt: 'Qual e o nível de visibilidade e consolidacao dos gastos totais por categoria e fornecedor (Spend Analysis)?',
+              fr: 'Quel est le niveau de visibilité et de consolidation des dépenses par catégorie et fournisseur (Spend Analysis) ?',
+            },
+            action: {
+              pt: 'Consolidar 100% dos gastos dos ultimos 12 meses numa arvore de categorias clara (Pareto 80/20).',
+              fr: 'Consolider 100 % des dépenses des 12 derniers mois dans une arborescence de catégories (Pareto 80/20).',
+            },
+            tool: 'Spend Analysis',
+            options: [
+              { pt: 'Dados dispersos por contabilidade e centros de custo sem visao consolidada.', fr: 'Données dispersées entre comptabilité et centres de coûts sans vision consolidée.' },
+              { pt: 'Extracoes manuais pontuais em Excel apenas para os maiores fornecedores diretos.', fr: 'Extractions manuelles ponctuelles sous Excel uniquement pour les gros fournisseurs directs.' },
+              { pt: 'Spend Analysis trimestral cobrindo compras diretas e principais indiretas.', fr: 'Spend Analysis trimestriel couvrant achats directs et principaux achats indirects.' },
+              { pt: 'Base de gastos limpa e atualizada mensalmente com arvore de categorias definida.', fr: 'Base de dépenses propre et actualisée chaque mois avec arborescence claire.' },
+              { pt: 'Visibilidade em tempo real de 100% do spend global com alertas de variação.', fr: 'Visibilité temps réel sur 100 % du spend global avec alertes de dérive.' },
+            ],
+          },
+          {
+            id: 'C02',
+            principle: { pt: 'Eixo 1 • Segmentação Kraljic', fr: 'Axe 1 • Segmentation Kraljic' },
+            text: {
+              pt: 'As familias de compra estão segmentadas por impacto financeiro e risco de abastecimento (Matriz Kraljic)?',
+              fr: 'Les familles d’achats sont-elles segmentées selon l’impact financier et le risque fournisseur (Kraljic) ?',
+            },
+            action: {
+              pt: 'Classificar as 15 principais familias na Matriz Kraljic e definir a estrategia por quadrante.',
+              fr: 'Classer les 15 principales familles dans la Matrice Kraljic et définir la stratégie par quadrant.',
+            },
+            tool: 'Matriz Kraljic',
+            options: [
+              { pt: 'Todas as compras são tratadas da mesma forma, sem segmentação estratégica.', fr: 'Tous les achats sont traités à l’identique, sans segmentation stratégique.' },
+              { pt: 'Segmentação baseada apenas no volume anual gasto (curva ABC simples).', fr: 'Segmentation basée uniquement sur le volume annuel dépensé (courbe ABC simple).' },
+              { pt: 'Matriz Kraljic aplicada as categorias industriais críticas, mas sem revisao.', fr: 'Matrice Kraljic appliquée aux catégories critiques, sans révision régulière.' },
+              { pt: 'Planos de categoria diferenciados (Alavanca, Estratégico, Rotina, Gargalo).', fr: 'Plans catégories différenciés (Levier, Stratégique, Simple, Goulot).' },
+              { pt: 'Estrategia de categorias dinâmica revista anualmente com a direção.', fr: 'Stratégie de catégories dynamique revue annuellement avec la direction.' },
+            ],
+          },
+          {
+            id: 'C03',
+            principle: { pt: 'Eixo 1 • Custo Total de Propriedade (TCO)', fr: 'Axe 1 • Coût Total de Possession (TCO)' },
+            text: {
+              pt: 'As decisões de adjudicacao consideram o Custo Total de Propriedade (TCO) ou apenas o preco unitario?',
+              fr: 'Les décisions d’attribution intègrent-elles le Coût Total de Possession (TCO) ou le seul prix unitaire ?',
+            },
+            action: {
+              pt: 'Implantar grelhas de avaliação TCO (preco, transporte, Incoterms, qualidade, stock e manutenção).',
+              fr: 'Déployer des grilles d’évaluation TCO (prix, transport, Incoterms, qualité, stock et maintenance).',
+            },
+            tool: 'Análise TCO',
+            options: [
+              { pt: 'Decisão baseada exclusivamente no preco de fatura mais baixo.', fr: 'Décision basée exclusivement sur le prix facial le plus bas.' },
+              { pt: 'Transporte e prazos são considerados informalmente, sem cálculo estruturado.', fr: 'Transport et délais pris en compte informellement, sans modèle chiffré.' },
+              { pt: 'Modelo TCO utilizado apenas em investimentos de equipamento (CAPEX).', fr: 'Modèle TCO utilisé uniquement pour les investissements (CAPEX).' },
+              { pt: 'Grelhas TCO padronizadas comparam propostas nas categorias principais.', fr: 'Grilles TCO standardisées comparent les offres sur les catégories majeures.' },
+              { pt: 'TCO e decomposicao de custos (Should-Cost) guiam todas as negociacoes.', fr: 'TCO et décomposition de coûts (Should-Cost) pilotent toutes les négociations.' },
+            ],
+          },
+          {
+            id: 'C04',
+            principle: { pt: 'Eixo 1 • Racionalizacao do Painel', fr: 'Axe 1 • Rationalisation du Panel' },
+            text: {
+              pt: 'Como e gerida a dispersao do painel de fornecedores (cauda longa / tail spend)?',
+              fr: 'Comment la dispersion du panel fournisseurs (tail spend) est-elle maîtrisée ?',
+            },
+            action: {
+              pt: 'Consolidar pequenos fornecedores redundantes da cauda longa para ganhar volume e reduzir custo administrativo.',
+              fr: 'Consolider les petits fournisseurs redondants du tail spend pour massifier et réduire la charge.',
+            },
+            tool: 'Spend Analysis',
+            options: [
+              { pt: 'Qualquer colaborador abre novos fornecedores sem validação; painel inflamado.', fr: 'Tout collaborateur ouvre de nouveaux fournisseurs sans filtre ; panel surdimensionné.' },
+              { pt: 'Centenas de fornecedores pontuais representam menos de 10% do gasto.', fr: 'Des centaines de fournisseurs ponctuels représentent moins de 10 % des achats.' },
+              { pt: 'Bloqueio básico de criação de fornecedores, mas sem plano de limpeza ativa.', fr: 'Blocage basique des créations, mais sans plan actif de rationalisation.' },
+              { pt: 'Painel homologado por categoria com revisao anual de consolidacao.', fr: 'Panel homologué par catégorie avec revue annuelle de consolidation.' },
+              { pt: 'Painel enxuto, otimizado e alinhado com a estrategia de cada categoria.', fr: 'Panel resserré, optimisé et aligné sur la stratégie de chaque catégorie.' },
+            ],
+          },
+          {
+            id: 'C05',
+            principle: { pt: 'Eixo 1 • Alinhamento com o Negocio', fr: 'Axe 1 • Alignement Stratégique' },
+            text: {
+              pt: 'Como são definidos e validados os objetivos de poupança (Savings) e criação de valor das Compras?',
+              fr: 'Comment les objectifs d’économies (Savings) et de création de valeur des Achats sont-ils validés ?',
+            },
+            action: {
+              pt: 'Validar com a Direção Financeira uma metodologia única de cálculo de poupanças reais (P&L).',
+              fr: 'Valider avec la Finance une méthodologie unique de mesure des économies réelles (P&L).',
+            },
+            tool: 'Análise TCO',
+            options: [
+              { pt: 'Não existem metas formais de poupança nem medição de impacto financeiro.', fr: 'Aucun objectif formel d’économies ni mesure de l’impact financier.' },
+              { pt: 'Poupanças reportadas pelas Compras são contestadas pela Controladoria/Financas.', fr: 'Les économies déclarées par les Achats sont contestées par la Finance.' },
+              { pt: 'Metas anuais de redução de custos definidas, mas sem ligacao ao orçamento.', fr: 'Objectifs annuels de baisse des coûts fixés, mais déconnectés du budget.' },
+              { pt: 'Regras claras de cálculo de poupança validadas conjuntamente com Financas.', fr: 'Règles claires de calcul des gains validées conjointement avec la Finance.' },
+              { pt: 'Compras contribuem diretamente para a margem operacional e fluxo de caixa.', fr: 'Les Achats contribuent directement à la marge opérationnelle et au cash-flow.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '02',
+        short: { pt: '02. Sourcing & Risco', fr: '02. Sourcing & Risque' },
+        title: { pt: 'Sourcing, Negociação & Gestão de Riscos', fr: 'Sourcing, Négociation & Risques' },
+        questions: [
+          {
+            id: 'C06',
+            principle: { pt: 'Eixo 2 • Envolvimento Precoce (ESI)', fr: 'Axe 2 • Implication Amont (ESI)' },
+            text: {
+              pt: 'Em que momento as Compras são envolvidas nas novas necessidades ou especificações técnicas?',
+              fr: 'À quel moment les Achats sont-ils impliqués dans les nouveaux besoins ou cahiers des charges ?',
+            },
+            action: {
+              pt: 'Exigir envolver Compras antes de qualquer consulta técnica (Early Supplier Involvement).',
+              fr: 'Rendre obligatoire l’implication des Achats avant toute consultation technique (ESI).',
+            },
+            tool: 'Caderno de Encargos',
+            options: [
+              { pt: 'Compras recebem o pedido quando o fornecedor já foi escolhido pela area técnica.', fr: 'Les Achats reçoivent la demande une fois le fournisseur déjà choisi en interne.' },
+              { pt: 'Cadernos de encargos chegam fechados em cima da hora, impedindo concorrência.', fr: 'Cahiers des charges transmis fermés au dernier moment, bloquant la mise en concurrence.' },
+              { pt: 'Envolvimento precoce ocorre apenas em projetos de grande montante.', fr: 'Implication amont limitée uniquement aux projets de montant élevé.' },
+              { pt: 'Compras co-constroem o caderno de encargos funcional com os prescritores.', fr: 'Les Achats co-construisent le cahier des charges fonctionnel avec les prescripteurs.' },
+              { pt: 'Early Supplier Involvement sistemático captura inovação e evita sobre-especificação.', fr: 'L’Early Supplier Involvement systématique capte l’innovation et évite la sur-spécification.' },
+            ],
+          },
+          {
+            id: 'C07',
+            principle: { pt: 'Eixo 2 • Processo de Consulta (RFx)', fr: 'Axe 2 • Processus d’Appel d’Offres' },
+            text: {
+              pt: 'Como são conduzidos os concursos e pedidos de cotacao (RFI / RFP / RFQ)?',
+              fr: 'Comment les appels d’offres et consultations (RFI / RFP / RFQ) sont-ils menés ?',
+            },
+            action: {
+              pt: 'Padronizar cadernos de encargos funcionais e matrizes ponderadas de selecao para cada consulta.',
+              fr: 'Standardiser les cahiers des charges fonctionnels et grilles pondérées pour chaque consultation.',
+            },
+            tool: 'Caderno de Encargos',
+            options: [
+              { pt: 'Consultas informais por telefone ou e-mail livre, dificultando comparacoes.', fr: 'Consultations informelles par téléphone ou e-mail libre, rendant la comparaison difficile.' },
+              { pt: 'Renovacao automática com o fornecedor histórico sem testar o mercado.', fr: 'Reconduction automatique du fournisseur historique sans mise en concurrence.' },
+              { pt: 'Pedidos de cotacao com 3 propostas mas criterios de decisão pouco claros.', fr: 'Demandes de 3 devis mais critères de sélection peu formalisés.' },
+              { pt: 'Processo RFx estruturado com grelha multicriterio ponderada e transparência.', fr: 'Processus RFx structuré avec grille multicritère pondérée et traçabilité.' },
+              { pt: 'E-sourcing rigoroso com benchmark global e rodadas estruturadas de negociação.', fr: 'E-sourcing rigoureux avec benchmark marché et tours structurés de négociation.' },
+            ],
+          },
+          {
+            id: 'C08',
+            principle: { pt: 'Eixo 2 • Preparação de Negociação', fr: 'Axe 2 • Préparation Négociation' },
+            text: {
+              pt: 'Como são preparadas as negociacoes comerciais com fornecedores relevantes?',
+              fr: 'Comment les négociations commerciales avec les fournisseurs clés sont-elles préparées ?',
+            },
+            action: {
+              pt: 'Instituir fichas de preparação de negociação (BATNA, alavancas, estrutura de custos) antes de reunir.',
+              fr: 'Instaurer des fiches de préparation (BATNA, leviers, décomposition de coûts) avant négociation.',
+            },
+            tool: 'Análise TCO',
+            options: [
+              { pt: 'Improvisacao na reunião focada apenas em pedir um desconto percentual.', fr: 'Improvisation en séance limitée à demander une remise globale en pourcentage.' },
+              { pt: 'Negociação reativa apenas quando o fornecedor anuncia um aumento de tabela.', fr: 'Négociation réactive uniquement lorsque le fournisseur annonce une hausse de tarif.' },
+              { pt: 'Preparação básica de histórico de volumes antes das reuniões anuais.', fr: 'Préparation basique des historiques de volumes avant les revues annuelles.' },
+              { pt: 'Dossie completo com cenarios, BATNA, Incoterms, prazos de pagamento e SLAs.', fr: 'Dossier complet avec scénarios, BATNA, Incoterms, délais de paiement et SLA.' },
+              { pt: 'Equipa treinada em negociação baseada em factos, índices de materias e valor.', fr: 'Équipe formée à la négociation factuelle, índices matières et création de valeur.' },
+            ],
+          },
+          {
+            id: 'C09',
+            principle: { pt: 'Eixo 2 • Cobertura Contratual', fr: 'Axe 2 • Couverture Contractuelle' },
+            text: {
+              pt: 'Qual e a percentagem de gastos cobertos por contratos formais com SLAs e clausulas de protecao?',
+              fr: 'Quel pourcentage des dépenses est couvert par des contrats formels avec SLA et clauses de protection ?',
+            },
+            action: {
+              pt: 'Implementar contratos-quadro com SLAs mensuraveis e penalidades para os Top 20 fornecedores.',
+              fr: 'Déployer des contrats-cadres avec SLA mesurables et pénalités pour le Top 20 fournisseurs.',
+            },
+            tool: 'Contratos & SLA',
+            options: [
+              { pt: 'Menos de 20% do spend contratualizado; operamos com condicoes gerais do fornecedor.', fr: 'Moins de 20 % du spend sous contrat ; soumission aux CGV des fournisseurs.' },
+              { pt: 'Contratos arquivados sem acompanhamento de prazos de renovacao ou SLAs.', fr: 'Contrats archivés sans suivi des échéances ni contrôle des SLA.' },
+              { pt: 'Entre 40% e 60% do gasto coberto, mas sem clausulas de revisao de precos.', fr: '40 % à 60 % des dépenses couvertes, mais sans clauses d’indexation encadrées.' },
+              { pt: 'Mais de 80% do spend coberto por contratos-quadro padronizados e alertas.', fr: 'Plus de 80 % du spend couvert par des contrats-cadres standardisés et alertés.' },
+              { pt: 'Gestão completa do ciclo de vida contratual (CLM) com auditoria de SLAs.', fr: 'Gestion complète du cycle de vie contractuel (CLM) avec audit des SLA.' },
+            ],
+          },
+          {
+            id: 'C10',
+            principle: { pt: 'Eixo 2 • Gestão de Riscos & Dual Sourcing', fr: 'Axe 2 • Gestion des Risques' },
+            text: {
+              pt: 'Os riscos da cadeia de fornecimento (monofonte, solidez financeira, geopolitica) são monitorizados?',
+              fr: 'Les risques fournisseurs (mono-source, santé financière, géopolitique) sont-ils suivis ?',
+            },
+            action: {
+              pt: 'Mapear todos os fornecedores em situacao de monofonte crítica e qualificar alternativas.',
+              fr: 'Cartographier tous les fournisseurs critiques en mono-source et qualifier des alternatives.',
+            },
+            tool: 'Matriz Kraljic',
+            options: [
+              { pt: 'Desconhecemos as dependencias críticas até ocorrer uma rutura ou falencia.', fr: 'Dépendances critiques inconnues jusqu’à la survenue d’une rupture ou défaillance.' },
+              { pt: 'Elevada dependencia de fornecedores unicos sem plano de contingencia.', fr: 'Forte dépendance à des fournisseurs uniques sans plan de secours.' },
+              { pt: 'Verificação financeira apenas na abertura inicial do fornecedor.', fr: 'Vérification financière uniquement lors du référencement initial.' },
+              { pt: 'Mapa de riscos atualizado com planos de mitigacao e dual sourcing nos críticos.', fr: 'Cartographie des risques à jour avec plans de mitigation et dual sourcing.' },
+              { pt: 'Monitorização continua de riscos (financeiro, logístico, ESG) com alertas.', fr: 'Surveillance continue des risques (financier, logistique, ESG) avec alertes.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '03',
+        short: { pt: '03. Processo P2P', fr: '03. Processus P2P' },
+        title: { pt: 'Execução Operacional Procure-to-Pay (P2P)', fr: 'Exécution Opérationnelle Procure-to-Pay' },
+        questions: [
+          {
+            id: 'C11',
+            principle: { pt: 'Eixo 3 • Conformidade (No PO, No Pay)', fr: 'Axe 3 • Conformité (No PO, No Pay)' },
+            text: {
+              pt: 'Qual e o nível de controlo sobre compras fora de processo (Maverick Spend) e politica No PO, No Pay?',
+              fr: 'Quel est le niveau de maîtrise des achats sauvages (Maverick Spend) et de la règle No PO, No Pay ?',
+            },
+            action: {
+              pt: 'Aplicar a regra «Sem Ordem de Compra prévia, não há pagamento» (No PO, No Pay).',
+              fr: 'Appliquer strictement la règle « Sans commande préalable, pas de paiement » (No PO, No Pay).',
+            },
+            tool: 'Fluxo P2P',
+            options: [
+              { pt: 'Faturas chegam regularmente sem pedido de compra prévio; compras descontroladas.', fr: 'Factures reçues régulièrement sans commande préalable ; achats incontrôlés.' },
+              { pt: 'Pedidos de compra emitidos a posteriori apenas para regularizar faturas.', fr: 'Commandes émises a posteriori uniquement pour régulariser les factures.' },
+              { pt: 'Politica formal existe, mas com muitas exceções toleradas sem aprovacao.', fr: 'Politique formelle existante, mais nombreuses exceptions tolérées.' },
+              { pt: 'Fluxo de aprovacao digital obrigatório antes de qualquer compromisso.', fr: 'Workflow d’approbation numérique obligatoire avant tout engagement.' },
+              { pt: 'Mais de 95% de conformidade P2P com bloqueio automático de faturas sem PO.', fr: 'Plus de 95 % de conformité P2P avec blocage automatique des factures sans commande.' },
+            ],
+          },
+          {
+            id: 'C12',
+            principle: { pt: 'Eixo 3 • Catalogos & Autonomia', fr: 'Axe 3 • Catalogues & Autonomie' },
+            text: {
+              pt: 'As compras recorrentes e consumiveis estão automatizadas através de catalogos pre-negociados?',
+              fr: 'Les achats récurrents et consommables sont-ils automatisés via des catalogues pré-négociés ?',
+            },
+            action: {
+              pt: 'Criar catalogos internos pre-negociados para consumiveis, MRO e servicos recorrentes.',
+              fr: 'Déployer des catalogues pré-négociés pour les consommables, MRO et prestations courantes.',
+            },
+            tool: 'Fluxo P2P',
+            options: [
+              { pt: 'Cada pedido repetitivo exige cotacao manual e digitacao integral.', fr: 'Chaque commande répétitive exige un devis manuel et une ressaisie complète.' },
+              { pt: 'Listas de precos em ficheiros soltos desatualizados entre departamentos.', fr: 'Listes de prix dans des fichiers isolés et obsolètes selon les services.' },
+              { pt: 'Catalogos internos ativos apenas para material de escritorio ou TI básico.', fr: 'Catalogues internes actifs uniquement pour les fournitures de bureau ou IT.' },
+              { pt: 'Catalogos estruturados cobrem a maioria das compras recorrentes com precos fixos.', fr: 'Catalogues structurés couvrant la majorité des achats récurrents à prix négociés.' },
+              { pt: 'Guided Buying intuitivo direciona automaticamente o utilizador para contratos ativos.', fr: 'Le Guided Buying oriente automatiquement l’utilisateur vers les contrats actifs.' },
+            ],
+          },
+          {
+            id: 'C13',
+            principle: { pt: 'Eixo 3 • Recepcao & Reconciliação 3-Way', fr: 'Axe 3 • Réception & Rapprochement' },
+            text: {
+              pt: 'Como funciona a validação de receção física/servico e a reconciliação de faturas (3-Way Match)?',
+              fr: 'Comment fonctionne la validation de réception et le rapprochement des factures (3-Way Match) ?',
+            },
+            action: {
+              pt: 'Automatizar a reconciliação a 3 vias (Pedido + Guia de Recepcao + Fatura) no ERP.',
+              fr: 'Automatiser le rapprochement à 3 voies (Commande + Réception + Facture) dans l’ERP.',
+            },
+            tool: 'Fluxo P2P',
+            options: [
+              { pt: 'Conferencia manual em papel com frequentes bloqueios de pagamento e atrasos.', fr: 'Rapprochement manuel papier générant des litiges fréquents et retards de paiement.' },
+              { pt: 'Rececoes registadas com atraso, gerando discrepancias constantes com faturas.', fr: 'Réceptions enregistrées avec retard, créant des écarts constants avec les factures.' },
+              { pt: 'Reconciliação no sistema funciona para mercadorias, mas falha em servicos.', fr: 'Rapprochement système actif pour les biens, mais défaillant sur les prestations.' },
+              { pt: '3-Way Match automatizado valida quantidades e precos com tolerâncias claras.', fr: '3-Way Match automatisé validant quantités et prix selon des tolérances définies.' },
+              { pt: 'Faturação eletronica integrada com taxa de aprovacao direta superior a 90%.', fr: 'Facturation électronique intégrée avec taux de traitement automatique > 90 %.' },
+            ],
+          },
+          {
+            id: 'C14',
+            principle: { pt: 'Eixo 3 • Tempo de Ciclo P2P', fr: 'Axe 3 • Délai de Cycle P2P' },
+            text: {
+              pt: 'Qual e a rapidez e fluidez do ciclo desde a requisicao interna até a emissao da ordem ao fornecedor?',
+              fr: 'Quelle est la rapidité du cycle entre la demande d’achat interne et l’envoi de la commande ?',
+            },
+            action: {
+              pt: 'Simplificar alcadas de aprovacao para reduzir o tempo médio de emissao de encomenda abaixo de 48h.',
+              fr: 'Simplifier les circuits de validation pour ramener le délai moyen de commande sous 48h.',
+            },
+            tool: 'Fluxo P2P',
+            options: [
+              { pt: 'Cadeia burocrática lenta com multiplas assinaturas; demora semanas a emitir PO.', fr: 'Chaîne bureaucratique lente avec signatures multiples ; plusieurs semaines pour commander.' },
+              { pt: 'Utilizadores contornam o processo porque e considerado demasiado lento.', fr: 'Les utilisateurs contournent le processus jugé trop lent.' },
+              { pt: 'Tempo médio aceitavel para urgências, mas lento para pedidos normais.', fr: 'Délai acceptable sur les urgences, mais lent sur les demandes standards.' },
+              { pt: 'Workflow digital com alcadas claras permite emitir POs em 24h a 48h.', fr: 'Workflow numérique avec délégations claires permettant d’émettre sous 24h à 48h.' },
+              { pt: 'Emissao instantanea para pedidos sob contrato e rastreio transparente em tempo real.', fr: 'Émission instantanée sur contrat-cadre et suivi transparent en temps réel.' },
+            ],
+          },
+          {
+            id: 'C15',
+            principle: { pt: 'Eixo 3 • Sincronização com Supply Chain', fr: 'Axe 3 • Synchronisation Supply Chain' },
+            text: {
+              pt: 'Os parametros de aprovisionamento (MOQ, Lead Times, stocks de segurança) estão alinhados com o MRP?',
+              fr: 'Les paramètres d’approvisionnement (MOQ, Lead Times, stocks de sécurité) sont-ils alignés avec le MRP ?',
+            },
+            action: {
+              pt: 'Auditar e atualizar os Lead Times e MOQs reais dos fornecedores no ERP/MRP trimestralmente.',
+              fr: 'Auditer et mettre à jour les Lead Times et MOQ réels des fournisseurs dans l’ERP chaque trimestre.',
+            },
+            tool: 'Fluxo P2P',
+            options: [
+              { pt: 'Lead Times e lotes mínimos no ERP estão desatualizados há anos.', fr: 'Les Lead Times et quantités minimales dans l’ERP sont obsolètes depuis des années.' },
+              { pt: 'Compras encomendam lotes grandes para baixar preco, gerando excesso de stock.', fr: 'Les Achats commandent de gros lots pour le prix, générant des surstocks.' },
+              { pt: 'Alinhamento pontual entre Compras e Planeamento apenas perante ruturas.', fr: 'Alignement ponctuel entre Achats et Planning uniquement en cas de rupture.' },
+              { pt: 'Revisao regular de MOQs e prazos com fornecedores reduz stock e ruturas.', fr: 'Revue régulière des MOQ et délais avec les fournisseurs réduisant stocks et ruptures.' },
+              { pt: 'Previsões partilhadas e reposição puxada (Kanban / VMI) sincronizam a cadeia.', fr: 'Prévisions partagées et réapprovisionnement tiré (Kanban / VMI) synchronisent le flux.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '04',
+        short: { pt: '04. Fornecedores SRM', fr: '04. Fournisseurs SRM' },
+        title: { pt: 'Gestão & Desenvolvimento de Fornecedores (SRM)', fr: 'Gestion & Développement Fournisseurs (SRM)' },
+        questions: [
+          {
+            id: 'C16',
+            principle: { pt: 'Eixo 4 • Homologacao & Onboarding', fr: 'Axe 4 • Homologation & Onboarding' },
+            text: {
+              pt: 'Existe um processo formal de qualificação e homologacao antes de ativar um novo fornecedor?',
+              fr: 'Existe-t-il un processus formel de qualification avant d’activer un nouveau fournisseur ?',
+            },
+            action: {
+              pt: 'Instituir um checklist de homologacao obrigatório (fiscal, financeiro, qualidade, seguro) antes da 1ª PO.',
+              fr: 'Instaurer une checklist d’homologation obligatoire (financier, qualité, conformité) avant la 1re commande.',
+            },
+            tool: 'Scorecard SRM',
+            options: [
+              { pt: 'Qualquer fornecedor e ativado no ERP sem verificação documental ou técnica.', fr: 'Tout fournisseur est créé dans l’ERP sans vérification documentaire ni technique.' },
+              { pt: 'Pedido apenas de dados bancarios e fiscais mínimos para faturação.', fr: 'Demande limitée aux coordonnées bancaires et fiscales pour la facturation.' },
+              { pt: 'Qualificação rigorosa apenas para fornecedores produtivos diretos.', fr: 'Qualification rigoureuse uniquement pour les fournisseurs de production directe.' },
+              { pt: 'Portal/processo padronizado valida capacidade técnica, financeira e qualidade.', fr: 'Processus standardisé validant capacité technique, solidité financière et qualité.' },
+              { pt: 'Homologacao diferenciada por nível de risco com auditorias previas nos críticos.', fr: 'Homologation graduée selon le risque avec audits préalables sur les critiques.' },
+            ],
+          },
+          {
+            id: 'C17',
+            principle: { pt: 'Eixo 4 • Avaliação de Desempenho (KPIs)', fr: 'Axe 4 • Évaluation Performance (KPI)' },
+            text: {
+              pt: 'O desempenho dos fornecedores e medido objetivamente (OTIF, Qualidade PPM, Custo, Reatividade)?',
+              fr: 'La performance des fournisseurs est-elle mesurée objectivement (OTIF, Qualité PPM, Coût, Réactivité) ?',
+            },
+            action: {
+              pt: 'Implementar Scorecards trimestrais objetivos (OTIF, não conformidades, preco) para os Top 30.',
+              fr: 'Déployer des Scorecards trimestriels objectifs (OTIF, non-conformités, prix) pour le Top 30.',
+            },
+            tool: 'Scorecard SRM',
+            options: [
+              { pt: 'Avaliação baseada apenas na percecao subjetiva («gostamos ou não do comercial»).', fr: 'Évaluation basée sur le ressenti subjectif (« bon ou mauvais contact commercial »).' },
+              { pt: 'Só registamos atrasos ou defeitos quando causam paragem de linha.', fr: 'On ne note les retards ou défauts que lorsqu’ils arrêtent la production.' },
+              { pt: 'Indicadores de entrega e qualidade existem mas raramente são partilhados.', fr: 'Indicateurs de livraison et qualité existants mais rarement partagés.' },
+              { pt: 'Scorecards objetivos calculados e comunicados regularmente aos fornecedores.', fr: 'Scorecards objectifs calculés et partagés régulièrement aux fournisseurs.' },
+              { pt: 'Scorecards integrados orientam adjudicacoes futuras e planos de melhoria.', fr: 'Les Scorecards orientent directement les attributions futures et plans de progrès.' },
+            ],
+          },
+          {
+            id: 'C18',
+            principle: { pt: 'Eixo 4 • Governanca & Revisoes de Negocio', fr: 'Axe 4 • Gouvernance & QBR' },
+            text: {
+              pt: 'Realizam-se reuniões estruturadas de acompanhamento (QBR) com os fornecedores estrategicos?',
+              fr: 'Des revues structurées de performance (QBR) ont-elles lieu avec les fournisseurs stratégiques ?',
+            },
+            action: {
+              pt: 'Estabelecer revisoes trimestrais (QBR) com agenda fixa: KPIs, plano de ações, produtividade e roadmap.',
+              fr: 'Instaurer des revues trimestrielles (QBR) avec ordre du jour fixe : KPI, actions, productivité et roadmap.',
+            },
+            tool: 'Scorecard SRM',
+            options: [
+              { pt: 'Só contactamos o fornecedor quando há um problema urgente ou negociação de preco.', fr: 'Contact uniquement en cas de crise urgente ou de renégociation tarifaire.' },
+              { pt: 'Reuniões informais anuais sem ata nem acompanhamento de compromissos.', fr: 'Réunions annuelles informelles sans compte rendu ni suivi des engagements.' },
+              { pt: 'Revisoes realizadas apenas com os 2 ou 3 maiores fornecedores.', fr: 'Revues menées uniquement avec les 2 ou 3 plus gros fournisseurs.' },
+              { pt: 'Calendario de QBRs estruturadas com atas, indicadores e planos conjuntos.', fr: 'Calendrier de QBR structurées avec comptes rendus, KPI et plans d’action.' },
+              { pt: 'Governanca multinivel (operacional e executiva) com parceiros-chave.', fr: 'Gouvernance multiniveau (opérationnelle et exécutive) avec les partenaires clés.' },
+            ],
+          },
+          {
+            id: 'C19',
+            principle: { pt: 'Eixo 4 • Resolução de Desvios & 8D', fr: 'Axe 4 • Résolution d’Écarts & 8D' },
+            text: {
+              pt: 'Como são tratados os desvios de qualidade ou atrasos recorrentes de fornecedores?',
+              fr: 'Comment les écarts qualité ou retards récurrents des fournisseurs sont-ils traités ?',
+            },
+            action: {
+              pt: 'Exigir análise estruturada de causa raiz (8D / 5 Porquês) perante qualquer falha recorrente.',
+              fr: 'Exiger une analyse structurée de cause racine (8D / 5 Pourquoi) face à toute dérive récurrente.',
+            },
+            tool: 'Scorecard SRM',
+            options: [
+              { pt: 'Aceitamos atrasos como normais ou absorvemos internamente o retrabalho.', fr: 'Retards acceptés comme fatalité ou retouches absorbées en interne sans recours.' },
+              { pt: 'Reclamações por e-mail sem verificação da eficácia das ações corretivas.', fr: 'Réclamations par e-mail sans vérification de l’efficacité des actions.' },
+              { pt: 'Relatorios 8D exigidos apenas em defeitos críticos de qualidade.', fr: 'Rapports 8D exigés uniquement sur les défauts qualité critiques.' },
+              { pt: 'Planos de melhoria com prazos claros e auditoria de fecho no fornecedor.', fr: 'Plans d’amélioration datés avec vérification de clôture chez le fournisseur.' },
+              { pt: 'Desenvolvimento ativo no terreno (Supplier Kaizen) eleva o desempenho.', fr: 'Développement terrain actif (Supplier Kaizen) élevant durablement la performance.' },
+            ],
+          },
+          {
+            id: 'C20',
+            principle: { pt: 'Eixo 4 • Co-Inovação & Valor Conjunto', fr: 'Axe 4 • Co-Innovation & Valeur' },
+            text: {
+              pt: 'Os fornecedores estrategicos contribuem com propostas técnicas de redução de custo e inovação?',
+              fr: 'Les fournisseurs stratégiques proposent-ils des pistes techniques de baisse des coûts et d’innovation ?',
+            },
+            action: {
+              pt: 'Lancar workshops de engenharia de valor (Design-to-Cost) com os principais fornecedores.',
+              fr: 'Lancer des ateliers d’analyse de la valeur (Design-to-Cost) avec les partenaires clés.',
+            },
+            tool: 'Análise TCO',
+            options: [
+              { pt: 'Relacao puramente transacional; fornecedores nunca são convidados a sugerir melhorias.', fr: 'Relation purement transactionnelle ; fournisseurs jamais sollicités pour innover.' },
+              { pt: 'Propostas de substituição de materiais ou processos são ignoradas internamente.', fr: 'Les propositions alternatives des fournisseurs sont bloquées en interne.' },
+              { pt: 'Algumas iniciativas pontuais de redução de custos em momentos de crise.', fr: 'Quelques initiatives ponctuelles de baisse des coûts en période difficile.' },
+              { pt: 'Sessoes anuais de otimização técnica e logística partilham ganhos entre partes.', fr: 'Sessions annuelles d’optimisation technique et logistique avec partage des gains.' },
+              { pt: 'Ecossistema colaborativo gera vantagens competitivas em produto, prazo e ESG.', fr: 'Écosystème collaboratif générant un avantage compétitif produit, délai et ESG.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '05',
+        short: { pt: '05. Pessoas & Digital', fr: '05. Équipes & Digital' },
+        title: { pt: 'Organizacao, Competências & Digitalizacao', fr: 'Organisation, Compétences & Digital' },
+        questions: [
+          {
+            id: 'C21',
+            principle: { pt: 'Eixo 5 • Governanca & Papel das Compras', fr: 'Axe 5 • Gouvernance & Rôle Achats' },
+            text: {
+              pt: 'Qual e o posicionamento e autoridade da funcao Compras na organizacao?',
+              fr: 'Quel est le positionnement et l’autorité de la fonction Achats dans l’organisation ?',
+            },
+            action: {
+              pt: 'Formalizar a Politica de Compras e matriz de delegação de poderes aprovada pela direção.',
+              fr: 'Formaliser la Politique Achats et la matrice de délégation validée par la direction.',
+            },
+            tool: 'Governança & KPI',
+            options: [
+              { pt: 'Funcao meramente administrativa que passa pedidos decididos por outros.', fr: 'Fonction purement administrative passant les commandes décidées par d’autres.' },
+              { pt: 'Compras vistas como obstaculo burocrático pelas areas operacionais.', fr: 'Achats perçus comme un frein bureaucratique par les opérationnels.' },
+              { pt: 'Reconhecida nas compras diretas, mas sem mandato nos gastos indiretos.', fr: 'Reconnue sur les achats directs, mais sans mandat sur les frais généraux.' },
+              { pt: 'Politica de Compras clara com mandato sobre a totalidade dos gastos externos.', fr: 'Politique Achats claire avec mandat sur l’ensemble des dépenses externes.' },
+              { pt: 'Parceiro estratégico presente no comite executivo e decisões de negocio.', fr: 'Partenaire stratégique présent au comité de direction et décisions clés.' },
+            ],
+          },
+          {
+            id: 'C22',
+            principle: { pt: 'Eixo 5 • Competências & Polivalencia', fr: 'Axe 5 • Compétences & Polyvalence' },
+            text: {
+              pt: 'A equipa de Compras domina análise de custos, negociação, contratos e gestão de projetos?',
+              fr: 'L’équipe Achats maîtrise-t-elle l’analyse de coûts, la négociation, les contrats et la gestion de projet ?',
+            },
+            action: {
+              pt: 'Construir uma matriz de competências de Compras e plano de formação prática (TCO, negociação, contratos).',
+              fr: 'Bâtir une matrice de compétences Achats et un plan de formation pratique (TCO, négociation, contrats).',
+            },
+            tool: 'Governança & KPI',
+            options: [
+              { pt: 'Perfil focado apenas em lancamento de pedidos e seguimento de entregas.', fr: 'Profil centré uniquement sur la saisie de commandes et relances de livraison.' },
+              { pt: 'Conhecimento empírico sem formação estruturada em negociação ou análise.', fr: 'Savoir-faire empirique sans formation structurée en négociation ou analyse.' },
+              { pt: 'Boa capacidade de negociação comercial, mas lacunas em análise TCO e contratos.', fr: 'Bonne aisance commerciale, mais lacunes en analyse TCO et droit des contrats.' },
+              { pt: 'Equipa equilibrada com competências técnicas, analiticas e relacionais.', fr: 'Équipe équilibrée dotée de compétences techniques, analytiques et relationnelles.' },
+              { pt: 'Compradores lideres de categoria atuam como consultores internos do negocio.', fr: 'Acheteurs leaders de catégories agissant comme consultants internes du business.' },
+            ],
+          },
+          {
+            id: 'C23',
+            principle: { pt: 'Eixo 5 • Paineis de KPIs & Gestão Visual', fr: 'Axe 5 • Tableaux de Bord & KPI' },
+            text: {
+              pt: 'A funcao Compras e pilotada através de um painel de KPIs equilibrado (Custo, Qualidade, Prazo, Risco)?',
+              fr: 'La fonction Achats est-elle pilotée via un tableau de bord équilibré (Coût, Qualité, Délai, Risque) ?',
+            },
+            action: {
+              pt: 'Implantar um dashboard mensal de 6 KPIs-chave (Savings, OTIF, Conformidade PO, Cobertura Contratual).',
+              fr: 'Déployer un tableau de bord mensuel de 6 KPI clés (Savings, OTIF, Conformité PO, Taux contrats).',
+            },
+            tool: 'Governança & KPI',
+            options: [
+              { pt: 'Não existem KPIs formais de desempenho da funcao Compras.', fr: 'Aucun KPI formel de performance de la fonction Achats.' },
+              { pt: 'Medição apenas do volume de pedidos emitidos ou número de faturas.', fr: 'Suivi limité au volume de commandes passées ou nombre de factures traitées.' },
+              { pt: 'Acompanhamento exclusivo de redução de precos sem medir qualidade ou prazo.', fr: 'Suivi exclusif des baisses de prix sans mesurer la qualité ni les délais.' },
+              { pt: 'Dashboard equilibrado revisto mensalmente com direção e clientes internos.', fr: 'Tableau de bord équilibré revu chaque mois avec direction et clients internes.' },
+              { pt: 'Indicadores preditivos e visuais orientam a melhoria continua da funcao.', fr: 'Indicateurs prédictifs et visuels pilotant l’amélioration continue de la fonction.' },
+            ],
+          },
+          {
+            id: 'C24',
+            principle: { pt: 'Eixo 5 • Ferramentas Digitais & Dados', fr: 'Axe 5 • Outils Digitaux & Données' },
+            text: {
+              pt: 'Qual e o nível de maturidade dos sistemas digitais (ERP, e-Sourcing, Portal Fornecedores, BI)?',
+              fr: 'Quel est le niveau de maturité des outils digitaux (ERP, e-Sourcing, Portail Fournisseurs, BI) ?',
+            },
+            action: {
+              pt: 'Limpar os dados mestres (artigos/fornecedores) no ERP e automatizar relatorios de gastos em BI.',
+              fr: 'Nettoyer les données maîtres (articles/fournisseurs) dans l’ERP et automatiser le reporting BI.',
+            },
+            tool: 'Fluxo P2P',
+            options: [
+              { pt: 'Gestão predominante em ficheiros Excel isolados, e-mails e papel.', fr: 'Gestion dominante sur fichiers Excel isolés, e-mails et papier.' },
+              { pt: 'ERP usado apenas para emitir pedidos, com dados mestres duplicados ou sujos.', fr: 'ERP utilisé uniquement pour éditer des commandes, avec données maîtres dégradées.' },
+              { pt: 'ERP funcional para P2P básico, mas consultas e contratos geridos manualmente.', fr: 'ERP fonctionnel pour le P2P basique, mais appels d’offres et contrats manuels.' },
+              { pt: 'Ferramentas integradas de Spend Analysis, e-Sourcing e gestão contratual.', fr: 'Outils intégrés de Spend Analysis, e-Sourcing et gestion contractuelle.' },
+              { pt: 'Arquitetura digital fluida com portal colaborativo e análise preditiva.', fr: 'Architecture digitale fluide avec portail collaboratif et analyse prédictive.' },
+            ],
+          },
+          {
+            id: 'C25',
+            principle: { pt: 'Eixo 5 • Etica & Compras Sustentaveis (ESG)', fr: 'Axe 5 • Éthique & Achats Responsables' },
+            text: {
+              pt: 'Existem regras claras de etica, transparência e criterios de sustentabilidade (ESG) nas Compras?',
+              fr: 'Des règles claires d’éthique, de transparence et de durabilité (ESG) encadrent-elles les Achats ?',
+            },
+            action: {
+              pt: 'Instituir um Código de Conduta de Fornecedores e criterios ESG nas novas adjudicacoes.',
+              fr: 'Instaurer un Code de Conduite Fournisseurs et des critères ESG dans les consultations.',
+            },
+            tool: 'Contratos & SLA',
+            options: [
+              { pt: 'Ausência de código de etica formalizado ou criterios ambientais/sociais.', fr: 'Absence de code d’éthique formalisé ou de critères environnementaux/sociaux.' },
+              { pt: 'Regras informais de conflito de interesses sem assinatura nem controlo.', fr: 'Règles informelles de conflit d’intérêts sans formalisation ni contrôle.' },
+              { pt: 'Código de etica interno existe, mas criterios ESG raramente pesam na escolha.', fr: 'Code d’éthique interne existant, mais critères ESG rarement décisifs.' },
+              { pt: 'Código de Conduta assinado pelos fornecedores e criterios ESG nas consultas.', fr: 'Code de Conduite signé par les fournisseurs et critères ESG intégrés aux RFQ.' },
+              { pt: 'Compras responsaveis auditadas reduzem pegada de carbono e riscos de reputacao.', fr: 'Achats responsables audités réduisant l’empreinte carbone et les risques.' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    // Fiches techniques outils Procurement
+    const TOOLS_TECHNICAL_SPECS = {
+      'Spend Analysis': {
+        principleTag: { pt: 'Eixo 1 • Visibilidade de Gastos', fr: 'Axe 1 • Visibilité des Dépenses' },
+        title: 'Spend Analysis & Arvore de Categorias',
+        pt: {
+          what: 'Consolidacao, limpeza e classificacao de 100% dos gastos externos por categoria, fornecedor e centro de custo.',
+          when: 'Como primeiro passo antes de lancar qualquer plano de poupanças ou racionalizacao de painel.',
+          impact: 'Identificar rapidamente oportunidades de massificacao (Pareto 80/20) e eliminar compras dispersas.',
+        },
+        fr: {
+          what: 'Consolidation, nettoyage et classification de 100 % des dépenses externes par catégorie et fournisseur.',
+          when: 'En première étape avant de lancer tout plan d’économies ou rationalisation du panel.',
+          impact: 'Identifier immédiatement les leviers de massification (Pareto 80/20) et réduire le tail spend.',
+        },
+      },
+      'Matriz Kraljic': {
+        principleTag: { pt: 'Eixo 1 • Estrategia de Categorias', fr: 'Axe 1 • Stratégie de Catégories' },
+        title: 'Matriz de Segmentação Kraljic',
+        pt: {
+          what: 'Classificacao das familias de compra cruzando impacto financeiro no P&L e risco/complexidade do mercado fornecedor.',
+          when: 'Na definicao da estrategia anual de compras e planos de mitigacao de risco.',
+          impact: 'Adaptar a abordagem: concorrência agressiva nos Alavanca, parceria nos Estrategicos, automatizacao nos Rotina.',
+        },
+        fr: {
+          what: 'Classification des familles d’achats croisant impact financier et risque/complexité du marché fournisseur.',
+          when: 'Lors de l’élaboration de la stratégie annuelle achats et des plans de mitigation des risques.',
+          impact: 'Adapter la tactique : mise en concurrence sur les Leviers, partenariat sur les Stratégiques, automatisation sur les Simples.',
+        },
+      },
+      'Análise TCO': {
+        principleTag: { pt: 'Eixo 1 & 2 • Valor Total', fr: 'Axe 1 & 2 • Valeur Totale' },
+        title: 'Análise TCO (Total Cost of Ownership)',
+        pt: {
+          what: 'Cálculo do custo global de aquisicao, transporte, Incoterms, qualidade, stock, manutenção e fim de vida.',
+          when: 'Na comparacao de propostas (RFQ) e negociação de contratos relevantes.',
+          impact: 'Evitar falsas poupanças de preco unitario que geram custos ocultos de logística ou não-qualidade.',
+        },
+        fr: {
+          what: 'Calcul du coût global intégrant prix d’achat, transport, Incoterms, qualité, stock et maintenance.',
+          when: 'Lors du dépouillement des appels d’offres (RFQ) et de la négociation de contrats majeurs.',
+          impact: 'Éviter les fausses économies faciales générant des surcoûts cachés de logistique ou non-qualité.',
+        },
+      },
+      'Caderno de Encargos': {
+        principleTag: { pt: 'Eixo 2 • Sourcing & Especificação', fr: 'Axe 2 • Sourcing & Spécification' },
+        title: 'Caderno de Encargos Funcional & RFx',
+        pt: {
+          what: 'Documento estruturado que define necessidades funcionais, volumes, SLAs e criterios ponderados de avaliação.',
+          when: 'Antes de consultar o mercado, em co-construcao entre Compras e area requisitante.',
+          impact: 'Eliminar sobre-especificações técnicas e garantir comparabilidade objetiva entre propostas.',
+        },
+        fr: {
+          what: 'Document structuré définissant besoins fonctionnels, volumes, SLA et critères pondérés de sélection.',
+          when: 'Avant toute consultation marché, co-construit entre Achats et prescripteur technique.',
+          impact: 'Éliminer la sur-spécification et garantir une comparabilité objective des offres.',
+        },
+      },
+      'Contratos & SLA': {
+        principleTag: { pt: 'Eixo 2 • Governanca Contratual', fr: 'Axe 2 • Gouvernance Contractuelle' },
+        title: 'Contratos-Quadro & Acordos de Nível de Servico (SLA)',
+        pt: {
+          what: 'Enquadramento juridico e operacional fixando precos, formulas de revisao, prazos, garantias e penalidades.',
+          when: 'Após adjudicacao de qualquer fornecedor recorrente ou estratégico.',
+          impact: 'Proteger margens contra aumentos unilaterais e responsabilizar o fornecedor pelos níveis de servico.',
+        },
+        fr: {
+          what: 'Cadre juridique et opérationnel fixant prix, clauses d’indexation, délais, garanties et pénalités.',
+          when: 'À l’issue de toute attribution d’un fournisseur récurrent ou stratégique.',
+          impact: 'Protéger les marges contre les hausses unilatérales et engager le fournisseur sur des SLA mesurables.',
+        },
+      },
+      'Fluxo P2P': {
+        principleTag: { pt: 'Eixo 3 • Execução Operacional', fr: 'Axe 3 • Exécution Opérationnelle' },
+        title: 'Fluxo Procure-to-Pay (No PO, No Pay)',
+        pt: {
+          what: 'Processo digital ponta-a-ponta desde a requisicao aprovada até o pagamento após reconciliação a 3 vias (3-Way Match).',
+          when: 'Na operação diária de compras recorrentes, consumiveis e prestacoes de servico.',
+          impact: 'Erradicar gastos fora de controlo (Maverick Spend) e reduzir custos administrativos de faturação.',
+        },
+        fr: {
+          what: 'Processus digital de bout en bout de la demande validée jusqu’au paiement après rapprochement 3-Way Match.',
+          when: 'Au quotidien sur l’ensemble des commandes récurrentes, consommables et prestations.',
+          impact: 'Éradiquer les achats sauvages (Maverick Spend) et réduire les coûts administratifs de traitement.',
+        },
+      },
+      'Scorecard SRM': {
+        principleTag: { pt: 'Eixo 4 • Gestão de Fornecedores', fr: 'Axe 4 • Gestion Fournisseurs' },
+        title: 'Scorecard SRM & Revisoes Trimestrais (QBR)',
+        pt: {
+          what: 'Avaliação objetiva ponderada (OTIF, Qualidade, Custo, Reatividade) conduzindo planos de ação conjuntos.',
+          when: 'Trimestralmente com os fornecedores estrategicos e críticos do painel.',
+          impact: 'Elevar a fiabilidade das entregas e prevenir ruturas antes que afetem a operação.',
+        },
+        fr: {
+          what: 'Évaluation objective pondérée (OTIF, Qualité, Coût, Réactivité) pilotant des plans d’action conjoints.',
+          when: 'Trimestriellement avec les fournisseurs stratégiques et critiques du panel.',
+          impact: 'Améliorer la fiabilité des livraisons et prévenir les ruptures avant tout impact opérationnel.',
+        },
+      },
+      'Governança & KPI': {
+        principleTag: { pt: 'Eixo 5 • Pilotagem & Organizacoes', fr: 'Axe 5 • Pilotage & Organisation' },
+        title: 'Dashboard de KPIs & Politica de Compras',
+        pt: {
+          what: 'Conjunto equilibrado de indicadores (Savings P&L, OTIF, Conformidade PO, Cobertura Contratual) e regras de delegação.',
+          when: 'Nas revisoes mensais de desempenho entre Compras, Financas e Direção.',
+          impact: 'Dar visibilidade ao retorno financeiro das Compras e alinhar toda a organizacao.',
+        },
+        fr: {
+          what: 'Tableau de bord équilibré (Savings P&L, OTIF, Conformité PO, Couverture Contrats) et règles de délégation.',
+          when: 'Lors des revues mensuelles de performance entre Achats, Finance et Direction.',
+          impact: 'Démontrer la contribution financière des Achats et aligner toute l’organisation.',
+        },
+      },
+    };
+
+    // État global
+    let currentLang = (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get('lang') || '').toLowerCase();
+        if (urlLang === 'fr' || urlLang === 'pt') return urlLang;
+        var hubLang = safeStorageGet('opex_lean_hub_lang');
+        if (hubLang === 'fr' || hubLang === 'pt') return hubLang;
+      } catch (e) {}
+      return safeStorageGet(STORAGE_KEY_LANG) === 'fr' ? 'fr' : 'pt';
+    })();
+    let currentView = 'overview';
+    let activeAxisIndex = 0;
+    let showBenchmark = true;
+
+    let answers = (() => {
+      try {
+        const saved = JSON.parse(safeStorageGet(STORAGE_KEY_ANSWERS));
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return {};
+    })();
+
+    const i18n = {
+      pt: {
+        navIntro: '01. Apresentação',
+        navQuiz: '02. Questionário',
+        navRadar: '03. Radar & Plano',
+        backLink: 'Avaliações de Maturidade',
+        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
+        heroTitle: 'MATURIDADE EM COMPRAS & PROCUREMENT',
+        heroDesc: 'Avaliação estruturada da funcao Compras — da Estrategia de Categorias a Execução Operacional P2P e Gestão de Fornecedores. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação prioritário.',
+        stat1: 'EIXOS COMPRAS',
+        stat2: 'PERGUNTAS',
+        stat3: 'DURACAO',
+        stat4: 'NIVEIS MATURIDADE',
+        btnStart: 'Iniciar Diagnóstico (25 Perguntas)',
+        btnDemo: 'Ver Exemplo Radar',
+        scaleHeader: 'ESCALA DE MATURIDADE PROCUREMENT — NIVEIS 1 A 5',
+        card1Title: 'Questionário',
+        card1Desc: '25 práticas observáveis (5 perguntas por cada um dos 5 eixos de Compras & Procurement). Para cada questão, selecione a afirmação de 1 a 5 que reflete a operação atual.',
+        card2Title: 'Pontuação',
+        card2Desc: 'Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do eixo e a média global posiciona a funcao face ao mercado.',
+        card3Title: 'Radar & Plano',
+        card3Desc: 'O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de poupança (TCO), governanca e SRM.',
+        btnReset: 'Reiniciar',
+        btnCompleteNow: 'Completar Questionário',
+        repReadyTitle: 'Resultado do Diagnóstico de Maturidade em Compras',
+        btnEditAnswers: '✎ Rever Respostas',
+        radarCopyBtn: '📋 Copiar Resumo',
+        radarPrintBtn: '🖨 Exportar / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        legendOrg: 'A Sua Funcao Compras',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Análise de Gaps nos 5 Eixos',
+        axesAvgHint: 'Média de 5 perguntas / eixo',
+        roadmapKicker: 'ROTEIRO PRATICO PROCUREMENT',
+        roadmapTitle: 'Plano de Ação Prioritário por Horizonte',
+        toolHint: 'Clique nas ferramentas para ver a ficha prática',
+        drawerWhatLabel: 'O QUE E',
+        drawerWhenLabel: 'QUANDO APLICAR',
+        drawerImpactLabel: 'IMPACTO NO TERRENO & P&L',
+        drawerCloseBtn: 'Fechar',
+      },
+      fr: {
+        navIntro: '01. Présentation',
+        navQuiz: '02. Questionnaire',
+        navRadar: '03. Radar & Plan',
+        backLink: 'Évaluations de Maturité',
+        heroKicker: 'OUTIL DE DIAGNOSTIC OPEX LEAN',
+        heroTitle: 'MATURITÉ EN ACHATS & PROCUREMENT',
+        heroDesc: 'Évaluation structurée de la fonction Achats — de la Stratégie de Catégories à l’Exécution Opérationnelle P2P et la Gestion des Fournisseurs. Recevez un diagnostic visuel à 5 axes, une analyse des écarts et un plan d’action prioritaire.',
+        stat1: 'AXES ACHATS',
+        stat2: 'QUESTIONS',
+        stat3: 'DURÉE',
+        stat4: 'NIVEAUX MATURITÉ',
+        btnStart: 'Démarrer le Diagnostic (25 Questions)',
+        btnDemo: 'Voir Exemple Radar',
+        scaleHeader: 'ÉCHELLE DE MATURITÉ PROCUREMENT — NIVEAUX 1 À 5',
+        card1Title: 'Questionnaire',
+        card1Desc: '25 pratiques observables (5 questions pour chacun des 5 axes Achats & Procurement). Pour chaque question, sélectionnez l’affirmation de 1 à 5 reflétant la réalité actuelle.',
+        card2Title: 'Notation',
+        card2Desc: 'Chaque réponse vaut de 1 à 5 points. La moyenne des 5 questions détermine le niveau de l’axe et la moyenne globale positionne la fonction face au marché.',
+        card3Title: 'Radar & Plan',
+        card3Desc: 'Le graphique Radar à 5 axes met en évidence les écarts face au benchmark (3.50) et génère des priorités concrètes d’économies (TCO), gouvernance et SRM.',
+        btnReset: 'Réinitialiser',
+        btnCompleteNow: 'Compléter le Questionnaire',
+        repReadyTitle: 'Résultat du Diagnostic de Maturité Achats',
+        btnEditAnswers: '✎ Revoir les Réponses',
+        radarCopyBtn: '📋 Copier le Résumé',
+        radarPrintBtn: '🖨 Exporter / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURITÉ',
+        legendOrg: 'Votre Fonction Achats',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Analyse des Gaps sur les 5 Axes',
+        axesAvgHint: 'Moyenne de 5 questions / axe',
+        roadmapKicker: 'FEUILLE DE ROUTE PROCUREMENT',
+        roadmapTitle: 'Plan d’Action Prioritaire par Horizon',
+        toolHint: 'Cliquez sur les outils pour voir la fiche pratique',
+        drawerWhatLabel: 'QU’EST-CE QUE C’EST',
+        drawerWhenLabel: 'QUAND L’APPLIQUER',
+        drawerImpactLabel: 'IMPACT TERRAIN & P&L',
+        drawerCloseBtn: 'Fermer',
+      },
+    };
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-message');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    let answerScrollTimer = null;
+
+    function notifyParentScroll(offsetTop) {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage(
+            { type: 'OPEX_IFRAME_SCROLL', offsetTop: Math.max(0, Math.round(offsetTop || 0)) },
+            '*'
+          );
+        } catch (e) {}
+      }
+    }
+
+    function scrollToAxisStart() {
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      requestAnimationFrame(() => {
+        const assessmentEl = document.getElementById('view-assessment');
+        const firstQuestion = document.querySelector('#active-axis-content > div');
+        const targetEl = assessmentEl || firstQuestion;
+        const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          const docTop = rect.top + window.scrollY;
+          if (isEmbedded) {
+            notifyParentScroll(docTop);
+          } else {
+            window.scrollTo({ top: Math.max(0, docTop - 76), behavior: 'smooth' });
+          }
+        } else if (isEmbedded) {
+          notifyParentScroll(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function navigateTo(view) {
+      currentView = view;
+      ['overview', 'assessment', 'results'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('[data-view-tab]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-view-tab') === view;
+        btn.className = isActive
+          ? 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer flex items-center gap-1.5'
+          : 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+      });
+
+      if (view === 'assessment') {
+        renderAssessment();
+        scrollToAxisStart();
+        return;
+      }
+      if (view === 'results') renderResults();
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded) notifyParentScroll(0);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'fr' ? 'fr' : 'pt';
+      safeStorageSet(STORAGE_KEY_LANG, currentLang);
+      safeStorageSet('opex_lean_hub_lang', currentLang);
+      safeStorageSet('opex_lean_lang_v3', currentLang);
+      document.querySelectorAll('[data-pt][data-fr]').forEach(function(el) {
+        var txt = el.getAttribute('data-' + currentLang);
+        if (txt !== null) el.textContent = txt;
+      });
+      document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'fr';
+
+      const btnPt = document.getElementById('btn-pt');
+      const btnFr = document.getElementById('btn-fr');
+      btnPt.className = lang === 'pt'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+      btnFr.className = lang === 'fr'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+
+      renderOverview();
+      updateGlobalProgress();
+      if (currentView === 'assessment') renderAssessment();
+      if (currentView === 'results') renderResults();
+    }
+
+    // =========================================================================
+    // VUE 1 : FRISE DES 5 NIVEAUX DE MATURITÉ
+    // =========================================================================
+    function renderOverview() {
+      const grid = document.getElementById('maturity-stepper-grid');
+      if (!grid) return;
+      const lang = currentLang;
+
+      grid.innerHTML = MATURITY_LEVELS.map((m) => `
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="w-10 h-10 rounded-full ${m.badgeStyle} border-4 border-white shadow font-mono font-extrabold text-sm flex items-center justify-center">
+            ${m.level}
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-brand-charcoal">${m.name[lang]}</div>
+            <div class="text-[11px] text-brand-muted">${m.subtitle[lang]}</div>
+          </div>
+          <div class="w-full flex-grow rounded-xl p-4 text-left border shadow-xs ${m.cardStyle} flex flex-col justify-between space-y-2">
+            <div>
+              <div class="font-mono text-[10px] opacity-80">${m.range}</div>
+              <div class="font-extrabold text-sm mt-0.5">${lang === 'pt' ? 'Nível' : 'Niveau'} ${m.level} — ${m.name[lang]}</div>
+              <p class="text-xs leading-relaxed mt-2 opacity-95">${m.description[lang]}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // VUE 2 : QUESTIONNAIRE FLUIDE (AUTO-FOCUS QUESTION SUIVANTE)
+    // =========================================================================
+    function updateGlobalProgress() {
+      const count = Object.keys(answers).length;
+      const pct = Math.round((count / 25) * 100);
+      const pill = document.getElementById('header-progress-pill');
+      const txt = document.getElementById('global-progress-text');
+      const bar = document.getElementById('global-progress-bar');
+
+      if (pill) pill.textContent = `${count}/25`;
+      if (txt) txt.textContent = `${count} / 25 (${pct}%)`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function renderAssessment() {
+      updateGlobalProgress();
+      const lang = currentLang;
+      const ax = AXES_DATA[activeAxisIndex];
+
+      const stepBadge = document.getElementById('axis-step-badge');
+      const headerTitle = document.getElementById('axis-header-title');
+      if (stepBadge) stepBadge.textContent = `${lang === 'pt' ? 'EIXO' : 'AXE'} ${ax.id}/05`;
+      if (headerTitle) headerTitle.textContent = ax.title[lang];
+
+      const tabsContainer = document.getElementById('axis-tabs-container');
+      if (tabsContainer) {
+        tabsContainer.innerHTML = AXES_DATA.map((item, idx) => {
+          const answeredCount = item.questions.filter((q) => answers[q.id]).length;
+          const isComplete = answeredCount === 5;
+          const isActive = idx === activeAxisIndex;
+
+          let style = 'bg-brand-bg text-brand-slate border-brand-border hover:border-brand-orange';
+          if (isActive) style = 'bg-brand-charcoal text-white border-brand-charcoal ring-2 ring-brand-orange/40';
+          else if (isComplete) style = 'bg-brand-orangeLight text-brand-charcoal border-brand-orange';
+
+          return `
+            <button type="button" onclick="selectAxis(${idx})"
+              class="p-2 rounded-lg border text-left transition flex items-center justify-between cursor-pointer ${style}">
+              <span class="text-[11px] font-mono font-bold truncate">${item.short[lang]}</span>
+              <span class="text-[11px] font-mono font-bold ${isActive || isComplete ? 'text-brand-orange' : 'text-brand-muted'}">
+                ${answeredCount}/5${isComplete ? ' ✓' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const content = document.getElementById('active-axis-content');
+      if (content) {
+        content.innerHTML = ax.questions.map((q, qIdx) => {
+          const currentVal = answers[q.id] || 0;
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            const score = optIdx + 1;
+            const isSelected = currentVal === score;
+            return `
+              <button type="button" onclick="selectAnswer('${q.id}', ${score}, ${qIdx})"
+                class="option-card w-full text-left p-3 rounded-lg border border-brand-border bg-white flex items-start gap-3 cursor-pointer ${isSelected ? 'selected' : ''}">
+                <span class="w-6 h-6 rounded font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                  isSelected ? 'bg-brand-orange text-white' : 'bg-brand-bg text-brand-charcoal border border-brand-border'
+                }">
+                  ${score}
+                </span>
+                <span class="text-xs sm:text-sm leading-snug ${isSelected ? 'font-bold text-brand-charcoal' : 'text-brand-slate'}">
+                  ${opt[lang]}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div id="card-${q.id}" class="bg-white rounded-xl border ${currentVal ? 'border-brand-orange/50' : 'border-brand-border'} p-5 shadow-xs space-y-3.5 transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${q.id}</span>
+                    <span class="text-[11px] font-mono text-brand-muted">${q.principle[lang]}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-brand-charcoal">${q.text[lang]}</h3>
+                </div>
+                ${
+                  currentVal
+                    ? `<span class="shrink-0 text-xs font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${currentVal}/5</span>`
+                    : ''
+                }
+              </div>
+              <div class="space-y-2">${optionsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const btnPrev = document.getElementById('btn-prev-axis');
+      const btnNext = document.getElementById('btn-next-axis');
+      const statusHint = document.getElementById('axis-status-hint');
+
+      if (btnPrev) {
+        btnPrev.disabled = activeAxisIndex === 0;
+        btnPrev.textContent = lang === 'pt' ? '← Eixo Anterior' : '← Axe Précédent';
+      }
+
+      if (btnNext) {
+        if (activeAxisIndex === AXES_DATA.length - 1) {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Ver Radar &amp; Plano</span><span>✓</span>' : '<span>Voir Radar &amp; Plan</span><span>✓</span>';
+        } else {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Próximo Eixo</span><span>→</span>' : '<span>Axe Suivant</span><span>→</span>';
+        }
+      }
+
+      if (statusHint) {
+        const done = ax.questions.filter((q) => answers[q.id]).length;
+        statusHint.textContent = lang === 'pt'
+          ? `${done} de 5 perguntas respondidas neste eixo`
+          : `${done} sur 5 questions répondues sur cet axe`;
+      }
+    }
+
+    function selectAxis(idx) {
+      activeAxisIndex = idx;
+      renderAssessment();
+      scrollToAxisStart();
+    }
+
+    function selectAnswer(questionId, score, qIdx) {
+      answers[questionId] = score;
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      renderAssessment();
+
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+
+      const ax = AXES_DATA[activeAxisIndex];
+      if (qIdx < ax.questions.length - 1) {
+        const nextQ = ax.questions[qIdx + 1];
+        const nextEl = document.getElementById(`card-${nextQ.id}`);
+        if (nextEl) {
+          answerScrollTimer = setTimeout(() => {
+            nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 140);
+        }
+      } else {
+        const btnNext = document.getElementById('btn-next-axis');
+        if (btnNext) {
+          answerScrollTimer = setTimeout(() => {
+            btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 140);
+        }
+      }
+    }
+
+    function prevAxis() {
+      if (activeAxisIndex > 0) {
+        activeAxisIndex--;
+        renderAssessment();
+        scrollToAxisStart();
+      }
+    }
+
+    function nextAxis() {
+      if (activeAxisIndex < AXES_DATA.length - 1) {
+        activeAxisIndex++;
+        renderAssessment();
+        scrollToAxisStart();
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    function resetAssessment() {
+      answers = {};
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      activeAxisIndex = 0;
+      renderAssessment();
+      showToast(currentLang === 'pt' ? 'Questionário reiniciado.' : 'Questionnaire réinitialisé.');
+    }
+
+    function loadSampleDiagnostic() {
+      answers = {
+        C01: 3, C02: 2, C03: 2, C04: 2, C05: 3,
+        C06: 2, C07: 3, C08: 3, C09: 2, C10: 2,
+        C11: 3, C12: 3, C13: 4, C14: 3, C15: 2,
+        C16: 3, C17: 2, C18: 2, C19: 3, C20: 2,
+        C21: 3, C22: 3, C23: 3, C24: 2, C25: 3,
+      };
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      updateGlobalProgress();
+      navigateTo('results');
+    }
+
+    // =========================================================================
+    // VUE 3 : CALCULS, RADAR PENTAGONAL (5 AXES) & PLAN D'ACTION
+    // =========================================================================
+    function computeMetrics() {
+      const axisResults = AXES_DATA.map((ax) => {
+        let sum = 0;
+        let answered = 0;
+        ax.questions.forEach((q) => {
+          if (answers[q.id]) {
+            sum += answers[q.id];
+            answered++;
+          } else {
+            sum += 1;
+          }
+        });
+        return {
+          ...ax,
+          score: Number((sum / ax.questions.length).toFixed(2)),
+          answered,
+        };
+      });
+
+      const globalScore = Number((axisResults.reduce((acc, a) => acc + a.score, 0) / axisResults.length).toFixed(2));
+
+      let levelObj = MATURITY_LEVELS[0];
+      if (globalScore > 4.2) levelObj = MATURITY_LEVELS[4];
+      else if (globalScore > 3.4) levelObj = MATURITY_LEVELS[3];
+      else if (globalScore > 2.6) levelObj = MATURITY_LEVELS[2];
+      else if (globalScore > 1.8) levelObj = MATURITY_LEVELS[1];
+
+      const allQuestions = [];
+      AXES_DATA.forEach((ax) => {
+        ax.questions.forEach((q) => {
+          allQuestions.push({
+            ...q,
+            axisShort: ax.short[currentLang],
+            score: answers[q.id] || 1,
+          });
+        });
+      });
+      allQuestions.sort((a, b) => a.score - b.score);
+
+      return {
+        axisResults,
+        globalScore,
+        levelObj,
+        totalAnswered: Object.keys(answers).length,
+        priorities: allQuestions.slice(0, 6),
+      };
+    }
+
+    function toggleBenchmark() {
+      showBenchmark = !showBenchmark;
+      const btn = document.getElementById('btn-toggle-benchmark');
+      const legend = document.getElementById('legend-benchmark');
+      if (btn) btn.textContent = showBenchmark ? 'Benchmark: ON' : 'Benchmark: OFF';
+      if (legend) legend.style.opacity = showBenchmark ? '1' : '0.35';
+      renderResults();
+    }
+
+    function renderResults() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+
+      const warningEl = document.getElementById('incomplete-warning');
+      const warningText = document.getElementById('incomplete-warning-text');
+      if (warningEl) {
+        if (metrics.totalAnswered < 25) {
+          warningEl.classList.remove('hidden');
+          if (warningText) {
+            warningText.textContent = lang === 'pt'
+              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              : `Vous avez répondu à ${metrics.totalAnswered} sur 25 questions. Les questions en attente prennent la valeur minimale (1.00).`;
+          }
+        } else {
+          warningEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
+
+      drawRadarChart(metrics.axisResults);
+
+      // Breakdown par axe avec écart (Gap) vs Benchmark 3.50
+      const breakdownEl = document.getElementById('axes-breakdown-list');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = metrics.axisResults.map((ax, idx) => {
+          const pct = (ax.score / 5) * 100;
+          const diff = (ax.score - 3.5).toFixed(2);
+          const diffLabel = diff >= 0
+            ? (lang === 'pt' ? `Acima (+${diff})` : `Au-dessus (+${diff})`)
+            : (lang === 'pt' ? `Gap (${diff})` : `Écart (${diff})`);
+
+          return `
+            <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-charcoal text-white">${ax.id}</span>
+                  <span class="font-bold text-xs sm:text-sm text-brand-charcoal">${ax.title[lang]}</span>
+                </div>
+                <div class="flex items-center gap-2.5 font-mono text-xs">
+                  <span class="${diff >= 0 ? 'text-emerald-700' : 'text-brand-orange'} font-semibold">${diffLabel}</span>
+                  <span class="font-extrabold text-brand-charcoal">${ax.score.toFixed(2)} / 5.00</span>
+                </div>
+              </div>
+              <div class="relative w-full h-2 bg-white rounded-full overflow-hidden border border-brand-border">
+                <div class="h-full bg-brand-orange rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-brand-charcoal" style="left: 70%;"></div>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="selectAxisAndGo(${idx})" class="text-[11px] font-mono font-bold text-brand-slate hover:text-brand-orange cursor-pointer">
+                  ${lang === 'pt' ? 'Ajustar perguntas →' : 'Ajuster questions →'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Plan d'action 3 horizons
+      const actionGrid = document.getElementById('action-plan-grid');
+      if (actionGrid) {
+        const horizons = [
+          {
+            title: lang === 'pt' ? '0–30 Dias · Quick Wins & Conformidade' : '0–30 Jours · Quick Wins & Conformité',
+            badge: 'PRIORIDADE 1',
+            badgeClass: 'bg-brand-orange text-white',
+            items: metrics.priorities.slice(0, 2),
+          },
+          {
+            title: lang === 'pt' ? '30–90 Dias · Categorias, TCO & Contratos' : '30–90 Jours · Catégories, TCO & Contrats',
+            badge: 'PRIORIDADE 2',
+            badgeClass: 'bg-brand-charcoal text-white',
+            items: metrics.priorities.slice(2, 4),
+          },
+          {
+            title: lang === 'pt' ? '90+ Dias · SRM & Criação de Valor' : '90+ Jours · SRM & Création de Valeur',
+            badge: 'PRIORIDADE 3',
+            badgeClass: 'bg-brand-slate text-white',
+            items: metrics.priorities.slice(4, 6),
+          },
+        ];
+
+        actionGrid.innerHTML = horizons.map((h) => `
+          <div class="rounded-xl border border-brand-border bg-brand-bg/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${h.badgeClass}">${h.badge}</span>
+            </div>
+            <h4 class="font-bold text-sm text-brand-charcoal border-b border-brand-border pb-2">${h.title}</h4>
+            <div class="space-y-2.5">
+              ${h.items.map((item) => `
+                <div class="p-3 rounded-lg bg-white border border-brand-border space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-brand-orange font-bold">${item.axisShort} · ${item.id}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-brand-bg text-brand-charcoal font-bold">${item.score}/5</span>
+                  </div>
+                  <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
+                  <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
+                  <div class="pt-1">
+                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${item.tool}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectAxisAndGo(idx) {
+      activeAxisIndex = idx;
+      navigateTo('assessment');
+    }
+
+    // Radar Pentagonal (5 Axes)
+    function drawRadarChart(axisResults) {
+      const svg = document.getElementById('radar-svg');
+      if (!svg) return;
+
+      const cx = 190;
+      const cy = 175;
+      const maxR = 110;
+      const numAxes = 5;
+      const levels = [1, 2, 3, 4, 5];
+
+      const getPoint = (index, value) => {
+        const angle = (Math.PI * 2 * index) / numAxes - Math.PI / 2;
+        const r = (value / 5) * maxR;
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+      };
+
+      let html = '';
+      levels.forEach((lvl) => {
+        const pts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, lvl);
+          pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--opex-border)" stroke-width="${lvl === 5 ? '1.5' : '1'}" stroke-dasharray="${lvl === 5 ? 'none' : '3 3'}" />`;
+        html += `<text x="${cx + 4}" y="${(cy - (lvl / 5) * maxR + 10).toFixed(1)}" fill="var(--opex-muted)" font-size="9" font-family="JetBrains Mono, monospace">${lvl}</text>`;
+      });
+
+      for (let i = 0; i < numAxes; i++) {
+        const pEnd = getPoint(i, 5);
+        html += `<line x1="${cx}" y1="${cy}" x2="${pEnd.x.toFixed(1)}" y2="${pEnd.y.toFixed(1)}" stroke="var(--opex-border)" stroke-width="1" />`;
+
+        const pLabel = getPoint(i, 6.0);
+        let anchor = 'middle';
+        if (pLabel.x < cx - 15) anchor = 'end';
+        else if (pLabel.x > cx + 15) anchor = 'start';
+
+        html += `<text x="${pLabel.x.toFixed(1)}" y="${(pLabel.y + 3).toFixed(1)}" text-anchor="${anchor}" fill="var(--opex-dark)" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">${axisResults[i].short[currentLang]}</text>`;
+      }
+
+      if (showBenchmark) {
+        const benchPts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, 3.5);
+          benchPts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${benchPts.join(' ')}" fill="rgb(var(--opex-slate-rgb) / 0.10)" stroke="var(--opex-slate)" stroke-width="1.5" stroke-dasharray="5 3" />`;
+      }
+
+      const orgPts = axisResults.map((ax, i) => getPoint(i, ax.score));
+      const orgPolygon = orgPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      html += `<polygon points="${orgPolygon}" fill="rgb(var(--opex-orange-rgb) / 0.25)" stroke="var(--opex-orange)" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      orgPts.forEach((p, i) => {
+        const safeName = escapeHtml(axisResults[i].title[currentLang]);
+        const scoreVal = axisResults[i].score.toFixed(2);
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="var(--opex-orange)" stroke="var(--opex-dark)" stroke-width="1.5" class="cursor-pointer"
+          onmouseenter="showRadarTooltip(event, '${safeName}', '${scoreVal}')" onmouseleave="hideRadarTooltip()" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function showRadarTooltip(event, name, score) {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (!tooltip) return;
+      tooltip.innerHTML = `<div class="font-bold text-orange-300">${name}</div><div class="font-mono text-xs mt-0.5">${score} / 5.00</div>`;
+      tooltip.classList.remove('hidden');
+      const rect = event.target.ownerSVGElement.parentElement.getBoundingClientRect();
+      tooltip.style.left = `${Math.min(event.clientX - rect.left + 12, rect.width - 150)}px`;
+      tooltip.style.top = `${Math.max(event.clientY - rect.top - 10, 10)}px`;
+    }
+
+    function hideRadarTooltip() {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (tooltip) tooltip.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODALE OUTIL PROCUREMENT
+    // =========================================================================
+    function openToolDrawer(toolKey) {
+      const spec = TOOLS_TECHNICAL_SPECS[toolKey];
+      if (!spec) return;
+      const content = spec[currentLang];
+      document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
+      document.getElementById('drawer-tool-title').textContent = spec.title;
+      document.getElementById('drawer-what-text').textContent = content.what;
+      document.getElementById('drawer-when-text').textContent = content.when;
+      document.getElementById('drawer-impact-text').textContent = content.impact;
+      document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+    }
+
+    function closeToolDrawer(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('tool-drawer-overlay').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // EXPORTATION (COPIER & PDF)
+    // =========================================================================
+    function copyReportSummary() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const lines = [
+        `OPEX LEAN · MATURIDADE EM COMPRAS & PROCUREMENT (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+        '',
+        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        '',
+        `${lang === 'pt' ? 'Top 3 Prioridades Procurement:' : 'Top 3 Priorités Achats :'}`,
+        ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
+      ];
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function exportPrintableReport() {
+      window.print();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+      navigateTo('overview');
+    });
+  </script>
+</body>
+</html>

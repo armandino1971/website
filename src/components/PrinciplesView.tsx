@@ -1,124 +1,171 @@
-import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { ChangeEvent, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  Calendar,
   Check,
+  ClipboardList,
+  Compass,
   Copy,
   Download,
   Eye,
   Plus,
   Printer,
   RotateCcw,
-  Search,
   Settings2,
+  Sparkles,
   Trash2,
+  TrendingUp,
   Upload,
+  Wrench,
   X,
 } from 'lucide-react';
-import { AppView, EvolutionSnapshot, Language, TechnicalToolSpec } from '../types';
+import { AppView, Language, TechnicalToolSpec } from '../types';
 import { useModalA11y } from '../utils/useModalA11y';
-import {
-  axesInfo,
-  gembaFlashCriteria,
-  getDefaultDemoHistory,
-  outcomeCards,
-  principleCards,
-  radarPrinciplesConfig,
-  toolsTechnicalSpecs,
-} from '../data/principlesData';
-import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '../data/homeData';
 
-const STORAGE_KEY_SCORES = 'opex_lean_radar_scores_v3';
-const STORAGE_KEY_GEMBA = 'opex_lean_gemba_flash_v3';
-const STORAGE_KEY_HISTORY = 'opex_lean_history_v1';
+const ToolsCatalogModal = lazy(() =>
+  import('./ToolsCatalogModal').then((m) => ({ default: m.ToolsCatalogModal }))
+);
+import { toolsTechnicalSpecs } from '../data/principlesData';
+import {
+  diagnosticAxesMeta,
+  diagnosticQuestions30,
+  getDefaultEvolution6History,
+  INDUSTRY_BENCHMARK,
+  Maturity6Snapshot,
+  maturityLevelsScale,
+  SAMPLE_ANSWERS_30,
+} from '../data/maturity6x30Data';
+import {
+  CALENDAR_CONTACT_URL,
+  CONTACT_EMAIL,
+  WHATSAPP_NUMBER,
+} from '../data/homeData';
+
+type DiagnosticTab = 'overview' | 'assessment' | 'results' | 'evolution';
+type HorizonKey = '0-30' | '30-90' | '90+';
+
+const STORAGE_KEY_ANSWERS = 'opex_lean_maturity_6x30_answers_v1';
+const STORAGE_KEY_HISTORY = 'opex_lean_maturity_6x30_history_v1';
 
 interface PrinciplesViewProps {
   lang: Language;
+  onChangeLang?: (lang: Language) => void;
   onNavigate: (view: AppView, sectionId?: string, prefillNotes?: string) => void;
 }
 
-function sanitizeScores(arr: unknown): number[] | null {
-  if (!Array.isArray(arr) || arr.length !== 9) return null;
-  return arr.map((v) => {
-    const n = parseInt(String(v), 10);
-    if (Number.isNaN(n)) return 5;
-    return Math.min(9, Math.max(1, n));
+function sanitizeAnswers(raw: unknown): Record<number, 1 | 2 | 3 | 4 | 5> {
+  if (!raw || typeof raw !== 'object') return {};
+  const out: Record<number, 1 | 2 | 3 | 4 | 5> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const qId = parseInt(k, 10);
+    const val = parseInt(String(v), 10);
+    if (!Number.isNaN(qId) && qId >= 1 && qId <= 30 && val >= 1 && val <= 5) {
+      out[qId] = val as 1 | 2 | 3 | 4 | 5;
+    }
+  }
+  return out;
+}
+
+function sanitizeAxisScores(arr: unknown): [number, number, number, number, number, number] | null {
+  if (!Array.isArray(arr) || arr.length !== 6) return null;
+  const cleaned = arr.map((v) => {
+    const n = parseFloat(String(v));
+    if (Number.isNaN(n)) return 2.5;
+    return Number(Math.min(5, Math.max(1, n)).toFixed(2));
   });
+  return cleaned as [number, number, number, number, number, number];
 }
 
-function calcAvg(scores: number[]): number {
-  return scores.reduce((acc, v) => acc + v, 0) / 9;
+function calcAxisAverage(scores: number[]): number {
+  if (scores.length === 0) return 0;
+  return scores.reduce((acc, v) => acc + v, 0) / scores.length;
 }
 
-export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
-  // Persistent Evolution History
-  const [history, setHistory] = useState<EvolutionSnapshot[]>(() => {
+function getMaturityLevel(avg: number) {
+  if (avg >= 4.3) return maturityLevelsScale[4];
+  if (avg >= 3.5) return maturityLevelsScale[3];
+  if (avg >= 2.6) return maturityLevelsScale[2];
+  if (avg >= 1.8) return maturityLevelsScale[1];
+  return maturityLevelsScale[0];
+}
+
+export function PrinciplesView({ lang, onChangeLang, onNavigate }: PrinciplesViewProps) {
+  const isFr = lang === 'fr';
+
+  // Active sub-view within the 6-Axis / 30-Question Lean Maturity Diagnostic
+  const [activeTab, setActiveTab] = useState<DiagnosticTab>('overview');
+  const [activeAxisIdx, setActiveAxisIdx] = useState<number>(0);
+  const assessmentTopRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToAxisStart = () => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (assessmentTopRef.current) {
+          const top = assessmentTopRef.current.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  };
+
+  // Persistent 30-Question Answers (1..5 per question)
+  const [answers, setAnswers] = useState<Record<number, 1 | 2 | 3 | 4 | 5>>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_ANSWERS) || 'null');
+      return sanitizeAnswers(saved);
+    } catch {
+      return {};
+    }
+  });
+
+  // Persistent 6-Axis Evolution History
+  const [history, setHistory] = useState<Maturity6Snapshot[]>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || 'null');
       if (Array.isArray(saved) && saved.length > 0) {
         const valid = saved
-          .filter((item) => item && typeof item.date === 'string' && sanitizeScores(item.scores))
-          .map((item) => ({ ...item, scores: sanitizeScores(item.scores)! }));
+          .filter((item) => item && typeof item.date === 'string' && sanitizeAxisScores(item.axisScores))
+          .map((item) => ({
+            ...item,
+            axisScores: sanitizeAxisScores(item.axisScores)!,
+          }));
         if (valid.length > 0) return valid;
       }
     } catch {
       // ignore storage errors
     }
-    return getDefaultDemoHistory();
+    return getDefaultEvolution6History();
   });
 
-  // Persistent Radar Scores (1..9)
-  const [scores, setScores] = useState<number[]>(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SCORES) || 'null');
-      const clean = sanitizeScores(saved);
-      if (clean) return clean;
-    } catch {
-      // ignore
-    }
-    return [...getDefaultDemoHistory()[3].scores];
-  });
-
-  // Persistent 5-Minute Gemba Flash Test
-  const [gembaChecks, setGembaChecks] = useState<boolean[]>(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GEMBA) || 'null');
-      if (Array.isArray(saved) && saved.length === 5) return saved.map(Boolean);
-    } catch {
-      // ignore
-    }
-    return [false, false, false, false, false];
-  });
-
-  // Filters & UI state
-  const [axisFilter, setAxisFilter] = useState<'all' | '01' | '02' | '03' | '04' | '05' | '06'>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  // Comparison Overlay & History State
   const [showBaselineOverlay, setShowBaselineOverlay] = useState(true);
   const [selectedBaselineIdx, setSelectedBaselineIdx] = useState(0);
   const [snapshotDate, setSnapshotDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [snapshotLabel, setSnapshotLabel] = useState('');
-  const [activePointBanner, setActivePointBanner] = useState<{ title: string; score: string } | null>(null);
+  const [activeEvoPointIdx, setActiveEvoPointIdx] = useState<number | null>(null);
+
+  // Modals & Toast
   const [drawerTool, setDrawerTool] = useState<TechnicalToolSpec | null>(null);
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+
   const drawerModalRef = useRef<HTMLDivElement>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   useModalA11y(drawerTool !== null, drawerModalRef, () => setDrawerTool(null));
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(scores));
+      localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
     } catch {
       // ignore
     }
-  }, [scores]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_GEMBA, JSON.stringify(gembaChecks));
-    } catch {
-      // ignore
-    }
-  }, [gembaChecks]);
+  }, [answers]);
 
   useEffect(() => {
     try {
@@ -128,136 +175,208 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
     }
   }, [history]);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
   const showToast = (msg: string) => {
     setToastMsg(msg);
-    window.setTimeout(() => {
-      setToastMsg((prev) => (prev === msg ? null : prev));
-    }, 2600);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2800);
   };
 
-  const openTool = (key: string) => {
-    const spec = toolsTechnicalSpecs[key];
-    if (spec) setDrawerTool(spec);
+  // =========================================================================
+  // CORE METRICS (6 AXES × 5 QUESTIONS = 30)
+  // =========================================================================
+  const answeredCount = Object.keys(answers).length;
+  const progressPct = Math.round((answeredCount / 30) * 100);
+
+  const axisStats = useMemo(() => {
+    return diagnosticAxesMeta.map((axis) => {
+      const qs = diagnosticQuestions30.filter((q) => q.axisId === axis.id);
+      const answeredQs = qs.filter((q) => answers[q.id] !== undefined);
+      const rawAvg =
+        answeredQs.length > 0
+          ? answeredQs.reduce((acc, q) => acc + answers[q.id], 0) / answeredQs.length
+          : 0;
+      const effectiveScore = answeredQs.length > 0 ? Number(rawAvg.toFixed(2)) : 1.0;
+      return {
+        axis,
+        totalQuestions: qs.length,
+        answeredCount: answeredQs.length,
+        hasAnswers: answeredQs.length > 0,
+        score: effectiveScore,
+        gapToBenchmark: Number((effectiveScore - axis.benchmark).toFixed(2)),
+      };
+    });
+  }, [answers]);
+
+  const axisScoresArray = useMemo(
+    () =>
+      axisStats.map((s) => s.score) as [number, number, number, number, number, number],
+    [axisStats]
+  );
+
+  const globalScore = useMemo(() => {
+    if (answeredCount === 0) return 0;
+    const sum = Object.values(answers).reduce((acc, v) => acc + v, 0);
+    return Number((sum / answeredCount).toFixed(2));
+  }, [answers, answeredCount]);
+
+  const effectiveGlobalScore = answeredCount > 0 ? globalScore : 1.0;
+  const currentMaturity = getMaturityLevel(effectiveGlobalScore);
+  const benchmarkDelta = Number((effectiveGlobalScore - INDUSTRY_BENCHMARK).toFixed(2));
+
+  const safeBaselineIdx = Math.min(selectedBaselineIdx, Math.max(0, history.length - 1));
+  const baselineSnap = history[safeBaselineIdx] ?? null;
+
+  // Dynamic 3-Horizon Action Plan (lowest scoring questions grouped across 0-30, 30-90, 90+)
+  const prioritizedActionsByHorizon = useMemo(() => {
+    const scoredList = diagnosticQuestions30
+      .map((q) => ({
+        question: q,
+        score: answers[q.id] ?? 0,
+        isAnswered: answers[q.id] !== undefined,
+      }))
+      .sort((a, b) => {
+        if (a.isAnswered && !b.isAnswered) return -1;
+        if (!a.isAnswered && b.isAnswered) return 1;
+        return a.score - b.score || a.question.id - b.question.id;
+      });
+
+    const grouped: Record<HorizonKey, typeof scoredList> = {
+      '0-30': [],
+      '30-90': [],
+      '90+': [],
+    };
+
+    for (const item of scoredList) {
+      if (item.isAnswered && item.score >= 4) continue;
+      if (grouped[item.question.horizon].length < 3) {
+        grouped[item.question.horizon].push(item);
+      }
+    }
+
+    // Ensure at least 2 concrete recommendations per horizon even if user scored high
+    (['0-30', '30-90', '90+'] as HorizonKey[]).forEach((h) => {
+      if (grouped[h].length === 0) {
+        grouped[h] = scoredList.filter((item) => item.question.horizon === h).slice(0, 2);
+      }
+    });
+
+    return grouped;
+  }, [answers]);
+
+  // =========================================================================
+  // ACTIONS: DEMO, RESET, SNAPSHOT, IMPORT/EXPORT, CLIPBOARD
+  // =========================================================================
+  const loadSampleDiagnostic = (goToTab: DiagnosticTab = 'results') => {
+    setAnswers({ ...SAMPLE_ANSWERS_30 });
+    setActiveTab(goToTab);
+    showToast(
+      isFr
+        ? 'Simulation exemple chargée (30/30 réponses terrain).'
+        : 'Simulação exemplo carregada (30/30 respostas de terreno).'
+    );
   };
 
-  const getSnapLabel = (snap: EvolutionSnapshot) =>
-    lang === 'pt' ? snap.labelPt || snap.labelFr : snap.labelFr || snap.labelPt;
-
-  const safeBaselineIdx = selectedBaselineIdx < history.length ? selectedBaselineIdx : 0;
-  const baselineSnap = history[safeBaselineIdx] || history[0];
-  const currentAvg = calcAvg(scores);
-  const startAvg = baselineSnap ? calcAvg(baselineSnap.scores) : currentAvg;
-  const deltaPts = currentAvg - startAvg;
-  const deltaPct = startAvg > 0 ? Math.round((deltaPts / startAvg) * 100) : 0;
-
-  const greenCount = gembaChecks.filter(Boolean).length;
-
-  const maturityLabel = useMemo(() => {
-    if (currentAvg < 4) return lang === 'pt' ? 'Inicial / Reativo' : 'Initial / Réactif';
-    if (currentAvg < 6.5) return lang === 'pt' ? 'Em Evolução' : 'En Évolution';
-    if (currentAvg < 8) return lang === 'pt' ? 'Estruturado' : 'Structuré';
-    return lang === 'pt' ? 'Referência Lean' : 'Référence Lean';
-  }, [currentAvg, lang]);
-
-  // Top 3 weakest principles for Priority Action Plan
-  const priorityLevers = useMemo(() => {
-    return scores
-      .map((score, idx) => ({ score, idx, cfg: radarPrinciplesConfig[idx] }))
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 3);
-  }, [scores]);
-
-  const applyPreset = (type: 'red' | 'mid' | 'top') => {
-    if (type === 'red') setScores([2, 3, 2, 2, 2, 3, 2, 3, 3]);
-    else if (type === 'mid') setScores([5, 5, 5, 5, 5, 5, 5, 5, 5]);
-    else setScores([8, 9, 8, 8, 8, 9, 8, 9, 9]);
-    showToast(lang === 'pt' ? 'Cenário aplicado ao Radar' : 'Scénario appliqué au Radar');
+  const resetAssessment = () => {
+    setAnswers({});
+    setActiveAxisIdx(0);
+    scrollToAxisStart();
+    showToast(
+      isFr
+        ? 'Questionnaire réinitialisé (0/30 réponses).'
+        : 'Questionário reiniciado (0/30 respostas).'
+    );
   };
 
   const saveSnapshot = () => {
-    const dateVal = snapshotDate || new Date().toISOString().slice(0, 10);
-    const trimmed = snapshotLabel.trim();
-    const fallbackLabel = lang === 'pt' ? `Auditoria #${history.length + 1}` : `Audit #${history.length + 1}`;
-    const newSnap: EvolutionSnapshot = {
-      id: `snap-${Date.now()}`,
-      date: dateVal,
-      labelPt: trimmed || fallbackLabel,
-      labelFr: trimmed || fallbackLabel,
-      scores: [...scores],
-    };
-    const next = [...history, newSnap].sort((a, b) => a.date.localeCompare(b.date));
-    setHistory(next);
-    setSnapshotLabel('');
-    showToast(lang === 'pt' ? 'Marco guardado no histórico!' : 'Jalon enregistré dans l’historique !');
-  };
+    const cleanDate = snapshotDate || new Date().toISOString().slice(0, 10);
+    const defaultLabel = snapshotLabel.trim();
+    const labelPt = defaultLabel || `Auditoria ${cleanDate}`;
+    const labelFr = defaultLabel || `Audit ${cleanDate}`;
 
-  const loadSnapshotIntoRadar = (idx: number) => {
-    const snap = history[idx];
-    if (!snap) return;
-    setScores([...snap.scores]);
-    setActivePointBanner({
-      title: `${snap.date} · ${getSnapLabel(snap)}`,
-      score: `${calcAvg(snap.scores).toFixed(1)} / 9.0`,
-    });
+    const entry: Maturity6Snapshot = {
+      id: `snap6-${Date.now()}`,
+      date: cleanDate,
+      labelPt,
+      labelFr,
+      axisScores: [...axisScoresArray] as [number, number, number, number, number, number],
+    };
+
+    setHistory((prev) =>
+      [...prev, entry].sort((a, b) => a.date.localeCompare(b.date))
+    );
+    setSnapshotLabel('');
     showToast(
-      lang === 'pt' ? `Marco carregado: ${getSnapLabel(snap)}` : `Jalon chargé : ${getSnapLabel(snap)}`
+      isFr
+        ? `Jalon « ${labelFr} » enregistré dans l’évolution.`
+        : `Marco "${labelPt}" guardado no histórico.`
     );
   };
 
-  const deleteSnapshot = (idx: number) => {
+  const deleteSnapshot = (id: string) => {
     if (history.length <= 1) {
-      clearHistory();
+      showToast(
+        isFr
+          ? 'Conservez au moins un point de référence.'
+          : 'Mantenha pelo menos um ponto de referência.'
+      );
       return;
     }
-    const next = history.filter((_, i) => i !== idx);
-    setHistory(next);
-    if (selectedBaselineIdx >= next.length) setSelectedBaselineIdx(0);
+    setHistory((prev) => prev.filter((item) => item.id !== id));
+    setSelectedBaselineIdx(0);
+    setActiveEvoPointIdx(null);
+    showToast(isFr ? 'Jalon supprimé.' : 'Marco removido.');
   };
 
-  const loadDemoHistory = () => {
-    const demo = getDefaultDemoHistory();
-    setHistory(demo);
+  const resetHistoryToDemo = () => {
+    setHistory(getDefaultEvolution6History());
     setSelectedBaselineIdx(0);
-    setScores([...demo[demo.length - 1].scores]);
-    showToast(lang === 'pt' ? 'Percurso exemplo carregado' : 'Parcours exemple chargé');
-  };
-
-  const clearHistory = () => {
-    const today = new Date().toISOString().slice(0, 10);
-    setHistory([
-      {
-        id: `init-${Date.now()}`,
-        date: today,
-        labelPt: 'Diagnóstico Inicial (Before)',
-        labelFr: 'Diagnostic Initial (Before)',
-        scores: [...scores],
-      },
-    ]);
-    setSelectedBaselineIdx(0);
+    setActiveEvoPointIdx(null);
     showToast(
-      lang === 'pt' ? 'Histórico reiniciado com o estado atual' : 'Historique réinitialisé avec l’état actuel'
+      isFr
+        ? 'Courbe d’évolution exemple restaurée (J0 → J+90).'
+        : 'Histórico exemplo restaurado (D0 → D+90).'
     );
   };
 
-  const copyDiagnosticReport = async () => {
-    const avgStr = currentAvg.toFixed(1);
-    const deltaStr = `${deltaPts >= 0 ? '+' : ''}${deltaPts.toFixed(1)} pts`;
-    const header =
-      lang === 'pt'
-        ? `OPEX LEAN — DIAGNÓSTICO DE MATURIDADE LEAN (${avgStr} / 9.0 · ${maturityLabel} · Δ ${deltaStr})\n`
-        : `OPEX LEAN — DIAGNOSTIC DE MATURITÉ LEAN (${avgStr} / 9.0 · ${maturityLabel} · Δ ${deltaStr})\n`;
-    const lines = radarPrinciplesConfig
-      .map((cfg, idx) => `- ${cfg.title[lang]}: ${scores[idx]}/9`)
+  const openTool = (toolKey: string) => {
+    const spec = toolsTechnicalSpecs[toolKey];
+    if (spec) {
+      setDrawerTool(spec);
+    } else {
+      setCatalogOpen(true);
+    }
+  };
+
+  const copyExecutiveReport = async () => {
+    const scoreStr = effectiveGlobalScore.toFixed(2);
+    const header = isFr
+      ? `OPEX LEAN — DIAGNOSTIC MATURITÉ 6 AXES (30 QUESTIONS) : ${scoreStr} / 5.00 (${currentMaturity.title.fr})\n`
+      : `OPEX LEAN — DIAGNÓSTICO MATURIDADE 6 EIXOS (30 PERGUNTAS): ${scoreStr} / 5.00 (${currentMaturity.title.pt})\n`;
+    const axisLines = axisStats
+      .map(
+        (s) =>
+          `- ${s.axis.title[lang]}: ${s.score.toFixed(2)}/5.00 (Benchmark ${INDUSTRY_BENCHMARK.toFixed(2)} | ${s.answeredCount}/5)`
+      )
       .join('\n');
-    const leversTitle = lang === 'pt' ? 'Top 3 Alavancas Prioritárias:' : 'Top 3 Leviers Prioritaires :';
-    const leversLines = priorityLevers
-      .map((l, i) => `  #${i + 1} ${l.cfg.title[lang]} (${l.score}/9) — ${l.cfg.action[lang]}`)
+    const topIssues = [
+      ...prioritizedActionsByHorizon['0-30'],
+      ...prioritizedActionsByHorizon['30-90'],
+    ]
+      .slice(0, 4)
+      .map(
+        (item, i) =>
+          `  #${i + 1} [${item.question.horizon}d] ${item.question.title[lang]} — ${item.question.actionHint[lang]}`
+      )
       .join('\n');
-    const shareUrl =
-      lang === 'fr'
-        ? 'https://opex-lean.eu/?view=principles&lang=fr'
-        : 'https://opex-lean.eu/?view=principles';
-    const fullText = `${header}${'='.repeat(52)}\n${lines}\n\n${leversTitle}\n${leversLines}\n\n${shareUrl}`;
+    const fullText = `${header}${'='.repeat(58)}\n${axisLines}\n\n${
+      isFr ? 'Priorités Gemba-First :' : 'Prioridades Gemba-First:'
+    }\n${topIssues}\n\nhttps://opex-lean.eu/?view=principles${isFr ? '&lang=fr' : ''}`;
 
     try {
       await navigator.clipboard.writeText(fullText);
@@ -271,125 +390,95 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
       document.execCommand('copy');
       document.body.removeChild(ta);
     }
-    showToast(
-      lang === 'pt'
-        ? 'Relatório executivo copiado!'
-        : 'Synthèse exécutive copiée !'
-    );
+    showToast(isFr ? 'Rapport exécutif copié !' : 'Relatório executivo copiado!');
   };
 
-  const exportDiagnosticJson = () => {
+  const exportJson = () => {
     const payload = {
-      app: 'opex-lean',
-      version: 1,
+      app: 'opex-lean-maturity-6x30',
+      version: 2,
       exportedAt: new Date().toISOString(),
-      scores,
-      gembaChecks,
+      answers,
+      axisScores: axisScoresArray,
       history,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `opex-lean-radar-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `opex-lean-maturite-6eixos-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    showToast(lang === 'pt' ? 'Diagnóstico exportado (JSON)' : 'Diagnostic exporté (JSON)');
+    showToast(isFr ? 'Diagnostic exporté (JSON).' : 'Diagnóstico exportado (JSON).');
   };
 
-  const handleImportDiagnosticJson = async (e: ChangeEvent<HTMLInputElement>) => {
+  const handleImportJson = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-
     try {
       const text = await file.text();
       const parsed = JSON.parse(text) as {
-        scores?: unknown;
-        gembaChecks?: unknown;
+        answers?: unknown;
         history?: unknown;
       };
-      const cleanScores = sanitizeScores(parsed?.scores);
-      if (!cleanScores) {
-        showToast(lang === 'pt' ? 'Ficheiro JSON inválido.' : 'Fichier JSON invalide.');
-        return;
+      const cleanAnswers = sanitizeAnswers(parsed?.answers);
+      if (Object.keys(cleanAnswers).length > 0) {
+        setAnswers(cleanAnswers);
       }
-      setScores(cleanScores);
-
-      if (Array.isArray(parsed.gembaChecks) && parsed.gembaChecks.length === 5) {
-        setGembaChecks(parsed.gembaChecks.map(Boolean));
-      }
-
-      if (Array.isArray(parsed.history) && parsed.history.length > 0) {
+      if (Array.isArray(parsed?.history) && parsed.history.length > 0) {
         const validHistory = parsed.history
           .filter(
-            (item): item is EvolutionSnapshot =>
+            (item): item is Maturity6Snapshot =>
               Boolean(item) &&
               typeof item === 'object' &&
-              typeof (item as EvolutionSnapshot).date === 'string' &&
-              Boolean(sanitizeScores((item as EvolutionSnapshot).scores))
+              typeof (item as Maturity6Snapshot).date === 'string' &&
+              Boolean(sanitizeAxisScores((item as Maturity6Snapshot).axisScores))
           )
           .map((item, idx) => ({
-            id: typeof item.id === 'string' ? item.id : `imp-${Date.now()}-${idx}`,
+            id: typeof item.id === 'string' ? item.id : `imp6-${Date.now()}-${idx}`,
             date: item.date.slice(0, 10),
             labelPt: typeof item.labelPt === 'string' ? item.labelPt : `Auditoria #${idx + 1}`,
             labelFr: typeof item.labelFr === 'string' ? item.labelFr : `Audit #${idx + 1}`,
-            scores: sanitizeScores(item.scores)!,
+            axisScores: sanitizeAxisScores(item.axisScores)!,
           }));
         if (validHistory.length > 0) {
           setHistory(validHistory);
           setSelectedBaselineIdx(0);
         }
       }
-      showToast(lang === 'pt' ? 'Diagnóstico importado com sucesso!' : 'Diagnostic importé avec succès !');
+      showToast(isFr ? 'Diagnostic importé avec succès !' : 'Diagnóstico importado com sucesso!');
     } catch {
-      showToast(lang === 'pt' ? 'Erro ao ler o ficheiro JSON.' : 'Erreur lors de la lecture du JSON.');
+      showToast(isFr ? 'Fichier JSON invalide.' : 'Ficheiro JSON inválido.');
     }
   };
 
-  // Filter visibility for principles & outcome axis
-  const q = searchQuery.trim().toLowerCase();
-  const matchesPrinciple = (card: (typeof principleCards)[number]) => {
-    if (axisFilter !== 'all' && axisFilter !== card.axis) return false;
-    if (!q) return true;
-    const hay = `${card.keywords} ${card.title[lang]} ${card.tools.join(' ')} ${card.blocks
-      .map((b) => `${b.title[lang]} ${b.text[lang]}`)
-      .join(' ')}`.toLowerCase();
-    return hay.includes(q);
-  };
-  const matchedPrincipleCount = principleCards.filter(matchesPrinciple).length;
-  const visibleAxes = axesInfo.filter((axis) => {
-    if (axisFilter !== 'all' && axisFilter !== axis.id) return false;
-    if (axis.id === '06') {
-      if (!q) return true;
-      return outcomeCards.some(
-        (c) => c.title[lang].toLowerCase().includes(q) || c.text[lang].toLowerCase().includes(q)
-      );
-    }
-    return principleCards.some((card) => card.axis === axis.id && matchesPrinciple(card));
-  });
-
-  // Radar SVG geometry
+  // =========================================================================
+  // 6-AXIS HEXAGONAL RADAR SVG GEOMETRY (Scale 0..5, Benchmark 3.50)
+  // =========================================================================
   const radarGeometry = useMemo(() => {
-    const cx = 180;
-    const cy = 165;
-    const maxR = 108;
-    const n = 9;
+    const cx = 190;
+    const cy = 168;
+    const maxR = 112;
+    const n = 6;
     const step = (Math.PI * 2) / n;
 
-    const gridPolygons = [3, 6, 9].map((lvl) => {
-      const r = (lvl / 9) * maxR;
+    const gridPolygons = [1, 2, 3, 4, 5].map((lvl) => {
+      const r = (lvl / 5) * maxR;
       const pts: string[] = [];
       for (let i = 0; i < n; i++) {
         const angle = -Math.PI / 2 + i * step;
-        pts.push(`${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`);
+        pts.push(
+          `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`
+        );
       }
-      return pts.join(' ');
+      return { lvl, pts: pts.join(' ') };
     });
 
-    const axes = radarPrinciplesConfig.map((cfg, i) => {
+    const benchmarkPts: string[] = [];
+    const axes = axisStats.map((st, i) => {
       const angle = -Math.PI / 2 + i * step;
       const xEnd = cx + maxR * Math.cos(angle);
       const yEnd = cy + maxR * Math.sin(angle);
@@ -397,11 +486,18 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
       const lx = cx + labelR * Math.cos(angle);
       const ly = cy + labelR * Math.sin(angle);
       const anchor: 'start' | 'end' | 'middle' =
-        Math.cos(angle) > 0.2 ? 'start' : Math.cos(angle) < -0.2 ? 'end' : 'middle';
-      const rVal = (scores[i] / 9) * maxR;
+        Math.cos(angle) > 0.25 ? 'start' : Math.cos(angle) < -0.25 ? 'end' : 'middle';
+
+      const rVal = (st.score / 5) * maxR;
       const vx = cx + rVal * Math.cos(angle);
       const vy = cy + rVal * Math.sin(angle);
-      const bVal = baselineSnap ? (baselineSnap.scores[i] / 9) * maxR : 0;
+
+      const rBench = (st.axis.benchmark / 5) * maxR;
+      benchmarkPts.push(
+        `${(cx + rBench * Math.cos(angle)).toFixed(1)},${(cy + rBench * Math.sin(angle)).toFixed(1)}`
+      );
+
+      const bVal = baselineSnap ? (baselineSnap.axisScores[i] / 5) * maxR : 0;
       const bx = cx + bVal * Math.cos(angle);
       const by = cy + bVal * Math.sin(angle);
 
@@ -411,11 +507,12 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
         lx,
         ly,
         anchor,
-        shortLabel: cfg.short[lang],
+        shortLabel: st.axis.shortLabel[lang],
         vx,
         vy,
         bx,
         by,
+        score: st.score,
       };
     });
 
@@ -423,33 +520,36 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
       cx,
       cy,
       gridPolygons,
+      benchmarkPoly: benchmarkPts.join(' '),
       axes,
       currentPoly: axes.map((a) => `${a.vx.toFixed(1)},${a.vy.toFixed(1)}`).join(' '),
       baselinePoly: axes.map((a) => `${a.bx.toFixed(1)},${a.by.toFixed(1)}`).join(' '),
     };
-  }, [scores, baselineSnap, lang]);
+  }, [axisStats, baselineSnap, lang]);
 
-  // Evolution Line SVG geometry
+  // =========================================================================
+  // EVOLUTION LINE CHART SVG GEOMETRY (Scale 1.00 .. 5.00)
+  // =========================================================================
   const evolutionGeometry = useMemo(() => {
-    const w = 620;
-    const h = 250;
-    const padL = 44;
-    const padR = 26;
+    const w = 640;
+    const h = 255;
+    const padL = 46;
+    const padR = 28;
     const padT = 22;
     const padB = 42;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
 
-    const yFor = (val: number) => padT + plotH - ((val - 1) / 8) * plotH;
-    const gridLevels = [1, 3, 5, 7.5, 9].map((val) => ({
+    const yFor = (val: number) => padT + plotH - ((val - 1) / 4) * plotH;
+    const gridLevels = [1, 2, 3, 3.5, 4, 5].map((val) => ({
       val,
       y: yFor(val),
-      isTarget: val === 7.5,
+      isBenchmark: val === INDUSTRY_BENCHMARK,
     }));
 
     const count = history.length;
     const points = history.map((snap, idx) => {
-      const avg = calcAvg(snap.scores);
+      const avg = calcAxisAverage(snap.axisScores);
       const x = count === 1 ? padL + plotW / 2 : padL + (idx / (count - 1)) * plotW;
       const y = yFor(avg);
       return { x, y, avg, snap, idx };
@@ -466,712 +566,759 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
     return { w, h, padL, padR, gridLevels, points, polyline, areaPath };
   }, [history]);
 
-  // Dynamic WhatsApp / Email summary links for Radar
-  const avgStr = currentAvg.toFixed(1);
-  const summaryLines =
-    lang === 'pt'
-      ? `Diagnóstico Maturidade OpEx Lean (${avgStr}/9.0):\nTop 3 Alavancas Prioritárias:\n` +
-        priorityLevers.map((r, i) => `${i + 1}. ${r.cfg.title.pt} (${r.score}/9)`).join('\n')
-      : `Diagnostic Maturité OpEx Lean (${avgStr}/9.0) :\nTop 3 Leviers Prioritaires :\n` +
-        priorityLevers.map((r, i) => `${i + 1}. ${r.cfg.title.fr} (${r.score}/9)`).join('\n');
+  // Active axis questions in View 2
+  const activeAxisMeta = diagnosticAxesMeta[activeAxisIdx] ?? diagnosticAxesMeta[0];
+  const activeAxisQuestions = diagnosticQuestions30.filter(
+    (q) => q.axisId === activeAxisMeta.id
+  );
 
-  const waRadarHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    (lang === 'pt'
-      ? 'Olá Armandino, seguem os resultados do meu diagnóstico OpEx Lean:\n'
-      : 'Bonjour Armandino, voici les résultats de mon diagnostic OpEx Lean :\n') + summaryLines
+  // Links for WhatsApp / Email / Diagnostic prefill
+  const scoreStr = effectiveGlobalScore.toFixed(2);
+  const shareSummary = isFr
+    ? `Diagnostic Maturité OpEx Lean 6 Axes (${scoreStr}/5.00 · ${currentMaturity.title.fr}) :\n` +
+      axisStats.map((s) => `- ${s.axis.shortLabel.fr} : ${s.score.toFixed(2)}/5.00`).join('\n')
+    : `Diagnóstico Maturidade OpEx Lean 6 Eixos (${scoreStr}/5.00 · ${currentMaturity.title.pt}):\n` +
+      axisStats.map((s) => `- ${s.axis.shortLabel.pt}: ${s.score.toFixed(2)}/5.00`).join('\n');
+
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    (isFr
+      ? 'Bonjour Armandino, voici les résultats de mon diagnostic 6 Axes OpEx Lean :\n'
+      : 'Olá Armandino, seguem os resultados do meu diagnóstico 6 Eixos OpEx Lean:\n') +
+      shareSummary
   )}`;
+  const mailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    isFr
+      ? `Diagnostic 6 Axes OpEx Lean (${scoreStr}/5.00)`
+      : `Diagnóstico 6 Eixos OpEx Lean (${scoreStr}/5.00)`
+  )}&body=${encodeURIComponent(shareSummary)}`;
 
-  const mailRadarHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    lang === 'pt'
-      ? `Diagnóstico OpEx Lean (${avgStr}/9) - 9 Princípios`
-      : `Diagnostic OpEx Lean (${avgStr}/9) - 9 Principes`
-  )}&body=${encodeURIComponent(summaryLines)}`;
+  const prefillDiagnosticNotes = isFr
+    ? `[Diagnostic 6 Axes / 30Q : ${scoreStr}/5.00 (${currentMaturity.title.fr}) | ${axisStats
+        .slice()
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 2)
+        .map((s) => `${s.axis.shortLabel.fr}: ${s.score.toFixed(2)}`)
+        .join(', ')}]`
+    : `[Diagnóstico 6 Eixos / 30P: ${scoreStr}/5.00 (${currentMaturity.title.pt}) | ${axisStats
+        .slice()
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 2)
+        .map((s) => `${s.axis.shortLabel.pt}: ${s.score.toFixed(2)}`)
+        .join(', ')}]`;
 
-  const radarPrefillNotes =
-    lang === 'fr'
-      ? `[Autodiagnostic Radar : ${avgStr}/9.0 (${maturityLabel}) | Top 3 Leviers : ${priorityLevers
-          .map((r) => `${r.cfg.title.fr} (${r.score}/9)`)
-          .join(', ')}]`
-      : `[Autodiagnóstico Radar: ${avgStr}/9.0 (${maturityLabel}) | Top 3 Alavancas: ${priorityLevers
-          .map((r) => `${r.cfg.title.pt} (${r.score}/9)`)
-          .join(', ')}]`;
+  const activeEvoPoint =
+    activeEvoPointIdx !== null ? evolutionGeometry.points[activeEvoPointIdx] ?? null : null;
 
   return (
-    <div className="bg-[#F8F9FA]">
-      {/* Toast Notification (positioned cleanly above FloatingWhatsApp) */}
+    <div className="bg-opex-bg min-h-screen">
+      {/* Toast Notification */}
       {toastMsg && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-24 right-5 sm:right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-[#0F172A] text-white border border-slate-700 shadow-2xl font-mono text-xs"
+          className="fixed bottom-24 right-5 sm:right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-opex-dark text-white border border-slate-700 shadow-2xl font-mono text-xs no-print"
         >
-          <Check className="w-4 h-4 text-[#D96B43]" />
+          <Check className="w-4 h-4 text-opex-orange-glow shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}
 
-      {/* 1. HERO & ARCHITECTURAL 6-AXIS ROADMAP */}
-      <section className="bg-[#0F172A] text-white border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12 pb-14 lg:pb-18">
-          <div className="mb-6 no-print">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-[#D96B43] transition-colors cursor-pointer"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{lang === 'fr' ? 'Retour à l’accueil' : 'Voltar à página inicial'}</span>
-            </button>
-          </div>
-
-          <div className="grid lg:grid-cols-12 gap-10 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-              <div className="space-y-5">
-                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D96B43]">
-                  OpEx Lean · {lang === 'pt' ? '0 Slide · 100% Terreno (Gemba)' : '0 Slide · 100 % Terrain (Gemba)'}
-                </p>
-
-                <h1 className="font-display font-extrabold text-white tracking-tight leading-[1.08] text-balance text-[clamp(2.25rem,4vw,3.5rem)]">
-                  {lang === 'pt' ? 'Pensar Lean:' : 'Penser Lean :'}
-                  <span className="block text-[#D96B43] mt-1">
-                    {lang === 'pt' ? '9 Princípios para Vencer' : '9 Principes pour Vaincre'}
-                  </span>
-                </h1>
-
-                <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                  {lang === 'pt'
-                    ? 'Uma boa maneira de gerir — Do terreno (Gemba) aos resultados sustentáveis. Cada princípio inclui os sintomas reais no terreno, ferramentas práticas e impacto operacional.'
-                    : 'Une bonne manière de gérer — Du terrain (Gemba) aux résultats durables. Chaque principe intègre les symptômes réels du terrain, les outils pratiques et l’impact opérationnel.'}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href="#radar-diagnostico"
-                  className="px-5 py-3.5 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white font-semibold text-sm transition-colors whitespace-nowrap"
-                >
-                  {lang === 'pt' ? 'Avaliação de Maturidade (1–9)' : 'Évaluation de Maturité (1–9)'}
-                </a>
-                <a
-                  href="#gemba-flash"
-                  className="px-5 py-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm transition-colors whitespace-nowrap"
-                >
-                  {lang === 'pt' ? 'Teste Gemba (5 min)' : 'Test Gemba (5 min)'}
-                </a>
-                <a
-                  href="#evolucao-temporal"
-                  className="px-4 py-3.5 text-sm font-medium text-slate-300 hover:text-white underline underline-offset-4 whitespace-nowrap"
-                >
-                  {lang === 'pt' ? 'Curva de Evolução' : 'Courbe d’Évolution'}
-                </a>
-              </div>
-            </div>
-
-            {/* 6-Axis Roadmap */}
-            <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-slate-300">
-                  {lang === 'pt' ? 'Arquitetura do Sistema Lean' : 'Architecture du Système Lean'}
-                </span>
-                <span className="text-xs font-mono font-bold text-[#D96B43]">6 · 9</span>
-              </div>
-              <div className="divide-y divide-slate-800">
-                {axesInfo.map((axis) => (
-                  <a
-                    key={axis.id}
-                    href={`#eixo-${axis.id}`}
-                    onClick={() => setAxisFilter('all')}
-                    className="py-2.5 flex items-center justify-between text-sm hover:text-[#D96B43] transition-colors group"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-bold text-[#D96B43] tabular-nums">{axis.id}.</span>
-                      <span className="font-medium text-slate-100 group-hover:text-[#D96B43]">{axis.title[lang]}</span>
-                    </span>
-                    <span className="text-xs text-slate-400 group-hover:text-[#D96B43]">→</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. FILTER TOOLBAR & SEARCH */}
-      <section className="bg-white border-b border-slate-200 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg" role="tablist" aria-label="Filtrar por Eixo">
+      {/* ===================================================================
+           WORKSHOP SUB-BAR & BACK NAVIGATION (NO DUPLICATE HEADER)
+      ==================================================================== */}
+      <div className="bg-opex-dark text-white border-b-2 border-opex-orange no-print">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-4">
               <button
                 type="button"
-                onClick={() => setAxisFilter('all')}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                  axisFilter === 'all' ? 'bg-white text-slate-950 shadow-xs font-semibold' : 'text-slate-600 hover:text-slate-950'
-                }`}
+                onClick={() => onNavigate('home')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-opex-orange-glow transition-colors cursor-pointer whitespace-nowrap"
               >
-                {lang === 'pt' ? 'Todos (6 Eixos)' : 'Tous (6 Axes)'}
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>{isFr ? 'Retour à l’accueil' : 'Voltar ao início'}</span>
               </button>
-              {axesInfo.map((axis) => (
+              <span className="text-slate-600 hidden sm:inline" aria-hidden="true">
+                ·
+              </span>
+              <h1 className="font-display text-sm sm:text-base font-extrabold text-white tracking-tight">
+                {isFr
+                  ? '9 Principes · 6 Axes · 30 Questions Gemba'
+                  : '9 Princípios · 6 Eixos · 30 Perguntas Gemba'}
+              </h1>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onNavigate('hub')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Compass className="w-3.5 h-3.5" />
+                <span>{isFr ? 'Hub des Outils' : 'Hub Diagnósticos'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => loadSampleDiagnostic('results')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-opex-orange-glow" />
+                <span>{isFr ? 'Simulation Exemple' : 'Simulação Exemplo'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCatalogOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Wrench className="w-3.5 h-3.5 text-opex-orange" />
+                <span>{isFr ? '73 Fiches Terrain' : '73 Fichas Terreno'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Persistent 4-Tab Workspace Navigation */}
+          <nav
+            aria-label={isFr ? 'Navigation du diagnostic' : 'Navegação do diagnóstico'}
+            className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800"
+          >
+            {(
+              [
+                {
+                  id: 'overview' as DiagnosticTab,
+                  icon: Compass,
+                  label: isFr ? '1. Méthode & Échelle' : '1. Método & Escala',
+                },
+                {
+                  id: 'assessment' as DiagnosticTab,
+                  icon: ClipboardList,
+                  label: isFr
+                    ? `2. Questionnaire (${answeredCount}/30)`
+                    : `2. Questionário (${answeredCount}/30)`,
+                },
+                {
+                  id: 'results' as DiagnosticTab,
+                  icon: BarChart3,
+                  label: isFr ? '3. Radar & Plan 90j' : '3. Radar & Plano 90d',
+                },
+                {
+                  id: 'evolution' as DiagnosticTab,
+                  icon: TrendingUp,
+                  label: isFr ? '4. Évolution Temporelle' : '4. Evolução Temporal',
+                },
+              ] as const
+            ).map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
                 <button
-                  key={axis.id}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setAxisFilter(axis.id)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                    axisFilter === axis.id
-                      ? 'bg-white text-slate-950 shadow-xs font-semibold'
-                      : 'text-slate-600 hover:text-slate-950'
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'bg-opex-orange text-white'
+                      : 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-800'
                   }`}
                 >
-                  {axis.filterLabel[lang]}
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{tab.label}</span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
 
-            <div className="flex items-center gap-3 w-full lg:w-auto">
-              <div className="relative flex-1 lg:w-80">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={
-                    lang === 'pt'
-                      ? 'Pesquisar princípio ou ferramenta (5S, VSM, PDCA...)'
-                      : 'Rechercher principe ou outil (5S, VSM, PDCA...)'
-                  }
-                  className="w-full pl-9 pr-8 py-2 rounded-lg bg-[#F8F9FA] border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#D96B43] focus:bg-white"
-                />
-                {searchQuery && (
+      {/* ===================================================================
+           MAIN 4-VIEW WORKSPACE
+      ==================================================================== */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+        {/* -----------------------------------------------------------------
+             VIEW 1: VISÃO GERAL, METODOLOGIA, ESCALA 1-5 & 9 PRINCÍPIOS
+        ------------------------------------------------------------------ */}
+        {activeTab === 'overview' && (
+          <div className="space-y-8">
+            {/* Simple Diagnostic Explanation & Direct Start CTA */}
+            <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-3xl">
+                  <p className="text-xs font-mono font-bold uppercase tracking-widest text-opex-orange">
+                    {isFr ? 'DIAGNOSTIC DE MATURITÉ OPEX LEAN' : 'DIAGNÓSTICO DE MATURIDADE OPEX LEAN'}
+                  </p>
+                  <h2 className="font-display text-xl sm:text-2xl font-extrabold text-opex-dark">
+                    {isFr
+                      ? 'Évaluez votre maturité Lean en 30 questions de terrain'
+                      : 'Avalie a sua maturidade Lean em 30 perguntas de terreno'}
+                  </h2>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {isFr
+                      ? 'Répondez à 30 questions simples réparties sur 6 dimensions clés (5 questions par dimension). Pour chaque question, sélectionnez le niveau de 1 à 5 qui reflète le mieux votre réalité actuelle afin d’obtenir votre score global, votre radar et vos priorités d’action.'
+                      : 'Responda a 30 perguntas simples distribuídas por 6 dimensões-chave (5 perguntas por dimensão). Para cada pergunta, selecione o nível de 1 a 5 que melhor reflete a sua realidade atual para obter a pontuação global, o radar e as prioridades de ação.'}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <button
                     type="button"
-                    onClick={() => setSearchQuery('')}
-                    aria-label={lang === 'fr' ? 'Effacer la recherche' : 'Limpar pesquisa'}
-                    className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-900 cursor-pointer"
+                    onClick={() => setActiveTab('assessment')}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
                   >
-                    <X className="w-4 h-4" />
+                    <span>
+                      {isFr ? 'Démarrer le Test (30 Questions)' : 'Iniciar Teste (30 Perguntas)'}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
-                )}
-              </div>
-              <span
-                aria-live="polite"
-                className="font-mono text-xs font-semibold text-slate-500 tabular-nums whitespace-nowrap shrink-0"
-              >
-                {matchedPrincipleCount} / 9
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. PRINCIPLES SECTIONS */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-        {visibleAxes.length === 0 && (
-          <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center">
-            <p className="font-semibold text-sm text-slate-900">
-              {lang === 'pt'
-                ? 'Nenhum princípio ou ferramenta corresponde à sua pesquisa.'
-                : 'Aucun principe ou outil ne correspond à votre recherche.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setAxisFilter('all');
-              }}
-              className="mt-4 px-4 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-semibold cursor-pointer"
-            >
-              {lang === 'pt' ? 'Repor filtros' : 'Réinitialiser les filtres'}
-            </button>
-          </div>
-        )}
-
-        {visibleAxes.map((axis) => {
-          if (axis.id === '06') {
-            return (
-              <section key={axis.id} id={`eixo-${axis.id}`} className="scroll-mt-24">
-                <div className="bg-[#0F172A] text-white rounded-2xl border border-slate-800 p-8 sm:p-10">
-                  <div className="border-b border-slate-800 pb-5 mb-8">
-                    <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                      06 · {axis.title[lang]}
-                    </p>
-                    <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1">
-                      {axis.subtitle[lang]}
-                    </h2>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {outcomeCards.map((oc) => (
-                      <div key={oc.code} className="bg-slate-900 border border-slate-800 rounded-xl p-5">
-                        <p className="font-mono text-xs font-bold text-[#D96B43] mb-2">{oc.code}</p>
-                        <h3 className="font-display font-bold text-base text-white mb-2">{oc.title[lang]}</h3>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{oc.text[lang]}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-            );
-          }
-
-          const cards = principleCards.filter((c) => {
-            if (c.axis !== axis.id) return false;
-            if (!q) return true;
-            const hay = `${c.keywords} ${c.title[lang]} ${c.tools.join(' ')} ${c.blocks
-              .map((b) => `${b.title[lang]} ${b.text[lang]}`)
-              .join(' ')}`.toLowerCase();
-            return hay.includes(q);
-          });
-
-          return (
-            <section key={axis.id} id={`eixo-${axis.id}`} className="scroll-mt-24 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-300 pb-3 gap-2">
-                <div>
-                  <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                    {axis.id}. {axis.title[lang]}
-                  </p>
-                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 mt-0.5">
-                    {axis.title[lang]}
-                  </h2>
-                </div>
-                <span className="text-xs font-mono text-slate-500">{axis.subtitle[lang]}</span>
-              </div>
-
-              <div className={`grid gap-6 ${cards.length === 1 ? 'grid-cols-1' : 'lg:grid-cols-2'}`}>
-                {cards.map((card) => (
-                  <article
-                    key={card.id}
-                    className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between space-y-6"
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('results')}
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
                   >
-                    <div className="space-y-5">
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div>
-                          <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                            {card.label[lang]}
-                          </p>
-                          <h3 className="font-display font-extrabold text-xl sm:text-2xl text-slate-950 mt-1">
-                            {card.title[lang]}
-                          </h3>
-                        </div>
+                    <BarChart3 className="w-4 h-4 text-opex-orange" />
+                    <span>{isFr ? 'Voir Radar & Résultats' : 'Ver Radar & Resultados'}</span>
+                  </button>
+                </div>
+              </div>
+            </section>
 
-                        <div className="flex flex-wrap gap-2 no-print">
-                          {card.tools.map((toolKey) => (
-                            <button
-                              key={toolKey}
-                              type="button"
-                              onClick={() => openTool(toolKey)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8F9FA] hover:bg-[#D96B43] hover:text-white text-slate-800 border border-slate-200 text-xs font-mono font-semibold transition-colors cursor-pointer"
-                            >
-                              <Settings2 className="w-3.5 h-3.5" />
-                              <span>{toolKey}</span>
-                            </button>
-                          ))}
-                        </div>
+            {/* Compact 5-Level Maturity Scale Reference */}
+            <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-lg sm:text-xl font-extrabold text-opex-dark">
+                    {isFr ? 'Échelle de Maturité Lean — Niveaux 1 à 5' : 'Escala de Maturidade Lean — Níveis 1 a 5'}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    {isFr
+                      ? 'Repère des 5 niveaux utilisés pour noter chaque question du diagnostic.'
+                      : 'Referência dos 5 níveis utilizados para classificar cada pergunta do diagnóstico.'}
+                  </p>
+                </div>
+                <span className="text-xs font-mono uppercase text-slate-500">
+                  {isFr ? 'Modèle OpEx Lean' : 'Modelo OpEx Lean'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                {maturityLevelsScale.map((lvl) => (
+                  <div
+                    key={lvl.level}
+                    className="p-4 rounded-xl border border-slate-200 bg-opex-bg text-opex-dark flex flex-col justify-between gap-2"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between font-mono text-xs">
+                        <span className="text-opex-orange font-bold">
+                          {isFr ? `Niv. ${lvl.level}` : `Nív. ${lvl.level}`}
+                        </span>
+                        <span className="text-slate-500 tabular-nums">{lvl.range}</span>
                       </div>
-
-                      {card.symptom && (
-                        <div className="p-4 rounded-xl bg-[#0F172A] text-white space-y-1">
-                          <p className="font-mono text-[11px] font-bold text-[#D96B43] uppercase tracking-wider">
-                            {lang === 'pt' ? 'Tem este problema no terreno?' : 'Vous observez ce symptôme ?'}
-                          </p>
-                          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{card.symptom[lang]}</p>
-                        </div>
-                      )}
-
-                      {card.keyRule && (
-                        <div className="p-4 rounded-xl bg-[#0F172A] text-white flex flex-wrap items-center gap-3">
-                          <span className="font-mono text-[11px] font-bold text-[#D96B43] uppercase tracking-wider">
-                            {lang === 'pt' ? 'Regra-chave:' : 'Règle clé :'}
-                          </span>
-                          <p className="font-semibold text-sm">{card.keyRule[lang]}</p>
-                        </div>
-                      )}
-
-                      <div
-                        className={`grid gap-4 ${
-                          card.blocks.length === 3
-                            ? 'md:grid-cols-3'
-                            : card.blocks.length >= 4
-                            ? 'sm:grid-cols-2'
-                            : 'grid-cols-1'
-                        }`}
-                      >
-                        {card.blocks.map((block) => (
-                          <div key={block.title[lang]} className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                            <h4 className="font-semibold text-sm text-slate-950 mb-1.5">{block.title[lang]}</h4>
-                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{block.text[lang]}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      {card.metrics && (
-                        <div className="grid grid-cols-3 gap-3 text-center">
-                          {card.metrics.map((m) => (
-                            <div key={m.label[lang]} className="p-3 rounded-xl bg-[#0F172A] text-white">
-                              <p className="font-mono text-xs font-bold text-[#D96B43]">{m.code}</p>
-                              <p className="text-xs text-slate-200 mt-0.5">{m.label[lang]}</p>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                      <p className="font-display font-bold text-sm leading-snug">
+                        {lvl.shortTag[lang]}
+                      </p>
                     </div>
-
-                    <div className="pt-4 border-t border-slate-200 text-xs text-slate-600 flex flex-wrap items-baseline gap-2">
-                      <span className="font-mono font-bold text-slate-950 uppercase">
-                        {lang === 'pt' ? 'Impacto no Gemba:' : 'Impact sur le Gemba :'}
-                      </span>
-                      <span>{card.takeaway[lang]}</span>
-                    </div>
-                  </article>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {lvl.summary[lang]}
+                    </p>
+                  </div>
                 ))}
               </div>
             </section>
-          );
-        })}
-
-        {/* 4. 5-MINUTE GEMBA FLASH TEST */}
-        <section id="gemba-flash" className="scroll-mt-24">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-4 gap-4">
-              <div>
-                <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                  {lang === 'pt'
-                    ? 'Observação Direta no Terreno · Teste dos 5 Minutos'
-                    : 'Observation Directe Terrain · Test des 5 Minutes'}
-                </p>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 mt-1">
-                  {lang === 'pt'
-                    ? 'Diagnóstico Visual Gemba: Operação no Vermelho vs. Verde'
-                    : 'Diagnostic Visuel Gemba : Opération dans le Rouge vs. Vert'}
-                </h2>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-bold text-slate-950 tabular-nums">
-                  {greenCount} / 5 {lang === 'pt' ? 'critérios no verde' : 'critères au vert'}
-                </span>
-                {greenCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setGembaChecks([false, false, false, false, false])}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors cursor-pointer no-print"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>{lang === 'pt' ? 'Repor' : 'Réinitialiser'}</span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <p className="text-sm text-slate-600">
-              {lang === 'pt'
-                ? 'Ao caminhar 5 minutos pela sua área operacional ou escritório, assinale os critérios já visíveis no terreno para avaliar a saúde imediata do fluxo:'
-                : 'En marchant 5 minutes dans votre atelier ou bureau, cochez les critères déjà visibles sur le terrain pour évaluer la santé immédiate du flux :'}
-            </p>
-
-            <div className="grid md:grid-cols-5 gap-3.5">
-              {gembaFlashCriteria.map((item, idx) => {
-                const isGreen = gembaChecks[idx];
-                const stateLabel = isGreen
-                  ? lang === 'pt'
-                    ? 'VERDE · OK'
-                    : 'VERT · OK'
-                  : lang === 'pt'
-                  ? 'VERMELHO · ALERTA'
-                  : 'ROUGE · ALERTE';
-                return (
-                  <button
-                    key={item.title.pt}
-                    type="button"
-                    aria-pressed={isGreen}
-                    onClick={() =>
-                      setGembaChecks((prev) => prev.map((v, i) => (i === idx ? !v : v)))
-                    }
-                    className={`text-left p-4 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between space-y-4 ${
-                      isGreen
-                        ? 'bg-[#0F172A] text-white border-[#D96B43]'
-                        : 'bg-[#F8F9FA] text-slate-900 border-slate-200 hover:border-[#D96B43]'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className={`font-mono text-xs font-bold ${isGreen ? 'text-[#D96B43]' : 'text-slate-950'}`}>
-                          {item.title[lang]}
-                        </span>
-                      </div>
-                      <p className={`text-xs leading-relaxed ${isGreen ? 'text-slate-200' : 'text-slate-600'}`}>
-                        {isGreen ? item.green[lang] : item.red[lang]}
-                      </p>
-                    </div>
-                    <div
-                      className={`pt-2 border-t text-[11px] font-mono font-semibold flex items-center justify-between ${
-                        isGreen ? 'border-slate-800 text-emerald-400' : 'border-slate-200 text-slate-500'
-                      }`}
-                    >
-                      <span>{stateLabel}</span>
-                      <span>{isGreen ? '✓' : '○'}</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="rounded-xl bg-[#F8F9FA] border border-slate-200 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <span className="text-slate-700 font-medium">
-                {greenCount <= 2
-                  ? lang === 'pt'
-                    ? 'Alerta prioritário: fundações visuais ausentes no Gemba. Forte potencial imediato de ganho de capacidade.'
-                    : 'Alerte prioritaire : fondations visuelles absentes au Gemba. Fort potentiel immédiat de gain de capacité.'
-                  : greenCount <= 4
-                  ? lang === 'pt'
-                    ? 'Base parcial: consolide os critérios ainda a vermelho para eliminar desvios diários.'
-                    : 'Base partielle : consolidez les critères encore au rouge pour supprimer les dérives quotidiennes.'
-                  : lang === 'pt'
-                  ? 'Excelente disciplina visual no Gemba! Avance para o Radar 1–9 abaixo para otimizar fluxos e EBITDA.'
-                  : 'Excellente discipline visuelle sur le Gemba ! Passez au Radar 1–9 ci-dessous pour optimiser les flux et l’EBITDA.'}
-              </span>
-              <a
-                href="#radar-diagnostico"
-                className="font-mono font-semibold text-[#D96B43] hover:underline whitespace-nowrap shrink-0"
-              >
-                {lang === 'pt' ? 'Avaliar Radar 1–9 →' : 'Évaluer Radar 1–9 →'}
-              </a>
-            </div>
           </div>
-        </section>
+        )}
 
-        {/* 5. RADAR DE MATURIDADE LEAN (1–9) & PRIORITY PLAN */}
-        <section id="radar-diagnostico" className="scroll-mt-24 space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between border-b border-slate-300 pb-4 gap-4">
-            <div>
-              <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                {lang === 'pt'
-                  ? 'Diagnóstico Executivo OpEx Lean · Escala 1 a 9'
-                  : 'Diagnostic Exécutif OpEx Lean · Échelle 1 à 9'}
-              </p>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 mt-1">
-                {lang === 'pt'
-                  ? 'Radar de Maturidade Lean & Plano de Ação Prioritário'
-                  : 'Radar de Maturité Lean & Plan d’Action Prioritaire'}
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 no-print">
-              <div className="inline-flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
-                <button
-                  type="button"
-                  onClick={() => applyPreset('red')}
-                  className="px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold text-slate-800 hover:bg-white transition-colors cursor-pointer"
-                >
-                  {lang === 'pt' ? 'Inicial (2.4)' : 'Initial (2.4)'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyPreset('mid')}
-                  className="px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold text-slate-800 hover:bg-white transition-colors cursor-pointer"
-                >
-                  {lang === 'pt' ? 'Médio (5.0)' : 'Moyen (5.0)'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyPreset('top')}
-                  className="px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold text-[#D96B43] hover:bg-white transition-colors cursor-pointer"
-                >
-                  {lang === 'pt' ? 'Alvo (8.4)' : 'Cible (8.4)'}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={copyDiagnosticReport}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <Copy className="w-3.5 h-3.5" />
-                <span>{lang === 'pt' ? 'Copiar Relatório' : 'Copier le Rapport'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>{lang === 'pt' ? 'Imprimir / PDF' : 'Imprimer / PDF'}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Snapshot Save Bar */}
-          <div className="bg-[#0F172A] text-white rounded-2xl border border-slate-800 p-5 space-y-3 no-print">
-            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-              <p className="text-xs sm:text-sm text-slate-200">
-                <span className="font-mono font-bold text-[#D96B43] mr-2">
-                  {lang === 'pt' ? 'REGISTO TEMPORAL:' : 'JALON TEMPOREL :'}
-                </span>
-                {lang === 'pt'
-                  ? 'Guarde a avaliação atual com data e marco para acompanhar a evolução (Before vs. After).'
-                  : 'Enregistrez l’évaluation actuelle avec date et jalon pour suivre la progression (Before vs. After).'}
-              </p>
-
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
-                <input
-                  type="date"
-                  aria-label={lang === 'fr' ? 'Date d’évaluation' : 'Data da avaliação'}
-                  value={snapshotDate}
-                  onChange={(e) => setSnapshotDate(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:outline-none focus:border-[#D96B43]"
-                />
-                <input
-                  type="text"
-                  value={snapshotLabel}
-                  onChange={(e) => setSnapshotLabel(e.target.value)}
-                  placeholder={lang === 'pt' ? 'Ex: Auditoria T1, Pós-5S...' : 'Ex : Audit T1, Post-5S...'}
-                  className="w-full sm:w-52 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-400 focus:outline-none focus:border-[#D96B43]"
-                />
-                <button
-                  type="button"
-                  onClick={saveSnapshot}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Guardar' : 'Enregistrer'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-12 gap-6 items-start">
-            {/* Left: 9 Sliders */}
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        {/* -----------------------------------------------------------------
+             VIEW 2: QUESTIONÁRIO INTERATIVO (6 EIXOS × 5 PERGUNTAS = 30)
+        ------------------------------------------------------------------ */}
+        {activeTab === 'assessment' && (
+          <div ref={assessmentTopRef} className="space-y-6">
+            {/* Global Progress + Axis Stepper */}
+            <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-semibold text-sm sm:text-base text-slate-950">
-                    {lang === 'pt'
-                      ? 'Avalie a sua organização em cada princípio (1–9)'
-                      : 'Évaluez votre organisation sur chaque principe (1–9)'}
-                  </h3>
-                  <p className="font-mono text-[11px] text-slate-500 mt-0.5">
-                    {lang === 'pt'
-                      ? '1–3 Reativo · 4–6 Estruturado · 7–9 Referência'
-                      : '1–3 Réactif · 4–6 Structuré · 7–9 Référence'}
+                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-opex-orange">
+                    {isFr
+                      ? 'AUTO-ÉVALUATION STRUCTURÉE (5 QUESTIONS PAR AXE)'
+                      : 'AUTOAVALIAÇÃO ESTRUTURADA (5 PERGUNTAS POR EIXO)'}
                   </p>
+                  <h2 className="font-display text-xl sm:text-2xl font-extrabold text-opex-dark">
+                    {isFr
+                      ? 'Questionnaire de Maturité Lean — 6 Axes (30 Questions)'
+                      : 'Questionário de Maturidade Lean — 6 Eixos (30 Perguntas)'}
+                  </h2>
                 </div>
-                <div className="flex items-center gap-3 no-print">
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-opex-dark tabular-nums">
+                    {answeredCount} / 30 {isFr ? 'répondues' : 'respondidas'} ({progressPct}%)
+                  </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      setScores([5, 5, 5, 5, 5, 5, 5, 5, 5]);
-                      showToast(lang === 'fr' ? 'Scores réinitialisés à 5/9' : 'Pontuações repostas para 5/9');
-                    }}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+                    onClick={() => loadSampleDiagnostic('assessment')}
+                    className="px-3 py-1.5 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    {isFr ? 'Préremplir Exemple' : 'Preencher Exemplo'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={resetAssessment}
+                    className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-slate-500 hover:text-opex-orange cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    <span>{lang === 'fr' ? 'Réinit. (5/9)' : 'Repor (5/9)'}</span>
+                    <span>{isFr ? 'Réinitialiser' : 'Reiniciar'}</span>
                   </button>
-                  <span className="text-xs font-mono text-slate-500">
-                    {lang === 'pt' ? 'Guardado localmente' : 'Sauvegarde locale'}
-                  </span>
                 </div>
               </div>
 
-              <div className="space-y-3">
-                {radarPrinciplesConfig.map((p, idx) => {
-                  const val = scores[idx];
+              {/* Progress Bar */}
+              <div className="w-full h-2.5 rounded-full bg-opex-bg overflow-hidden border border-slate-200">
+                <div
+                  className="h-full bg-opex-orange transition-all duration-200"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+
+              {/* 6-Axis Selector Tabs */}
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                {axisStats.map((st, idx) => {
+                  const isActive = idx === activeAxisIdx;
+                  const isComplete = st.answeredCount === st.totalQuestions;
                   return (
-                    <div key={p.short.pt} className="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                      <div className="flex items-center justify-between gap-3 mb-2">
-                        <label htmlFor={`slider-p-${idx}`} className="text-xs sm:text-sm font-semibold text-slate-900 cursor-pointer">
-                          {p.title[lang]}
-                        </label>
+                    <button
+                      key={st.axis.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveAxisIdx(idx);
+                        scrollToAxisStart();
+                      }}
+                      className={`text-left p-3 rounded-xl border transition-colors cursor-pointer space-y-1 ${
+                        isActive
+                          ? 'bg-opex-dark text-white border-opex-orange'
+                          : 'bg-opex-bg text-opex-dark border-slate-200 hover:border-opex-orange'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between font-mono text-[11px]">
+                        <span className={isActive ? 'text-opex-orange-glow font-bold' : 'text-opex-orange font-bold'}>
+                          {st.axis.id}
+                        </span>
                         <span
-                          className={`font-mono font-bold text-xs tabular-nums shrink-0 ${
-                            val >= 7 ? 'text-[#D96B43]' : 'text-slate-900'
+                          className={`tabular-nums ${
+                            isComplete
+                              ? isActive
+                                ? 'text-opex-orange-glow font-bold'
+                                : 'text-opex-orange font-bold'
+                              : isActive
+                                ? 'text-slate-300'
+                                : 'text-slate-500'
                           }`}
                         >
-                          {val} / 9
+                          {st.answeredCount}/5
                         </span>
                       </div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-[11px] text-slate-400">1</span>
-                        <input
-                          id={`slider-p-${idx}`}
-                          type="range"
-                          min={1}
-                          max={9}
-                          step={1}
-                          value={val}
-                          onChange={(e) => {
-                            const nextVal = parseInt(e.target.value, 10);
-                            setScores((prev) => prev.map((v, i) => (i === idx ? nextVal : v)));
-                          }}
-                          className="opex-slider"
-                        />
-                        <span className="font-mono text-[11px] text-slate-400">9</span>
-                      </div>
-                    </div>
+                      <p className="font-semibold text-xs leading-snug truncate">
+                        {st.axis.shortLabel[lang]}
+                      </p>
+                      <p
+                        className={`font-mono text-[11px] tabular-nums ${
+                          isActive ? 'text-slate-300' : 'text-slate-500'
+                        }`}
+                      >
+                        {st.hasAnswers ? `${st.score.toFixed(2)} / 5.00` : '— / 5.00'}
+                      </p>
+                    </button>
                   );
                 })}
               </div>
-            </div>
+            </section>
 
-            {/* Right: SVG Radar + Top 3 Levers */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200">
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-slate-500">
-                      {lang === 'pt' ? 'Índice Global de Maturidade' : 'Indice Global de Maturité'}
-                    </p>
-                    <div className="flex items-baseline gap-2 mt-1">
-                      <span className="font-mono font-extrabold text-3xl text-[#D96B43] tabular-nums">{avgStr}</span>
-                      <span className="font-mono text-sm font-bold text-slate-700 tabular-nums">/ 9.0</span>
-                      <span className="text-xs font-semibold text-slate-700 ml-1">· {maturityLabel}</span>
+            {/* Active Axis Header + 5 Questions */}
+            <section className="space-y-4">
+              <div className="rounded-2xl bg-opex-dark text-white p-5 sm:p-6 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-opex-orange-glow">
+                    {isFr ? `AXE ${activeAxisMeta.id} SUR 06` : `EIXO ${activeAxisMeta.id} DE 06`}
+                  </p>
+                  <h3 className="font-display text-xl font-extrabold text-white mt-0.5">
+                    {activeAxisMeta.title[lang]}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                    {activeAxisMeta.subtitle[lang]}
+                  </p>
+                </div>
+                <div className="shrink-0 font-mono text-right tabular-nums">
+                  <p className="text-[11px] text-slate-400 uppercase">
+                    {isFr ? 'Moyenne Axe' : 'Média Eixo'}
+                  </p>
+                  <p className="text-2xl font-extrabold text-opex-orange-glow">
+                    {axisStats[activeAxisIdx]?.hasAnswers
+                      ? `${axisStats[activeAxisIdx].score.toFixed(2)} / 5`
+                      : '— / 5'}
+                  </p>
+                </div>
+              </div>
+
+              {activeAxisQuestions.map((q) => {
+                const chosenScore = answers[q.id];
+                return (
+                  <article
+                    key={q.id}
+                    className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-slate-200">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
+                          <span className="font-bold text-opex-orange">{q.code}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>
+                            {isFr ? 'Horizon' : 'Horizonte'} {q.horizon}
+                            {isFr ? 'j' : 'd'}
+                          </span>
+                        </div>
+                        <h4 className="font-display font-bold text-base sm:text-lg text-opex-dark">
+                          {q.title[lang]}
+                        </h4>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                        {q.tools.map((toolKey) => (
+                          <button
+                            key={toolKey}
+                            type="button"
+                            onClick={() => openTool(toolKey)}
+                            className="px-2.5 py-1 rounded-md bg-opex-bg hover:bg-opex-orange text-opex-dark hover:text-white border border-slate-200 font-mono text-[11px] font-semibold transition-colors cursor-pointer"
+                          >
+                            {toolKey}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex flex-col items-end gap-1 no-print">
-                    <button
-                      type="button"
-                      aria-pressed={showBaselineOverlay}
-                      onClick={() => setShowBaselineOverlay((prev) => !prev)}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
-                        showBaselineOverlay
-                          ? 'bg-[#0F172A] text-white border-[#0F172A]'
-                          : 'bg-[#F8F9FA] text-slate-700 border-slate-200'
-                      }`}
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>{lang === 'pt' ? 'Comparar Inicial' : 'Comparer Initial'}</span>
-                    </button>
-                    <span className="font-mono text-xs font-semibold text-[#D96B43] tabular-nums">
-                      {deltaPts >= 0 ? '+' : ''}
-                      {deltaPts.toFixed(1)} pts vs. {lang === 'pt' ? 'Inicial' : 'Initial'}
-                    </span>
-                  </div>
+                    <div className="grid grid-cols-1 gap-2">
+                      {q.options.map((opt) => {
+                        const isSelected = chosenScore === opt.score;
+                        return (
+                          <button
+                            key={opt.score}
+                            type="button"
+                            onClick={() =>
+                              setAnswers((prev) => ({ ...prev, [q.id]: opt.score }))
+                            }
+                            aria-pressed={isSelected}
+                            className={`text-left px-4 py-3 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                              isSelected
+                                ? 'bg-opex-orange-soft border-opex-orange text-opex-dark font-semibold ring-1 ring-opex-orange'
+                                : 'bg-opex-bg/70 border-slate-200 text-slate-700 hover:border-opex-orange hover:bg-white'
+                            }`}
+                          >
+                            <span className="text-xs sm:text-sm leading-relaxed">
+                              {opt.label[lang]}
+                            </span>
+                            <span
+                              className={`shrink-0 w-6 h-6 rounded-md font-mono text-xs font-bold flex items-center justify-center tabular-nums ${
+                                isSelected
+                                  ? 'bg-opex-orange text-white'
+                                  : 'bg-white border border-slate-300 text-slate-500'
+                              }`}
+                            >
+                              {opt.score}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </article>
+                );
+              })}
+
+              {/* Bottom Axis Navigation */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  disabled={activeAxisIdx === 0}
+                  onClick={() => {
+                    setActiveAxisIdx((prev) => Math.max(0, prev - 1));
+                    scrollToAxisStart();
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-opex-bg hover:bg-slate-200 disabled:opacity-40 text-opex-dark font-mono text-xs font-bold transition-colors cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>{isFr ? 'Axe Précédent' : 'Eixo Anterior'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('results');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-mono text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <BarChart3 className="w-4 h-4 text-opex-orange-glow" />
+                  <span>
+                    {isFr
+                      ? `Voir Radar & Plan (${answeredCount}/30)`
+                      : `Ver Radar & Plano (${answeredCount}/30)`}
+                  </span>
+                </button>
+
+                {activeAxisIdx < 5 ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveAxisIdx((prev) => Math.min(5, prev + 1));
+                      scrollToAxisStart();
+                    }}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-mono text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <span>{isFr ? 'Axe Suivant' : 'Eixo Seguinte'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab('results');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-mono text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <span>{isFr ? 'Finaliser & Voir Radar' : 'Concluir & Ver Radar'}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* -----------------------------------------------------------------
+             VIEW 3: RADAR DE 6 EIXOS & PLANO DE AÇÃO (3 HORIZONTES)
+        ------------------------------------------------------------------ */}
+        {activeTab === 'results' && (
+          <div className="space-y-6">
+            {/* Top Summary & Export Bar */}
+            <section className="bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                <div>
+                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-opex-orange">
+                    {isFr
+                      ? 'SYNTHÈSE EXÉCUTIVE · BENCHMARK INDUSTRIE 3.50'
+                      : 'SÍNTESE EXECUTIVA · BENCHMARK INDÚSTRIA 3.50'}
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-opex-dark mt-0.5">
+                    {isFr
+                      ? 'Radar 6 Axes & Feuille de Route Gemba-First'
+                      : 'Radar 6 Eixos & Roteiro Gemba-First'}
+                  </h2>
                 </div>
 
-                <div className="flex items-center justify-center gap-5 text-xs font-mono">
-                  <span className="inline-flex items-center gap-1.5 text-slate-900 font-semibold">
-                    <span className="w-3 h-3 rounded-xs bg-[#D96B43]/30 border-2 border-[#D96B43]" />
-                    <span>{lang === 'pt' ? 'Atual (After)' : 'Actuel (After)'}</span>
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1.5 text-slate-600 ${
-                      showBaselineOverlay ? '' : 'opacity-40'
+                <div className="flex flex-wrap items-center gap-2 no-print">
+                  <button
+                    type="button"
+                    onClick={copyExecutiveReport}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-bold cursor-pointer"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{isFr ? 'Copier Synthèse' : 'Copiar Relatório'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-mono text-xs font-bold cursor-pointer"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    <span>{isFr ? 'Imprimer / PDF' : 'Imprimir / PDF'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('home', 'diagnostico', prefillDiagnosticNotes)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-mono text-xs font-bold cursor-pointer"
+                  >
+                    <span>
+                      {isFr ? 'Planifier Diagnostic Gratuit' : 'Agendar Diagnóstico Gratuito'}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {answeredCount === 0 && (
+                <div className="p-4 rounded-xl bg-opex-orange-soft border border-opex-orange/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-xs sm:text-sm text-opex-dark">
+                    {isFr
+                      ? 'Aucune question encore renseignée : répondez au questionnaire (30Q) ou chargez la simulation exemple pour visualiser un profil complet.'
+                      : 'Nenhuma pergunta respondida ainda: responda ao questionário (30P) ou carregue a simulação exemplo para visualizar um perfil completo.'}
+                  </p>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('assessment')}
+                      className="px-3 py-1.5 rounded-lg bg-opex-dark text-white font-mono text-xs font-bold cursor-pointer"
+                    >
+                      {isFr ? 'Questionnaire' : 'Questionário'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => loadSampleDiagnostic('results')}
+                      className="px-3 py-1.5 rounded-lg bg-opex-orange text-white font-mono text-xs font-bold cursor-pointer"
+                    >
+                      {isFr ? 'Charger Exemple' : 'Carregar Exemplo'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Top KPI Strip */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-4 rounded-xl bg-opex-dark text-white">
+                  <p className="font-mono text-[11px] uppercase text-slate-400">
+                    {isFr ? 'Indice Global Lean' : 'Índice Global Lean'}
+                  </p>
+                  <p className="font-mono text-3xl font-bold text-opex-orange-glow mt-1 tabular-nums">
+                    {scoreStr} <span className="text-sm text-slate-300">/ 5.00</span>
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-opex-bg border border-slate-200">
+                  <p className="font-mono text-[11px] uppercase text-slate-500">
+                    {isFr ? 'Niveau de Maturité' : 'Nível de Maturidade'}
+                  </p>
+                  <p className="font-display font-extrabold text-base sm:text-lg text-opex-dark mt-1">
+                    {currentMaturity.shortTag[lang]}
+                  </p>
+                  <p className="font-mono text-[11px] text-slate-500 mt-0.5">
+                    {currentMaturity.range}
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-opex-bg border border-slate-200">
+                  <p className="font-mono text-[11px] uppercase text-slate-500">
+                    {isFr ? 'Écart vs Benchmark (3.50)' : 'Desvio vs Benchmark (3.50)'}
+                  </p>
+                  <p
+                    className={`font-mono text-2xl font-bold mt-1 tabular-nums ${
+                      benchmarkDelta >= 0 ? 'text-opex-dark' : 'text-opex-orange'
                     }`}
                   >
-                    <span className="w-3 h-3 rounded-xs bg-slate-400/20 border-2 border-dashed border-[#0F172A]" />
-                    <span>{lang === 'pt' ? 'Inicial (Before)' : 'Initial (Before)'}</span>
+                    {benchmarkDelta >= 0 ? '+' : ''}
+                    {benchmarkDelta.toFixed(2)} pts
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-opex-bg border border-slate-200">
+                  <p className="font-mono text-[11px] uppercase text-slate-500">
+                    {isFr ? 'Complétude Audit' : 'Progresso Auditoria'}
+                  </p>
+                  <p className="font-mono text-2xl font-bold text-opex-dark mt-1 tabular-nums">
+                    {answeredCount} / 30
+                  </p>
+                  <p className="font-mono text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                    {progressPct}% {isFr ? 'complété' : 'concluído'}
+                  </p>
+                </div>
+              </div>
+
+              {/* Save Snapshot Bar */}
+              <div className="p-4 rounded-xl bg-opex-dark text-white flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 no-print">
+                <p className="text-xs sm:text-sm text-slate-200">
+                  <span className="font-mono font-bold text-opex-orange-glow mr-2">
+                    {isFr ? 'JALON TEMPOREL :' : 'REGISTO TEMPORAL:'}
                   </span>
+                  {isFr
+                    ? 'Enregistrez cette évaluation dans votre courbe d’évolution (Before vs. After).'
+                    : 'Guarde esta avaliação com data para acompanhar a evolução (Before vs. After).'}
+                </p>
+
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                  <input
+                    type="date"
+                    aria-label={isFr ? 'Date du jalon' : 'Data do marco'}
+                    value={snapshotDate}
+                    onChange={(e) => setSnapshotDate(e.target.value)}
+                    className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:border-opex-orange focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={snapshotLabel}
+                    onChange={(e) => setSnapshotLabel(e.target.value)}
+                    placeholder={isFr ? 'Ex : Audit T1, Post-5S...' : 'Ex: Auditoria T1, Pós-5S...'}
+                    className="w-full sm:w-48 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-400 focus:border-opex-orange focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={saveSnapshot}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-mono text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>{isFr ? 'Enregistrer' : 'Guardar'}</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* 6-Axis Radar + Per-Axis Score Breakdown */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Left: 6-Axis Hexagonal SVG Radar */}
+              <section className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                  <h3 className="font-display font-extrabold text-lg text-opex-dark">
+                    {isFr ? 'Radar de Maturité (6 Axes)' : 'Radar de Maturidade (6 Eixos)'}
+                  </h3>
+                  <button
+                    type="button"
+                    aria-pressed={showBaselineOverlay}
+                    onClick={() => setShowBaselineOverlay((prev) => !prev)}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer no-print ${
+                      showBaselineOverlay
+                        ? 'bg-opex-dark text-white border-opex-dark'
+                        : 'bg-opex-bg text-slate-700 border-slate-200'
+                    }`}
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>{isFr ? 'Comparer Initial' : 'Comparar Inicial'}</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
+                  <span className="inline-flex items-center gap-1.5 text-opex-dark font-bold">
+                    <span className="w-3 h-3 rounded-xs bg-opex-orange/30 border-2 border-opex-orange" />
+                    <span>{isFr ? 'Votre Score' : 'O Seu Perfil'}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-slate-600">
+                    <span className="w-3 h-3 rounded-xs border-2 border-dashed border-slate-500" />
+                    <span>Benchmark (3.50)</span>
+                  </span>
+                  {showBaselineOverlay && baselineSnap && (
+                    <span className="inline-flex items-center gap-1.5 text-opex-dark">
+                      <span className="w-3 h-3 rounded-xs border-2 border-dotted border-opex-dark" />
+                      <span>{isFr ? baselineSnap.labelFr : baselineSnap.labelPt}</span>
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex justify-center">
                   <svg
-                    viewBox="0 0 360 330"
-                    className="w-full max-w-[340px] h-auto overflow-visible"
+                    viewBox="0 0 380 340"
+                    className="w-full max-w-[380px] h-auto overflow-visible"
                     role="img"
-                    aria-label="Radar de Maturidade Lean 9 Princípios"
+                    aria-label={
+                      isFr
+                        ? 'Radar hexagonal de maturité Lean sur 6 axes'
+                        : 'Radar hexagonal de maturidade Lean em 6 eixos'
+                    }
                   >
-                    {radarGeometry.gridPolygons.map((pts, i) => (
-                      <polygon key={i} points={pts} fill="none" stroke="#CBD5E1" strokeWidth="1" />
+                    {radarGeometry.gridPolygons.map((g) => (
+                      <polygon
+                        key={g.lvl}
+                        points={g.pts}
+                        fill="none"
+                        stroke={g.lvl === 5 ? 'var(--opex-slate-400)' : 'var(--opex-slate-300)'}
+                        strokeWidth="1"
+                      />
                     ))}
+
                     {radarGeometry.axes.map((ax, i) => (
                       <g key={i}>
                         <line
@@ -1179,14 +1326,14 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
                           y1={radarGeometry.cy}
                           x2={ax.xEnd}
                           y2={ax.yEnd}
-                          stroke="#CBD5E1"
+                          stroke="var(--opex-slate-300)"
                           strokeWidth="1"
                         />
                         <text
                           x={ax.lx}
-                          y={ax.ly + 3.5}
+                          y={ax.ly + 4}
                           textAnchor={ax.anchor}
-                          fill="#0F172A"
+                          fill="var(--opex-dark)"
                           fontFamily="JetBrains Mono, monospace"
                           fontSize="9.5"
                           fontWeight="700"
@@ -1195,492 +1342,518 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
                         </text>
                       </g>
                     ))}
+
+                    {/* Benchmark 3.50 Polygon */}
+                    <polygon
+                      points={radarGeometry.benchmarkPoly}
+                      fill="var(--opex-muted)"
+                      fillOpacity="0.08"
+                      stroke="var(--opex-muted)"
+                      strokeWidth="1.5"
+                      strokeDasharray="5 3"
+                    />
+
+                    {/* Baseline History Overlay */}
                     {showBaselineOverlay && baselineSnap && (
                       <polygon
                         points={radarGeometry.baselinePoly}
-                        fill="rgba(15, 23, 42, 0.1)"
-                        stroke="#0F172A"
-                        strokeWidth="1.75"
-                        strokeDasharray="4 3"
+                        fill="var(--opex-dark)"
+                        fillOpacity="0.08"
+                        stroke="var(--opex-dark)"
+                        strokeWidth="1.5"
+                        strokeDasharray="2 3"
                       />
                     )}
+
+                    {/* Current Score Polygon */}
                     <polygon
                       points={radarGeometry.currentPoly}
-                      fill="rgba(217, 107, 67, 0.25)"
-                      stroke="#D96B43"
+                      fill="var(--opex-orange)"
+                      fillOpacity="0.24"
+                      stroke="var(--opex-orange)"
                       strokeWidth="2.5"
                     />
+
                     {radarGeometry.axes.map((ax, i) => (
-                      <circle key={i} cx={ax.vx} cy={ax.vy} r="4" fill="#D96B43" stroke="#FFFFFF" strokeWidth="1.5" />
+                      <circle
+                        key={i}
+                        cx={ax.vx}
+                        cy={ax.vy}
+                        r="4.5"
+                        fill="var(--opex-orange)"
+                        stroke="#FFFFFF"
+                        strokeWidth="1.5"
+                      />
                     ))}
                   </svg>
                 </div>
-              </div>
 
-              {/* Priority Plan */}
-              <div className="bg-[#0F172A] text-white rounded-2xl border border-slate-800 p-6 space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                  <h3 className="font-display font-bold text-sm uppercase tracking-wider">
-                    {lang === 'pt'
-                      ? 'Plano de Ação Prioritário (Top 3 Alavancas)'
-                      : 'Plan d’Action Prioritaire (Top 3 Leviers)'}
-                  </h3>
-                  <span className="font-mono text-xs font-bold text-[#D96B43]">GEMBA</span>
-                </div>
-
-                <div className="space-y-3">
-                  {priorityLevers.map((item, rankIdx) => (
-                    <div key={item.idx} className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-xs sm:text-sm text-white">
-                          <span className="font-mono text-[#D96B43] mr-1.5">#{rankIdx + 1}</span>
-                          {item.cfg.title[lang]}
+                {/* 6 Axis Mini Bars */}
+                <div className="space-y-2.5 pt-2 border-t border-slate-200">
+                  {axisStats.map((st, idx) => (
+                    <button
+                      key={st.axis.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveAxisIdx(idx);
+                        setActiveTab('assessment');
+                        scrollToAxisStart();
+                      }}
+                      className="w-full text-left p-2.5 rounded-xl hover:bg-opex-bg transition-colors cursor-pointer space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between text-xs font-mono">
+                        <span className="font-bold text-opex-dark">
+                          {st.axis.shortLabel[lang]}
                         </span>
-                        <span className="font-mono text-xs font-bold text-[#D96B43] tabular-nums shrink-0">
-                          {item.score} / 9
+                        <span className="tabular-nums font-bold text-opex-orange">
+                          {st.score.toFixed(2)} / 5.00
                         </span>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">{item.cfg.action[lang]}</p>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {item.cfg.tools.map((toolKey) => (
-                          <button
-                            key={toolKey}
-                            type="button"
-                            onClick={() => openTool(toolKey)}
-                            className="px-2.5 py-1 rounded-md bg-[#0F172A] hover:bg-[#D96B43] text-slate-200 hover:text-white font-mono text-[11px] border border-slate-700 transition-colors cursor-pointer"
+                      <div className="relative h-2 rounded-full bg-slate-200 overflow-hidden">
+                        <div
+                          className="h-full bg-opex-orange"
+                          style={{ width: `${(st.score / 5) * 100}%` }}
+                        />
+                        <div
+                          className="absolute top-0 bottom-0 w-0.5 bg-opex-dark"
+                          style={{ left: `${(INDUSTRY_BENCHMARK / 5) * 100}%` }}
+                        />
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              {/* Right: Automated 3-Horizon Action Plan (0-30, 30-90, 90+ days) */}
+              <section className="lg:col-span-6 space-y-4">
+                {(
+                  [
+                    {
+                      key: '0-30' as HorizonKey,
+                      title: isFr
+                        ? 'Horizon 0 – 30 Jours · Stabilisation Immédiate'
+                        : 'Horizonte 0 – 30 Dias · Estabilização Imediata',
+                      dark: true,
+                    },
+                    {
+                      key: '30-90' as HorizonKey,
+                      title: isFr
+                        ? 'Horizon 30 – 90 Jours · Flux Tiré, SMED & Qualité'
+                        : 'Horizonte 30 – 90 Dias · Fluxo Puxado, SMED & Qualidade',
+                      dark: false,
+                    },
+                    {
+                      key: '90+' as HorizonKey,
+                      title: isFr
+                        ? 'Horizon 90+ Jours · Autonomie & Impact P&L'
+                        : 'Horizonte 90+ Dias · Autonomia & Impacto P&L',
+                      dark: false,
+                    },
+                  ] as const
+                ).map((bucket) => {
+                  const items = prioritizedActionsByHorizon[bucket.key];
+                  return (
+                    <div
+                      key={bucket.key}
+                      className={`rounded-2xl border p-5 sm:p-6 space-y-3 ${
+                        bucket.dark
+                          ? 'bg-opex-dark text-white border-slate-800'
+                          : 'bg-white text-opex-dark border-slate-200'
+                      }`}
+                    >
+                      <div
+                        className={`flex items-center justify-between pb-2.5 border-b ${
+                          bucket.dark ? 'border-slate-800' : 'border-slate-200'
+                        }`}
+                      >
+                        <h3 className="font-display font-bold text-sm sm:text-base">
+                          {bucket.title}
+                        </h3>
+                        <span className="font-mono text-xs font-bold text-opex-orange">
+                          {bucket.key}
+                          {isFr ? 'j' : 'd'}
+                        </span>
+                      </div>
+
+                      <div className="space-y-3">
+                        {items.map((item) => (
+                          <div
+                            key={item.question.id}
+                            className={`p-3.5 rounded-xl border space-y-2 ${
+                              bucket.dark
+                                ? 'bg-slate-900 border-slate-800'
+                                : 'bg-opex-bg border-slate-200'
+                            }`}
                           >
-                            {toolKey}
-                          </button>
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="font-semibold text-xs sm:text-sm">
+                                <span className="font-mono text-opex-orange mr-1.5">
+                                  {item.question.code}
+                                </span>
+                                {item.question.title[lang]}
+                              </p>
+                              <span className="font-mono text-xs font-bold text-opex-orange-glow tabular-nums shrink-0">
+                                {item.isAnswered ? `${item.score}/5` : isFr ? 'À évaluer' : 'Por avaliar'}
+                              </span>
+                            </div>
+                            <p
+                              className={`text-xs leading-relaxed ${
+                                bucket.dark ? 'text-slate-300' : 'text-slate-600'
+                              }`}
+                            >
+                              {item.question.actionHint[lang]}
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {item.question.tools.map((toolKey) => (
+                                <button
+                                  key={toolKey}
+                                  type="button"
+                                  onClick={() => openTool(toolKey)}
+                                  className={`px-2 py-0.5 rounded font-mono text-[11px] font-semibold border transition-colors cursor-pointer ${
+                                    bucket.dark
+                                      ? 'bg-opex-dark hover:bg-opex-orange text-slate-200 border-slate-700'
+                                      : 'bg-white hover:bg-opex-orange text-opex-dark hover:text-white border-slate-200'
+                                  }`}
+                                >
+                                  {toolKey}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </div>
-                  ))}
-                </div>
+                  );
+                })}
 
-                <div className="pt-3 border-t border-slate-800 space-y-3 no-print">
-                  <p className="text-xs text-slate-300">
-                    {lang === 'pt'
-                      ? 'Pretende acelerar a implementação na sua empresa? Partilhe este diagnóstico diretamente:'
-                      : 'Vous souhaitez accélérer le déploiement ? Partagez ce diagnostic directement :'}
+                {/* Share Strip */}
+                <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-3 no-print">
+                  <p className="text-xs sm:text-sm font-medium text-slate-700">
+                    {isFr
+                      ? 'Partagez ce diagnostic ou planifiez un créneau avec Armandino Seixas :'
+                      : 'Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:'}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <a
-                      href={waRadarHref}
+                      href={CALENDAR_CONTACT_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-mono text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-mono text-xs font-bold transition-colors"
+                    >
+                      <Calendar className="w-3.5 h-3.5 shrink-0" />
+                      <span>{isFr ? 'Agenda Direct' : 'Calendário'}</span>
+                    </a>
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-2 rounded-lg bg-opex-whatsapp hover:bg-opex-whatsapp-hover text-opex-dark font-mono text-xs font-bold transition-colors"
                     >
                       WhatsApp
                     </a>
                     <a
-                      href={mailRadarHref}
-                      className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-mono text-xs font-semibold border border-slate-700 transition-colors"
+                      href={mailHref}
+                      className="px-3.5 py-2 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-mono text-xs font-semibold transition-colors"
                     >
-                      {lang === 'pt' ? 'Enviar por E-mail' : 'Envoyer par E-mail'}
+                      Email
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('home', 'diagnostico', radarPrefillNotes)}
-                      className="px-3.5 py-2 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white font-mono text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      {lang === 'pt' ? 'Agendar Diagnóstico' : 'Planifier Diagnostic'}
-                    </button>
                   </div>
                 </div>
-              </div>
+              </section>
             </div>
           </div>
-        </section>
+        )}
 
-        {/* 6. TEMPORAL EVOLUTION & BEFORE VS AFTER */}
-        <section id="evolucao-temporal" className="scroll-mt-24">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between border-b border-slate-200 pb-4 gap-4">
-              <div>
-                <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                  {lang === 'pt'
-                    ? 'Curva de Progresso & Impacto Mensurável no Gemba'
-                    : 'Courbe de Progression & Impact Mesurable sur le Gemba'}
-                </p>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 mt-1">
-                  {lang === 'pt'
-                    ? 'Evolução Temporal & Comparação Before vs. After'
-                    : 'Évolution Temporelle & Comparaison Before vs. After'}
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 no-print">
-                <input
-                  ref={importInputRef}
-                  type="file"
-                  accept="application/json,.json"
-                  onChange={handleImportDiagnosticJson}
-                  className="sr-only"
-                  aria-label={lang === 'pt' ? 'Importar ficheiro JSON' : 'Importer un fichier JSON'}
-                />
-                <button
-                  type="button"
-                  onClick={exportDiagnosticJson}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white font-mono text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Exportar JSON' : 'Exporter JSON'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => importInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8F9FA] hover:bg-slate-100 text-slate-800 border border-slate-200 font-mono text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Importar JSON' : 'Importer JSON'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={loadDemoHistory}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8F9FA] hover:bg-slate-100 text-slate-800 border border-slate-200 font-mono text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Carregar Exemplo (6 Meses)' : 'Charger Exemple (6 Mois)'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={clearHistory}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-900 hover:text-white text-slate-600 border border-slate-200 font-mono text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  <span>{lang === 'pt' ? 'Limpar Histórico' : 'Vider l’Historique'}</span>
-                </button>
-              </div>
-            </div>
-
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-[#F8F9FA] border border-slate-200 rounded-xl p-4">
-              {lang === 'pt'
-                ? 'No Lean, o que não se mede no tempo volta ao estado inicial. Este painel guarda localmente no seu navegador cada marco conquistado após os chantiers (5S, Kanban, SOP, PDCA) para demonstrar objetivamente à direção o ganho acumulado (After vs. Before).'
-                : 'En Lean, ce qui n’est pas mesuré dans le temps finit par régresser. Ce tableau de bord enregistre localement dans votre navigateur chaque jalon franchi après vos chantiers terrain (5S, Kanban, SOP, PDCA) pour prouver objectivement les gains obtenus (After vs. Before).'}
-            </p>
-
-            {/* 4 KPI Summary Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                <p className="font-mono text-[11px] uppercase text-slate-500">
-                  {lang === 'pt' ? 'Ponto de Partida (Before)' : 'Point de Départ (Before)'}
-                </p>
-                <p className="font-mono font-extrabold text-2xl text-slate-950 mt-1 tabular-nums">
-                  {startAvg.toFixed(1)} <span className="text-xs font-normal text-slate-500">/ 9.0</span>
-                </p>
-                <p className="font-mono text-[11px] text-slate-500 mt-1 truncate">
-                  {baselineSnap ? `${baselineSnap.date} · ${getSnapLabel(baselineSnap)}` : ''}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                <p className="font-mono text-[11px] uppercase text-slate-500">
-                  {lang === 'pt' ? 'Estado Atual (After)' : 'État Actuel (After)'}
-                </p>
-                <p className="font-mono font-extrabold text-2xl text-[#D96B43] mt-1 tabular-nums">
-                  {currentAvg.toFixed(1)} <span className="text-xs font-normal text-slate-500">/ 9.0</span>
-                </p>
-                <p className="font-mono text-[11px] text-slate-500 mt-1">
-                  {lang === 'pt' ? 'Radar em tempo real' : 'Radar en temps réel'}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#0F172A] text-white">
-                <p className="font-mono text-[11px] uppercase text-slate-300">
-                  {lang === 'pt' ? 'Progressão Global (Δ)' : 'Progression Globale (Δ)'}
-                </p>
-                <p className="font-mono font-extrabold text-2xl text-[#D96B43] mt-1 tabular-nums">
-                  {deltaPts >= 0 ? '+' : ''}
-                  {deltaPts.toFixed(1)} <span className="text-xs font-normal text-slate-300">pts</span>
-                </p>
-                <p className="font-mono text-[11px] text-slate-300 mt-1 tabular-nums">
-                  {deltaPct >= 0 ? '+' : ''}
-                  {deltaPct}% vs. {lang === 'pt' ? 'referência' : 'référence'}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                <p className="font-mono text-[11px] uppercase text-slate-500">
-                  {lang === 'pt' ? 'Marcos Registados' : 'Jalons Enregistrés'}
-                </p>
-                <p className="font-mono font-extrabold text-2xl text-slate-950 mt-1 tabular-nums">
-                  {history.length}{' '}
-                  <span className="text-xs font-normal text-slate-500">
-                    {lang === 'pt' ? 'auditorias' : 'audits'}
-                  </span>
-                </p>
-                <p className="font-mono text-[11px] font-semibold text-[#D96B43] mt-1">
-                  {lang === 'pt' ? 'Meta OpEx: ≥ 7.5 / 9' : 'Cible OpEx : ≥ 7.5 / 9'}
-                </p>
-              </div>
-            </div>
-
-            {/* Line Chart + Snapshot List */}
-            <div className="grid lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-7 bg-[#F8F9FA] rounded-xl border border-slate-200 p-5 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold text-xs sm:text-sm uppercase tracking-wider text-slate-950">
-                    {lang === 'pt'
-                      ? 'Trajetória do Índice Global (1.0 – 9.0)'
-                      : 'Trajectoire de l’Indice Global (1.0 – 9.0)'}
-                  </h3>
-                  <div className="flex items-center gap-4 font-mono text-[11px]">
-                    <span className="inline-flex items-center gap-1.5 text-slate-900">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#D96B43]" />
-                      <span>{lang === 'pt' ? 'Índice Real' : 'Indice Réel'}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-slate-600">
-                      <span className="w-3 border-t-2 border-dashed border-[#0F172A]" />
-                      <span>{lang === 'pt' ? 'Alvo (7.5)' : 'Cible (7.5)'}</span>
-                    </span>
-                  </div>
+        {/* -----------------------------------------------------------------
+             VIEW 4: EVOLUÇÃO TEMPORAL & BEFORE VS AFTER
+        ------------------------------------------------------------------ */}
+        {activeTab === 'evolution' && (
+          <div className="space-y-6">
+            <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between border-b border-slate-200 pb-4 gap-4">
+                <div>
+                  <p className="text-xs font-mono font-bold uppercase tracking-wider text-opex-orange">
+                    {isFr
+                      ? 'COURBE DE PROGRESSION & COMPARAISON BEFORE VS AFTER'
+                      : 'CURVA DE PROGRESSO & COMPARAÇÃO BEFORE VS. AFTER'}
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-opex-dark mt-0.5">
+                    {isFr
+                      ? 'Suivi Temporel des 6 Axes (Échelle 1.00 – 5.00)'
+                      : 'Evolução Temporal dos 6 Eixos (Escala 1.00 – 5.00)'}
+                  </h2>
                 </div>
 
-                {activePointBanner && (
-                  <div className="px-3 py-2 rounded-lg bg-[#0F172A] text-white font-mono text-xs flex items-center justify-between gap-2">
-                    <span>{activePointBanner.title}</span>
-                    <span className="text-[#D96B43] font-bold tabular-nums">{activePointBanner.score}</span>
-                  </div>
-                )}
-
-                <div className="overflow-x-auto">
-                  <svg
-                    viewBox={`0 0 ${evolutionGeometry.w} ${evolutionGeometry.h}`}
-                    className="w-full min-w-[440px] h-auto"
-                    role="img"
-                    aria-label="Gráfico de Evolução Temporal OpEx Lean"
+                <div className="flex flex-wrap items-center gap-2 no-print">
+                  <input
+                    ref={importInputRef}
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={handleImportJson}
+                    className="sr-only"
+                    aria-label={isFr ? 'Importer JSON' : 'Importar JSON'}
+                  />
+                  <button
+                    type="button"
+                    onClick={exportJson}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-mono text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    {evolutionGeometry.gridLevels.map((g) => (
-                      <g key={g.val}>
-                        <line
-                          x1={evolutionGeometry.padL}
-                          y1={g.y}
-                          x2={evolutionGeometry.w - evolutionGeometry.padR}
-                          y2={g.y}
-                          stroke={g.isTarget ? '#0F172A' : '#CBD5E1'}
-                          strokeWidth={g.isTarget ? '1.5' : '1'}
-                          strokeDasharray={g.isTarget ? '5 4' : undefined}
-                        />
-                        <text
-                          x={evolutionGeometry.padL - 8}
-                          y={g.y + 3.5}
-                          textAnchor="end"
-                          fontFamily="JetBrains Mono, monospace"
-                          fontSize="10"
-                          fontWeight={g.isTarget ? '700' : '500'}
-                          fill={g.isTarget ? '#0F172A' : '#64748B'}
-                        >
-                          {g.val.toFixed(1)}
-                        </text>
-                      </g>
-                    ))}
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Export JSON</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => importInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Import JSON</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={resetHistoryToDemo}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-opex-orange-soft hover:bg-opex-orange-soft-strong text-opex-orange border border-opex-orange/30 font-mono text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>{isFr ? 'Démo J0→J90' : 'Demo D0→D90'}</span>
+                  </button>
+                </div>
+              </div>
 
-                    {evolutionGeometry.areaPath && (
-                      <path d={evolutionGeometry.areaPath} fill="rgba(217, 107, 67, 0.14)" />
-                    )}
-                    {evolutionGeometry.points.length > 1 && (
-                      <polyline
-                        points={evolutionGeometry.polyline}
-                        fill="none"
-                        stroke="#D96B43"
-                        strokeWidth="2.75"
+              {/* SVG Line Chart */}
+              <div className="rounded-2xl bg-opex-bg border border-slate-200 p-4 sm:p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <span className="font-bold text-opex-dark">
+                    {isFr
+                      ? 'Cliquez sur un point pour détailler les scores des 6 axes'
+                      : 'Clique num ponto para detalhar a pontuação dos 6 eixos'}
+                  </span>
+                  <span className="text-opex-orange font-semibold">
+                    --- Benchmark {INDUSTRY_BENCHMARK.toFixed(2)}
+                  </span>
+                </div>
+
+                <svg
+                  viewBox={`0 0 ${evolutionGeometry.w} ${evolutionGeometry.h}`}
+                  className="w-full h-auto"
+                  role="img"
+                  aria-label={
+                    isFr
+                      ? 'Courbe d’évolution temporelle de la maturité Lean'
+                      : 'Gráfico de evolução temporal da maturidade Lean'
+                  }
+                >
+                  {evolutionGeometry.gridLevels.map((g) => (
+                    <g key={g.val}>
+                      <line
+                        x1={evolutionGeometry.padL}
+                        y1={g.y}
+                        x2={evolutionGeometry.w - evolutionGeometry.padR}
+                        y2={g.y}
+                        stroke={g.isBenchmark ? 'var(--opex-orange)' : 'var(--opex-slate-300)'}
+                        strokeWidth={g.isBenchmark ? '1.5' : '1'}
+                        strokeDasharray={g.isBenchmark ? '5 3' : undefined}
                       />
-                    )}
-                    {evolutionGeometry.points.map((pt) => (
+                      <text
+                        x={evolutionGeometry.padL - 8}
+                        y={g.y + 3.5}
+                        textAnchor="end"
+                        fill={g.isBenchmark ? 'var(--opex-orange)' : 'var(--opex-muted)'}
+                        fontFamily="JetBrains Mono, monospace"
+                        fontSize="10"
+                        fontWeight={g.isBenchmark ? '700' : '500'}
+                      >
+                        {g.val.toFixed(1)}
+                      </text>
+                    </g>
+                  ))}
+
+                  {evolutionGeometry.areaPath && (
+                    <path d={evolutionGeometry.areaPath} fill="var(--opex-orange)" fillOpacity="0.12" />
+                  )}
+
+                  {evolutionGeometry.points.length > 1 && (
+                    <polyline
+                      points={evolutionGeometry.polyline}
+                      fill="none"
+                      stroke="var(--opex-orange)"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  )}
+
+                  {evolutionGeometry.points.map((pt) => {
+                    const isSelected = activeEvoPointIdx === pt.idx;
+                    return (
                       <g
                         key={pt.snap.id}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${pt.snap.date} — ${getSnapLabel(pt.snap)} (${pt.avg.toFixed(1)}/9.0)`}
-                        onClick={() => loadSnapshotIntoRadar(pt.idx)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            loadSnapshotIntoRadar(pt.idx);
-                          }
-                        }}
-                        className="cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D96B43] focus-visible:outline-offset-2"
+                        onClick={() => setActiveEvoPointIdx(pt.idx)}
+                        className="cursor-pointer"
                       >
                         <circle
                           cx={pt.x}
                           cy={pt.y}
-                          r="5.5"
-                          fill={pt.idx === safeBaselineIdx ? '#0F172A' : '#D96B43'}
+                          r={isSelected ? 7 : 5.5}
+                          fill={isSelected ? 'var(--opex-dark)' : 'var(--opex-orange)'}
                           stroke="#FFFFFF"
                           strokeWidth="2"
                         />
                         <text
                           x={pt.x}
-                          y={pt.y - 10}
+                          y={pt.y - 11}
                           textAnchor="middle"
+                          fill="var(--opex-dark)"
                           fontFamily="JetBrains Mono, monospace"
-                          fontSize="11"
-                          fontWeight="700"
-                          fill="#0F172A"
+                          fontSize="10.5"
+                          fontWeight="800"
                         >
-                          {pt.avg.toFixed(1)}
+                          {pt.avg.toFixed(2)}
                         </text>
                         <text
                           x={pt.x}
-                          y={evolutionGeometry.h - 22}
+                          y={evolutionGeometry.h - 14}
                           textAnchor="middle"
+                          fill="var(--opex-slate-700)"
                           fontFamily="JetBrains Mono, monospace"
                           fontSize="9.5"
-                          fill="#475569"
                         >
-                          {pt.snap.date.slice(5)}
-                        </text>
-                        <text
-                          x={pt.x}
-                          y={evolutionGeometry.h - 9}
-                          textAnchor="middle"
-                          fontFamily="Public Sans, sans-serif"
-                          fontSize="9"
-                          fontWeight="600"
-                          fill="#475569"
-                        >
-                          {getSnapLabel(pt.snap).slice(0, 14)}
+                          {pt.snap.date}
                         </text>
                       </g>
-                    ))}
-                  </svg>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 bg-[#F8F9FA] rounded-xl border border-slate-200 p-5 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-                  <h3 className="font-semibold text-xs sm:text-sm uppercase tracking-wider text-slate-950">
-                    {lang === 'pt' ? 'Histórico de Avaliações' : 'Historique des Évaluations'}
-                  </h3>
-                  <span className="font-mono text-[11px] text-slate-500">
-                    {lang === 'pt' ? 'Clique para carregar' : 'Cliquer pour charger'}
-                  </span>
-                </div>
-
-                <div className="space-y-2 max-h-[290px] overflow-y-auto pr-1">
-                  {history.map((snap, idx) => {
-                    const avg = calcAvg(snap.scores).toFixed(1);
-                    const isBaseline = idx === safeBaselineIdx;
-                    return (
-                      <div
-                        key={snap.id}
-                        className={`p-3 rounded-lg border flex items-center justify-between gap-2 transition-colors ${
-                          isBaseline
-                            ? 'bg-[#0F172A] text-white border-[#0F172A]'
-                            : 'bg-white hover:bg-slate-50 text-slate-900 border-slate-200'
-                        }`}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => loadSnapshotIntoRadar(idx)}
-                          className="min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B43]"
-                        >
-                          <div className="flex items-center gap-2 font-mono text-[11px]">
-                            <span className={isBaseline ? 'text-[#D96B43]' : 'text-slate-500'}>{snap.date}</span>
-                            {isBaseline && (
-                              <span className="text-[#D96B43] font-bold">· BEFORE</span>
-                            )}
-                          </div>
-                          <p className="text-xs font-semibold truncate mt-0.5">{getSnapLabel(snap)}</p>
-                        </button>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="font-mono text-xs font-bold text-[#D96B43] tabular-nums">{avg}</span>
-                          <button
-                            type="button"
-                            aria-label={lang === 'pt' ? 'Eliminar marco' : 'Supprimer ce jalon'}
-                            onClick={() => deleteSnapshot(idx)}
-                            className={`p-1 rounded transition-colors cursor-pointer ${
-                              isBaseline
-                                ? 'text-slate-400 hover:text-white hover:bg-slate-800'
-                                : 'text-slate-400 hover:text-red-600 hover:bg-red-50'
-                            }`}
-                          >
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
                     );
                   })}
-                </div>
-              </div>
-            </div>
+                </svg>
 
-            {/* Detailed Before vs After across all 9 principles */}
-            <div className="border-t border-slate-200 pt-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="font-display font-bold text-base text-slate-950">
-                    {lang === 'pt'
-                      ? 'Comparação Detalhada por Princípio: Inicial (Before) vs. Atual (After)'
-                      : 'Comparaison Détaillée par Principe : Initial (Before) vs. Actuel (After)'}
-                  </h3>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    {lang === 'pt'
-                      ? 'Visualize os ganhos concretos alcançados em cada um dos 9 princípios.'
-                      : 'Visualisez les gains concrets réalisés sur chacun des 9 principes.'}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 no-print">
-                  <label htmlFor="baseline-selector" className="font-mono text-xs font-semibold text-slate-700">
-                    {lang === 'pt' ? 'Comparar com:' : 'Comparer avec :'}
-                  </label>
-                  <select
-                    id="baseline-selector"
-                    value={safeBaselineIdx}
-                    onChange={(e) => setSelectedBaselineIdx(parseInt(e.target.value, 10))}
-                    className="px-3 py-1.5 rounded-lg bg-[#F8F9FA] border border-slate-200 font-mono text-xs font-semibold text-slate-900 focus:outline-none focus:border-[#D96B43]"
-                  >
-                    {history.map((snap, i) => (
-                      <option key={snap.id} value={i}>
-                        {snap.date} — {getSnapLabel(snap)} ({calcAvg(snap.scores).toFixed(1)})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {radarPrinciplesConfig.map((cfg, idx) => {
-                  const beforeVal = baselineSnap ? baselineSnap.scores[idx] : scores[idx];
-                  const afterVal = scores[idx];
-                  const diff = afterVal - beforeVal;
-                  const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
-                  return (
-                    <div key={cfg.short.pt} className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200 space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-slate-900 truncate">{cfg.title[lang]}</span>
-                        <span
-                          className={`font-mono text-xs font-bold tabular-nums shrink-0 ${
-                            diff > 0 ? 'text-[#D96B43]' : diff < 0 ? 'text-red-600' : 'text-slate-600'
-                          }`}
-                        >
-                          {diffStr}
-                        </span>
-                      </div>
-                      <div className="space-y-1.5 font-mono text-[10px]">
-                        <div className="flex items-center gap-2">
-                          <span className="w-12 text-slate-500">BEFORE</span>
-                          <div className="flex-1 h-2 bg-slate-200 rounded-xs overflow-hidden">
-                            <div className="h-full bg-[#0F172A]" style={{ width: `${(beforeVal / 9) * 100}%` }} />
-                          </div>
-                          <span className="w-6 text-right font-bold text-slate-800 tabular-nums">{beforeVal}/9</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-12 text-[#D96B43] font-bold">AFTER</span>
-                          <div className="flex-1 h-2 bg-slate-200 rounded-xs overflow-hidden">
-                            <div className="h-full bg-[#D96B43]" style={{ width: `${(afterVal / 9) * 100}%` }} />
-                          </div>
-                          <span className="w-6 text-right font-bold text-slate-950 tabular-nums">{afterVal}/9</span>
-                        </div>
-                      </div>
+                {activeEvoPoint && (
+                  <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="font-mono text-xs font-bold text-opex-orange tabular-nums">
+                        {activeEvoPoint.snap.date} · {activeEvoPoint.avg.toFixed(2)} / 5.00
+                      </p>
+                      <p className="font-semibold text-sm text-opex-dark">
+                        {isFr ? activeEvoPoint.snap.labelFr : activeEvoPoint.snap.labelPt}
+                      </p>
                     </div>
-                  );
-                })}
+                    <div className="flex flex-wrap gap-2 font-mono text-xs tabular-nums">
+                      {activeEvoPoint.snap.axisScores.map((sc, i) => (
+                        <span key={i} className="px-2 py-1 rounded bg-opex-bg border border-slate-200">
+                          {diagnosticAxesMeta[i].id}: <strong>{sc.toFixed(2)}</strong>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
+
+              {/* Before vs After Table + Milestones */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                {/* Before vs After Matrix */}
+                <div className="lg:col-span-7 rounded-xl border border-slate-200 overflow-hidden">
+                  <div className="bg-opex-dark text-white px-4 py-3 flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider">
+                      {isFr ? 'Comparatif Before vs. After (6 Axes)' : 'Comparativo Before vs. After (6 Eixos)'}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <label htmlFor="baseline-sel" className="text-[11px] font-mono text-slate-300">
+                        {isFr ? 'Base :' : 'Base:'}
+                      </label>
+                      <select
+                        id="baseline-sel"
+                        value={safeBaselineIdx}
+                        onChange={(e) => setSelectedBaselineIdx(parseInt(e.target.value, 10))}
+                        className="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs font-mono text-white focus:outline-none"
+                      >
+                        {history.map((h, idx) => (
+                          <option key={h.id} value={idx}>
+                            {h.date} · {isFr ? h.labelFr : h.labelPt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="bg-opex-bg border-b border-slate-200 font-mono text-[11px] uppercase text-slate-500">
+                          <th className="py-2.5 px-4">{isFr ? 'Axe' : 'Eixo'}</th>
+                          <th className="py-2.5 px-3 text-right">Before</th>
+                          <th className="py-2.5 px-3 text-right">
+                            {isFr ? 'Actuel' : 'Atual'}
+                          </th>
+                          <th className="py-2.5 px-4 text-right">Delta</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
+                        {axisStats.map((st, idx) => {
+                          const baseVal = baselineSnap?.axisScores[idx] ?? 2.0;
+                          const delta = st.score - baseVal;
+                          return (
+                            <tr key={st.axis.id} className="hover:bg-opex-bg/60">
+                              <td className="py-2.5 px-4 font-semibold text-opex-dark">
+                                {st.axis.shortLabel[lang]}
+                              </td>
+                              <td className="py-2.5 px-3 text-right font-mono text-slate-600 tabular-nums">
+                                {baseVal.toFixed(2)}
+                              </td>
+                              <td className="py-2.5 px-3 text-right font-mono font-bold text-opex-dark tabular-nums">
+                                {st.score.toFixed(2)}
+                              </td>
+                              <td
+                                className={`py-2.5 px-4 text-right font-mono font-bold tabular-nums ${
+                                  delta >= 0 ? 'text-opex-dark' : 'text-opex-orange'
+                                }`}
+                              >
+                                {delta >= 0 ? '+' : ''}
+                                {delta.toFixed(2)}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Saved Snapshots List */}
+                <div className="lg:col-span-5 space-y-2.5">
+                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
+                    {isFr ? 'Jalons Enregistrés' : 'Marcos Registados'} ({history.length})
+                  </p>
+                  <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
+                    {history.map((snap) => {
+                      const avg = calcAxisAverage(snap.axisScores);
+                      return (
+                        <div
+                          key={snap.id}
+                          className="p-3.5 rounded-xl bg-opex-bg border border-slate-200 flex items-center justify-between gap-3"
+                        >
+                          <div>
+                            <p className="font-mono text-xs font-bold text-opex-orange tabular-nums">
+                              {snap.date} · {avg.toFixed(2)} / 5.00
+                            </p>
+                            <p className="text-xs sm:text-sm font-semibold text-opex-dark">
+                              {isFr ? snap.labelFr : snap.labelPt}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => deleteSnapshot(snap.id)}
+                            aria-label={isFr ? 'Supprimer jalon' : 'Remover marco'}
+                            className="p-2 rounded-lg text-slate-400 hover:text-opex-orange hover:bg-white transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
+        )}
       </div>
 
       {/* Technical Tool Drawer / Modal */}
@@ -1690,75 +1863,97 @@ export function PrinciplesView({ lang, onNavigate }: PrinciplesViewProps) {
           aria-modal="true"
           aria-labelledby="drawer-tool-title"
           onClick={() => setDrawerTool(null)}
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-opex-dark/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
         >
           <div
             ref={drawerModalRef}
             tabIndex={-1}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white w-full max-w-xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden focus:outline-none"
+            className="bg-white w-full max-w-xl max-h-[92dvh] flex flex-col rounded-2xl border border-slate-200 shadow-2xl overflow-hidden focus:outline-none"
           >
-            <div className="bg-[#0F172A] text-white px-6 py-5 flex items-start justify-between gap-4 border-b border-slate-800">
-              <div>
-                <p className="font-mono text-xs text-[#D96B43] font-semibold uppercase tracking-wider">
+            <div className="bg-opex-dark text-white px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-4 border-b border-slate-800 shrink-0">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-opex-orange-glow font-semibold uppercase tracking-wider">
                   {drawerTool.principleTag[lang]}
                 </p>
-                <h3 id="drawer-tool-title" className="font-display font-extrabold text-xl text-white mt-1">
+                <h3
+                  id="drawer-tool-title"
+                  className="font-display font-extrabold text-lg sm:text-xl text-white mt-1 leading-snug"
+                >
                   {typeof drawerTool.title === 'string' ? drawerTool.title : drawerTool.title[lang]}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerTool(null)}
-                aria-label={lang === 'fr' ? 'Fermer' : 'Fechar'}
-                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                aria-label={isFr ? 'Fermer' : 'Fechar'}
+                className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4 text-sm text-slate-600">
-              <div className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                <p className="font-mono text-xs font-bold text-slate-950 uppercase mb-1">
-                  {lang === 'pt' ? 'O que é' : 'Qu’est-ce que c’est'}
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-4 text-sm text-slate-600">
+              <div className="p-4 rounded-xl bg-opex-bg border border-slate-200">
+                <p className="font-mono text-xs font-bold text-opex-dark uppercase mb-1">
+                  {isFr ? 'Qu’est-ce que c’est' : 'O que é'}
                 </p>
                 <p className="leading-relaxed">{drawerTool.content[lang].what}</p>
               </div>
-              <div className="p-4 rounded-xl bg-[#F8F9FA] border border-slate-200">
-                <p className="font-mono text-xs font-bold text-slate-950 uppercase mb-1">
-                  {lang === 'pt' ? 'Quando aplicar' : 'Quand l’appliquer'}
+              <div className="p-4 rounded-xl bg-opex-bg border border-slate-200">
+                <p className="font-mono text-xs font-bold text-opex-dark uppercase mb-1">
+                  {isFr ? 'Quand l’appliquer' : 'Quando aplicar'}
                 </p>
                 <p className="leading-relaxed">{drawerTool.content[lang].when}</p>
               </div>
-              <div className="p-4 rounded-xl bg-[#0F172A] text-white">
-                <p className="font-mono text-xs font-bold text-[#D96B43] uppercase mb-1">
-                  {lang === 'pt' ? 'Exemplo & Impacto no Gemba' : 'Exemple & Impact sur le Gemba'}
+              <div className="p-4 rounded-xl bg-opex-dark text-white">
+                <p className="font-mono text-xs font-bold text-opex-orange-glow uppercase mb-1">
+                  {isFr ? 'Exemple & Impact sur le Gemba' : 'Exemplo & Impacto no Gemba'}
                 </p>
                 <p className="text-slate-200 leading-relaxed">{drawerTool.content[lang].impact}</p>
               </div>
             </div>
 
-            <div className="bg-[#F8F9FA] px-6 py-3.5 border-t border-slate-200 flex items-center justify-between">
+            <div className="bg-opex-bg px-5 py-3.5 sm:px-6 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setDrawerTool(null);
                   onNavigate('home', 'diagnostico');
                 }}
-                className="text-xs font-semibold text-[#D96B43] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-opex-orange hover:underline cursor-pointer text-left"
               >
-                {lang === 'pt' ? 'Implementar no terreno →' : 'Déployer sur le terrain →'}
+                <Settings2 className="w-3.5 h-3.5" />
+                <span>{isFr ? 'Déployer sur le terrain →' : 'Implementar no terreno →'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setDrawerTool(null)}
-                className="px-4 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-opex-dark hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
               >
-                {lang === 'pt' ? 'Fechar' : 'Fermer'}
+                {isFr ? 'Fermer' : 'Fechar'}
               </button>
             </div>
           </div>
         </div>
+      )}
+
+      {catalogOpen && (
+        <Suspense fallback={null}>
+          <ToolsCatalogModal
+            open={catalogOpen}
+            lang={lang}
+            onChangeLang={onChangeLang}
+            onClose={() => setCatalogOpen(false)}
+            onDeployTool={(toolTitle) => {
+              setCatalogOpen(false);
+              const note = isFr
+                ? `[Outil ciblé : ${toolTitle}]`
+                : `[Ferramenta selecionada: ${toolTitle}]`;
+              onNavigate('home', 'diagnostico', note);
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );

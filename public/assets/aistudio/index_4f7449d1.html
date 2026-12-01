@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPEX LEAN · DIAGNÓSTICOS DE MATURIDADE</title>
+  <style>
+    :root {
+      --bg-main: #EAEAEA;
+      --bg-card: #FFFFFF;
+      --dark-primary: #1E2229;
+      --dark-secondary: #424B5A;
+      --orange-primary: #D75700;
+      --orange-bright: #F97300;
+      --border-subtle: #D5D8DE;
+      --text-main: #1E2229;
+      --text-muted: #424B5A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background-color: var(--dark-primary);
+      color: #FFFFFF;
+      padding: 14px 24px;
+      border-bottom: 3px solid var(--orange-primary);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand-badge {
+      background-color: var(--orange-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid var(--dark-secondary);
+      color: #CBD2D9;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active,
+    .lang-btn:hover {
+      background-color: var(--orange-primary);
+      border-color: var(--orange-primary);
+      color: #FFFFFF;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, #1E2229 0%, #2B313C 100%);
+      color: #FFFFFF;
+      padding: 56px 24px;
+      border-bottom: 1px solid var(--dark-secondary);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      color: var(--orange-bright);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #D5D8DE;
+      font-size: 16px;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    /* HOW TO USE SPLIT BOX */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .intro-dark {
+      background-color: var(--dark-primary);
+      color: #FFFFFF;
+      padding: 32px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--orange-primary);
+    }
+
+    .intro-dark .kicker {
+      color: var(--orange-bright);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .intro-dark h2 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .intro-dark p {
+      color: #CBD2D9;
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--dark-secondary);
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .compare-col {
+      padding: 14px 16px;
+    }
+
+    .compare-col:first-child {
+      border-right: 1px solid var(--dark-secondary);
+    }
+
+    .compare-col h4 {
+      color: var(--orange-bright);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .compare-col p {
+      color: #E2E8F0;
+      font-size: 12.5px;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .intro-steps {
+      background-color: var(--bg-card);
+      padding: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .intro-steps h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark-primary);
+      margin-bottom: 20px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #ECEEF2;
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-num {
+      color: var(--orange-primary);
+      font-weight: 800;
+      font-size: 15px;
+      min-width: 24px;
+    }
+
+    .step-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark-primary);
+      margin-bottom: 2px;
+    }
+
+    .step-content p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* SECTION HEADER */
+    .section-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .section-title-bar h2 {
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--dark-primary);
+    }
+
+    .section-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--orange-primary);
+    }
+
+    /* AUDIT CARDS GRID */
+    .audits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    .audit-card {
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 138px 1fr;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .audit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(30, 34, 41, 0.12);
+      border-color: var(--orange-primary);
+    }
+
+    .card-aside {
+      background-color: var(--dark-primary);
+      color: #FFFFFF;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 3px solid var(--orange-primary);
+    }
+
+    .card-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--orange-bright);
+      line-height: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .meta-block span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--orange-bright);
+    }
+
+    .meta-block strong {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .card-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-domain {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--orange-primary);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark-primary);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background-color: #F1F3F6;
+      color: var(--dark-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #E1E4EA;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dark-primary);
+      transition: color 0.15s ease;
+    }
+
+    .card-cta .arrow {
+      color: var(--orange-primary);
+      font-weight: 800;
+      transition: transform 0.15s ease;
+    }
+
+    .audit-card:hover .card-cta {
+      color: var(--orange-primary);
+    }
+
+    .audit-card:hover .card-cta .arrow {
+      transform: translateX(4px);
+    }
+
+    /* CALLOUT NOTE */
+    .note-banner {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--orange-primary);
+      border-radius: 6px;
+      padding: 18px 22px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .note-banner strong {
+      color: var(--dark-primary);
+    }
+
+    /* FOOTER */
+    .footer {
+      background-color: var(--dark-primary);
+      color: #9AA5B1;
+      text-align: center;
+      padding: 20px 24px;
+      font-size: 12.5px;
+    }
+
+    .footer a {
+      color: var(--orange-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .intro-grid,
+      .audits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .audit-card {
+        grid-template-columns: 1fr;
+      }
+      .card-aside {
+        flex-direction: row;
+        align-items: center;
+        border-right: none;
+        border-bottom: 3px solid var(--orange-primary);
+        padding: 14px 18px;
+      }
+      .card-meta {
+        flex-direction: row;
+        margin-top: 0;
+        gap: 16px;
+      }
+      .compare-box {
+        grid-template-columns: 1fr;
+      }
+      .compare-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--dark-secondary);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">OX</span>
+        <span class="brand-text">OPEX LEAN</span>
+      </a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-pt" onclick="setLang('pt')">PT</button>
+        <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-kicker" data-pt="AUTOAVALIACAO OPERACIONAL · GEMBA" data-fr="AUTO-ÉVALUATION OPÉRATIONNELLE · GEMBA">AUTOAVALIACAO OPERACIONAL · GEMBA</span>
+      <h1 data-pt="DIAGNOSTICOS DE MATURIDADE PARA ORIENTAR A ACAO NO TERRENO" data-fr="DIAGNOSTICS DE MATURITÉ POUR ORIENTER L'ACTION TERRAIN">DIAGNOSTICOS DE MATURIDADE PARA ORIENTAR A ACAO NO TERRENO</h1>
+      <p data-pt="Selecione uma área crítica, responda a 25 ou 30 situações observáveis no terreno (Gemba) e obtenha de imediato o seu perfil Radar face ao benchmark industrial, com prioridades claras para proteger margem e tesouraria."
+         data-fr="Sélectionnez un domaine critique, répondez à 25 ou 30 situations observables sur le Gemba et obtenez immédiatement votre profil Radar face au benchmark industriel, avec des priorités claires pour protéger marge et trésorerie.">
+        Selecione uma área crítica, responda a 25 ou 30 situações observáveis no terreno (Gemba) e obtenha de imediato o seu perfil Radar face ao benchmark industrial, com prioridades claras para proteger margem e tesouraria.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- BLOC MÉTHODOLOGIQUE -->
+    <section class="intro-grid">
+      <div class="intro-dark">
+        <div>
+          <div class="kicker" data-pt="METODO OPEX LEAN" data-fr="MÉTHODE OPEX LEAN">METODO OPEX LEAN</div>
+          <h2 data-pt="Leitura objetiva do terreno antes de qualquer investimento" data-fr="Lecture objective du terrain avant tout investissement">Leitura objetiva do terreno antes de qualquer investimento</h2>
+          <p data-pt="Sem teoria de prateleira. Cada diagnóstico mede práticas reais observadas no chao de fábrica, na logística ou nas compras para expor gargalos ocultos e perdas de capacidade."
+             data-fr="Sans théorie de bureau. Chaque diagnostic mesure les pratiques réelles observées en atelier, en logistique ou aux achats pour exposer les goulots cachés et les pertes de capacité.">
+            Sem teoria de prateleira. Cada diagnóstico mede práticas reais observadas no chao de fábrica, na logística ou nas compras para expor gargalos ocultos e perdas de capacidade.
+          </p>
+        </div>
+        <div class="compare-box">
+          <div class="compare-col">
+            <h4 data-pt="AUTOAVALIACAO ONLINE" data-fr="AUTO-ÉVALUATION EN LIGNE">AUTOAVALIACAO ONLINE</h4>
+            <p data-pt="Diagnóstico autónomo em 10 minutos com pontuação por eixo, gráfico Radar e plano de ação inicial."
+               data-fr="Diagnostic autonome en 8 à 10 minutes avec score par axe, graphique Radar et plan d'action initial.">
+              Diagnóstico autónomo em 10 minutos com pontuação por eixo, gráfico Radar e plano de ação inicial.
+            </p>
+          </div>
+          <div class="compare-col">
+            <h4 data-pt="IMERSAO GEMBA OPEX LEAN" data-fr="IMMERSION GEMBA OPEX LEAN">IMERSAO GEMBA OPEX LEAN</h4>
+            <p data-pt="Auditoria presencial no terreno, cronometragem, análise P&L e acompanhamento direto das equipas."
+               data-fr="Audit présentiel sur le terrain, chronométrage, analyse P&L et accompagnement direct des équipes.">
+              Auditoria presencial no terreno, cronometragem, análise P&L e acompanhamento direto das equipas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-steps">
+        <h3 data-pt="Do diagnóstico rápido ao ganho no P&L" data-fr="Du diagnostic rapide au gain sur le P&L">Do diagnóstico rápido ao ganho no P&L</h3>
+
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4 data-pt="Escolha o perímetro a auditar" data-fr="Choisissez le périmètre à auditer">Escolha o perímetro a auditar</h4>
+            <p data-pt="Maturidade Lean, Liderança & Cultura, Planeamento, Compras, Manutenção ou Qualidade."
+               data-fr="Maturité Lean, Leadership & Culture, Planification, Achats, Maintenance ou Qualité.">
+              Maturidade Lean, Liderança & Cultura, Planeamento, Compras, Manutenção ou Qualidade.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4 data-pt="Avalie 25 a 30 factos observáveis no terreno" data-fr="Évaluez les faits observables sur le Gemba">Avalie 25 a 30 factos observáveis no terreno</h4>
+            <p data-pt="Escala rigorosa de 1 a 5 baseada no que acontece hoje no terreno, sem subjetividade."
+               data-fr="Échelle rigoureuse de 1 à 5 basée sur ce qui se passe réellement sur le terrain, sans subjectivité.">
+              Escala rigorosa de 1 a 5 baseada no que acontece hoje no terreno, sem subjetividade.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4 data-pt="Visualize desequilíbrios no Radar" data-fr="Visualisez les déséquilibres sur le Radar">Visualize desequilíbrios no Radar</h4>
+            <p data-pt="Identifique de imediato os eixos abaixo do benchmark industrial (3.50 / 5.00)."
+               data-fr="Identifiez immédiatement les axes sous le benchmark industriel (3.50 / 5.00).">
+              Identifique de imediato os eixos abaixo do benchmark industrial (3.50 / 5.00).
+            </p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4 data-pt="Execute o roteiro em 3 horizontes" data-fr="Exécutez la feuille de route en 3 horizons">Execute o roteiro em 3 horizontes</h4>
+            <p data-pt="Ações concretas a 30, 60 e 90 dias ligadas as fichas técnicas OpEx Lean."
+               data-fr="Actions concrètes à 30, 60 et 90 jours reliées aux fiches techniques OpEx Lean.">
+              Ações concretas a 30, 60 e 90 dias ligadas as fichas técnicas OpEx Lean.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRILLE DES 6 AUDITS -->
+    <div class="section-title-bar">
+      <h2 data-pt="FERRAMENTAS DE DIAGNOSTICO DISPONIVEIS" data-fr="OUTILS DE DIAGNOSTIC DISPONIBLES">FERRAMENTAS DE DIAGNOSTICO DISPONIVEIS</h2>
+      <span class="section-count" data-pt="6 AUDITORIAS · 100% GRATUITO" data-fr="6 AUDITS · 100% GRATUIT">6 AUDITORIAS · 100% GRATUITO</span>
+    </div>
+
+    <section class="audits-grid">
+
+      <!-- 01: maturidade lean.html -->
+      <article class="audit-card">
+        <div class="card-aside">
+          <div class="card-num">01</div>
+          <div class="card-meta">
+            <div class="meta-block">
+              <span data-pt="AMBITO" data-fr="PÉRIMÈTRE">AMBITO</span>
+              <strong data-pt="6 Eixos Lean" data-fr="6 Axes Lean">6 Eixos Lean</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="TEMPO" data-fr="DURÉE">TEMPO</span>
+              <strong>~8–10 min</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="PERGUNTAS" data-fr="QUESTIONS">PERGUNTAS</span>
+              <strong>30</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-domain" data-pt="EXCELENCIA OPERACIONAL · SISTEMA LEAN" data-fr="EXCELLENCE OPÉRATIONNELLE · SYSTÈME LEAN">EXCELENCIA OPERACIONAL · SISTEMA LEAN</div>
+            <h3 class="card-title" data-pt="Maturidade Lean & Operacional" data-fr="Maturité Lean & Opérationnelle">Maturidade Lean & Operacional</h3>
+            <p class="card-desc" data-pt="Avalie a aplicacao real do sistema Lean no chao de fábrica: alinhamento estratégico, 5S e padrões, fluxo puxado, Jidoka, resolução de problemas e impacto nos resultados."
+               data-fr="Évaluez l'application réelle du système Lean en atelier : alignement stratégique, 5S et standards, flux tiré, Jidoka, résolution de problèmes et impact sur les résultats.">
+              Avalie a aplicacao real do sistema Lean no chao de fábrica: alinhamento estratégico, 5S e padrões, fluxo puxado, Jidoka, resolução de problemas e impacto nos resultados.
+            </p>
+            <div class="card-tags">
+              <span class="tag">5S & Padrões</span>
+              <span class="tag">VSM & Fluxo Puxado</span>
+              <span class="tag">Jidoka</span>
+              <span class="tag">A3 & PDCA</span>
+            </div>
+          </div>
+          <a href="maturidade-lean.html" class="card-cta">
+            <span data-pt="Iniciar diagnóstico" data-fr="Démarrer le diagnostic">Iniciar diagnóstico</span>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 02: lideranca.html -->
+      <article class="audit-card">
+        <div class="card-aside">
+          <div class="card-num">02</div>
+          <div class="card-meta">
+            <div class="meta-block">
+              <span data-pt="AMBITO" data-fr="PÉRIMÈTRE">AMBITO</span>
+              <strong data-pt="5 Pilares" data-fr="5 Piliers">5 Pilares</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="TEMPO" data-fr="DURÉE">TEMPO</span>
+              <strong>~8–10 min</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="PERGUNTAS" data-fr="QUESTIONS">PERGUNTAS</span>
+              <strong>30</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-domain" data-pt="LIDERANCA & CULTURA GERENCIAL" data-fr="LEADERSHIP & CULTURE MANAGÉRIALE">LIDERANCA & CULTURA GERENCIAL</div>
+            <h3 class="card-title" data-pt="Liderança & Estilo de Gestão" data-fr="Leadership & Style de Management">Liderança & Estilo de Gestão</h3>
+            <p class="card-desc" data-pt="Diagnostique a postura da gestão no terreno: presença no Gemba, rituais AIC diários, autonomia das equipas, segurança psicológica e desenvolvimento de competências."
+               data-fr="Diagnostiquez la posture du management sur le terrain : présence au Gemba, rituels courts quotidiens, autonomie des équipes, sécurité psychologique et développement des compétences.">
+              Diagnostique a postura da gestão no terreno: presença no Gemba, rituais AIC diários, autonomia das equipas, segurança psicológica e desenvolvimento de competências.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Gemba Walk</span>
+              <span class="tag">Rituais Diários Curtos & Quadro Visual</span>
+              <span class="tag" data-pt="Autonomia" data-fr="Autonomie">Autonomia</span>
+              <span class="tag" data-pt="Cultura Sem Culpa" data-fr="Culture Sans Blâme">Cultura Sem Culpa</span>
+            </div>
+          </div>
+          <a href="lideranca.html" class="card-cta">
+            <span data-pt="Iniciar diagnóstico" data-fr="Démarrer le diagnostic">Iniciar diagnóstico</span>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 03: Plannificação.html -->
+      <article class="audit-card">
+        <div class="card-aside">
+          <div class="card-num">03</div>
+          <div class="card-meta">
+            <div class="meta-block">
+              <span data-pt="AMBITO" data-fr="PÉRIMÈTRE">AMBITO</span>
+              <strong data-pt="5 Pilares" data-fr="5 Piliers">5 Pilares</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="TEMPO" data-fr="DURÉE">TEMPO</span>
+              <strong>~8–10 min</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="PERGUNTAS" data-fr="QUESTIONS">PERGUNTAS</span>
+              <strong>30</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-domain" data-pt="SUPPLY CHAIN & FLUXOS" data-fr="SUPPLY CHAIN & FLUX">SUPPLY CHAIN & FLUXOS</div>
+            <h3 class="card-title" data-pt="Planeamento Integrado" data-fr="Planification Intégrée">Planeamento Integrado</h3>
+            <p class="card-desc" data-pt="Diagnostique a sincronização entre procura comercial, PIC (S&OP), MPS, sequenciamento de fábrica, fiabilidade dos dados mestres e nível de servico OTIF."
+               data-fr="Diagnostiquez la synchronisation entre demande commerciale, PIC (PIC (S&OP)), PDP (MPS), ordonnancement atelier, fiabilité des données et taux de service OTIF.">
+              Diagnostique a sincronização entre procura comercial, PIC (S&OP), MPS, sequenciamento de fábrica, fiabilidade dos dados mestres e nível de servico OTIF.
+            </p>
+            <div class="card-tags">
+              <span class="tag">PIC (S&OP)</span>
+              <span class="tag">MPS / APS</span>
+              <span class="tag">Programação Fina</span>
+              <span class="tag" data-pt="Fiabilidade Dados" data-fr="Fiabilité Données">Fiabilidade Dados</span>
+            </div>
+          </div>
+          <a href="planeamento.html" class="card-cta">
+            <span data-pt="Iniciar diagnóstico" data-fr="Démarrer le diagnostic">Iniciar diagnóstico</span>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 04: compras.html -->
+      <article class="audit-card">
+        <div class="card-aside">
+          <div class="card-num">04</div>
+          <div class="card-meta">
+            <div class="meta-block">
+              <span data-pt="AMBITO" data-fr="PÉRIMÈTRE">AMBITO</span>
+              <strong data-pt="5 Pilares" data-fr="5 Piliers">5 Pilares</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="TEMPO" data-fr="DURÉE">TEMPO</span>
+              <strong>~8–10 min</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="PERGUNTAS" data-fr="QUESTIONS">PERGUNTAS</span>
+              <strong>30</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-domain" data-pt="COMPRAS & CUSTOS" data-fr="ACHATS & COÛTS">COMPRAS & CUSTOS</div>
+            <h3 class="card-title" data-pt="Compras & Aprovisionamento" data-fr="Achats & Approvisionnements">Compras & Aprovisionamento</h3>
+            <p class="card-desc" data-pt="Avalie a maturidade na gestão de categorias, negociação TCO, desempenho de fornecedores, controlo de stocks e protecao da margem bruta."
+               data-fr="Évaluez la maturité sur la gestion par catégories, la négociation coût global (TCO), la performance fournisseurs, la maîtrise des stocks et la marge brute.">
+              Avalie a maturidade na gestão de categorias, negociação TCO, desempenho de fornecedores, controlo de stocks e protecao da margem bruta.
+            </p>
+            <div class="card-tags">
+              <span class="tag">TCO & Poupanças</span>
+              <span class="tag" data-pt="Fornecedores" data-fr="Fournisseurs">Fornecedores</span>
+              <span class="tag" data-pt="Contratos" data-fr="Contrats">Contratos</span>
+              <span class="tag" data-pt="Aprovisionamento" data-fr="Approvisionnement">Aprovisionamento</span>
+            </div>
+          </div>
+          <a href="compras.html" class="card-cta">
+            <span data-pt="Iniciar diagnóstico" data-fr="Démarrer le diagnostic">Iniciar diagnóstico</span>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 05: maintenance .html -->
+      <article class="audit-card">
+        <div class="card-aside">
+          <div class="card-num">05</div>
+          <div class="card-meta">
+            <div class="meta-block">
+              <span data-pt="AMBITO" data-fr="PÉRIMÈTRE">AMBITO</span>
+              <strong data-pt="5 Pilares" data-fr="5 Piliers">5 Pilares</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="TEMPO" data-fr="DURÉE">TEMPO</span>
+              <strong>~8–10 min</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="PERGUNTAS" data-fr="QUESTIONS">PERGUNTAS</span>
+              <strong>30</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-domain" data-pt="FIABILIDADE & ATIVOS" data-fr="FIABILITÉ & ACTIFS">FIABILIDADE & ATIVOS</div>
+            <h3 class="card-title" data-pt="Manutenção TPM & TRS" data-fr="Maintenance TPM & TRS">Manutenção TPM & TRS</h3>
+            <p class="card-desc" data-pt="Identifique perdas de disponibilidade, avarias cronicas, tempos de setup (SMED) e maturidade da manutenção autónoma e preventiva para libertar capacidade."
+               data-fr="Identifiez les pertes de disponibilité, pannes chroniques, temps de changement de série (SMED) et maturité TPM pour libérer de la capacité.">
+              Identifique perdas de disponibilidade, avarias cronicas, tempos de setup (SMED) e maturidade da manutenção autónoma e preventiva para libertar capacidade.
+            </p>
+            <div class="card-tags">
+              <span class="tag">OEE / TRS</span>
+              <span class="tag">TPM Autónoma</span>
+              <span class="tag">SMED</span>
+              <span class="tag">MTBF / MTTR</span>
+            </div>
+          </div>
+          <a href="manutencao.html" class="card-cta">
+            <span data-pt="Iniciar diagnóstico" data-fr="Démarrer le diagnostic">Iniciar diagnóstico</span>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 06: qualidade.html -->
+      <article class="audit-card">
+        <div class="card-aside">
+          <div class="card-num">06</div>
+          <div class="card-meta">
+            <div class="meta-block">
+              <span data-pt="AMBITO" data-fr="PÉRIMÈTRE">AMBITO</span>
+              <strong data-pt="5 Pilares" data-fr="5 Piliers">5 Pilares</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="TEMPO" data-fr="DURÉE">TEMPO</span>
+              <strong>~8–10 min</strong>
+            </div>
+            <div class="meta-block">
+              <span data-pt="PERGUNTAS" data-fr="QUESTIONS">PERGUNTAS</span>
+              <strong>30</strong>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-domain" data-pt="QUALIDADE & MARGEM" data-fr="QUALITÉ & MARGE">QUALIDADE & MARGEM</div>
+            <h3 class="card-title" data-pt="Qualidade Terreno & CNQ" data-fr="Qualité Terrain & CNQ">Qualidade Terreno & CNQ</h3>
+            <p class="card-desc" data-pt="Meca a capacidade de prevenir defeitos na fonte (Poka-Yoke), reduzir refugos e retrabalhos, tratar reclamações 8D e proteger a rentabilidade."
+               data-fr="Mesurez la capacité à prévenir les défauts à la source (Poka-Yoke), réduire rebuts et retouches, traiter les crises 8D et protéger la rentabilité.">
+              Meca a capacidade de prevenir defeitos na fonte (Poka-Yoke), reduzir refugos e retrabalhos, tratar reclamações 8D e proteger a rentabilidade.
+            </p>
+            <div class="card-tags">
+              <span class="tag">CNQ / Refugos</span>
+              <span class="tag">Poka-Yoke</span>
+              <span class="tag" data-pt="8D & Causa-Raiz" data-fr="8D & Cause Racine">8D & Causa-Raiz</span>
+              <span class="tag">FPY / SPC</span>
+            </div>
+          </div>
+          <a href="qualidade.html" class="card-cta">
+            <span data-pt="Iniciar diagnóstico" data-fr="Démarrer le diagnostic">Iniciar diagnóstico</span>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- NOTE DE BAS DE PAGE -->
+    <div class="note-banner">
+      <strong data-pt="Nota operacional:" data-fr="Note opérationnelle :">Nota operacional:</strong>
+      <span data-pt="Estas autoavaliacoes fornecem uma primeira leitura estruturada para priorizar frentes de trabalho no terreno. Não substituem uma auditoria presencial no Gemba nem uma análise financeira detalhada."
+            data-fr="Ces auto-évaluations fournissent une première lecture structurée pour prioriser les chantiers terrain. Elles ne remplacent pas un audit présentiel sur le Gemba ni une analyse financière détaillée.">
+        Estas autoavaliacoes fornecem uma primeira leitura estruturada para priorizar frentes de trabalho no terreno. Não substituem uma auditoria presencial no Gemba nem uma análise financeira detalhada.
+      </span>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    OPEX LEAN · <a href="https://opex-lean.eu">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu">geral@opex-lean.eu</a>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+
+      document.querySelectorAll('[data-pt][data-fr]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+
+</body>
+</html>

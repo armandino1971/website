@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPEX LEAN · MATURIDADE EM PLANEAMENTO INTEGRADO (5 EIXOS · 25 PERGUNTAS)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              orange: 'rgb(var(--opex-orange-rgb) / <alpha-value>)',
+              orangeHover: 'rgb(var(--opex-orange-hover-rgb) / <alpha-value>)',
+              orangeBright: 'rgb(var(--opex-orange-bright-rgb) / <alpha-value>)',
+              orangeLight: 'rgb(var(--opex-orange-soft-rgb) / <alpha-value>)',
+              charcoal: 'rgb(var(--opex-dark-rgb) / <alpha-value>)',
+              slate: 'rgb(var(--opex-slate-rgb) / <alpha-value>)',
+              muted: 'rgb(var(--opex-muted-rgb) / <alpha-value>)',
+              bg: 'rgb(var(--opex-bg-rgb) / <alpha-value>)',
+              border: 'rgb(var(--opex-border-rgb) / <alpha-value>)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --opex-bg: #F4F4F5;
+      --opex-bg-rgb: 244 244 245;
+      --opex-surface: #FFFFFF;
+      --opex-dark: #1E2229;
+      --opex-dark-rgb: 30 34 41;
+      --opex-slate: #424B5A;
+      --opex-slate-rgb: 66 75 90;
+      --opex-muted: #64748B;
+      --opex-muted-rgb: 100 116 139;
+      --opex-orange: #D75700;
+      --opex-orange-rgb: 215 87 0;
+      --opex-orange-hover: #B84800;
+      --opex-orange-hover-rgb: 184 72 0;
+      --opex-orange-bright: #F97300;
+      --opex-orange-bright-rgb: 249 115 0;
+      --opex-orange-soft: #FFF5EE;
+      --opex-orange-soft-rgb: 255 245 238;
+      --opex-orange-soft-hover: #FFFBF7;
+      --opex-border: #D5D8DE;
+      --opex-border-rgb: 213 216 222;
+      --opex-text-on-dark-muted: #CBD2D9;
+    }
+
+    body {
+      background-color: var(--opex-bg);
+      color: var(--opex-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-waves {
+      background-color: var(--opex-dark);
+      background-image:
+        radial-gradient(circle at 12% 85%, rgb(var(--opex-orange-rgb) / 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgb(var(--opex-orange-bright-rgb) / 0.08) 0%, transparent 40%),
+        repeating-radial-gradient(circle at 0% 100%, transparent 0, transparent 28px, rgb(255 255 255 / 0.03) 29px, transparent 30px);
+    }
+
+    .option-card {
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft-hover);
+      transform: translateX(2px);
+    }
+    .option-card.selected {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft);
+      box-shadow: 0 0 0 1px var(--opex-orange);
+    }
+
+    .view-fade {
+      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background-color: var(--opex-surface) !important; }
+      section, article { break-inside: avoid; box-shadow: none !important; }
+    }
+  
+    .topbar {
+      background-color: var(--opex-dark);
+      color: var(--opex-surface);
+      border-bottom: 3px solid var(--opex-orange);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--opex-surface);
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      background-color: var(--opex-orange);
+      color: var(--opex-surface);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .brand-text {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--opex-surface);
+    }
+    .nav-link {
+      color: var(--opex-text-on-dark-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: var(--opex-orange-bright);
+    }
+    .nav-link.active {
+      color: var(--opex-orange-bright);
+      border-bottom-color: var(--opex-orange);
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 959px) {
+      .topbar-steps {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 10px 16px;
+      }
+      .topbar-left {
+        gap: 12px;
+      }
+      .brand-text {
+        font-size: 14px;
+      }
+      .nav-link {
+        font-size: 12.5px;
+      }
+    }
+
+  
+    .is-embedded .topbar { display: none !important; }
+    .is-embedded .embedded-hide { display: none !important; }
+    .is-embedded a[href="index.html"] { display: none !important; }
+
+  </style>
+  <script>
+    if (window.location.search.indexOf('embedded=1') !== -1 || window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange shadow-2xl font-mono text-xs no-print">
+    <span class="text-brand-orange font-bold">✓</span>
+    <span id="toast-message">Ação concluída</span>
+  </div>
+
+  <!-- =====================================================================
+       1. BARRA SUPERIOR COMPACTA (IDENTIDADE OPEX LEAN + ETAPAS + PT/FR)
+  ====================================================================== -->
+  <header class="topbar sticky top-0 z-40 shadow-md no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">OX</span>
+          <span class="brand-text">OPEX LEAN</span>
+        </a>
+        <a href="index.html" class="nav-link active" data-pt="Diagnósticos" data-fr="Outils de diagnostic">Diagnósticos</a>
+      </div>
+
+      <!-- Navegação fluida 3 etapas -->
+      <nav aria-label="Etapas do diagnóstico" class="topbar-steps flex items-center gap-1 sm:gap-2 bg-brand-slate/60 p-1 rounded-lg border border-gray-600">
+        <button type="button" onclick="navigateTo('overview')" data-view-tab="overview"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer" data-i18n="navIntro">
+          01. Apresentação
+        </button>
+        <button type="button" onclick="navigateTo('assessment')" data-view-tab="assessment"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+          <span data-i18n="navQuiz">02. Questionário</span>
+          <span id="header-progress-pill" class="px-1.5 py-0.2 rounded bg-brand-charcoal text-brand-orangeBright text-[10px] font-bold">0/25</span>
+        </button>
+        <button type="button" onclick="navigateTo('results')" data-view-tab="results"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer" data-i18n="navRadar">
+          03. Radar &amp; Plano
+        </button>
+      </nav>
+
+      <!-- Seletor idioma PT / FR -->
+      <div class="lang-switch bg-brand-slate p-0.5 rounded border border-gray-600" role="group" aria-label="Idioma">
+        <button id="btn-pt" type="button" onclick="setLanguage('pt')" aria-pressed="true"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer">
+          PT
+        </button>
+        <button id="btn-fr" type="button" onclick="setLanguage('fr')" aria-pressed="false"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer">
+          FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. CONTEUDO PRINCIPAL (3 VISTAS FLUIDAS)
+  ====================================================================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================
+         VISTA 1 : APRESENTACAO DEPURADA
+    ==================================================================== -->
+    <section id="view-overview" class="view-fade space-y-6">
+      
+      <!-- Ligação de regresso ao Hub dos diagnósticos -->
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-orange hover:text-brand-orangeHover transition-colors">
+          <span>←</span>
+          <span data-i18n="backLink">Avaliações de Maturidade</span>
+        </a>
+      </div>
+
+      <!-- Banner principal depurado (Hero Card) -->
+      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+        <div class="max-w-3xl space-y-4">
+          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          </div>
+
+          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            MATURIDADE EM PLANEAMENTO INTEGRADO
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
+            Avaliação estruturada da cadeia de planeamento ponta a ponta — do S&amp;OP ao MPS/APS, Programação Fina no Gemba, KPIs (OTIF e Stocks) e Dados Mestres ERP. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
+          </p>
+
+          <!-- 4 Numeros Chave -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">PILARES FLUXO</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">25</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat2">PERGUNTAS</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+            </div>
+          </div>
+
+          <!-- Botoes de acao imediatos -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <button type="button" onclick="navigateTo('assessment')"
+              class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
+              <span data-i18n="btnStart">Iniciar Diagnóstico (25 Perguntas)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="loadSampleDiagnostic()"
+              class="px-5 py-3 rounded-lg bg-brand-slate/80 hover:bg-brand-slate text-white border border-gray-500 font-semibold text-sm transition cursor-pointer" data-i18n="btnDemo">
+              Ver Exemplo Radar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escala de Maturidade Planeamento — Friso horizontal Niveis 1 a 5 -->
+      <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
+          ESCALA DE MATURIDADE EM PLANEAMENTO — NIVEIS 1 A 5
+        </div>
+
+        <div class="relative pt-2">
+          <div class="hidden lg:block absolute top-6 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand-slate via-brand-orange to-brand-orangeBright z-0"></div>
+          <div id="maturity-stepper-grid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 3 Cartoes Metodologicos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card1Title">Questionário</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card1Desc">
+            25 práticas observáveis (5 perguntas por cada um dos 5 pilares de Planeamento Integrado). Para cada questão, selecione a afirmação de 1 a 5 que reflete a realidade operacional.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-charcoal p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card2Title">Pontuação</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card2Desc">
+            Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do pilar e a média global posiciona a cadeia de planeamento face ao benchmark.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card3Title">Radar &amp; Plano</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card3Desc">
+            O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de estabilização de prazos, sincronização S&amp;OP/MPS e redução de stocks.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         VISTA 2 : QUESTIONARIO FLUIDO (5 EIXOS x 5 PERGUNTAS = 25)
+    ==================================================================== -->
+    <section id="view-assessment" class="hidden view-fade space-y-5">
+      
+      <!-- Cabecalho de progressao + Separadores dos 5 eixos -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 sm:p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-brand-charcoal text-white font-mono text-xs font-bold" id="axis-step-badge">EIXO 01/05</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-charcoal" id="axis-header-title">S&amp;OP (Sales &amp; Operations Planning)</h2>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="global-progress-text" class="text-xs font-mono font-bold text-brand-orange">0 / 25 (0%)</span>
+            <button type="button" onclick="resetAssessment()" class="text-xs font-mono text-brand-muted hover:text-brand-orange underline cursor-pointer" data-i18n="btnReset">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progressao -->
+        <div class="w-full h-2 bg-brand-bg rounded-full overflow-hidden border border-brand-border">
+          <div id="global-progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Seletor rapido dos 5 eixos -->
+        <div id="axis-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-1"></div>
+      </div>
+
+      <!-- Lista das 5 perguntas do eixo ativo -->
+      <div id="active-axis-content" class="space-y-4"></div>
+
+      <!-- Barra de navegacao inferior -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <button id="btn-prev-axis" type="button" onclick="prevAxis()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-bold text-xs sm:text-sm border border-brand-border transition disabled:opacity-40 cursor-pointer">
+          ← Eixo Anterior
+        </button>
+
+        <div id="axis-status-hint" class="text-xs font-mono text-brand-muted text-center"></div>
+
+        <button id="btn-next-axis" type="button" onclick="nextAxis()"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Próximo Eixo →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA 3 : RESULTADOS, RADAR 5 EIXOS & PLANO DE ACAO GEMBA
+    ==================================================================== -->
+    <section id="view-results" class="hidden view-fade space-y-6">
+      
+      <!-- Alerta se questionario incompleto -->
+      <div id="incomplete-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-amber-900 text-xs sm:text-sm">
+          <span class="font-bold text-base">⚠️</span>
+          <span id="incomplete-warning-text">Respondeu a apenas parte das 25 perguntas.</span>
+        </div>
+        <button type="button" onclick="navigateTo('assessment')"
+          class="shrink-0 px-3.5 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-mono font-bold hover:bg-amber-800 transition cursor-pointer" data-i18n="btnCompleteNow">
+          Completar Questionário
+        </button>
+      </div>
+
+      <!-- Barra de acoes do relatorio -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+          <span class="text-sm font-extrabold text-brand-charcoal" data-i18n="repReadyTitle">
+            Resultado do Diagnóstico de Planeamento Integrado
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('assessment')"
+            class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
+            ✎ Rever Respostas
+          </button>
+          <button type="button" onclick="copyReportSummary()"
+            class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
+            📋 Copiar Resumo
+          </button>
+          <button type="button" onclick="exportPrintableReport()"
+            class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
+            🖨 Exportar / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Radar 5 Eixos (Esquerda) + Detalhe por Eixo (Direita) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Radar SVG Pentagonal -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
+                <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
+              </div>
+              <div class="mt-2">
+                <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
+                  NIVEL 1
+                </span>
+              </div>
+            </div>
+
+            <button id="btn-toggle-benchmark" type="button" onclick="toggleBenchmark()"
+              class="px-2.5 py-1.5 rounded border border-brand-border bg-brand-bg text-xs font-mono font-semibold text-brand-charcoal hover:border-brand-orange transition cursor-pointer no-print">
+              Benchmark: ON
+            </button>
+          </div>
+
+          <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
+
+          <div class="relative flex flex-col items-center pt-1">
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Grafico Radar 5 Eixos Planeamento Integrado OpEx Lean"></svg>
+            <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-brand-orange/30 border-2 border-brand-orange inline-block"></span>
+                <span class="text-brand-charcoal font-bold" data-i18n="legendOrg">O Seu Planeamento</span>
+              </div>
+              <div id="legend-benchmark" class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-slate-500/20 border-2 border-dashed border-brand-slate inline-block"></span>
+                <span class="text-brand-muted" data-i18n="legendBench">Benchmark (3.50)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score par Eixo -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <h3 class="text-lg font-extrabold text-brand-charcoal" data-i18n="axesBreakdownTitle">
+              Análise de Gaps nos 5 Eixos
+            </h3>
+            <span class="text-xs font-mono text-brand-muted" data-i18n="axesAvgHint">Média de 5 perguntas / eixo</span>
+          </div>
+
+          <div id="axes-breakdown-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Plano de acao prioritario em 3 horizontes -->
+      <div class="bg-white rounded-xl border border-brand-border border-t-4 border-t-brand-orange p-6 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
+              ROTEIRO PRATICO GEMBA-FIRST
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
+              Plano de Ação Prioritário por Horizonte
+            </h3>
+          </div>
+          <span class="text-[11px] font-mono text-brand-muted" data-i18n="toolHint">Clique nas ferramentas para ver a ficha prática</span>
+        </div>
+
+        <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       3. MODAL FICHA FERRAMENTA PLANEAMENTO INTEGRADO
+  ====================================================================== -->
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
+      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+        <div>
+          <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Alavanca Planeamento</span>
+          <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">Ciclo S&amp;OP / IBP</h3>
+        </div>
+        <button id="drawer-close-x" type="button" onclick="closeToolDrawer()" class="w-8 h-8 rounded bg-brand-slate hover:bg-brand-orange text-white font-mono font-bold flex items-center justify-center transition cursor-pointer" aria-label="Fechar">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-sm text-brand-slate">
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
+          <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+          <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">IMPACTO NO TERRENO &amp; P&amp;L</div>
+          <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="bg-brand-bg px-5 py-3 border-t border-brand-border flex justify-end">
+        <button type="button" onclick="closeToolDrawer()" class="px-4 py-1.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-xs font-bold transition cursor-pointer" data-i18n="drawerCloseBtn">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. RODAPE SOBRIO
+  ====================================================================== -->
+  <footer class="bg-brand-charcoal text-gray-400 border-t-2 border-brand-orange py-4 px-4 text-center text-xs font-mono no-print">
+    OPEX LEAN · <a href="https://opex-lean.eu" target="_blank" rel="noopener noreferrer" class="text-brand-orangeBright hover:underline">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu" class="text-gray-300 hover:text-white">geral@opex-lean.eu</a>
+  </footer>
+
+  <!-- =====================================================================
+       5. JAVASCRIPT (DADOS + LOGICA FLUIDA)
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEY_ANSWERS = 'opex_lean_planning_25q_v1';
+    const STORAGE_KEY_LANG = 'opex_lean_planning_lang_v1';
+
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // 5 Niveis de Maturidade em Planeamento Integrado
+    const MATURITY_LEVELS = [
+      {
+        level: 1,
+        range: '1.00 – 1.80',
+        name: { pt: 'Reativo', fr: 'Réactif' },
+        subtitle: { pt: 'Sem Planeamento Formal', fr: 'Sans Planification Formelle' },
+        description: {
+          pt: 'Planeamento inexistente ou ad hoc em folhas de cálculo isoladas. Procura e produção desalinhadas com urgências constantes.',
+          fr: 'Planification inexistante ou ad hoc sur fichiers Excel isolés. Demande et production désynchronisées avec urgences constantes.',
+        },
+        cardStyle: 'bg-brand-charcoal text-white border-brand-charcoal',
+        badgeStyle: 'bg-brand-slate text-white',
+      },
+      {
+        level: 2,
+        range: '1.81 – 2.60',
+        name: { pt: 'Estruturado', fr: 'Structuré' },
+        subtitle: { pt: 'PIC (S&OP) Emergente', fr: 'PIC (S&OP) Émergent' },
+        description: {
+          pt: 'Calendario mensal inicial e MPS básico, mas com alterações frequentes sem validação de capacidade finita nem dados mestres fiaveis.',
+          fr: 'Calendrier mensuel initial et PDP basique, mais modifications fréquentes sans capacité finie ni données techniques fiables.',
+        },
+        cardStyle: 'bg-brand-slate text-white border-brand-slate',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 3,
+        range: '2.61 – 3.40',
+        name: { pt: 'Integrado', fr: 'Intégré' },
+        subtitle: { pt: 'Plano Único & Fluxo Ligado', fr: 'Plan Unique & Flux Connecté' },
+        description: {
+          pt: 'PIC (S&OP) multifuncional consolidado, MPS protegido por Time Fences, sequenciação diária no Gemba e KPIs OTIF monitorizados.',
+          fr: 'PIC (S&OP) pluridisciplinaire consolidé, PDP protégé par zones fermes, séquencement quotidien au Gemba et suivi rigoureux de l’OTIF.',
+        },
+        cardStyle: 'bg-white text-brand-charcoal border-2 border-brand-charcoal',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 4,
+        range: '3.41 – 4.20',
+        name: { pt: 'Otimizado', fr: 'Optimisé' },
+        subtitle: { pt: 'Capacidade Finita & Cenarios', fr: 'Capacité Finie & Scénarios' },
+        description: {
+          pt: 'Integração fluida ERP/APS/MES, simulacoes «what-if» ageis, politicas dinâmicas ABC/XYZ e elevada adesão ao programa.',
+          fr: 'Intégration fluide ERP/APS/MES, simulations « what-if » rapides, politiques dynamiques ABC/XYZ et fort respect du planning.',
+        },
+        cardStyle: 'bg-brand-orange text-white border-brand-orange',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 5,
+        range: '4.21 – 5.00',
+        name: { pt: 'Orquestrado', fr: 'Orchestré' },
+        subtitle: { pt: 'Sincronização Autónoma', fr: 'Synchronisation Autonome' },
+        description: {
+          pt: 'Planeamento puxado em tempo real (DDMRP / Torre de Controlo) com resposta autónoma a desvios, maximizando OTIF e ROCE.',
+          fr: 'Planification tirée en temps réel (DDMRP / Tour de contrôle) avec réponse autonome aux aléas maximisant l’OTIF et le ROCE.',
+        },
+        cardStyle: 'bg-brand-orangeBright text-white border-brand-orangeBright',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+    ];
+
+    // 5 Eixos x 5 Perguntas = 25 Situacoes Observaveis
+    const AXES_DATA = [
+      {
+        id: '01',
+        short: { pt: '01. PIC (S&OP) & Procura', fr: '01. PIC (S&OP) & Demande' },
+        title: { pt: 'PIC / PIC (S&OP) (Plano Industrial e Comercial) & Procura', fr: 'PIC / PIC (S&OP) (Plan Industriel et Commercial) & Demande' },
+        questions: [
+          {
+            id: 'P01',
+            principle: { pt: 'Eixo 1 • Previsão da Procura (Demand Planning)', fr: 'Axe 1 • Prévision de la Demande (Demand Planning)' },
+            text: {
+              pt: 'Como e estruturado e atualizado o processo de previsão de vendas e procura da organizacao?',
+              fr: 'Comment le processus de prévision des ventes et de la demande est-il structuré et mis à jour ?',
+            },
+            action: {
+              pt: 'Implementar ciclo mensal de Demand Review com segmentação ABC/XYZ e limpeza de eventos excecionais (outliers) do histórico.',
+              fr: 'Mettre en place une revue mensuelle de la demande (Demand Review) avec segmentation ABC/XYZ et nettoyage des historiques.',
+            },
+            tool: 'Rolling Forecast & ABC/XYZ',
+            options: [
+              { pt: 'Não existe previsão formal; produz-se apenas com base em encomendas firmes ou intuicao comercial.', fr: 'Aucune prévision formelle ; production lancée uniquement sur commandes fermes ou intuition commerciale.' },
+              { pt: 'Previsão básica feita em Excel pela area comercial, baseada apenas no histórico recente.', fr: 'Prévision basique sous Excel par le commerce, fondée uniquement sur l’historique récent.' },
+              { pt: 'Processo mensal estruturado combinando histórico estatístico e inteligência de mercado dos clientes.', fr: 'Processus mensuel structuré combinant historique statistique et intelligence marché clients.' },
+              { pt: 'Modelos estatísticos avancados com segmentação ABC/XYZ e análise de sazonalidade.', fr: 'Modèles statistiques avancés avec segmentation ABC/XYZ et analyse des saisonnalités.' },
+              { pt: 'Previsão colaborativa em tempo real (Demand Sensing) com algoritmos e sinais de consumo real.', fr: 'Prévision collaborative temps réel (Demand Sensing) intégrant algorithmes et signaux aval.' },
+            ],
+          },
+          {
+            id: 'P02',
+            principle: { pt: 'Eixo 1 • Cadência & Governação do Ciclo PIC (S&OP)', fr: 'Axe 1 • Cadence & Gouvernance du Cycle PIC (S&OP)' },
+            text: {
+              pt: 'Qual o nível de maturidade das reuniões e rituais do ciclo mensal de PIC (S&OP)?',
+              fr: 'Quel est le niveau de maturité des réunions et rituels du cycle mensuel PIC (S&OP) / PIC ?',
+            },
+            action: {
+              pt: 'Estabelecer calendario padrão de 4 etapas do PIC (S&OP) (Procura, Supply, Pre-PIC (S&OP), Executivo) com matriz RACI e pautas objetivas.',
+              fr: 'Établir un calendrier standard en 4 étapes PIC (S&OP) (Demande, Supply, Pré-PIC (S&OP), Exécutif) avec matrice RACI et ordres du jour fixes.',
+            },
+            tool: 'Ciclo PIC (S&OP) / IBP',
+            options: [
+              { pt: 'Não existem reuniões formais de PIC (S&OP); os problemas são tratados em reuniões de urgência.', fr: 'Aucune réunion formelle PIC (S&OP) ; les écarts sont traités en réunions d’urgence.' },
+              { pt: 'Reuniões informais entre Produção e Vendas, mas sem agenda fixa nem atas de decisão.', fr: 'Réunions informelles entre Production et Ventes sans ordre du jour fixe ni relevé de décisions.' },
+              { pt: 'Calendario mensal fixo (Procura, Supply, Pre-PIC (S&OP) e Executivo) com participacao multifuncional.', fr: 'Calendrier mensuel fixe (Demande, Supply, Pré-PIC (S&OP), Exécutif) avec participation pluridisciplinaire.' },
+              { pt: 'Ciclo PIC (S&OP) maduro com gatilhos semanais (S&OE) para tratar desvios relevantes de curto prazo.', fr: 'Cycle PIC (S&OP) mature couplé à un pilotage hebdomadaire (S&OE) pour traiter les écarts court terme.' },
+              { pt: 'Planeamento Integrado de Negócios (IBP) continuo, dinâmico e orientado por exceções.', fr: 'Planification Intégrée (IBP) continue, dynamique et entièrement pilotée par exception.' },
+            ],
+          },
+          {
+            id: 'P03',
+            principle: { pt: 'Eixo 1 • Reconciliação Financeira', fr: 'Axe 1 • Réconciliation Financière' },
+            text: {
+              pt: 'De que forma o plano operacional (volumes, stocks, capacidades) e ligado ao orçamento financeiro?',
+              fr: 'Comment le plan opérationnel (volumes, stocks, capacités) est-il relié au budget financier ?',
+            },
+            action: {
+              pt: 'Valorizar o plano da procura e produção em euros na reunião de Pre-PIC (S&OP) para validar desvios face ao Orçamento.',
+              fr: 'Valoriser en euros le plan de demande et de production en Pré-PIC (S&OP) pour mesurer les écarts au budget.',
+            },
+            tool: 'Ciclo PIC (S&OP) / IBP',
+            options: [
+              { pt: 'O plano de produção e medido apenas em unidades físicas, sem visibilidade financeira.', fr: 'Le plan de production est suivi uniquement en unités physiques, sans valorisation financière.' },
+              { pt: 'A area financeira consolida os números apenas após o fecho do mês (visao retroativa).', fr: 'La finance consolide les chiffres uniquement après clôture mensuelle (vision rétroactive).' },
+              { pt: 'Os volumes do PIC (S&OP) são valorizados financeiramente para comparar com o Orçamento anual.', fr: 'Les volumes du PIC (S&OP) sont valorisés financièrement pour comparaison avec le budget annuel.' },
+              { pt: 'Cenarios de PIC (S&OP) incluem impacto direto na margem, fluxo de caixa e fundo de maneio.', fr: 'Les scénarios PIC (S&OP) intègrent l’impact direct sur la marge, la trésorerie et le BFR.' },
+              { pt: 'Integração financeira nativa (IBP): qualquer alteração recalcula o P&L instantaneamente.', fr: 'Intégration financière native (IBP) : tout changement recalcule le P&L instantanément.' },
+            ],
+          },
+          {
+            id: 'P04',
+            principle: { pt: 'Eixo 1 • Horizonte Rolling Forecast (12+ Meses)', fr: 'Axe 1 • Horizon Rolling Forecast (12+ Mois)' },
+            text: {
+              pt: 'Qual o horizonte temporal coberto pelo planeamento tático da cadeia de abastecimento?',
+              fr: 'Quel est l’horizon temporel couvert par la planification tactique de la supply chain ?',
+            },
+            action: {
+              pt: 'Alargar o horizonte de planeamento para um Rolling Forecast deslizante de 12 meses cobrindo sazonalidades e lead times críticos.',
+              fr: 'Étendre l’horizon de planification à un Rolling Forecast glissant sur 12 mois couvrant saisonnalités et délais critiques.',
+            },
+            tool: 'Rolling Forecast & ABC/XYZ',
+            options: [
+              { pt: 'Foco exclusivo nas próximas 1 a 4 semanas (apenas carteira imediata).', fr: 'Focus exclusif sur les 1 à 4 prochaines semaines (carnet ferme immédiat uniquement).' },
+              { pt: 'Visibilidade de 1 a 3 meses, revista esporadicamente.', fr: 'Visibilité limitée à 1 à 3 mois, révisée de manière ponctuelle.' },
+              { pt: 'Horizonte deslizante (Rolling Forecast) de 12 meses atualizado mensalmente.', fr: 'Horizon glissant (Rolling Forecast) de 12 mois mis à jour mensuellement.' },
+              { pt: 'Horizonte de 18 a 24 meses ligando decisões táticas a investimentos de capacidade (CAPEX).', fr: 'Horizon de 18 à 24 mois reliant les arbitrages tactiques aux investissements capacitaires (CAPEX).' },
+              { pt: 'Horizonte dinâmico multinivel (curto, médio e longo prazo) sincronizado continuamente.', fr: 'Horizon dynamique multi-niveaux (court, moyen et long terme) synchronisé en continu.' },
+            ],
+          },
+          {
+            id: 'P05',
+            principle: { pt: 'Eixo 1 • Gestão de Cenarios & Plano Único', fr: 'Axe 1 • Gestion des Scénarios & Plan Unique' },
+            text: {
+              pt: 'Como a organizacao arbitra restricoes de capacidade e garante um plano único respeitado por todas as areas?',
+              fr: 'Comment l’organisation arbitre-t-elle les contraintes capacitaires et garantit-elle un plan unique respecté par tous ?',
+            },
+            action: {
+              pt: 'Criar matriz padronizada de trade-offs (custo vs. nível de servico) e formalizar ata executiva do PIC (S&OP) eliminando planos paralelos.',
+              fr: 'Créer une matrice standard d’arbitrage (coût vs service) et formaliser le relevé exécutif PIC (S&OP) supprimant les plans parallèles.',
+            },
+            tool: 'Ciclo PIC (S&OP) / IBP',
+            options: [
+              { pt: 'Cada area trabalha com os seus proprios números; decisões tomadas por quem «fala mais alto».', fr: 'Chaque service travaille avec ses propres chiffres ; décisions dictées par celui qui « crie le plus fort ».' },
+              { pt: 'Ajustes manuais demorados em Excel e plano formal frequentemente ignorado na rotina.', fr: 'Ajustements manuels lents sous Excel et plan formel régulièrement ignoré dans l’exécution.' },
+              { pt: 'Apresentação de 2 ou 3 cenarios cifrados no Pre-PIC (S&OP) e plano único aprovado pela direção.', fr: 'Présentation de 2 ou 3 scénarios chiffrés en Pré-PIC (S&OP) et plan unique validé par la direction.' },
+              { pt: 'Simulacao rápida de cenarios com governação rigorosa para aprovar alterações excecionais.', fr: 'Simulation rapide de scénarios avec gouvernance stricte des dérogations exceptionnelles.' },
+              { pt: 'Otimização matematica automatizada com incentivos de todas as areas alinhados ao plano único.', fr: 'Optimisation mathématique automatisée avec objectifs de tous les services indexés sur le plan unique.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '02',
+        short: { pt: '02. MPS & APS', fr: '02. PDP & APS' },
+        title: { pt: 'PDP / APS (Plano Diretor de Produção & Capacidade Finita)', fr: 'PDP / APS (Plan Directeur de Production & Capacité Finie)' },
+        questions: [
+          {
+            id: 'P06',
+            principle: { pt: 'Eixo 2 • Estabilidade do Plano Mestre (Time Fences)', fr: 'Axe 2 • Stabilité du Plan Directeur (Zones Fermes)' },
+            text: {
+              pt: 'Como e gerida a estabilidade do MPS (Master Production Schedule) no horizonte congelado?',
+              fr: 'Comment est gérée la stabilité du PDP (MPS) sur l’horizon ferme ?',
+            },
+            action: {
+              pt: 'Definir politica clara de Time Fences (horizonte congelado de 1 a 2 semanas) com alcada formal e custo calculado para exceções.',
+              fr: 'Instaurer une politique claire de zones fermes (1 à 2 semaines figées) avec validation formelle et chiffrage des urgences.',
+            },
+            tool: 'Time Fences & RCCP',
+            options: [
+              { pt: 'O programa mestre muda diariamente sem qualquer regra ou bloqueio.', fr: 'Le plan directeur change quotidiennement sans aucune règle ni verrouillage.' },
+              { pt: 'Tentativas de congelar a semana atual, mas urgências comerciais quebram a regra constantemente.', fr: 'Tentatives de figer la semaine en cours mais urgences commerciales cassant régulièrement la règle.' },
+              { pt: 'Politica definida de barreiras de tempo (Congelada, Negociável, Livre) respeitada na maioria dos casos.', fr: 'Politique définie de zones temporelles (Ferme, Négociable, Libre) respectée dans la majorité des cas.' },
+              { pt: 'Governação rigorosa de Time Fences com alcadas de aprovacao e cálculo de custo de alteração.', fr: 'Gouvernance stricte des zones fermes avec délégations d’approbation et chiffrage du coût de changement.' },
+              { pt: 'Estabilidade dinâmica otimizada: buffers absorvem variações sem perturbar a execução firme.', fr: 'Stabilité dynamique optimisée : les buffers absorbent les aléas sans perturber l’horizon ferme.' },
+            ],
+          },
+          {
+            id: 'P07',
+            principle: { pt: 'Eixo 2 • Planeamento de Capacidade (RCCP & Finita)', fr: 'Axe 2 • Planification de Capacité (RCCP & Finie)' },
+            text: {
+              pt: 'Como a capacidade produtiva (máquinas, turnos, mão de obra) e validada face ao MPS?',
+              fr: 'Comment la capacité industrielle (machines, équipes, main-d’œuvre) est-elle validée face au PDP ?',
+            },
+            action: {
+              pt: 'Implementar verificação sistemática de carga vs. capacidade (RCCP) nos recursos críticos antes da aprovacao do MPS.',
+              fr: 'Mettre en œuvre un contrôle systématique charge/capacité (RCCP) sur les ressources clés avant validation du PDP.',
+            },
+            tool: 'Time Fences & RCCP',
+            options: [
+              { pt: 'Não existe cálculo formal de capacidade; assume-se que a fábrica absorvera o que for programado.', fr: 'Aucun calcul formel de capacité ; on suppose que l’atelier absorbera tout ce qui est lancé.' },
+              { pt: 'Cálculo manual aproximado em Excel apenas para as linhas principais.', fr: 'Calcul manuel approximatif sous Excel limité aux lignes principales.' },
+              { pt: 'Análise estruturada de capacidade aproximada (RCCP) por familia de produtos antes de libertar o MPS.', fr: 'Vérification structurée charge/capacité (RCCP) par famille avant validation du PDP.' },
+              { pt: 'Planeamento de capacidade finita via sistema APS considerando turnos, calendarios e restricoes reais.', fr: 'Planification à capacité finie via outil APS intégrant équipes, calendriers et contraintes réelles.' },
+              { pt: 'Balanceamento dinâmico multifabrica com capacidade finita sincronizada em tempo real.', fr: 'Équilibrage dynamique multi-sites à capacité finie synchronisé en temps réel.' },
+            ],
+          },
+          {
+            id: 'P08',
+            principle: { pt: 'Eixo 2 • Gestão de Gargalos (Drum-Buffer-Rope)', fr: 'Axe 2 • Gestion des Goulots (Drum-Buffer-Rope)' },
+            text: {
+              pt: 'Como os recursos gargalo são identificados e geridos no planeamento?',
+              fr: 'Comment les goulots d’étranglement sont-ils identifiés et pilotés dans la planification ?',
+            },
+            action: {
+              pt: 'Mapear os gargalos primarios no Gemba e subordinar o lancamento de ordens do MPS a capacidade real desses recursos (DBR).',
+              fr: 'Cartographier les goulots primaires sur le terrain et subordonner les lancements PDP à leur capacité réelle (DBR).',
+            },
+            tool: 'Drum-Buffer-Rope & ATP',
+            options: [
+              { pt: 'Os gargalos só são percebidos quando o stock intermédio (WIP) acumula na fábrica.', fr: 'Les goulots ne sont détectés que lorsque les en-cours (WIP) s’accumulent dans l’atelier.' },
+              { pt: 'Os gargalos são conhecidos informalmente pelos supervisores, mas não guiam o planeamento.', fr: 'Les goulots sont connus informellement par la maîtrise mais ne pilotent pas le planning.' },
+              { pt: 'Recursos gargalo são mapeados e possuem protecao de capacidade/buffer no plano mestre.', fr: 'Les ressources goulots sont cartographiées et protégées par un buffer de capacité au PDP.' },
+              { pt: 'O planeamento e subordinado ao ritmo do gargalo (Drum-Buffer-Rope) com monitorização continua.', fr: 'La planification est subordonnée au rythme du goulot (Drum-Buffer-Rope) avec suivi continu.' },
+              { pt: 'Gargalos dinamicos são previstos antecipadamente pelo APS conforme a alteração do mix.', fr: 'Les goulots flottants sont anticipés par l’APS selon l’évolution du mix produits.' },
+            ],
+          },
+          {
+            id: 'P09',
+            principle: { pt: 'Eixo 2 • Sincronização MPS / MRP (Materiais)', fr: 'Axe 2 • Synchronisation PDP / CBN (Matières)' },
+            text: {
+              pt: 'Como ocorre a integração entre o Plano Mestre e o aprovisionamento de materiais (MRP)?',
+              fr: 'Comment s’opère la synchronisation entre le Plan Directeur (PDP) et le Calcul des Besoins (CBN/MRP) ?',
+            },
+            action: {
+              pt: 'Sanear parametros de lote mínimo, stock de segurança e lead time de compras no MRP para eliminar ruturas de componentes.',
+              fr: 'Fiabiliser les tailles de lots, stocks de sécurité et délais d’approvisionnement dans le CBN/MRP.',
+            },
+            tool: 'Time Fences & RCCP',
+            options: [
+              { pt: 'Faltas frequentes de componentes param linhas por falta de sincronia entre compras e produção.', fr: 'Ruptures fréquentes de composants arrêtant les lignes faute de synchronisation achats/production.' },
+              { pt: 'MRP corre semanalmente, mas exige conferencia manual intensa devido a dados imprecisos.', fr: 'Calcul CBN hebdomadaire exigeant de lourdes reprises manuelles faute de données fiables.' },
+              { pt: 'MPS alimenta o MRP de forma estruturada, gerando ordens de compra e fabrico alinhadas.', fr: 'Le PDP alimente le CBN de façon structurée, générant ordres d’achat et de fabrication cohérents.' },
+              { pt: 'Sincronização diária com visibilidade de restricoes de fornecedores (Material-Constrained Planning).', fr: 'Synchronisation quotidienne intégrant les contraintes fournisseurs (planification sous contrainte matières).' },
+              { pt: 'Cadeia integrada (DDMRP / Torre de Controlo) com reposição puxada pelo consumo real.', fr: 'Supply chain intégrée (DDMRP / Tour de contrôle) avec réapprovisionnement tiré par la consommation.' },
+            ],
+          },
+          {
+            id: 'P10',
+            principle: { pt: 'Eixo 2 • Promessa de Entrega (ATP) & Simulacoes What-If', fr: 'Axe 2 • Promesse Client (ATP) & Simulations What-If' },
+            text: {
+              pt: 'Como os prazos são prometidos aos clientes (ATP) e qual a agilidade para simular encomendas urgentes?',
+              fr: 'Comment les délais sont-ils engagés aux clients (ATP) et quelle est l’agilité pour simuler une urgence ?',
+            },
+            action: {
+              pt: 'Estabelecer tabela dinâmica de lead times por familia e rotina de verificação ATP/What-If antes de confirmar encomendas.',
+              fr: 'Définir une grille dynamique de délais par famille et systématiser le contrôle ATP/What-If avant confirmation client.',
+            },
+            tool: 'Drum-Buffer-Rope & ATP',
+            options: [
+              { pt: 'Prazos padrão fixos prometidos sem consultar carga; impossivel simular impacto de urgências.', fr: 'Délais standards fixes annoncés sans vérifier la charge ; impossible de simuler l’impact d’une urgence.' },
+              { pt: 'Consulta manual demorada ao PCP levando dias em Excel para recalcular impacto na carteira.', fr: 'Consultation manuelle lente nécessitant des jours sous Excel pour recalculer l’impact carnet.' },
+              { pt: 'Cálculo estruturado de ATP baseado no stock/MPS e simulacoes em poucas horas.', fr: 'Calcul structuré de l’ATP basé sur le stock/PDP et simulations réalisables en quelques heures.' },
+              { pt: 'ATP/CTP automatizado e simulacoes «what-if» em minutos no APS comparando OTIF e setups.', fr: 'ATP/CTP automatisé et simulations « what-if » en quelques minutes dans l’APS comparant OTIF et setups.' },
+              { pt: 'Promessa instantanea com reserva automática de capacidade e cenarios de recuperação autónomos.', fr: 'Promesse instantanée avec réservation automatique de capacité et scénarios de rattrapage autonomes.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '03',
+        short: { pt: '03. Programação Fina & Gemba', fr: '03. Ordonnancement' },
+        title: { pt: 'Programação Fina no Posto & Execução no Terreno (Gemba)', fr: 'Ordonnancement Fin au Poste & Exécution Terrain (Gemba)' },
+        questions: [
+          {
+            id: 'P11',
+            principle: { pt: 'Eixo 3 • Sequenciação Fina Diária e por Turno', fr: 'Axe 3 • Séquencement Fin Quotidien et par Équipe' },
+            text: {
+              pt: 'Como e definida a sequência exata de ordens de produção em cada máquina ou celula?',
+              fr: 'Comment l’ordre exact de passage des ordres de fabrication (OF) est-il défini sur chaque machine ?',
+            },
+            action: {
+              pt: 'Padronizar a emissao da sequência diária por recurso com regras claras de priorizacao (FIFO / Data de Entrega).',
+              fr: 'Standardiser la diffusion de la séquence quotidienne par poste avec règles claires de priorité (FIFO / Date due).',
+            },
+            tool: 'Sequenciação Fina & SMED',
+            options: [
+              { pt: 'Os proprios operadores ou chefes de turno escolhem o que produzir com base na conveniência.', fr: 'Les opérateurs ou chefs d’équipe choisissent eux-mêmes l’ordre de fabrication selon leur convenance.' },
+              { pt: 'Lista diária impressa ou em Excel entregue ao turno, frequentemente alterada verbalmente.', fr: 'Liste quotidienne papier ou Excel remise à l’équipe, fréquemment modifiée verbalement.' },
+              { pt: 'Sequenciação formal gerada pelo PCP respeitando prioridades de entrega e disponibilidade de materiais.', fr: 'Séquencement formel émis par l’ordonnancement selon priorités clients et disponibilité matières.' },
+              { pt: 'Sequenciação fina otimizada via APS considerando matrizes de setup, ferramentas e restricoes técnicas.', fr: 'Ordonnancement fin optimisé par APS intégrant matrices de changement de série et outillages.' },
+              { pt: 'Programação Fina dinâmico em tempo real ajustado automaticamente conforme o ritmo das máquinas.', fr: 'Programação Fina dynamique temps réel ajusté automatiquement selon la cadence réelle des équipements.' },
+            ],
+          },
+          {
+            id: 'P12',
+            principle: { pt: 'Eixo 3 • Adesão a Programação (Schedule Adherence)', fr: 'Axe 3 • Respect du Planning (Schedule Adherence)' },
+            text: {
+              pt: 'Em que medida o chao de fábrica executa exatamente o que foi sequenciado?',
+              fr: 'Dans quelle mesure l’atelier exécute-t-il exactement la séquence planifiée ?',
+            },
+            action: {
+              pt: 'Medir diariamente a Adesão a Sequenciação no quadro de gestão visual (Gemba) e tratar os top 3 motivos de desvio.',
+              fr: 'Mesurer chaque jour le respect du séquencement sur le tableau terrain (Gemba) et traiter le top 3 des écarts.',
+            },
+            tool: 'Gestão Visual SQCDP & Kitting',
+            options: [
+              { pt: 'Baixissima adesão (<50%); a sequência muda varias vezes durante o mesmo turno.', fr: 'Très faible respect (<50 %) ; la séquence est modifiée plusieurs fois au cours d’un même poste.' },
+              { pt: 'Adesão moderada (50–70%), mas sem registo estruturado dos motivos de desvio.', fr: 'Respect modéré (50–70 %), sans enregistrement structuré des causes d’écart.' },
+              { pt: 'Adesão monitorizada diariamente (>75%) com registo formal das causas de não cumprimento.', fr: 'Respect mesuré quotidiennement (>75 %) avec relevé formel des causes de non-réalisation.' },
+              { pt: 'Elevada adesão (>88%) sustentada por preparação prévia de kits/ferramentas (Kitting) antes do turno.', fr: 'Fort respect (>88 %) soutenu par la préparation préalable des kits/outillages (Kitting) avant poste.' },
+              { pt: 'Adesão de classe mundial (>95%) com execução sincronizada e fluxo continuo puxado.', fr: 'Respect de référence (>95 %) avec exécution synchronisée en flux tiré.' },
+            ],
+          },
+          {
+            id: 'P13',
+            principle: { pt: 'Eixo 3 • Otimização de Setups & Campanhas (SMED)', fr: 'Axe 3 • Optimisation des Changements de Série (SMED)' },
+            text: {
+              pt: 'Como a sequenciação considera os tempos de troca (setup) e limpeza entre produtos?',
+              fr: 'Comment l’ordonnancement intègre-t-il les temps de changement de série et nettoyage ?',
+            },
+            action: {
+              pt: 'Construir matriz de tempos de setup entre familias e aplicar SMED nos dois equipamentos gargalo da fábrica.',
+              fr: 'Construire une matrice des temps de changement de série et déployer le SMED sur les deux équipements goulots.',
+            },
+            tool: 'Sequenciação Fina & SMED',
+            options: [
+              { pt: 'Os setups não são considerados na sequenciação, gerando trocas excessivas e paragens constantes.', fr: 'Les temps de changement de série ne sont pas pris en compte, générant des réglages excessifs.' },
+              { pt: 'Agrupamento empírico por familia feito manualmente pelos chefes de turno.', fr: 'Regroupement empirique par famille réalisé manuellement par les chefs d’équipe.' },
+              { pt: 'Sequenciação estruturada com matriz básica de setup e campanhas definidas pelo PCP.', fr: 'Séquencement structuré avec matrice de changement de série et campagnes définies par l’ordonnancement.' },
+              { pt: 'Otimização dinâmica de campanhas via APS combinada com projetos SMED ativos no terreno.', fr: 'Optimisation dynamique des campagnes via APS couplée à des chantiers SMED actifs sur le terrain.' },
+              { pt: 'Setups de digito único (<10 min) permitindo lotes reduzidos sem perda de capacidade.', fr: 'Changements de série à un chiffre (<10 min) permettant des lots réduits sans perte de capacité.' },
+            ],
+          },
+          {
+            id: 'P14',
+            principle: { pt: 'Eixo 3 • Gestão Visual & Rituais Diários (SQCDP)', fr: 'Axe 3 • Management Visuel & Rituels Quotidiens (SQCDP)' },
+            text: {
+              pt: 'Como o avanço do programa de produção e acompanhado diariamente com as equipas operacionais?',
+              fr: 'Comment l’avancement du planning est-il piloté chaque jour avec les équipes terrain ?',
+            },
+            action: {
+              pt: 'Instituir ritual diário de 10 minutos (AIC/SQCDP) junto ao quadro de sequenciação com acompanhamento hora a hora.',
+              fr: 'Instaurer un rituel quotidien de 10 minutes (AIC/SQCDP) devant le tableau d’ordonnancement avec suivi heure par heure.',
+            },
+            tool: 'Gestão Visual SQCDP & Kitting',
+            options: [
+              { pt: 'Sem acompanhamento visual no posto; o atraso só e conhecido no final do dia ou da semana.', fr: 'Aucun suivi visuel au poste ; le retard n’est constaté qu’en fin de journée ou de semaine.' },
+              { pt: 'Anotacoes manuais em papel ou quadro branco sem ritual estruturado de revisao.', fr: 'Notes manuelles sur papier ou tableau blanc sans rituel d’animation structuré.' },
+              { pt: 'Ritual diário de 10 minutos (AIC/SQCDP) no quadro de equipa revendo avanço hora a hora.', fr: 'Rituel quotidien de 10 minutes (AIC/SQCDP) devant le tableau d’équipe suivant l’avancement heure par heure.' },
+              { pt: 'Quadros visuais sincronizados com o ERP, acionando planos de recuperação imediatos.', fr: 'Tableaux visuels synchronisés avec l’ERP déclenchant immédiatement des plans de rattrapage.' },
+              { pt: 'Gestão visual em tempo real no posto com alertas automaticos de desvio de ritmo (Takt Time).', fr: 'Management visuel temps réel au poste avec alertes automatiques d’écart par rapport au Takt Time.' },
+            ],
+          },
+          {
+            id: 'P15',
+            principle: { pt: 'Eixo 3 • Abastecimento Kitting & Escalada Andon', fr: 'Axe 3 • Kitting Bord de Ligne & Escalade Andon' },
+            text: {
+              pt: 'Como ocorre o abastecimento aos postos (Kitting) e a escalada de imprevistos durante o turno?',
+              fr: 'Comment s’opèrent l’approvisionnement aux postes (Kitting) et l’escalade des aléas en cours de poste ?',
+            },
+            action: {
+              pt: 'Criar preparação prévia de kits (Kitting) antes de cada ordem e matriz de escalada rápida (15-30-60 min) entre Gemba e PCP.',
+              fr: 'Instaurer le Kitting préalable avant chaque ordre et une matrice d’escalade rapide (15-30-60 min) entre atelier et ordonnancement.',
+            },
+            tool: 'Gestão Visual SQCDP & Kitting',
+            options: [
+              { pt: 'Operadores abandonam a máquina para procurar materiais; paragens sem visibilidade nem registo.', fr: 'Les opérateurs quittent leur poste pour chercher matières ; arrêts sans visibilité ni traçabilité.' },
+              { pt: 'Abastecimento reativo quando acaba o material; PCP só e avisado horas depois de uma avaria.', fr: 'Approvisionnement réactif en rupture ; ordonnancement informé plusieurs heures après une panne.' },
+              { pt: 'Preparação prévia de ordens (Kitting) e regra clara de escalada (Andon) para ressequenciar.', fr: 'Préparation préalable des ordres (Kitting) et règle claire d’escalade (Andon) pour ré-ordonnancer.' },
+              { pt: 'Comboio logístico (Mizusumashi) sincronizado com o turno e protocolo rápido de recuperação.', fr: 'Petit train logistique (Mizusumashi) synchronisé au poste et protocole formalisé de rattrapage.' },
+              { pt: 'Reposição puxada (e-Kanban / AGV) e redistribuicao autónoma de carga perante desvios.', fr: 'Réapprovisionnement tiré (e-Kanban / AGV) et redistribution autonome de charge face aux aléas.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '04',
+        short: { pt: '04. Performance & KPIs', fr: '04. Performance & KPIs' },
+        title: { pt: 'Performance, KPIs & Melhoria Continua', fr: 'Performance, KPIs & Amélioration Continue' },
+        questions: [
+          {
+            id: 'P16',
+            principle: { pt: 'Eixo 4 • Monitorização do Entregas no Prazo e Completas (OTIF)', fr: 'Axe 4 • Pilotage du Taux de Service Client (OTIF)' },
+            text: {
+              pt: 'Como e medido e gerido o cumprimento de prazos e quantidades entregues aos clientes (OTIF)?',
+              fr: 'Comment le respect des délais et quantités livrées aux clients (OTIF) est-il mesuré et piloté ?',
+            },
+            action: {
+              pt: 'Implementar medição semanal do OTIF real (vs. data prometida inicial) e estratificar os atrasos por causa raiz.',
+              fr: 'Mettre en place la mesure hebdomadaire de l’OTIF réel (vs date promise initiale) et stratifier les retards.',
+            },
+            tool: 'OTIF & PDCA / A3',
+            options: [
+              { pt: 'Não existe medição rigorosa de OTIF; avalia-se o servico apenas pelas reclamações de clientes.', fr: 'Aucune mesure rigoureuse de l’OTIF ; le service n’est évalué qu’à travers les réclamations clients.' },
+              { pt: 'Cálculo manual mensal em Excel baseado na data de expedição, sem validar a data prometida inicial.', fr: 'Calcul manuel mensuel sous Excel basé sur la date d’expédition sans référence à la date promise initiale.' },
+              { pt: 'OTIF medido semanalmente face a data prometida original, segmentado por familia ou cliente.', fr: 'OTIF mesuré chaque semaine par rapport à la date promise initiale, segmenté par famille ou client.' },
+              { pt: 'Monitorização diária de OTIF com análise sistemática de causas raiz (produção, fornecedor, transporte).', fr: 'Suivi quotidien de l’OTIF avec analyse systématique des causes racines (atelier, fournisseur, transport).' },
+              { pt: 'OTIF preditivo monitorizando encomendas em risco antes da data de entrega com ação preventiva.', fr: 'OTIF prédictif identifiant les commandes à risque avant l’échéance avec actions préventives.' },
+            ],
+          },
+          {
+            id: 'P17',
+            principle: { pt: 'Eixo 4 • Gestão de Stocks, Cobertura & Obsolescencia', fr: 'Axe 4 • Maîtrise des Stocks, Couverture & Obsolescence' },
+            text: {
+              pt: 'Como são definidos e controlados os níveis de stock (materia-prima, WIP e produto acabado)?',
+              fr: 'Comment les niveaux de stocks (matières, en-cours WIP et produits finis) sont-ils dimensionnés et pilotés ?',
+            },
+            action: {
+              pt: 'Classificar referências em matriz ABC/XYZ e definir parametros diferenciados de cobertura (DIO) e stock de segurança.',
+              fr: 'Classer les références selon une matrice ABC/XYZ et définir des règles différenciées de couverture (DIO) et stock de sécurité.',
+            },
+            tool: 'Rolling Forecast & ABC/XYZ',
+            options: [
+              { pt: 'Sem politica de stock; coexistem ruturas críticas e excesso de artigos sem rotacao.', fr: 'Aucune politique de stock ; coexistence de ruptures critiques et de stocks dormants.' },
+              { pt: 'Níveis definidos empiricamente, revistos apenas quando falta espaco físico ou tesouraria.', fr: 'Niveaux fixés empiriquement, révisés uniquement en cas de saturation physique ou tension de trésorerie.' },
+              { pt: 'Politica segmentada (ABC/XYZ) com metas de dias de cobertura (DIO) revistas trimestralmente.', fr: 'Politique segmentée (ABC/XYZ) avec objectifs de couverture (DIO) révisés chaque trimestre.' },
+              { pt: 'Otimização dinâmica de stocks de segurança conforme variabilidade da procura e lead times reais.', fr: 'Optimisation dynamique des stocks de sécurité selon la variabilité de la demande et les délais réels.' },
+              { pt: 'Gestão Multi-Echelon (MEIO) otimizando o capital circulante em toda a cadeia de valor.', fr: 'Optimisation multi-échelons (MEIO) maximisant la rotation du BFR sur l’ensemble de la chaîne.' },
+            ],
+          },
+          {
+            id: 'P18',
+            principle: { pt: 'Eixo 4 • Fiabilidade da Previsão (WMAPE & Bias)', fr: 'Axe 4 • Fiabilité des Prévisions (WMAPE & Biais)' },
+            text: {
+              pt: 'A organizacao mede o erro (WMAPE) e o viés sistemático das previsões de vendas?',
+              fr: 'L’organisation mesure-t-elle l’erreur (WMAPE) et le biais systématique des prévisions de ventes ?',
+            },
+            action: {
+              pt: 'Introduzir indicadores WMAPE e Bias na reunião mensal de Demand Review para corrigir desvios sistematicos.',
+              fr: 'Intégrer les indicateurs WMAPE et Biais en revue mensuelle de demande pour corriger les écarts récurrents.',
+            },
+            tool: 'Rolling Forecast & ABC/XYZ',
+            options: [
+              { pt: 'O erro de previsão nunca e medido nem comparado com as vendas reais.', fr: 'L’erreur de prévision n’est jamais mesurée ni confrontée aux ventes réelles.' },
+              { pt: 'Comparacao informal apenas quando há grande excesso ou falta de produto acabado.', fr: 'Comparaison informelle uniquement lors de surstocks majeurs ou de ruptures critiques.' },
+              { pt: 'Medição mensal de Forecast Accuracy (MAPE/WMAPE) e Bias ao nível de familia de produtos.', fr: 'Mesure mensuelle de la précision (WMAPE) et du biais par famille de produits.' },
+              { pt: 'Análise granular (Forecast Value Added - FVA) medindo o impacto real de cada ajuste manual.', fr: 'Analyse granulaire (Forecast Value Added - FVA) évaluant l’apport réel de chaque retouche manuelle.' },
+              { pt: 'Aprendizagem continua com algoritmos que corrigem automaticamente o viés por cliente.', fr: 'Apprentissage continu avec algorithmes corrigeant automatiquement le biais par client.' },
+            ],
+          },
+          {
+            id: 'P19',
+            principle: { pt: 'Eixo 4 • Resolução Estruturada de Desvios (PDCA / A3)', fr: 'Axe 4 • Résolution Structurée des Écarts (PDCA / A3)' },
+            text: {
+              pt: 'Como são tratados os desvios recorrentes de prazo, capacidade ou falta de materiais?',
+              fr: 'Comment les écarts récurrents de délais, capacité ou ruptures matières sont-ils traités ?',
+            },
+            action: {
+              pt: 'Aplicar análise de Pareto mensal as causas de falha de OTIF e lancar um A3 multifuncional sobre a causa principal.',
+              fr: 'Réaliser un Pareto mensuel des causes de non-OTIF et lancer un chantier A3 sur la cause principale.',
+            },
+            tool: 'OTIF & PDCA / A3',
+            options: [
+              { pt: 'Apagam-se incendios diariamente sem atuar nas causas raiz; os mesmos problemas repetem-se.', fr: 'Gestion en mode pompier sans traitement des causes racines ; les mêmes problèmes se répètent.' },
+              { pt: 'Ações corretivas pontuais tomadas individualmente sem validação de eficácia.', fr: 'Actions correctives ponctuelles menées isolément sans vérification d’efficacité.' },
+              { pt: 'Análise estruturada (5 Porquês / Pareto) aplicada aos principais motivos de atraso ou rutura.', fr: 'Analyse structurée (5 Pourquoi / Pareto) appliquée aux principales causes de retard ou rupture.' },
+              { pt: 'Ciclos PDCA / A3 multifuncionais entre PCP, Compras, Produção e Comercial com revisao semanal.', fr: 'Cycles PDCA / A3 pluridisciplinaires (Planification, Achats, Production, Commerce) suivis chaque semaine.' },
+              { pt: 'Melhoria continua sistemática integrada na rotina de gestão com prevenção proativa de falhas.', fr: 'Amélioration continue systématique intégrée aux routines managériales avec prévention proactive.' },
+            ],
+          },
+          {
+            id: 'P20',
+            principle: { pt: 'Eixo 4 • Alinhamento de KPIs entre Areas', fr: 'Axe 4 • Alignement des KPIs entre Fonctions' },
+            text: {
+              pt: 'Os indicadores de Comercial, Compras, PCP e Produção convergem ou geram conflitos internos?',
+              fr: 'Les indicateurs du Commerce, des Achats, de la Planification et de la Production convergent-ils ?',
+            },
+            action: {
+              pt: 'Criar painel executivo único de 6 KPIs partilhados (OTIF, Adesão MPS, Cobertura Stock, WMAPE, OEE, Custo Urgências).',
+              fr: 'Créer un tableau de bord unique de 6 KPIs partagés (OTIF, Respect PDP, Couverture Stock, WMAPE, TRS, Coût Urgences).',
+            },
+            tool: 'OTIF & PDCA / A3',
+            options: [
+              { pt: 'Objetivos contraditorios (ex: Compras premia lotes grandes enquanto Produção quer reduzir stock).', fr: 'Objectifs contradictoires (ex. : Achats récompensés sur les gros lots alors que l’atelier vise la baisse des stocks).' },
+              { pt: 'Cada direção acompanha apenas os seus KPIs departamentais em silos.', fr: 'Chaque direction pilote uniquement ses propres indicateurs en silo.' },
+              { pt: 'Painel de bordo partilhado revisto no PIC (S&OP) combinando Servico (OTIF), Stock e Eficiência.', fr: 'Tableau de bord partagé revu en PIC (S&OP) combinant Service (OTIF), Stocks et Efficience.' },
+              { pt: 'KPIs em cascata alinhados do nível executivo ao Gemba com responsabilidade partilhada pelo OTIF.', fr: 'KPIs déclinés en cascade de la direction au Gemba avec responsabilité partagée sur l’OTIF.' },
+              { pt: 'Governação orientada ao fluxo global de valor e retorno sobre o capital empregue (ROCE).', fr: 'Gouvernance pilotée par la performance globale du flux de valeur et la rentabilité des capitaux (ROCE).' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '05',
+        short: { pt: '05. Dados & ERP', fr: '05. Données & ERP' },
+        title: { pt: 'Dados Mestres, Sistemas & Integração Digital', fr: 'Données Techniques, Systèmes & Intégration' },
+        questions: [
+          {
+            id: 'P21',
+            principle: { pt: 'Eixo 5 • Fiabilidade de Listas de Materiais (BOM) & Roteiros', fr: 'Axe 5 • Fiabilité des Nomenclatures (BOM) & Gammes' },
+            text: {
+              pt: 'Qual o nível de precisao das estruturas de produto (BOM) e roteiros de fabrico no sistema?',
+              fr: 'Quel est le degré de fiabilité des nomenclatures (BOM) et gammes opératoires dans le système ?',
+            },
+            action: {
+              pt: 'Auditar as BOMs e roteiros dos produtos classe A (80% do volume) corrigindo divergências face a realidade física.',
+              fr: 'Auditer les nomenclatures et gammes des produits classe A (80 % des volumes) pour corriger les écarts terrain.',
+            },
+            tool: 'Master Data & Inventário Cíclico',
+            options: [
+              { pt: 'BOMs e roteiros desatualizados ou inexistentes; o planeamento depende do conhecimento tacito.', fr: 'Nomenclatures et gammes obsolètes ou inexistantes ; la planification repose sur la mémoire des équipes.' },
+              { pt: 'Muitos erros de consumo e operações exigindo correcoes manuais constantes.', fr: 'Nombreuses erreurs de consommation et d’opérations exigeant des retraitements manuels permanents.' },
+              { pt: 'BOMs e roteiros estruturados (>90% precisao) com processo formal de alteração (ECO).', fr: 'Nomenclatures et gammes structurées (>90 % fiables) avec processus formel de modification (ECO).' },
+              { pt: 'Elevada precisao (>97%) auditada periodicamente com tempos padrão validados no terreno.', fr: 'Haute fiabilité (>97 %) auditée régulièrement avec temps standards validés sur le terrain.' },
+              { pt: 'Gemeo digital e dados mestres sincronizados automaticamente entre Engenharia, ERP e fábrica.', fr: 'Jumeau numérique et données techniques synchronisés automatiquement entre Bureau d’Études, ERP et atelier.' },
+            ],
+          },
+          {
+            id: 'P22',
+            principle: { pt: 'Eixo 5 • Exatidão de Inventário (IRA)', fr: 'Axe 5 • Justesse des Stocks Informatiques (IRA)' },
+            text: {
+              pt: 'Os saldos de stock registados no ERP correspondem ao inventário físico real?',
+              fr: 'Les quantités en stock affichées dans l’ERP correspondent-elles au stock physique réel ?',
+            },
+            action: {
+              pt: 'Implementar inventário cíclico semanal nas referências críticas e bloquear movimentos físicos sem registo no sistema.',
+              fr: 'Déployer des inventaires tournants hebdomadaires sur les articles critiques et interdire les mouvements non saisis.',
+            },
+            tool: 'Master Data & Inventário Cíclico',
+            options: [
+              { pt: 'Divergências graves e constantes; o MRP gera ordens erradas devido a stocks fantasma.', fr: 'Écarts majeurs et permanents ; le CBN génère des ordres faux à cause de stocks fantômes.' },
+              { pt: 'Apenas um inventário geral anual com grandes ajustes contabilísticos.', fr: 'Uniquement un inventaire annuel complet entraînant d’importants écarts comptables.' },
+              { pt: 'Inventários cíclicos regulares (ABC) mantendo exatidão acima de 92%.', fr: 'Inventaires tournants réguliers (ABC) maintenant une justesse supérieure à 92 %.' },
+              { pt: 'Exatidão de inventário superior a 97% com análise imediata de causas de divergência.', fr: 'Justesse des stocks supérieure à 97 % avec analyse immédiate des causes d’écart.' },
+              { pt: 'Rastreabilidade total em tempo real (RFID / código de barras) com exatidão >99.5%.', fr: 'Traçabilité intégrale temps réel (RFID / codes-barres) avec justesse >99,5 %.' },
+            ],
+          },
+          {
+            id: 'P23',
+            principle: { pt: 'Eixo 5 • Atualização de Tempos Ciclo & Lead Times', fr: 'Axe 5 • Mise à Jour des Temps de Cycle & Délais' },
+            text: {
+              pt: 'Os parametros de cadência, tempos de setup e lead times no sistema refletem a realidade atual?',
+              fr: 'Les cadences, temps de réglage et délais paramétrés dans le système reflètent-ils la réalité actuelle ?',
+            },
+            action: {
+              pt: 'Recalibrar tempos ciclo e lead times reais das 20 principais referências no ERP com base nos registos dos ultimos 3 meses.',
+              fr: 'Recalibrer les temps de cycle et délais réels des 20 références majeures dans l’ERP sur la base des 3 derniers mois.',
+            },
+            tool: 'Master Data & Inventário Cíclico',
+            options: [
+              { pt: 'Parametros estaticos definidos há anos e nunca revistos.', fr: 'Paramètres figés depuis des années et jamais actualisés.' },
+              { pt: 'Atualizações esporadicas apenas após grandes investimentos ou reclamações.', fr: 'Mises à jour ponctuelles uniquement après investissement majeur ou crise.' },
+              { pt: 'Revisao semestral dos tempos padrão, taxas de refugo e lead times de fornecedores.', fr: 'Révision semestrielle des temps standards, taux de rebut et délais fournisseurs.' },
+              { pt: 'Monitorização continua entre tempo teórico e tempo real alimentando a recalibracao.', fr: 'Comparaison continue temps théorique vs réel alimentant le recalibrage de la planification.' },
+              { pt: 'Calibração dinâmica automática dos parametros com base no desempenho histórico real.', fr: 'Recalibrage dynamique automatique des paramètres à partir des performances historiques réelles.' },
+            ],
+          },
+          {
+            id: 'P24',
+            principle: { pt: 'Eixo 5 • Integração ERP / APS / MES (Zero Excel Paralelo)', fr: 'Axe 5 • Intégration ERP / APS / MES (Zéro Excel Parallèle)' },
+            text: {
+              pt: 'Qual o grau de integração dos sistemas que suportam o planeamento (eliminacao de folhas Excel paralelas)?',
+              fr: 'Quel est le niveau d’intégration des systèmes supportant la planification (suppression des Excel parallèles) ?',
+            },
+            action: {
+              pt: 'Mapear e eliminar as folhas de Excel paralelas críticas consolidando a fonte única de verdade no ERP.',
+              fr: 'Cartographier et éliminer les fichiers Excel parallèles critiques en consolidant la source unique dans l’ERP.',
+            },
+            tool: 'Master Data & Inventário Cíclico',
+            options: [
+              { pt: 'Planeamento gerido quase integralmente em multiplas folhas de Excel desligadas do ERP.', fr: 'Planification gérée quasi intégralement sur de multiples fichiers Excel déconnectés de l’ERP.' },
+              { pt: 'ERP usado apenas para faturação e contabilidade; exportações manuais para planear.', fr: 'ERP utilisé uniquement pour la facturation et la comptabilité ; exports manuels pour planifier.' },
+              { pt: 'ERP central estruturado com fluxos de dados definidos entre Comercial, Compras e Produção.', fr: 'ERP central structuré avec flux de données définis entre Commerce, Achats et Production.' },
+              { pt: 'Integração fluida entre ERP, ferramenta especializada APS e recolha fabril (MES).', fr: 'Intégration fluide entre ERP, outil spécialisé APS et suivi d’atelier (MES).' },
+              { pt: 'Arquitetura digital integrada (Control Tower) com fluxo de dados bidirecional em tempo real.', fr: 'Architecture digitale unifiée (Tour de contrôle) avec flux de données bidirectionnels en temps réel.' },
+            ],
+          },
+          {
+            id: 'P25',
+            principle: { pt: 'Eixo 5 • Apontamento de Produção & Governação Master Data', fr: 'Axe 5 • Déclaration de Production & Gouvernance Master Data' },
+            text: {
+              pt: 'Com que rigor o avanço das ordens e apontado e como e governada a criação de dados mestres?',
+              fr: 'Avec quelle rigueur l’avancement des OF est-il déclaré et comment la création des données techniques est-elle gouvernée ?',
+            },
+            action: {
+              pt: 'Garantir apontamento de ordens no proprio turno e definir matriz RACI bloqueando ativação de artigos incompletos.',
+              fr: 'Garantir la déclaration à chaque fin de poste et définir un RACI bloquant tout article incomplet.',
+            },
+            tool: 'Master Data & Inventário Cíclico',
+            options: [
+              { pt: 'Registos em papel lancados dias depois; qualquer utilizador altera parametros sem controlo.', fr: 'Relevés papier saisis plusieurs jours après ; tout utilisateur modifie des paramètres sans contrôle.' },
+              { pt: 'Apontamento manual no fim do turno com erros; artigos criados com campos incompletos.', fr: 'Déclaration manuelle en fin de poste avec erreurs ; articles créés avec champs incomplets.' },
+              { pt: 'Apontamento sistemático por ordem no turno e workflow formal para criação de dados mestres.', fr: 'Déclaration systématique par OF dans le poste et workflow formel pour les données techniques.' },
+              { pt: 'Captura no posto (terminais MES / leitores) em tempo real e indicadores de qualidade de dados.', fr: 'Saisie au poste (terminaux MES / douchettes) en temps réel et indicateurs de qualité Master Data.' },
+              { pt: 'Integração IoT/PLC direta das máquinas e validação automatizada de integridade de dados.', fr: 'Connexion directe machines (IoT/automates) et contrôle automatisé d’intégrité des données.' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    // Fichas tecnicas ferramentas Planeamento Integrado
+    const TOOLS_TECHNICAL_SPECS = {
+      'Ciclo PIC (S&OP) / IBP': {
+        principleTag: { pt: 'Eixo 1 • Governação Tática', fr: 'Axe 1 • Gouvernance Tactique' },
+        title: 'Ciclo Mensal PIC (S&OP) (4 Etapas) & Plano Único',
+        pt: {
+          what: 'Processo mensal estruturado em 4 rituais (Revisao da Procura, Revisao de Capacidade/Supply, Pre-PIC (S&OP) e Reunião Executiva) que reconcilia volumes e financas.',
+          when: 'Todos os meses com calendario fixo (semanas 1 a 4) cobrindo um horizonte deslizante de 12 a 18 meses.',
+          impact: 'Eliminar planos paralelos entre Comercial e Produção, antecipar gargalos e alinhar o plano operacional ao orçamento.',
+        },
+        fr: {
+          what: 'Processus mensuel structuré en 4 rituels (Revue Demande, Revue Supply, Pré-PIC (S&OP) et Comité Exécutif) réconciliant volumes et finance.',
+          when: 'Chaque mois selon un calendrier fixe (semaines 1 à 4) sur un horizon glissant de 12 à 18 mois.',
+          impact: 'Supprimer les plans parallèles entre Commerce et Production, anticiper les goulots et aligner l’opérationnel au budget.',
+        },
+      },
+      'Rolling Forecast & ABC/XYZ': {
+        principleTag: { pt: 'Eixo 1 & 4 • Procura & Stocks', fr: 'Axe 1 & 4 • Demande & Stocks' },
+        title: 'Rolling Forecast 12 Meses & Segmentação ABC/XYZ',
+        pt: {
+          what: 'Combinacao de previsão deslizante a 12 meses com classificacao cruzada dos artigos por valor/volume (ABC) e volatilidade da procura (XYZ).',
+          when: 'Atualizado mensalmente no Demand Review e revisto trimestralmente para recalibrar politicas de stock.',
+          impact: 'Focar o esforco analitico nos artigos A/X críticos, reduzir obsolescencia e dimensionar stocks de segurança com rigor.',
+        },
+        fr: {
+          what: 'Combinaison d’une prévision glissante à 12 mois avec une segmentation croisée valeur/volume (ABC) et volatilité de la demande (XYZ).',
+          when: 'Mis à jour mensuellement en Demand Review et révisé chaque trimestre pour recalibrer les politiques de stock.',
+          impact: 'Concentrer l’analyse sur les références critiques A/X, réduire l’obsolescence et dimensionner les stocks de sécurité.',
+        },
+      },
+      'Time Fences & RCCP': {
+        principleTag: { pt: 'Eixo 2 • Estabilidade MPS', fr: 'Axe 2 • Stabilité PDP' },
+        title: 'Barreiras de Tempo (Time Fences) & RCCP',
+        pt: {
+          what: 'Regras de congelamento do Plano Mestre (zona firme vs. negociável) associadas a verificação de carga vs. capacidade crítica (Rough-Cut Capacity Planning).',
+          when: 'Semanalmente antes de libertar o MPS firme para o MRP e para o chao de fábrica.',
+          impact: 'Proteger a fábrica contra alterações de ultima hora, evitar sobrecargas ocultas e estabilizar o abastecimento.',
+        },
+        fr: {
+          what: 'Règles de gel du Plan Directeur (zone ferme vs négociable) couplées au contrôle charge/capacité critique (RCCP).',
+          when: 'Chaque semaine avant de figer le PDP ferme vers le CBN/MRP et l’atelier.',
+          impact: 'Protéger l’atelier des changements de dernière minute, éviter les surcharges cachées et stabiliser les approvisionnements.',
+        },
+      },
+      'Drum-Buffer-Rope & ATP': {
+        principleTag: { pt: 'Eixo 2 • Gargalos & Promessa', fr: 'Axe 2 • Goulots & Promesse' },
+        title: 'Subordinacao ao Gargalo (DBR) & Cálculo ATP',
+        pt: {
+          what: 'Cadenciamento do plano mestre pelo ritmo do recurso gargalo (Drum), protegido por um buffer temporal (Buffer), aliado ao cálculo objetivo de disponibilidade (ATP).',
+          when: 'Na programação semanal do MPS e no momento de confirmar prazos de entrega de novas encomendas.',
+          impact: 'Maximizar o throughput global da fábrica e garantir promessas de prazo fiaveis aos clientes.',
+        },
+        fr: {
+          what: 'Cadencement du plan directeur sur le rythme du goulot (Drum), protégé par un tampon temps (Buffer), couplé au calcul objectif de disponibilité (ATP).',
+          when: 'Lors du cadrage hebdomadaire du PDP et à chaque engagement de délai sur nouvelle commande.',
+          impact: 'Maximiser le débit global de l’usine et fiabiliser les délais annoncés aux clients.',
+        },
+      },
+      'Sequenciação Fina & SMED': {
+        principleTag: { pt: 'Eixo 3 • Programação Fina', fr: 'Axe 3 • Ordonnancement Fin' },
+        title: 'Sequenciação Fina por Recurso & Redução de Setup (SMED)',
+        pt: {
+          what: 'Ordenacao detalhada das ordens de fabrico por máquina/turno segundo matrizes de troca, apoiada por projetos SMED para converter operações internas em externas.',
+          when: 'Diariamente no horizonte firme de 24–72h e em chantiers SMED nos equipamentos gargalo.',
+          impact: 'Libertar capacidade produtiva oculta, reduzir lotes mínimos e aumentar a adesão ao programa.',
+        },
+        fr: {
+          what: 'Séquencement détaillé des OF par machine/équipe selon matrices de changement de série, appuyé par des chantiers SMED.',
+          when: 'Quotidiennement sur l’horizon ferme 24–72h et en chantiers ciblés sur les équipements goulots.',
+          impact: 'Libérer de la capacité cachée, réduire les tailles de lots et augmenter le respect du planning.',
+        },
+      },
+      'Gestão Visual SQCDP & Kitting': {
+        principleTag: { pt: 'Eixo 3 • Execução Gemba', fr: 'Axe 3 • Exécution Gemba' },
+        title: 'Quadro SQCDP Hora a Hora & Preparação Kitting',
+        pt: {
+          what: 'Acompanhamento visual de pe (10 min/dia) da adesão a sequência no Gemba, combinado com preparação prévia de materiais e ferramentas (Kitting) antes do turno.',
+          when: 'Diariamente no arranque de cada turno e 1 turno antes do inicio de cada ordem.',
+          impact: 'Eliminar paragens por procura de materiais/ferramentas e acelerar a reação a desvios no proprio turno.',
+        },
+        fr: {
+          what: 'Suivi visuel debout (10 min/jour) du respect de séquence au Gemba, combiné à la préparation préalable des kits matières/outillages (Kitting).',
+          when: 'Quotidiennement au démarrage de chaque équipe et un poste avant le lancement de chaque OF.',
+          impact: 'Éliminer les arrêts pour recherche de composants/outils et accélérer la réaction aux écarts dans le poste.',
+        },
+      },
+      'OTIF & PDCA / A3': {
+        principleTag: { pt: 'Eixo 4 • Servico & Causa Raiz', fr: 'Axe 4 • Service & Cause Racine' },
+        title: 'Monitorização OTIF Real & Resolução Estruturada A3',
+        pt: {
+          what: 'Medição rigorosa das entregas no prazo e completas (OTIF) face a data prometida inicial, associada a análise Pareto e ciclos PDCA/A3 multifuncionais.',
+          when: 'Medição semanal do OTIF e abertura imediata de A3 sobre os top 3 motivos de falha.',
+          impact: 'Elevar a satisfacao e fidelização dos clientes atacando causas sistémicas entre PCP, Compras e Produção.',
+        },
+        fr: {
+          what: 'Mesure rigoureuse des livraisons à l’heure et complètes (OTIF) vs date promise initiale, couplée à un Pareto et des cycles PDCA/A3 transverses.',
+          when: 'Suivi hebdomadaire de l’OTIF et lancement immédiat d’un A3 sur le top 3 des causes d’écart.',
+          impact: 'Élever la satisfaction client en traitant durablement les causes systémiques entre Planification, Achats et Production.',
+        },
+      },
+      'Master Data & Inventário Cíclico': {
+        principleTag: { pt: 'Eixo 5 • Dados Mestres & ERP', fr: 'Axe 5 • Données Techniques & ERP' },
+        title: 'Saneamento Master Data & Inventário Cíclico ABC',
+        pt: {
+          what: 'Governação formal de BOMs, roteiros, tempos ciclo e lead times no ERP, apoiada por contagens cíclicas semanais e eliminacao de Excel paralelo.',
+          when: 'Contagem cíclica semanal nos artigos classe A e revisao trimestral de parametros técnicos.',
+          impact: 'Garantir que o MRP/APS calcula necessidades reais, eliminando compras erradas e ruturas por stock fantasma.',
+        },
+        fr: {
+          what: 'Gouvernance formelle des nomenclatures, gammes, temps de cycle et délais ERP, appuyée par des inventaires tournants hebdomadaires.',
+          when: 'Comptage tournant hebdomadaire sur les articles classe A et révision trimestrielle des paramètres techniques.',
+          impact: 'Garantir la fiabilité des calculs CBN/APS, supprimant les achats erronés et ruptures dues aux stocks fantômes.',
+        },
+      },
+    };
+
+    // Estado global
+    let currentLang = (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get('lang') || '').toLowerCase();
+        if (urlLang === 'fr' || urlLang === 'pt') return urlLang;
+        var hubLang = safeStorageGet('opex_lean_hub_lang');
+        if (hubLang === 'fr' || hubLang === 'pt') return hubLang;
+      } catch (e) {}
+      return safeStorageGet(STORAGE_KEY_LANG) === 'fr' ? 'fr' : 'pt';
+    })();
+    let currentView = 'overview';
+    let activeAxisIndex = 0;
+    let showBenchmark = true;
+
+    let answers = (() => {
+      try {
+        const saved = JSON.parse(safeStorageGet(STORAGE_KEY_ANSWERS));
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return {};
+    })();
+
+    const i18n = {
+      pt: {
+        navIntro: '01. Apresentação',
+        navQuiz: '02. Questionário',
+        navRadar: '03. Radar & Plano',
+        backLink: 'Avaliações de Maturidade',
+        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
+        heroTitle: 'MATURIDADE EM PLANEAMENTO INTEGRADO',
+        heroDesc: 'Avaliação estruturada da cadeia de planeamento ponta a ponta — do PIC (S&OP) ao MPS/APS, Programação Fina no Gemba, KPIs (OTIF e Stocks) e Dados Mestres ERP. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
+        stat1: 'PILARES FLUXO',
+        stat2: 'PERGUNTAS',
+        stat3: 'DURACAO',
+        stat4: 'NIVEIS MATURIDADE',
+        btnStart: 'Iniciar Diagnóstico (25 Perguntas)',
+        btnDemo: 'Ver Exemplo Radar',
+        scaleHeader: 'ESCALA DE MATURIDADE EM PLANEAMENTO — NIVEIS 1 A 5',
+        card1Title: 'Questionário',
+        card1Desc: '25 práticas observáveis (5 perguntas por cada um dos 5 pilares de Planeamento Integrado). Para cada questão, selecione a afirmação de 1 a 5 que reflete a realidade operacional.',
+        card2Title: 'Pontuação',
+        card2Desc: 'Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do pilar e a média global posiciona a cadeia de planeamento face ao benchmark.',
+        card3Title: 'Radar & Plano',
+        card3Desc: 'O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de estabilização de prazos, sincronização PIC (S&OP)/MPS e redução de stocks.',
+        btnReset: 'Reiniciar',
+        btnCompleteNow: 'Completar Questionário',
+        repReadyTitle: 'Resultado do Diagnóstico de Planeamento Integrado',
+        btnEditAnswers: '✎ Rever Respostas',
+        radarCopyBtn: '📋 Copiar Resumo',
+        radarPrintBtn: '🖨 Exportar / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        legendOrg: 'O Seu Planeamento',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Análise de Gaps nos 5 Eixos',
+        axesAvgHint: 'Média de 5 perguntas / eixo',
+        roadmapKicker: 'ROTEIRO PRATICO GEMBA-FIRST',
+        roadmapTitle: 'Plano de Ação Prioritário por Horizonte',
+        toolHint: 'Clique nas ferramentas para ver a ficha prática',
+        drawerWhatLabel: 'O QUE E',
+        drawerWhenLabel: 'QUANDO APLICAR',
+        drawerImpactLabel: 'IMPACTO NO TERRENO & P&L',
+        drawerCloseBtn: 'Fechar',
+      },
+      fr: {
+        navIntro: '01. Présentation',
+        navQuiz: '02. Questionnaire',
+        navRadar: '03. Radar & Plan',
+        backLink: 'Évaluations de Maturité',
+        heroKicker: 'OUTIL DE DIAGNOSTIC OPEX LEAN',
+        heroTitle: 'MATURITÉ EN PLANIFICATION INTÉGRÉE',
+        heroDesc: 'Évaluation structurée de la chaîne de planification de bout en bout — du PIC (S&OP) au PDP/APS, Ordonnancement au Gemba, KPIs (OTIF et Stocks) et Données Techniques ERP. Recevez un diagnostic visuel à 5 axes, une analyse des écarts et un plan d’action Gemba-First.',
+        stat1: 'PILIERS FLUX',
+        stat2: 'QUESTIONS',
+        stat3: 'DURÉE',
+        stat4: 'NIVEAUX MATURITÉ',
+        btnStart: 'Démarrer le Diagnostic (25 Questions)',
+        btnDemo: 'Voir Exemple Radar',
+        scaleHeader: 'ÉCHELLE DE MATURITÉ EN PLANIFICATION — NIVEAUX 1 À 5',
+        card1Title: 'Questionnaire',
+        card1Desc: '25 pratiques observables (5 questions pour chacun des 5 piliers de Planification Intégrée). Pour chaque question, sélectionnez l’affirmation de 1 à 5 reflétant la réalité opérationnelle.',
+        card2Title: 'Notation',
+        card2Desc: 'Chaque réponse vaut de 1 à 5 points. La moyenne des 5 questions détermine le niveau du pilier et la moyenne globale positionne la chaîne de planification face au benchmark.',
+        card3Title: 'Radar & Plan',
+        card3Desc: 'Le graphique Radar à 5 axes met en évidence les écarts face au benchmark (3.50) et génère des priorités concrètes de stabilisation des délais, synchronisation PIC (S&OP)/PDP et baisse des stocks.',
+        btnReset: 'Réinitialiser',
+        btnCompleteNow: 'Compléter le Questionnaire',
+        repReadyTitle: 'Résultat du Diagnostic de Planification Intégrée',
+        btnEditAnswers: '✎ Revoir les Réponses',
+        radarCopyBtn: '📋 Copier le Résumé',
+        radarPrintBtn: '🖨 Exporter / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURITÉ',
+        legendOrg: 'Votre Planification',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Analyse des Gaps sur les 5 Axes',
+        axesAvgHint: 'Moyenne de 5 questions / axe',
+        roadmapKicker: 'FEUILLE DE ROUTE GEMBA-FIRST',
+        roadmapTitle: 'Plan d’Action Prioritaire par Horizon',
+        toolHint: 'Cliquez sur les outils pour voir la fiche pratique',
+        drawerWhatLabel: 'QU’EST-CE QUE C’EST',
+        drawerWhenLabel: 'QUAND L’APPLIQUER',
+        drawerImpactLabel: 'IMPACT TERRAIN & P&L',
+        drawerCloseBtn: 'Fermer',
+      },
+    };
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-message');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    let answerScrollTimer = null;
+
+    function notifyParentScroll(offsetTop) {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage(
+            { type: 'OPEX_IFRAME_SCROLL', offsetTop: Math.max(0, Math.round(offsetTop || 0)) },
+            '*'
+          );
+        } catch (e) {}
+      }
+    }
+
+    function scrollToAxisStart() {
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      requestAnimationFrame(() => {
+        const assessmentEl = document.getElementById('view-assessment');
+        const firstQuestion = document.querySelector('#active-axis-content > div');
+        const targetEl = assessmentEl || firstQuestion;
+        const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          const docTop = rect.top + window.scrollY;
+          if (isEmbedded) {
+            notifyParentScroll(docTop);
+          } else {
+            window.scrollTo({ top: Math.max(0, docTop - 76), behavior: 'smooth' });
+          }
+        } else if (isEmbedded) {
+          notifyParentScroll(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function navigateTo(view) {
+      currentView = view;
+      ['overview', 'assessment', 'results'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('[data-view-tab]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-view-tab') === view;
+        btn.className = isActive
+          ? 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer flex items-center gap-1.5'
+          : 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+      });
+
+      if (view === 'assessment') {
+        renderAssessment();
+        scrollToAxisStart();
+        return;
+      }
+      if (view === 'results') renderResults();
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded) notifyParentScroll(0);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'fr' ? 'fr' : 'pt';
+      safeStorageSet(STORAGE_KEY_LANG, currentLang);
+      safeStorageSet('opex_lean_hub_lang', currentLang);
+      safeStorageSet('opex_lean_lang_v3', currentLang);
+      document.querySelectorAll('[data-pt][data-fr]').forEach(function(el) {
+        var txt = el.getAttribute('data-' + currentLang);
+        if (txt !== null) el.textContent = txt;
+      });
+      document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'fr';
+
+      const btnPt = document.getElementById('btn-pt');
+      const btnFr = document.getElementById('btn-fr');
+      btnPt.className = lang === 'pt'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+      btnFr.className = lang === 'fr'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+
+      renderOverview();
+      updateGlobalProgress();
+      if (currentView === 'assessment') renderAssessment();
+      if (currentView === 'results') renderResults();
+    }
+
+    // =========================================================================
+    // VISTA 1 : FRISO DOS 5 NIVEIS DE MATURIDADE
+    // =========================================================================
+    function renderOverview() {
+      const grid = document.getElementById('maturity-stepper-grid');
+      if (!grid) return;
+      const lang = currentLang;
+
+      grid.innerHTML = MATURITY_LEVELS.map((m) => `
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="w-10 h-10 rounded-full ${m.badgeStyle} border-4 border-white shadow font-mono font-extrabold text-sm flex items-center justify-center">
+            ${m.level}
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-brand-charcoal">${m.name[lang]}</div>
+            <div class="text-[11px] text-brand-muted">${m.subtitle[lang]}</div>
+          </div>
+          <div class="w-full flex-grow rounded-xl p-4 text-left border shadow-xs ${m.cardStyle} flex flex-col justify-between space-y-2">
+            <div>
+              <div class="font-mono text-[10px] opacity-80">${m.range}</div>
+              <div class="font-extrabold text-sm mt-0.5">${lang === 'pt' ? 'Nível' : 'Niveau'} ${m.level} — ${m.name[lang]}</div>
+              <p class="text-xs leading-relaxed mt-2 opacity-95">${m.description[lang]}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // VISTA 2 : QUESTIONARIO FLUIDO (AUTO-FOCUS PERGUNTA SEGUINTE)
+    // =========================================================================
+    function updateGlobalProgress() {
+      const count = Object.keys(answers).length;
+      const pct = Math.round((count / 25) * 100);
+      const pill = document.getElementById('header-progress-pill');
+      const txt = document.getElementById('global-progress-text');
+      const bar = document.getElementById('global-progress-bar');
+
+      if (pill) pill.textContent = `${count}/25`;
+      if (txt) txt.textContent = `${count} / 25 (${pct}%)`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function renderAssessment() {
+      updateGlobalProgress();
+      const lang = currentLang;
+      const ax = AXES_DATA[activeAxisIndex];
+
+      const stepBadge = document.getElementById('axis-step-badge');
+      const headerTitle = document.getElementById('axis-header-title');
+      if (stepBadge) stepBadge.textContent = `${lang === 'pt' ? 'EIXO' : 'AXE'} ${ax.id}/05`;
+      if (headerTitle) headerTitle.textContent = ax.title[lang];
+
+      const tabsContainer = document.getElementById('axis-tabs-container');
+      if (tabsContainer) {
+        tabsContainer.innerHTML = AXES_DATA.map((item, idx) => {
+          const answeredCount = item.questions.filter((q) => answers[q.id]).length;
+          const isComplete = answeredCount === 5;
+          const isActive = idx === activeAxisIndex;
+
+          let style = 'bg-brand-bg text-brand-slate border-brand-border hover:border-brand-orange';
+          if (isActive) style = 'bg-brand-charcoal text-white border-brand-charcoal ring-2 ring-brand-orange/40';
+          else if (isComplete) style = 'bg-brand-orangeLight text-brand-charcoal border-brand-orange';
+
+          return `
+            <button type="button" onclick="selectAxis(${idx})"
+              class="p-2 rounded-lg border text-left transition flex items-center justify-between cursor-pointer ${style}">
+              <span class="text-[11px] font-mono font-bold truncate">${item.short[lang]}</span>
+              <span class="text-[11px] font-mono font-bold ${isActive || isComplete ? 'text-brand-orange' : 'text-brand-muted'}">
+                ${answeredCount}/5${isComplete ? ' ✓' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const content = document.getElementById('active-axis-content');
+      if (content) {
+        content.innerHTML = ax.questions.map((q, qIdx) => {
+          const currentVal = answers[q.id] || 0;
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            const score = optIdx + 1;
+            const isSelected = currentVal === score;
+            return `
+              <button type="button" onclick="selectAnswer('${q.id}', ${score}, ${qIdx})"
+                class="option-card w-full text-left p-3 rounded-lg border border-brand-border bg-white flex items-start gap-3 cursor-pointer ${isSelected ? 'selected' : ''}">
+                <span class="w-6 h-6 rounded font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                  isSelected ? 'bg-brand-orange text-white' : 'bg-brand-bg text-brand-charcoal border border-brand-border'
+                }">
+                  ${score}
+                </span>
+                <span class="text-xs sm:text-sm leading-snug ${isSelected ? 'font-bold text-brand-charcoal' : 'text-brand-slate'}">
+                  ${opt[lang]}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div id="card-${q.id}" class="bg-white rounded-xl border ${currentVal ? 'border-brand-orange/50' : 'border-brand-border'} p-5 shadow-xs space-y-3.5 transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${q.id}</span>
+                    <span class="text-[11px] font-mono text-brand-muted">${q.principle[lang]}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-brand-charcoal">${q.text[lang]}</h3>
+                </div>
+                ${
+                  currentVal
+                    ? `<span class="shrink-0 text-xs font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${currentVal}/5</span>`
+                    : ''
+                }
+              </div>
+              <div class="space-y-2">${optionsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const btnPrev = document.getElementById('btn-prev-axis');
+      const btnNext = document.getElementById('btn-next-axis');
+      const statusHint = document.getElementById('axis-status-hint');
+
+      if (btnPrev) {
+        btnPrev.disabled = activeAxisIndex === 0;
+        btnPrev.textContent = lang === 'pt' ? '← Eixo Anterior' : '← Axe Précédent';
+      }
+
+      if (btnNext) {
+        if (activeAxisIndex === AXES_DATA.length - 1) {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Ver Radar &amp; Plano</span><span>✓</span>' : '<span>Voir Radar &amp; Plan</span><span>✓</span>';
+        } else {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Próximo Eixo</span><span>→</span>' : '<span>Axe Suivant</span><span>→</span>';
+        }
+      }
+
+      if (statusHint) {
+        const done = ax.questions.filter((q) => answers[q.id]).length;
+        statusHint.textContent = lang === 'pt'
+          ? `${done} de 5 perguntas respondidas neste eixo`
+          : `${done} sur 5 questions répondues sur cet axe`;
+      }
+    }
+
+    function selectAxis(idx) {
+      activeAxisIndex = idx;
+      renderAssessment();
+      scrollToAxisStart();
+    }
+
+    function selectAnswer(questionId, score, qIdx) {
+      answers[questionId] = score;
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      renderAssessment();
+
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+
+      const ax = AXES_DATA[activeAxisIndex];
+      if (qIdx < ax.questions.length - 1) {
+        const nextQ = ax.questions[qIdx + 1];
+        const nextEl = document.getElementById(`card-${nextQ.id}`);
+        if (nextEl) {
+          answerScrollTimer = setTimeout(() => {
+            nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 140);
+        }
+      } else {
+        const btnNext = document.getElementById('btn-next-axis');
+        if (btnNext) {
+          answerScrollTimer = setTimeout(() => {
+            btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 140);
+        }
+      }
+    }
+
+    function prevAxis() {
+      if (activeAxisIndex > 0) {
+        activeAxisIndex--;
+        renderAssessment();
+        scrollToAxisStart();
+      }
+    }
+
+    function nextAxis() {
+      if (activeAxisIndex < AXES_DATA.length - 1) {
+        activeAxisIndex++;
+        renderAssessment();
+        scrollToAxisStart();
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    function resetAssessment() {
+      answers = {};
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      activeAxisIndex = 0;
+      renderAssessment();
+      showToast(currentLang === 'pt' ? 'Questionário reiniciado.' : 'Questionnaire réinitialisé.');
+    }
+
+    function loadSampleDiagnostic() {
+      answers = {
+        P01: 3, P02: 2, P03: 2, P04: 3, P05: 2,
+        P06: 2, P07: 2, P08: 3, P09: 2, P10: 2,
+        P11: 3, P12: 3, P13: 2, P14: 3, P15: 2,
+        P16: 2, P17: 3, P18: 2, P19: 3, P20: 2,
+        P21: 3, P22: 2, P23: 2, P24: 2, P25: 3,
+      };
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      updateGlobalProgress();
+      navigateTo('results');
+    }
+
+    // =========================================================================
+    // VISTA 3 : CALCULOS, RADAR PENTAGONAL (5 EIXOS) & PLANO DE ACAO
+    // =========================================================================
+    function computeMetrics() {
+      const axisResults = AXES_DATA.map((ax) => {
+        let sum = 0;
+        let answered = 0;
+        ax.questions.forEach((q) => {
+          if (answers[q.id]) {
+            sum += answers[q.id];
+            answered++;
+          } else {
+            sum += 1;
+          }
+        });
+        return {
+          ...ax,
+          score: Number((sum / ax.questions.length).toFixed(2)),
+          answered,
+        };
+      });
+
+      const globalScore = Number((axisResults.reduce((acc, a) => acc + a.score, 0) / axisResults.length).toFixed(2));
+
+      let levelObj = MATURITY_LEVELS[0];
+      if (globalScore > 4.2) levelObj = MATURITY_LEVELS[4];
+      else if (globalScore > 3.4) levelObj = MATURITY_LEVELS[3];
+      else if (globalScore > 2.6) levelObj = MATURITY_LEVELS[2];
+      else if (globalScore > 1.8) levelObj = MATURITY_LEVELS[1];
+
+      const allQuestions = [];
+      AXES_DATA.forEach((ax) => {
+        ax.questions.forEach((q) => {
+          allQuestions.push({
+            ...q,
+            axisShort: ax.short[currentLang],
+            score: answers[q.id] || 1,
+          });
+        });
+      });
+      allQuestions.sort((a, b) => a.score - b.score);
+
+      return {
+        axisResults,
+        globalScore,
+        levelObj,
+        totalAnswered: Object.keys(answers).length,
+        priorities: allQuestions.slice(0, 6),
+      };
+    }
+
+    function toggleBenchmark() {
+      showBenchmark = !showBenchmark;
+      const btn = document.getElementById('btn-toggle-benchmark');
+      const legend = document.getElementById('legend-benchmark');
+      if (btn) btn.textContent = showBenchmark ? 'Benchmark: ON' : 'Benchmark: OFF';
+      if (legend) legend.style.opacity = showBenchmark ? '1' : '0.35';
+      renderResults();
+    }
+
+    function renderResults() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+
+      const warningEl = document.getElementById('incomplete-warning');
+      const warningText = document.getElementById('incomplete-warning-text');
+      if (warningEl) {
+        if (metrics.totalAnswered < 25) {
+          warningEl.classList.remove('hidden');
+          if (warningText) {
+            warningText.textContent = lang === 'pt'
+              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              : `Vous avez répondu à ${metrics.totalAnswered} sur 25 questions. Les questions en attente prennent la valeur minimale (1.00).`;
+          }
+        } else {
+          warningEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
+
+      drawRadarChart(metrics.axisResults);
+
+      // Breakdown por eixo com desvio (Gap) vs Benchmark 3.50
+      const breakdownEl = document.getElementById('axes-breakdown-list');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = metrics.axisResults.map((ax, idx) => {
+          const pct = (ax.score / 5) * 100;
+          const diff = (ax.score - 3.5).toFixed(2);
+          const diffLabel = diff >= 0
+            ? (lang === 'pt' ? `Acima (+${diff})` : `Au-dessus (+${diff})`)
+            : (lang === 'pt' ? `Gap (${diff})` : `Écart (${diff})`);
+
+          return `
+            <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-charcoal text-white">${ax.id}</span>
+                  <span class="font-bold text-xs sm:text-sm text-brand-charcoal">${ax.title[lang]}</span>
+                </div>
+                <div class="flex items-center gap-2.5 font-mono text-xs">
+                  <span class="${diff >= 0 ? 'text-emerald-700' : 'text-brand-orange'} font-semibold">${diffLabel}</span>
+                  <span class="font-extrabold text-brand-charcoal">${ax.score.toFixed(2)} / 5.00</span>
+                </div>
+              </div>
+              <div class="relative w-full h-2 bg-white rounded-full overflow-hidden border border-brand-border">
+                <div class="h-full bg-brand-orange rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-brand-charcoal" style="left: 70%;"></div>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="selectAxisAndGo(${idx})" class="text-[11px] font-mono font-bold text-brand-slate hover:text-brand-orange cursor-pointer">
+                  ${lang === 'pt' ? 'Ajustar perguntas →' : 'Ajuster questions →'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Plano de acao 3 horizontes
+      const actionGrid = document.getElementById('action-plan-grid');
+      if (actionGrid) {
+        const horizons = [
+          {
+            title: lang === 'pt' ? '0–30 Dias · Estabilização Gemba & Dados' : '0–30 Jours · Stabilisation Gemba & Données',
+            badge: 'PRIORIDADE 1',
+            badgeClass: 'bg-brand-orange text-white',
+            items: metrics.priorities.slice(0, 2),
+          },
+          {
+            title: lang === 'pt' ? '30–90 Dias · Cadência PIC (S&OP) & MPS' : '30–90 Jours · Cadence PIC (S&OP) & PDP',
+            badge: 'PRIORIDADE 2',
+            badgeClass: 'bg-brand-charcoal text-white',
+            items: metrics.priorities.slice(2, 4),
+          },
+          {
+            title: lang === 'pt' ? '90+ Dias · Capacidade Finita & Otimização' : '90+ Jours · Capacité Finie & Optimisation',
+            badge: 'PRIORIDADE 3',
+            badgeClass: 'bg-brand-slate text-white',
+            items: metrics.priorities.slice(4, 6),
+          },
+        ];
+
+        actionGrid.innerHTML = horizons.map((h) => `
+          <div class="rounded-xl border border-brand-border bg-brand-bg/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${h.badgeClass}">${h.badge}</span>
+            </div>
+            <h4 class="font-bold text-sm text-brand-charcoal border-b border-brand-border pb-2">${h.title}</h4>
+            <div class="space-y-2.5">
+              ${h.items.map((item) => `
+                <div class="p-3 rounded-lg bg-white border border-brand-border space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-brand-orange font-bold">${item.axisShort} · ${item.id}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-brand-bg text-brand-charcoal font-bold">${item.score}/5</span>
+                  </div>
+                  <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
+                  <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
+                  <div class="pt-1">
+                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${item.tool}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectAxisAndGo(idx) {
+      activeAxisIndex = idx;
+      navigateTo('assessment');
+    }
+
+    // Radar Pentagonal (5 Eixos)
+    function drawRadarChart(axisResults) {
+      const svg = document.getElementById('radar-svg');
+      if (!svg) return;
+
+      const cx = 190;
+      const cy = 175;
+      const maxR = 110;
+      const numAxes = 5;
+      const levels = [1, 2, 3, 4, 5];
+
+      const getPoint = (index, value) => {
+        const angle = (Math.PI * 2 * index) / numAxes - Math.PI / 2;
+        const r = (value / 5) * maxR;
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+      };
+
+      let html = '';
+      levels.forEach((lvl) => {
+        const pts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, lvl);
+          pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--opex-border)" stroke-width="${lvl === 5 ? '1.5' : '1'}" stroke-dasharray="${lvl === 5 ? 'none' : '3 3'}" />`;
+        html += `<text x="${cx + 4}" y="${(cy - (lvl / 5) * maxR + 10).toFixed(1)}" fill="var(--opex-muted)" font-size="9" font-family="JetBrains Mono, monospace">${lvl}</text>`;
+      });
+
+      for (let i = 0; i < numAxes; i++) {
+        const pEnd = getPoint(i, 5);
+        html += `<line x1="${cx}" y1="${cy}" x2="${pEnd.x.toFixed(1)}" y2="${pEnd.y.toFixed(1)}" stroke="var(--opex-border)" stroke-width="1" />`;
+
+        const pLabel = getPoint(i, 6.0);
+        let anchor = 'middle';
+        if (pLabel.x < cx - 15) anchor = 'end';
+        else if (pLabel.x > cx + 15) anchor = 'start';
+
+        html += `<text x="${pLabel.x.toFixed(1)}" y="${(pLabel.y + 3).toFixed(1)}" text-anchor="${anchor}" fill="var(--opex-dark)" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">${axisResults[i].short[currentLang]}</text>`;
+      }
+
+      if (showBenchmark) {
+        const benchPts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, 3.5);
+          benchPts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${benchPts.join(' ')}" fill="rgb(var(--opex-slate-rgb) / 0.10)" stroke="var(--opex-slate)" stroke-width="1.5" stroke-dasharray="5 3" />`;
+      }
+
+      const orgPts = axisResults.map((ax, i) => getPoint(i, ax.score));
+      const orgPolygon = orgPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      html += `<polygon points="${orgPolygon}" fill="rgb(var(--opex-orange-rgb) / 0.25)" stroke="var(--opex-orange)" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      orgPts.forEach((p, i) => {
+        const safeName = escapeHtml(axisResults[i].title[currentLang]);
+        const scoreVal = axisResults[i].score.toFixed(2);
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="var(--opex-orange)" stroke="var(--opex-dark)" stroke-width="1.5" class="cursor-pointer"
+          onmouseenter="showRadarTooltip(event, '${safeName}', '${scoreVal}')" onmouseleave="hideRadarTooltip()" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function showRadarTooltip(event, name, score) {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (!tooltip) return;
+      tooltip.innerHTML = `<div class="font-bold text-orange-300">${name}</div><div class="font-mono text-xs mt-0.5">${score} / 5.00</div>`;
+      tooltip.classList.remove('hidden');
+      const rect = event.target.ownerSVGElement.parentElement.getBoundingClientRect();
+      tooltip.style.left = `${Math.min(event.clientX - rect.left + 12, rect.width - 150)}px`;
+      tooltip.style.top = `${Math.max(event.clientY - rect.top - 10, 10)}px`;
+    }
+
+    function hideRadarTooltip() {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (tooltip) tooltip.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODAL FERRAMENTA PLANEAMENTO INTEGRADO
+    // =========================================================================
+    function openToolDrawer(toolKey) {
+      const spec = TOOLS_TECHNICAL_SPECS[toolKey];
+      if (!spec) return;
+      const content = spec[currentLang];
+      document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
+      document.getElementById('drawer-tool-title').textContent = spec.title;
+      document.getElementById('drawer-what-text').textContent = content.what;
+      document.getElementById('drawer-when-text').textContent = content.when;
+      document.getElementById('drawer-impact-text').textContent = content.impact;
+      document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+    }
+
+    function closeToolDrawer(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('tool-drawer-overlay').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // EXPORTACAO (COPIAR & PDF)
+    // =========================================================================
+    function copyReportSummary() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const lines = [
+        `OPEX LEAN · MATURIDADE EM PLANEAMENTO INTEGRADO (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+        '',
+        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        '',
+        `${lang === 'pt' ? 'Top 3 Prioridades Gemba-First:' : 'Top 3 Priorités Gemba-First :'}`,
+        ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
+      ];
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function exportPrintableReport() {
+      window.print();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+      navigateTo('overview');
+    });
+  </script>
+</body>
+</html>

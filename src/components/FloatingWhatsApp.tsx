@@ -30,7 +30,7 @@ export function FloatingWhatsApp({ lang, cookieBannerVisible = false }: Floating
     >
       <span
         aria-hidden="true"
-        className="hidden sm:inline-block pointer-events-none opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 px-3 py-1.5 rounded-lg bg-[#0F172A] text-white text-xs font-medium shadow-lg whitespace-nowrap border border-slate-700"
+        className="hidden sm:inline-block pointer-events-none opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 px-3 py-1.5 rounded-lg bg-opex-dark text-white text-xs font-medium shadow-lg whitespace-nowrap border border-slate-700"
       >
         {shortTooltip}
       </span>
@@ -41,7 +41,7 @@ export function FloatingWhatsApp({ lang, cookieBannerVisible = false }: Floating
         rel="noopener noreferrer"
         aria-label={label}
         title={label}
-        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] active:scale-95 text-white shadow-lg shadow-slate-950/20 hover:shadow-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-opex-whatsapp hover:bg-opex-whatsapp-hover active:scale-95 text-white shadow-lg shadow-opex-dark/20 hover:shadow-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-opex-dark"
       >
         <svg
           viewBox="0 0 32 32"

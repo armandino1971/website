@@ -25,6 +25,8 @@ interface DiagnosticPayload {
   region: string;
   size: string;
   priority: string;
+  preferredSlot: string;
+  preferredChannel: string;
   notes: string;
 }
 
@@ -117,6 +119,8 @@ async function startServer() {
     const region = cleanString(body.region, 100);
     const size = cleanString(body.size, 100);
     const priority = cleanString(body.priority, 160);
+    const preferredSlot = cleanString(body.preferredSlot, 100);
+    const preferredChannel = cleanString(body.preferredChannel, 60);
     const notes = cleanString(body.notes, 2000);
     const lang: 'pt' | 'fr' = body.lang === 'fr' ? 'fr' : 'pt';
 
@@ -146,6 +150,8 @@ async function startServer() {
       region,
       size,
       priority,
+      preferredSlot,
+      preferredChannel,
       notes,
     };
 
@@ -186,6 +192,46 @@ async function startServer() {
         } catch {
           // Lead is already stored locally; do not fail user submission if external webhook times out.
         }
+      }
+    }
+
+    const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+    const toEmail = (process.env.DIAGNOSTIC_TO_EMAIL || 'geral@opex-lean.eu').trim();
+    if (resendApiKey && EMAIL_REGEX.test(toEmail)) {
+      const plainText = [
+        `Ref: ${referenceId}`,
+        `Lang: ${lang.toUpperCase()}`,
+        `Contact: ${name}`,
+        `Company / Sector: ${company}`,
+        `Email: ${email}`,
+        `Phone: ${phone}`,
+        `Region: ${region} (${size})`,
+        `Priority: ${priority}`,
+        preferredSlot ? `Preferred 20-min slot: ${preferredSlot}` : '',
+        preferredChannel ? `Channel: ${preferredChannel}` : '',
+        notes ? `Notes: ${notes}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      try {
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendApiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: 'OpEx Lean <onboarding@resend.dev>',
+            to: [toEmail],
+            reply_to: email,
+            subject: `[OpEx Lean ${referenceId}] ${company} — ${priority || '20 min'}`,
+            text: plainText,
+          }),
+          signal: AbortSignal.timeout(4000),
+        });
+      } catch {
+        // Non-blocking notification fallback; submission is already persisted.
       }
     }
 

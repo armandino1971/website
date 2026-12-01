@@ -10,10 +10,17 @@ import { HomeView } from './components/HomeView';
 import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { BackToTop } from './components/BackToTop';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
+const FounderView = lazy(() =>
+  import('./components/FounderView').then((m) => ({ default: m.FounderView }))
+);
 const PrinciplesView = lazy(() =>
   import('./components/PrinciplesView').then((m) => ({ default: m.PrinciplesView }))
+);
+const DiagnosticHubView = lazy(() =>
+  import('./components/DiagnosticHubView').then((m) => ({ default: m.DiagnosticHubView }))
 );
 const PrivacyView = lazy(() =>
   import('./components/PrivacyView').then((m) => ({ default: m.PrivacyView }))
@@ -40,7 +47,19 @@ function getInitialView(): AppView {
   try {
     const params = new URLSearchParams(window.location.search);
     const v = (params.get('view') || '').toLowerCase();
-    if (v === 'principles' || v === 'autodiagnostico' || v === '9-principios') return 'principles';
+    if (v === 'founder' || v === 'fondateur' || v === 'fundador') return 'founder';
+    if (v === 'hub' || v === 'outils' || v === 'diagnosticos' || v === 'diagnostics') {
+      return 'hub';
+    }
+    if (
+      v === 'principles' ||
+      v === 'autodiagnostico' ||
+      v === '9-principios' ||
+      v === 'diagnostic' ||
+      v === 'diagnostico'
+    ) {
+      return 'principles';
+    }
     if (v === 'privacy' || v === 'privacidade') return 'privacy';
   } catch {
     // ignore URL errors
@@ -48,10 +67,99 @@ function getInitialView(): AppView {
   return 'home';
 }
 
-function buildUrl(view: AppView, lang: Language, sectionId?: string): string {
+const VALID_HUB_TOOLS = new Set([
+  'maturidade-lean',
+  'lideranca',
+  'planeamento',
+  'compras',
+  'manutencao',
+  'qualidade',
+]);
+
+const HUB_TOOL_SEO: Record<
+  string,
+  Record<Language, { title: string; desc: string }>
+> = {
+  'maturidade-lean': {
+    pt: {
+      title: 'OpEx Lean | Auditoria 01: Maturidade Lean & Operacional (30 Perguntas)',
+      desc: 'Avalie os 6 Eixos do sistema Lean no terreno (5S, VSM, Fluxo Puxado, Jidoka, A3) e receba um Radar imediato face ao benchmark 3.50.',
+    },
+    fr: {
+      title: 'OpEx Lean | Audit 01 : Maturité Lean & Opérationnelle (30 Questions)',
+      desc: 'Évaluez les 6 Axes du système Lean en atelier (5S, VSM, Flux Tiré, Jidoka, A3) et obtenez votre Radar immédiat face au benchmark 3.50.',
+    },
+  },
+  lideranca: {
+    pt: {
+      title: 'OpEx Lean | Auditoria 02: Liderança & Estilo de Gestão no Terreno',
+      desc: 'Meça a maturidade gerencial em 5 pilares: presença Gemba, rituais diários AIC/SQCDP, autonomia das equipas e segurança psicológica.',
+    },
+    fr: {
+      title: 'OpEx Lean | Audit 02 : Leadership & Style de Management Terrain',
+      desc: 'Mesurez votre posture managériale sur 5 piliers : Gemba Walk, rituels AIC quotidiens, autonomie des équipes et culture sans blâme.',
+    },
+  },
+  planeamento: {
+    pt: {
+      title: 'OpEx Lean | Auditoria 03: Planeamento Integrado, S&OP & OTIF',
+      desc: 'Diagnostique o alinhamento entre procura, PIC/S&OP, MPS, programação fina de fábrica, dados mestres e taxa de serviço OTIF.',
+    },
+    fr: {
+      title: 'OpEx Lean | Audit 03 : Planification Intégrée, PIC/S&OP & OTIF',
+      desc: 'Diagnostiquez la synchronisation entre demande commerciale, PIC (S&OP), PDP/APS, ordonnancement et fiabilité des données.',
+    },
+  },
+  compras: {
+    pt: {
+      title: 'OpEx Lean | Auditoria 04: Compras, TCO & Aprovisionamento',
+      desc: 'Avalie a gestão de categorias, negociação TCO, desempenho de fornecedores, contratos e redução de custos de aquisição.',
+    },
+    fr: {
+      title: 'OpEx Lean | Audit 04 : Achats, Coût Global (TCO) & Approvisionnements',
+      desc: 'Évaluez la maturité de votre fonction Achats : familles d’achats, négociation TCO, panel fournisseurs, contrats et stocks.',
+    },
+  },
+  manutencao: {
+    pt: {
+      title: 'OpEx Lean | Auditoria 05: Manutenção TPM, OEE/TRS & SMED',
+      desc: 'Identifique perdas de disponibilidade, avarias crónicas, manutenção autónoma TPM e redução de setups (SMED) em 30 perguntas.',
+    },
+    fr: {
+      title: 'OpEx Lean | Audit 05 : Maintenance TPM, TRS/OEE & SMED',
+      desc: 'Identifiez les pertes machine, micro-arrêts, maintenance autonome TPM et chantiers SMED pour libérer de la capacité sans CAPEX.',
+    },
+  },
+  qualidade: {
+    pt: {
+      title: 'OpEx Lean | Auditoria 06: Qualidade Terreno, Poka-Yoke & CNQ',
+      desc: 'Meça o custo da não-qualidade (CNQ), refugos, retrabalho, prevenção Poka-Yoke na fonte e eficácia de ações 8D/A3.',
+    },
+    fr: {
+      title: 'OpEx Lean | Audit 06 : Qualité Terrain, Poka-Yoke & Coût Non-Qualité',
+      desc: 'Mesurez vos coûts de non-qualité (CNQ), rebuts, retouches, détrompeurs Poka-Yoke à la source et résolution 8D/A3.',
+    },
+  },
+};
+
+function getInitialHubTool(): string | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const tool = (params.get('tool') || '').toLowerCase();
+    if (VALID_HUB_TOOLS.has(tool)) return tool;
+  } catch {
+    // ignore URL errors
+  }
+  return null;
+}
+
+function buildUrl(view: AppView, lang: Language, sectionId?: string, hubToolId?: string | null): string {
   const basePath = window.location.pathname || '/';
   const query = new URLSearchParams();
   if (view !== 'home') query.set('view', view);
+  if (view === 'hub' && hubToolId && VALID_HUB_TOOLS.has(hubToolId)) {
+    query.set('tool', hubToolId);
+  }
   if (lang === 'fr') query.set('lang', 'fr');
   const qs = query.toString();
   const hash = sectionId ? `#${sectionId}` : '';
@@ -68,12 +176,7 @@ function scrollToSectionStart(sectionId: string) {
     requestAnimationFrame(() => {
       const el = document.getElementById(sectionId);
       if (!el) return;
-      const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 65;
-      const targetTop = el.getBoundingClientRect().top + window.scrollY - headerHeight;
-      window.scrollTo({
-        top: Math.max(0, Math.round(targetTop)),
-        behavior: 'smooth',
-      });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 }
@@ -81,6 +184,7 @@ function scrollToSectionStart(sectionId: string) {
 export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [activeView, setActiveView] = useState<AppView>(getInitialView);
+  const [hubToolId, setHubToolId] = useState<string | null>(getInitialHubTool);
   const [prefillDiagnosticNotes, setPrefillDiagnosticNotes] = useState<string | null>(null);
   const pendingSectionRef = useRef<string | null>(null);
   const [showCookieBanner, setShowCookieBanner] = useState<boolean>(() => {
@@ -92,7 +196,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'fr' ? 'fr-FR' : 'pt-PT';
+    document.documentElement.lang = lang === 'fr' ? 'fr' : 'pt';
     try {
       localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {
@@ -101,31 +205,55 @@ export default function App() {
 
     let pageTitle =
       lang === 'fr'
-        ? 'OpEx Lean | Conseil Lean Management, Rentabilité & Équipes'
-        : 'OpEx Lean | Consultoria Lean, Rentabilidade & Equipas';
+        ? 'OpEx Lean | Productivité & Marge d’EBITDA en 90 Jours'
+        : 'OpEx Lean | Produtividade & Margem EBITDA em 90 Dias';
     let pageDesc =
       lang === 'fr'
-        ? 'Cabinet conseil en Lean Management, excellence opérationnelle, rentabilité et management d’équipe pour dirigeants et directeurs industriels en France/Portugal.'
-        : 'Consultoria em Lean Management, melhoria de resultados, rentabilidade EBITDA e gestão de equipas para diretores industriais em Portugal e França em 90 dias.';
+        ? 'Conseil Lean terrain en France, au Portugal, en espace francophone & lusophone. Gains mesurables de productivité, flux et marge EBITDA en 90 jours.'
+        : 'Consultoria Lean no terreno em Portugal, França, espaço lusófono e francófono. Ganhos mensuráveis de produtividade, fluxos e margem EBITDA em 90 dias.';
 
-    if (activeView === 'principles') {
+    if (activeView === 'founder') {
       pageTitle =
         lang === 'fr'
-          ? 'OpEx Lean | Autodiagnostic Lean & Radar de Maturité 1–9'
-          : 'OpEx Lean | Autodiagnóstico Lean & Radar de Maturidade 1–9';
+          ? 'OpEx Lean | Armandino Seixas — 25 Ans d’Opérations'
+          : 'OpEx Lean | Armandino Seixas — 25 Anos no Terreno';
       pageDesc =
         lang === 'fr'
-          ? 'Évaluez la maturité Lean et l’excellence opérationnelle de votre usine sur 9 piliers (Radar 1–9) et identifiez vos leviers de rentabilité prioritaires.'
-          : 'Avalie a maturidade Lean e a excelência operacional da sua fábrica em 9 princípios (Radar 1–9) e identifique alavancas prioritárias de rentabilidade.';
+          ? 'Parcours d’Armandino Seixas : +25 ans d’opérations et P&L, Lean Six Sigma Green Belt. Missions en France, au Portugal et à l’international.'
+          : 'Percurso de Armandino Seixas: +25 anos de experiência operacional e P&L, Lean Six Sigma Green Belt. Atuação em Portugal, França e espaço internacional.';
+    } else if (activeView === 'principles') {
+      pageTitle =
+        lang === 'fr'
+          ? 'OpEx Lean | Penser Lean : 9 Principes — Diagnostic 6 Axes (30 Questions)'
+          : 'OpEx Lean | Pensar Lean: 9 Princípios — Diagnóstico 6 Eixos (30 Perguntas)';
+      pageDesc =
+        lang === 'fr'
+          ? 'Évaluez votre maturité Lean sur 6 Axes (30 Questions Gemba), comparez au Benchmark 3.50, générez un plan d’action à 90 jours et explorez les 73 fiches terrain.'
+          : 'Avalie a maturidade Lean em 6 Eixos (30 Perguntas Gemba), compare com o Benchmark 3.50, gere um plano a 90 dias e explore as 73 fichas de terreno.';
+    } else if (activeView === 'hub') {
+      const toolMeta = hubToolId ? HUB_TOOL_SEO[hubToolId]?.[lang] : undefined;
+      if (toolMeta) {
+        pageTitle = toolMeta.title;
+        pageDesc = toolMeta.desc;
+      } else {
+        pageTitle =
+          lang === 'fr'
+            ? 'OpEx Lean | Hub des Outils de Diagnostic'
+            : 'OpEx Lean | Hub de Ferramentas de Diagnóstico';
+        pageDesc =
+          lang === 'fr'
+            ? 'Accédez aux 6 diagnostics OpEx Lean : Maturité Lean, Leadership, Planification, Achats, Maintenance TPM & TRS, Qualité Terrain & CNQ.'
+            : 'Aceda aos 6 diagnósticos OpEx Lean: Maturidade Lean, Liderança, Planeamento, Compras, Manutenção TPM & TRS, Qualidade Terreno & CNQ.';
+      }
     } else if (activeView === 'privacy') {
       pageTitle =
         lang === 'fr'
-          ? 'OpEx Lean | Politique de Confidentialité & Mentions RGPD'
-          : 'OpEx Lean | Política de Privacidade & Menções Legais';
+          ? 'OpEx Lean | Confidentialité RGPD & Mentions Légales'
+          : 'OpEx Lean | Privacidade RGPD & Menções Legais';
       pageDesc =
         lang === 'fr'
-          ? 'Politique de confidentialité, protection des données RGPD et mentions légales d’OpEx Lean (Portugal et France).'
-          : 'Política de privacidade, proteção de dados RGPD e menções legais da OpEx Lean (Portugal e França).';
+          ? 'Politique de confidentialité RGPD (UE 2016/679), gestion des cookies et mentions légales d’OpEx Lean pour ses interventions en France, au Portugal et à l’international.'
+          : 'Política de privacidade RGPD (UE 2016/679), gestão de cookies e menções legais da OpEx Lean para atuações em Portugal, França e espaço internacional.';
     }
 
     document.title = pageTitle;
@@ -137,28 +265,31 @@ export default function App() {
     setMetaContent('#og-locale', lang === 'fr' ? 'fr_FR' : 'pt_PT');
 
     try {
-      const origin = window.location.origin;
-      const resolvedUrl = `${origin}${buildUrl(activeView, lang)}`;
-      const ptUrl = `${origin}${buildUrl(activeView, 'pt')}`;
-      const frUrl = `${origin}${buildUrl(activeView, 'fr')}`;
+      const canonicalOrigin = window.location.hostname.includes('opex-lean.eu')
+        ? window.location.origin
+        : 'https://opex-lean.eu';
+      const resolvedUrl = `${canonicalOrigin}${buildUrl(activeView, lang, undefined, hubToolId)}`;
+      const ptUrl = `${canonicalOrigin}${buildUrl(activeView, 'pt', undefined, hubToolId)}`;
+      const frUrl = `${canonicalOrigin}${buildUrl(activeView, 'fr', undefined, hubToolId)}`;
       setMetaContent('#canonical-link', resolvedUrl, 'href');
       setMetaContent('#hreflang-pt', ptUrl, 'href');
       setMetaContent('#hreflang-fr', frUrl, 'href');
       setMetaContent('#hreflang-default', ptUrl, 'href');
       setMetaContent('#og-url', resolvedUrl);
-      const socialImg = `${origin}/src/assets/images/hero_gemba_factory_1795511926506.jpg`;
+      const socialImg = `${canonicalOrigin}/src/assets/images/hero_gemba_factory_1795511926506.jpg`;
       setMetaContent('#og-image', socialImg);
       setMetaContent('#twitter-image', socialImg);
     } catch {
       // ignore location errors
     }
-  }, [lang, activeView]);
+  }, [lang, activeView, hubToolId]);
 
   // Listen for browser Back/Forward navigation
   useEffect(() => {
     const handlePopState = () => {
       setActiveView(getInitialView());
       setLang(getInitialLanguage());
+      setHubToolId(getInitialHubTool());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -199,25 +330,48 @@ export default function App() {
     (nextLang: Language) => {
       setLang(nextLang);
       try {
-        const nextUrl = buildUrl(activeView, nextLang);
-        window.history.pushState({ view: activeView, lang: nextLang }, '', nextUrl);
+        const currentHash = window.location.hash.replace(/^#/, '') || undefined;
+        const nextUrl = buildUrl(activeView, nextLang, currentHash, hubToolId);
+        window.history.pushState({ view: activeView, lang: nextLang, tool: hubToolId }, '', nextUrl);
       } catch {
         // ignore history errors
       }
     },
-    [activeView]
+    [activeView, hubToolId]
+  );
+
+  const handleSelectHubTool = useCallback(
+    (toolId: string | null) => {
+      setHubToolId(toolId);
+      try {
+        const nextUrl = buildUrl('hub', lang, undefined, toolId);
+        if (window.location.pathname + window.location.search !== nextUrl) {
+          window.history.pushState({ view: 'hub', lang, tool: toolId }, '', nextUrl);
+        }
+      } catch {
+        // ignore history errors
+      }
+    },
+    [lang]
   );
 
   const handleNavigate = useCallback(
-    (view: AppView, sectionId?: string, prefillNotes?: string) => {
+    (view: AppView, sectionId?: string, prefillNotes?: string, nextHubToolId?: string | null) => {
       if (prefillNotes) {
         setPrefillDiagnosticNotes(prefillNotes);
       }
 
+      const resolvedToolId = view === 'hub' ? (nextHubToolId ?? null) : null;
+      if (view === 'hub') {
+        setHubToolId(resolvedToolId);
+      } else {
+        setHubToolId(null);
+      }
+
       try {
-        const nextUrl = buildUrl(view, lang, sectionId);
+        const nextUrl = buildUrl(view, lang, sectionId, resolvedToolId);
         if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
-          window.history.pushState({ view, lang }, '', nextUrl);
+          window.history.pushState({ view, lang, tool: resolvedToolId }, '', nextUrl);
         }
       } catch {
         // ignore history errors
@@ -251,7 +405,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-opex-bg text-opex-dark">
       <Navbar
         lang={lang}
         activeView={activeView}
@@ -263,6 +417,7 @@ export default function App() {
         {activeView === 'home' && (
           <HomeView
             lang={lang}
+            onChangeLang={handleChangeLang}
             onNavigate={handleNavigate}
             prefillNotes={prefillDiagnosticNotes}
             onConsumedPrefill={() => setPrefillDiagnosticNotes(null)}
@@ -279,8 +434,19 @@ export default function App() {
                 </div>
               }
             >
+              {activeView === 'founder' && (
+                <FounderView lang={lang} onNavigate={handleNavigate} />
+              )}
               {activeView === 'principles' && (
-                <PrinciplesView lang={lang} onNavigate={handleNavigate} />
+                <PrinciplesView lang={lang} onChangeLang={handleChangeLang} onNavigate={handleNavigate} />
+              )}
+              {activeView === 'hub' && (
+                <DiagnosticHubView
+                  lang={lang}
+                  initialToolId={hubToolId}
+                  onSelectTool={handleSelectHubTool}
+                  onNavigate={handleNavigate}
+                />
               )}
               {activeView === 'privacy' && (
                 <PrivacyView lang={lang} onNavigate={(view) => handleNavigate(view)} />
@@ -302,6 +468,11 @@ export default function App() {
         lang={lang}
         onChoice={handleCookieChoice}
         onNavigate={(view) => handleNavigate(view)}
+      />
+
+      <BackToTop
+        lang={lang}
+        bottomClassName={showCookieBanner ? 'bottom-60 sm:bottom-24' : 'bottom-20 sm:bottom-24'}
       />
 
       <FloatingWhatsApp lang={lang} cookieBannerVisible={showCookieBanner} />

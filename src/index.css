@@ -1,14 +1,99 @@
 @import "tailwindcss";
 
+:root {
+  --opex-bg: #EAEAEA;
+  --opex-surface: #FFFFFF;
+  --opex-surface-subtle: #F1F3F6;
+  --opex-dark: #1E2229;
+  --opex-dark-elevated: #272C35;
+  --opex-dark-gradient-end: #2B313C;
+  --opex-slate: #424B5A;
+  --opex-slate-700: #334155;
+  --opex-slate-600: #475569;
+  --opex-slate-400: #94A3B8;
+  --opex-slate-300: #CBD5E1;
+  --opex-muted: #64748B;
+  --opex-border: #D5D8DE;
+  --opex-border-subtle: #E2E8F0;
+  --opex-border-soft: #ECEEF2;
+  --opex-border-chip: #E1E4EA;
+  --opex-orange: #D75700;
+  --opex-orange-hover: #B84800;
+  --opex-orange-bright: #F97300;
+  --opex-orange-glow: #FF8433;
+  --opex-orange-deep: #A64100;
+  --opex-orange-dark: #943800;
+  --opex-orange-soft: #FFF5EE;
+  --opex-orange-soft-hover: #FFFBF7;
+  --opex-orange-soft-strong: #FFE6D5;
+  --opex-orange-tint-300: #FDBA74;
+  --opex-orange-tint-light: #FFD9BE;
+  --opex-orange-tint-mid: #FFD2AF;
+  --opex-orange-tint-warm: #FFA25B;
+  --opex-orange-tint-peach: #FDB886;
+  --opex-gray-light: #EFF1F4;
+  --opex-gray-stage: #DFE3E8;
+  --opex-gray-stage-end: #E2E5E9;
+  --opex-gray-mid: #DDE2E8;
+  --opex-gray-3d: #D5DBE2;
+  --opex-gray-3d-edge: #C7CFD9;
+  --opex-gray-3d-mid: #C1C9D3;
+  --opex-gray-3d-deep: #B8C1CC;
+  --opex-gray-3d-orb: #9FAAB8;
+  --opex-gray-3d-dark: #94A0B0;
+  --opex-text-main: #1E2229;
+  --opex-text-muted: #424B5A;
+  --opex-text-on-dark-muted: #CBD2D9;
+  --opex-text-on-dark-subtle: #D5D8DE;
+  --opex-whatsapp: #25D366;
+  --opex-whatsapp-hover: #1EBE5D;
+  --opex-linkedin: #0A66C2;
+}
+
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Public Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+
+  --color-opex-bg: var(--opex-bg);
+  --color-opex-surface: var(--opex-surface);
+  --color-opex-surface-subtle: var(--opex-surface-subtle);
+  --color-opex-dark: var(--opex-dark);
+  --color-opex-dark-elevated: var(--opex-dark-elevated);
+  --color-opex-dark-gradient-end: var(--opex-dark-gradient-end);
+  --color-opex-slate: var(--opex-slate);
+  --color-opex-slate-700: var(--opex-slate-700);
+  --color-opex-slate-600: var(--opex-slate-600);
+  --color-opex-slate-400: var(--opex-slate-400);
+  --color-opex-slate-300: var(--opex-slate-300);
+  --color-opex-muted: var(--opex-muted);
+  --color-opex-border: var(--opex-border);
+  --color-opex-border-subtle: var(--opex-border-subtle);
+  --color-opex-border-soft: var(--opex-border-soft);
+  --color-opex-border-chip: var(--opex-border-chip);
+  --color-opex-orange: var(--opex-orange);
+  --color-opex-orange-hover: var(--opex-orange-hover);
+  --color-opex-orange-bright: var(--opex-orange-bright);
+  --color-opex-orange-glow: var(--opex-orange-glow);
+  --color-opex-orange-deep: var(--opex-orange-deep);
+  --color-opex-orange-soft: var(--opex-orange-soft);
+  --color-opex-orange-soft-hover: var(--opex-orange-soft-hover);
+  --color-opex-orange-soft-strong: var(--opex-orange-soft-strong);
+  --color-opex-orange-tint-300: var(--opex-orange-tint-300);
+  --color-opex-orange-tint-light: var(--opex-orange-tint-light);
+  --color-opex-gray-stage-end: var(--opex-gray-stage-end);
+  --color-opex-text-on-dark-muted: var(--opex-text-on-dark-muted);
+  --color-opex-text-on-dark-subtle: var(--opex-text-on-dark-subtle);
+  --color-opex-whatsapp: var(--opex-whatsapp);
+  --color-opex-whatsapp-hover: var(--opex-whatsapp-hover);
+  --color-opex-linkedin: var(--opex-linkedin);
 }
 
 @layer base {
   html {
     font-family: "Public Sans", system-ui, sans-serif;
+    background-color: var(--opex-bg);
+    color: var(--opex-text-main);
   }
 
   h1, h2, h3, h4, .font-display {
@@ -25,7 +110,7 @@ input[type="range"].opex-slider {
   appearance: none;
   width: 100%;
   height: 6px;
-  background: #e2e8f0;
+  background: var(--opex-border-subtle);
   border-radius: 3px;
   outline: none;
   cursor: pointer;
@@ -37,14 +122,14 @@ input[type="range"].opex-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 4px;
-  background: #D96B43;
-  border: 2px solid #0F172A;
+  background: var(--opex-orange);
+  border: 2px solid var(--opex-dark);
   cursor: pointer;
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
 }
 
 input[type="range"].opex-slider::-webkit-slider-thumb:hover {
-  background: #B8532D;
+  background: var(--opex-orange-hover);
   transform: scale(1.08);
 }
 
@@ -52,8 +137,8 @@ input[type="range"].opex-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 4px;
-  background: #D96B43;
-  border: 2px solid #0F172A;
+  background: var(--opex-orange);
+  border: 2px solid var(--opex-dark);
   cursor: pointer;
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
 }
@@ -63,8 +148,8 @@ input[type="range"].opex-slider::-moz-range-thumb {
     display: none !important;
   }
   body {
-    background: #ffffff !important;
-    color: #0f172a !important;
+    background: var(--opex-surface) !important;
+    color: var(--opex-text-main) !important;
   }
   section, article {
     break-inside: avoid;
@@ -74,16 +159,17 @@ input[type="range"].opex-slider::-moz-range-thumb {
     display: none !important;
   }
   body.roi-print-mode #simulador {
-    background: #ffffff !important;
-    color: #0f172a !important;
+    background: var(--opex-surface) !important;
+    color: var(--opex-text-main) !important;
     padding: 0 !important;
   }
   body.roi-print-mode #simulador * {
-    color: #0f172a !important;
-    border-color: #cbd5e1 !important;
+    color: var(--opex-text-main) !important;
+    border-color: var(--opex-border) !important;
   }
   body.roi-print-mode #simulador .bg-slate-900,
-  body.roi-print-mode #simulador .bg-\[\#0F172A\] {
-    background: #f8fafc !important;
+  body.roi-print-mode #simulador .bg-opex-dark,
+  body.roi-print-mode #simulador .bg-opex-dark-elevated {
+    background: var(--opex-bg) !important;
   }
 }

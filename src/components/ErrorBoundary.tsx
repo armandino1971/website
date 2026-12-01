@@ -34,10 +34,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center space-y-5">
           <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 space-y-4">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#D96B43]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-opex-orange">
               OpEx Lean
             </p>
-            <h2 className="font-display font-extrabold text-2xl text-slate-950">
+            <h2 className="font-display font-extrabold text-2xl text-opex-dark">
               {isFr ? 'Impossible de charger cette vue' : 'Não foi possível carregar esta vista'}
             </h2>
             <p className="text-sm text-slate-600 max-w-md mx-auto">
@@ -49,7 +49,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-opex-dark hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>{isFr ? 'Revenir à l’accueil' : 'Voltar ao início'}</span>

@@ -1,0 +1,65 @@
+---
+title: "Catalogue Opex Lean : Édition Enrichie"
+theme:
+  brand_identity: "Opex Lean (Style & Code Couleur Conservés)"
+  primary_color: "#FF6B00"      # Orange signature Opex Lean
+  secondary_color: "#FF9E44"    # Orange doux chaleureux
+  background_color: "#F4F5F7"   # Gris clair lumineux Opex Lean
+  surface_color: "#FFFFFF"      # Blanc pur pour le relief
+  text_color: "#2D3142"         # Gris anthracite structurel
+art_direction:
+  style: "Pixar 3D Animation Style + Identité Visuelle Opex Lean"
+  lighting: "Soft studio lighting, warm rim lights, ambient occlusion"
+  textures: "Smooth matte plastic, brushed light-grey aluminum, glossy orange accents"
+  mood: "Friendly, engaging, industrial yet approachable, faithful to Opex Lean DNA"
+---
+
+# 🚀 Catalogue Opex Lean : 73 Fiches Enrichies
+
+> **Direction Artistique :** *Rendu 3D chaleureux façon studio Pixar tout en conservant strictement le style et le code couleur emblématiques d'**Opex Lean** : des structures mécaniques en gris clair satiné (`#F4F5F7`) et des éléments interactifs en orange vibrant (`#FF6B00`), baignés dans une lumière douce et accueillante.*
+
+---
+
+## 🎨 1. L'Analyse & L'Enrichissement Visuel des 73 Fiches
+
+L'analyse complète des **73 fiches** a été effectuée. Chaque fiche du catalogue a été repensée et enrichie d'une **illustration technique dédiée**, alliant le relief Pixar au respect strict de la charte graphique **Opex Lean** :
+
+* **Schémas vectoriels & 3D isométriques :** Modélisations claires et accessibles des concepts industriels dans les tons gris clair et orange signature.
+* **Cartographies de flux (VSM) :** Visualisation fluide des étapes de valeur ajoutée avec les repères visuels orange lumineux sur fond gris clair propres à Opex Lean.
+* **Cascades de temps :** Représentation en relief des temps de cycle, d'attente et de changement de série.
+* **Logigrammes opérationnels :** Parcours décisionnels intuitifs avec des formes arrondies et expressives.
+
+---
+
+## ⚙️ 2. Simulateurs Interactifs de Calcul
+
+Pour passer de la théorie à la pratique, les outils clés intègrent désormais des **simulateurs interactifs** directement exploitables, habillés aux couleurs d'**Opex Lean** :
+
+| Outil Lean / Supply Chain | Fonctionnalité du Simulateur | Code Couleur Opex Lean |
+| :--- | :--- | :--- |
+| **Takt Time** | Calcul en temps réel du rythme de production selon la demande client | 🟠 Curseurs Orange Signature |
+| **TRS / OEE** | Décomposition interactive (Disponibilité $\times$ Performance $\times$ Qualité) | ⚪ Jauges Gris Clair & Orange |
+| **Kanban** | Dimensionnement dynamique du nombre de boucles et de cartes | 🟠 Cartes 3D Interactives |
+| **Stock de Sécurité** | Simulation des aléas de demande et des délais d'approvisionnement | ⚪ Courbes de Niveau Satinées |
+| **TCO (Coût Total)** | Comparaison visuelle des coûts d'acquisition, d'exploitation et de maintenance | 🟠 Blocs Empilables |
+
+---
+
+## 🌍 3. Nouvelles Fonctionnalités de Navigation
+
+L'expérience utilisateur de l'application a été entièrement modernisée tout en préservant l'ergonomie et l'identité **Opex Lean** autour de trois piliers majeurs :
+
+1. **Navigation Bilingue Complète (FR / PT) 🇫🇷 🇵🇹**
+   * Bascule instantanée entre le **Français** et le **Portugais** sur l'ensemble de l'interface, des fiches techniques et des simulateurs.
+2. **Mode Galerie Visuelle 🖼️**
+   * Un espace d'exploration panoramique permettant de parcourir l'ensemble des **73 infographies** en un seul coup d'œil grâce à une grille harmonieuse fidèle au code couleur gris clair et orange d'Opex Lean.
+3. **Aperçu Graphique Direct 👁️**
+   * Chaque carte du catalogue affiche désormais un aperçu miniature haute définition de son illustration technique avant même l'ouverture de la fiche.
+
+---
+
+## 🎬 Prompt de Rendu Visuel (Style Pixar & Charte Opex Lean)
+
+```text
+3D isometric render in Pixar animation style keeping the exact Opex Lean visual identity and color palette, a friendly miniature factory and digital command center, smooth light-grey matte surfaces (#F4F5F7) contrasted with vibrant glossy Opex Lean orange (#FF6B00) mechanical gears, floating holographic charts, Kanban cards, and Takt Time gauges. Soft studio lighting, warm global illumination, rounded bevels, tactile and inviting industrial design, 8k resolution, Unreal Engine 5 Octane render aesthetic.
+```

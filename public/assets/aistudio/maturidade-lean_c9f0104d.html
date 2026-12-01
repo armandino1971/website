@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPEX LEAN · MATURIDADE LEAN (6 EIXOS · 30 PERGUNTAS)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              orange: '#D75700',
+              orangeHover: '#B84A00',
+              orangeBright: '#F97300',
+              orangeLight: '#FFF5EE',
+              charcoal: '#1E2229',
+              slate: '#424B5A',
+              muted: '#64748B',
+              bg: '#EAEAEA',
+              border: '#D4D6DA',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #EAEAEA;
+      color: #1E2229;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-waves {
+      background-color: #1E2229;
+      background-image:
+        radial-gradient(circle at 12% 85%, rgba(215, 87, 0, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(249, 115, 0, 0.08) 0%, transparent 40%),
+        repeating-radial-gradient(circle at 0% 100%, transparent 0, transparent 28px, rgba(255, 255, 255, 0.03) 29px, transparent 30px);
+    }
+
+    .option-card {
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover {
+      border-color: #D75700;
+      background-color: #FFFBF7;
+      transform: translateX(2px);
+    }
+    .option-card.selected {
+      border-color: #D75700;
+      background-color: #FFF5EE;
+      box-shadow: 0 0 0 1px #D75700;
+    }
+
+    .view-fade {
+      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background-color: #FFFFFF !important; }
+      section, article { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange shadow-2xl font-mono text-xs no-print">
+    <span class="text-brand-orange font-bold">✓</span>
+    <span id="toast-message">Ação concluída</span>
+  </div>
+
+  <!-- =====================================================================
+       1. BARRE SUPÉRIEURE COMPACTE (IDENTITÉ OPEX LEAN + ÉTAPES + PT/FR)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-brand-charcoal text-white border-b-2 border-brand-orange shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-8 h-8 rounded bg-brand-orange flex items-center justify-center font-extrabold text-white text-sm tracking-tighter group-hover:bg-brand-orangeHover transition-colors">
+          OX
+        </div>
+        <span class="font-extrabold text-sm sm:text-base tracking-wide uppercase text-white">
+          OPEX <span class="text-brand-orange">LEAN</span>
+        </span>
+      </a>
+
+      <!-- Navigation fluide 3 étapes -->
+      <nav aria-label="Etapas do diagnóstico" class="flex items-center gap-1 sm:gap-2 bg-brand-slate/60 p-1 rounded-lg border border-gray-600">
+        <button type="button" onclick="navigateTo('overview')" data-view-tab="overview"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer" data-i18n="navIntro">
+          01. Apresentação
+        </button>
+        <button type="button" onclick="navigateTo('assessment')" data-view-tab="assessment"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+          <span data-i18n="navQuiz">02. Questionário</span>
+          <span id="header-progress-pill" class="px-1.5 py-0.2 rounded bg-brand-charcoal text-brand-orangeBright text-[10px] font-bold">0/30</span>
+        </button>
+        <button type="button" onclick="navigateTo('results')" data-view-tab="results"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer" data-i18n="navRadar">
+          03. Radar &amp; Plano
+        </button>
+      </nav>
+
+      <!-- Sélecteur langue PT-PT / FR -->
+      <div class="inline-flex rounded bg-brand-slate p-0.5 border border-gray-600 shrink-0" role="group" aria-label="Idioma">
+        <button id="btn-pt" type="button" onclick="setLanguage('pt')" aria-pressed="true"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer">
+          PT
+        </button>
+        <button id="btn-fr" type="button" onclick="setLanguage('fr')" aria-pressed="false"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer">
+          FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. CONTENU PRINCIPAL (3 VUES FLUIDES)
+  ====================================================================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================
+         VUE 1 : PRÉSENTATION ÉPURÉE (STYLE MAGELLAN ADAPTÉ OPEX LEAN)
+    ==================================================================== -->
+    <section id="view-overview" class="view-fade space-y-6">
+      
+      <!-- Lien de retour vers le Hub des 6 audits -->
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-orange hover:text-brand-orangeHover transition-colors">
+          <span>←</span>
+          <span data-i18n="backLink">Avaliações de Maturidade</span>
+        </a>
+      </div>
+
+      <!-- Bannière principale épurée (Hero Card) -->
+      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+        <div class="max-w-3xl space-y-4">
+          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          </div>
+
+          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            MATURIDADE LEAN: 9 PRINCIPIOS PARA VENCER
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
+            Este questionário avalia o nível de maturidade operacional da sua organizacao em 6 eixos chave — da mentalidade e fluxo puxado a padronização e cultura Kaizen. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.
+          </p>
+
+          <!-- 4 Chiffres Clés (Alignés à gauche comme sur la maquette) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">6</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">EIXOS GEMBA</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">30</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat2">PERGUNTAS</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~10 min</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+            </div>
+          </div>
+
+          <!-- Boutons d'action immédiats -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <button type="button" onclick="navigateTo('assessment')"
+              class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
+              <span data-i18n="btnStart">Iniciar Diagnóstico (30 Perguntas)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="loadSampleDiagnostic()"
+              class="px-5 py-3 rounded-lg bg-brand-slate/80 hover:bg-brand-slate text-white border border-gray-500 font-semibold text-sm transition cursor-pointer" data-i18n="btnDemo">
+              Ver Exemplo Radar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Échelle de Maturité Lean — Frise horizontale Niveaux 1 à 5 -->
+      <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
+          ESCALA DE MATURIDADE LEAN — NIVEIS 1 A 5
+        </div>
+
+        <!-- Frise connectée 1 -> 5 -->
+        <div class="relative pt-2">
+          <div class="hidden lg:block absolute top-6 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand-slate via-brand-orange to-brand-orangeBright z-0"></div>
+          <div id="maturity-stepper-grid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 3 Cartes Méthodologiques (Questionário / Pontuação / Radar) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card1Title">Questionário</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card1Desc">
+            30 situacoes observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-charcoal p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card2Title">Pontuação</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card2Desc">
+            Cada resposta vale de 1 a 5. A média aritmetica das 5 perguntas define o nível do eixo. O índice global corresponde a média dos 6 eixos.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card3Title">Radar &amp; Plano</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card3Desc">
+            O gráfico Radar exibe os 6 eixos em simultaneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         VUE 2 : QUESTIONNAIRE FLUIDE (6 AXES × 5 QUESTIONS = 30)
+    ==================================================================== -->
+    <section id="view-assessment" class="hidden view-fade space-y-5">
+      
+      <!-- En-tête de progression + Onglets des 6 axes -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 sm:p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-brand-charcoal text-white font-mono text-xs font-bold" id="axis-step-badge">EIXO 01/06</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-charcoal" id="axis-header-title">Mentalidade Lean</h2>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="global-progress-text" class="text-xs font-mono font-bold text-brand-orange">0 / 30 (0%)</span>
+            <button type="button" onclick="resetAssessment()" class="text-xs font-mono text-brand-muted hover:text-brand-orange underline cursor-pointer" data-i18n="btnReset">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <!-- Barre de progression -->
+        <div class="w-full h-2 bg-brand-bg rounded-full overflow-hidden border border-brand-border">
+          <div id="global-progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Sélecteur rapide des 6 axes -->
+        <div id="axis-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1"></div>
+      </div>
+
+      <!-- Liste des 5 questions observables de l'axe actif -->
+      <div id="active-axis-content" class="space-y-4"></div>
+
+      <!-- Barre de navigation inférieure -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <button id="btn-prev-axis" type="button" onclick="prevAxis()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-bold text-xs sm:text-sm border border-brand-border transition disabled:opacity-40 cursor-pointer">
+          ← Eixo Anterior
+        </button>
+
+        <div id="axis-status-hint" class="text-xs font-mono text-brand-muted text-center"></div>
+
+        <button id="btn-next-axis" type="button" onclick="nextAxis()"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Próximo Eixo →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VUE 3 : RÉSULTATS, RADAR 6 AXES & PLAN D'ACTION GEMBA
+    ==================================================================== -->
+    <section id="view-results" class="hidden view-fade space-y-6">
+      
+      <!-- Alerte si questionnaire incomplet -->
+      <div id="incomplete-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-amber-900 text-xs sm:text-sm">
+          <span class="font-bold text-base">⚠️</span>
+          <span id="incomplete-warning-text">Respondeu a apenas parte das 30 perguntas.</span>
+        </div>
+        <button type="button" onclick="navigateTo('assessment')"
+          class="shrink-0 px-3.5 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-mono font-bold hover:bg-amber-800 transition cursor-pointer" data-i18n="btnCompleteNow">
+          Completar Questionário
+        </button>
+      </div>
+
+      <!-- Barre d'actions du rapport -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+          <span class="text-sm font-extrabold text-brand-charcoal" data-i18n="repReadyTitle">
+            Resultado do Diagnóstico de Maturidade Lean
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('assessment')"
+            class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
+            ✎ Rever Respostas
+          </button>
+          <button type="button" onclick="copyReportSummary()"
+            class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
+            📋 Copiar Resumo
+          </button>
+          <button type="button" onclick="exportPrintableReport()"
+            class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
+            🖨 Exportar / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Radar 6 Axes (Gauche) + Détail par Axe (Droite) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Radar SVG -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
+                <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
+              </div>
+              <div class="mt-2">
+                <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
+                  NIVEL 1
+                </span>
+              </div>
+            </div>
+
+            <button id="btn-toggle-benchmark" type="button" onclick="toggleBenchmark()"
+              class="px-2.5 py-1.5 rounded border border-brand-border bg-brand-bg text-xs font-mono font-semibold text-brand-charcoal hover:border-brand-orange transition cursor-pointer no-print">
+              Benchmark: ON
+            </button>
+          </div>
+
+          <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
+
+          <div class="relative flex flex-col items-center pt-1">
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Gráfico Radar 6 Eixos OpEx Lean"></svg>
+            <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-brand-orange/30 border-2 border-brand-orange inline-block"></span>
+                <span class="text-brand-charcoal font-bold" data-i18n="legendOrg">A Sua Operação</span>
+              </div>
+              <div id="legend-benchmark" class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-slate-500/20 border-2 border-dashed border-brand-slate inline-block"></span>
+                <span class="text-brand-muted" data-i18n="legendBench">Benchmark (3.50)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score par Axe -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <h3 class="text-lg font-extrabold text-brand-charcoal" data-i18n="axesBreakdownTitle">
+              Pontuação nos 6 Eixos
+            </h3>
+            <span class="text-xs font-mono text-brand-muted" data-i18n="axesAvgHint">Média de 5 perguntas / eixo</span>
+          </div>
+
+          <div id="axes-breakdown-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Plan d'action prioritaire en 3 horizons -->
+      <div class="bg-white rounded-xl border border-brand-border border-t-4 border-t-brand-orange p-6 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
+              ROTEIRO PRATICO GEMBA
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
+              Prioridades de Ação por Horizonte
+            </h3>
+          </div>
+          <span class="text-[11px] font-mono text-brand-muted" data-i18n="toolHint">Clique nas ferramentas para ver a ficha prática</span>
+        </div>
+
+        <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       3. MODALE FICHE OUTIL LEAN
+  ====================================================================== -->
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
+      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+        <div>
+          <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Principio Lean</span>
+          <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">5S</h3>
+        </div>
+        <button id="drawer-close-x" type="button" onclick="closeToolDrawer()" class="w-8 h-8 rounded bg-brand-slate hover:bg-brand-orange text-white font-mono font-bold flex items-center justify-center transition cursor-pointer" aria-label="Fechar">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-sm text-brand-slate">
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
+          <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+          <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">EXEMPLO NO GEMBA</div>
+          <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="bg-brand-bg px-5 py-3 border-t border-brand-border flex justify-end">
+        <button type="button" onclick="closeToolDrawer()" class="px-4 py-1.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-xs font-bold transition cursor-pointer" data-i18n="drawerCloseBtn">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. PIED DE PAGE SOBRE
+  ====================================================================== -->
+  <footer class="bg-brand-charcoal text-gray-400 border-t-2 border-brand-orange py-4 px-4 text-center text-xs font-mono no-print">
+    OPEX LEAN · <a href="https://opex-lean.eu" target="_blank" rel="noopener noreferrer" class="text-brand-orangeBright hover:underline">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu" class="text-gray-300 hover:text-white">geral@opex-lean.eu</a>
+  </footer>
+
+  <!-- =====================================================================
+       5. JAVASCRIPT (DONNÉES + LOGIQUE FLUIDE)
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEY_ANSWERS = 'opex_lean_30q_answers_v2';
+    const STORAGE_KEY_LANG = 'opex_lean_30q_lang_v2';
+
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // 5 Níveis de Maturidade (Frise visuelle inspirée des étapes)
+    const MATURITY_LEVELS = [
+      {
+        level: 1,
+        range: '1.00 – 1.80',
+        name: { pt: 'Reativo', fr: 'Réactif' },
+        subtitle: { pt: 'Sem Padrão Formal', fr: 'Sans Standard Formel' },
+        description: {
+          pt: 'Gestão ditada por urgências diárias, ausência de padrões visuais, elevado desperdicio oculto e silos.',
+          fr: 'Gestion dictée par les urgences quotidiennes, absence de standards visuels, gaspillages cachés et silos.',
+        },
+        cardStyle: 'bg-brand-charcoal text-white border-brand-charcoal',
+        badgeStyle: 'bg-brand-slate text-white',
+      },
+      {
+        level: 2,
+        range: '1.81 – 2.60',
+        name: { pt: 'Estruturado', fr: 'Structuré' },
+        subtitle: { pt: '5S & Pilotos Emergentes', fr: '5S & Pilotes Émergents' },
+        description: {
+          pt: 'Primeiras iniciativas 5S e VSM lancadas em zonas piloto, mas ainda dependentes do impulso das chefias.',
+          fr: 'Premières initiatives 5S et VSM lancées en zones pilotes, encore dépendantes de l’impulsion du management.',
+        },
+        cardStyle: 'bg-brand-slate text-white border-brand-slate',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 3,
+        range: '2.61 – 3.40',
+        name: { pt: 'Integrado', fr: 'Intégré' },
+        subtitle: { pt: 'Padrões & Rituais Visuais', fr: 'Standards & Rituels Visuels' },
+        description: {
+          pt: 'SOP visuais nos postos, rituais diários SQCDP e inicio de fluxos puxados (Kanban) nas linhas principais.',
+          fr: 'SOP visuels aux postes, rituels quotidiens SQCDP et début de flux tirés (Kanban) sur les lignes clés.',
+        },
+        cardStyle: 'bg-white text-brand-charcoal border-2 border-brand-charcoal',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 4,
+        range: '3.41 – 4.20',
+        name: { pt: 'Otimizado', fr: 'Optimisé' },
+        subtitle: { pt: 'Fluxo Puxado & Causa Raiz', fr: 'Flux Tiré & Cause Racine' },
+        description: {
+          pt: 'Alinhamento Hoshin Kanri ativo, produção nivelada ao Takt Time e resolução sistemática na causa raiz.',
+          fr: 'Alignement Hoshin Kanri actif, production lissée au Takt Time et résolution systématique à la cause racine.',
+        },
+        cardStyle: 'bg-brand-orange text-white border-brand-orange',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 5,
+        range: '4.21 – 5.00',
+        name: { pt: 'Orquestrado', fr: 'Orchestré' },
+        subtitle: { pt: 'Cultura Kaizen Autónoma', fr: 'Culture Kaizen Autonome' },
+        description: {
+          pt: 'Melhoria continua diária em todos os níveis, processos a prova de erro (Poka-Yoke) e foco total no cliente.',
+          fr: 'Amélioration continue quotidienne à tous les niveaux, processus anti-erreur (Poka-Yoke) et focus client total.',
+        },
+        cardStyle: 'bg-brand-orangeBright text-white border-brand-orangeBright',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+    ];
+
+    // 6 Eixos × 5 Perguntas = 30 Situações Observáveis
+    const AXES_DATA = [
+      {
+        id: '01',
+        short: { pt: '01. Mentalidade', fr: '01. Mentalité' },
+        title: { pt: 'Mentalidade & Estrategia', fr: 'Mentalité & Stratégie' },
+        questions: [
+          {
+            id: 'Q01',
+            principle: { pt: 'Principio 1 • Mentalidade', fr: 'Principe 1 • Mentalité' },
+            text: {
+              pt: 'Como e encarada a identificação e eliminacao de desperdicios no dia a dia das equipas?',
+              fr: 'Comment l’identification et l’élimination des gaspillages sont-elles vécues au quotidien ?',
+            },
+            action: {
+              pt: 'Instituir caminhadas Gemba semanais para identificar e eliminar 3 desperdicios concretos por semana.',
+              fr: 'Instaurer des marches Gemba hebdomadaires pour supprimer 3 gaspillages concrets par semaine.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'O desperdicio e visto como custo normal e inevitavel da operação.', fr: 'Le gaspillage est perçu comme un coût normal et inévitable.' },
+              { pt: 'Só se procura reduzir desperdicios em momentos de crise financeira.', fr: 'On ne cherche à réduire les pertes qu’en période de crise.' },
+              { pt: 'Existem campanhas pontuais de redução de perdas em areas piloto.', fr: 'Des campagnes ponctuelles existent dans quelques zones pilotes.' },
+              { pt: 'Chefias e equipas eliminam desperdicios semanalmente no terreno.', fr: 'Managers et équipes éliminent des gaspillages chaque semaine sur le terrain.' },
+              { pt: 'Rejeitar desperdicio e procurar valor e um habito diário em toda a empresa.', fr: 'Rejeter le gaspillage et chercher la valeur est un réflexe quotidien généralisé.' },
+            ],
+          },
+          {
+            id: 'Q02',
+            principle: { pt: 'Principio 1 • Liderança no Gemba', fr: 'Principe 1 • Leadership Gemba' },
+            text: {
+              pt: 'Qual e o grau de presença e apoio direto da liderança no terreno (Gemba)?',
+              fr: 'Quel est le degré de présence et de soutien direct du leadership sur le terrain (Gemba) ?',
+            },
+            action: {
+              pt: 'Implementar rotinas de Gemba Walk para a direção apoiar diretamente os operadores na resolução de bloqueios.',
+              fr: 'Déployer des rituels de Gemba Walk pour lever directement les obstacles rencontrés par les opérateurs.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'A gestão decide quase exclusivamente a partir de relatorios de gabinete.', fr: 'Le management décide quasi uniquement depuis des rapports de bureau.' },
+              { pt: 'Os lideres só vao ao terreno quando ocorre uma reclamação ou avaria grave.', fr: 'Les leaders ne vont sur le terrain qu’en cas de crise ou panne grave.' },
+              { pt: 'Existem visitas periodicas ao terreno, mas focadas apenas em cobranca.', fr: 'Des visites périodiques existent, mais axées uniquement sur le contrôle.' },
+              { pt: 'Os lideres praticam Gemba Walks regulares para ouvir e remover obstaculos.', fr: 'Les leaders pratiquent des Gemba Walks réguliers pour lever les obstacles.' },
+              { pt: 'A liderança treina e apoia as equipas diariamente no posto de trabalho.', fr: 'Le leadership coache et soutient les équipes chaque jour au poste de travail.' },
+            ],
+          },
+          {
+            id: 'Q03',
+            principle: { pt: 'Principio 1 • Hoshin Kanri', fr: 'Principe 1 • Hoshin Kanri' },
+            text: {
+              pt: 'Como e desdobrada a estrategia da direção até as prioridades diárias de cada equipa (Hoshin Kanri)?',
+              fr: 'Comment la stratégie est-elle déclinée jusqu’aux priorités quotidiennes de chaque équipe ?',
+            },
+            action: {
+              pt: 'Limitar a 3 prioridades anuais traduzidas em indicadores visuais claros por equipa (Hoshin Kanri).',
+              fr: 'Limiter à 3 priorités annuelles traduites en indicateurs visuels par équipe (Hoshin Kanri).',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'A estrategia fica restrita a direção; as equipas desconhecem os objetivos.', fr: 'La stratégie reste au niveau direction ; les équipes ignorent les objectifs.' },
+              { pt: 'Objetivos comunicados uma vez por ano sem traducao para o dia a dia.', fr: 'Objectifs présentés une fois par an sans déclinaison opérationnelle.' },
+              { pt: 'Existem metas departamentais, mas sem ligacao aos indicadores de turno.', fr: 'Des objectifs par service existent, sans lien avec les indicateurs quotidiens.' },
+              { pt: 'O Hoshin Kanri alinha prioridades anuais e indicadores visuais por equipa.', fr: 'Le Hoshin Kanri aligne priorités annuelles et indicateurs visuels d’équipe.' },
+              { pt: 'Cada colaborador sabe como o seu trabalho diário contribui para a estrategia.', fr: 'Chaque collaborateur sait comment son action quotidienne sert la stratégie.' },
+            ],
+          },
+          {
+            id: 'Q04',
+            principle: { pt: 'Principio 1 • Fim dos Silos', fr: 'Principe 1 • Fin des Silos' },
+            text: {
+              pt: 'Como funciona a colaboração entre departamentos (Comercial, Produção, Logística, Qualidade)?',
+              fr: 'Comment fonctionne la collaboration entre services (Commercial, Production, Logistique, Qualité) ?',
+            },
+            action: {
+              pt: 'Criar rituais transversais semanais orientados ao fluxo completo do cliente em vez de metas isoladas.',
+              fr: 'Créer des rituels transversaux hebdomadaires centrés sur le flux client global.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'Cada departamento puxa para o seu lado e culpa os outros pelos atrasos.', fr: 'Chaque service tire dans son coin et rejette la faute des retards.' },
+              { pt: 'Metas locais geram conflitos frequentes (ex: vendas promete prazos impossiveis).', fr: 'Les objectifs locaux créent des conflits (ex : délais promis irréalistes).' },
+              { pt: 'A coordenacao só acontece em reuniões de crise após impacto no cliente.', fr: 'La coordination se fait en cellule de crise une fois le client impacté.' },
+              { pt: 'Existem objetivos partilhados ponta-a-ponta e rituais entre areas.', fr: 'Des objectifs partagés de bout en bout et des rituels inter-services sont actifs.' },
+              { pt: 'Toda a organizacao opera alinhada numa visao única de fluxo sem silos.', fr: 'Toute l’organisation opère dans une vision unifiée de flux sans silos.' },
+            ],
+          },
+          {
+            id: 'Q05',
+            principle: { pt: 'Principio 1 • Foco & Execução', fr: 'Principe 1 • Focus & Exécution' },
+            text: {
+              pt: 'Como são geridos e concluidos os projetos de melhoria na organizacao?',
+              fr: 'Comment les chantiers d’amélioration sont-ils pilotés et menés à terme ?',
+            },
+            action: {
+              pt: 'Congelar iniciativas secundarias e focar na conclusao rápida de 2 a 3 projetos críticos.',
+              fr: 'Geler les initiatives secondaires et achever rapidement 2 à 3 chantiers critiques.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'Excesso de projetos lancados em simultaneo que raramente chegam ao fim.', fr: 'Trop de projets lancés en parallèle qui n’aboutissent presque jamais.' },
+              { pt: 'As urgências diárias interrompem constantemente os planos de melhoria.', fr: 'Les urgences quotidiennes interrompent sans cesse les plans d’action.' },
+              { pt: 'Alguns projetos avancam, mas sem acompanhamento rigoroso de prazo ou ganho.', fr: 'Certains projets avancent, sans suivi rigoureux des délais ni des gains.' },
+              { pt: 'Priorizacao clara com responsaveis, marcos visuais e fecho sistemático.', fr: 'Priorisation claire avec pilotes, jalons visuels et clôture systématique.' },
+              { pt: 'Poucas prioridades estratégicas executadas até resultados mensuraveis.', fr: 'Peu de priorités exécutées jusqu’à l’obtention de résultats mesurables.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '02',
+        short: { pt: '02. Valor & 5S', fr: '02. Valeur & 5S' },
+        title: { pt: 'Valor, 5S & Desperdicios', fr: 'Valeur, 5S & Gaspillages' },
+        questions: [
+          {
+            id: 'Q06',
+            principle: { pt: 'Principio 2 • Voz do Cliente (VoC)', fr: 'Principe 2 • Voix du Client (VoC)' },
+            text: {
+              pt: 'Como são recolhidas e atualizadas as necessidades reais do cliente (Voice of the Customer)?',
+              fr: 'Comment les attentes réelles du client (VoC) sont-elles recueillies et actualisées ?',
+            },
+            action: {
+              pt: 'Estruturar entrevistas VoC com clientes-chave para validar o que realmente valorizam e pagam.',
+              fr: 'Structurer des entretiens VoC avec les clients clés pour valider ce qu’ils valorisent vraiment.',
+            },
+            tool: 'VoC',
+            options: [
+              { pt: 'Assumimos internamente o que o cliente quer sem o consultar.', fr: 'Nous supposons en interne ce que veut le client sans enquête structurée.' },
+              { pt: 'Só ouvimos o cliente quando surge uma reclamação ou perda de encomenda.', fr: 'Nous n’écoutons le client qu’en cas de réclamation ou perte de commande.' },
+              { pt: 'Inqueritos anuais genericos pouco ligados aos processos operacionais.', fr: 'Enquêtes annuelles génériques peu reliées aux opérations terrain.' },
+              { pt: 'Recolhemos VoC sistematicamente e distinguimos requisitos críticos.', fr: 'Collecte systématique de la VoC en distinguant l’essentiel du superflu.' },
+              { pt: 'Escuta ativa continua do cliente orienta cada decisão de produto e prazo.', fr: 'L’écoute active continue du client pilote chaque décision produit et délai.' },
+            ],
+          },
+          {
+            id: 'Q07',
+            principle: { pt: 'Principio 2 • Especificação QFD', fr: 'Principe 2 • Spécification QFD' },
+            text: {
+              pt: 'Como são traduzidos os requisitos do cliente em especificações técnicas sem sobre-qualidade?',
+              fr: 'Comment les exigences client sont-elles traduites en spécifications sans sur-qualité ?',
+            },
+            action: {
+              pt: 'Alinhar tolerâncias e etapas do processo estritamente ao que o cliente valoriza (QFD).',
+              fr: 'Aligner tolérances et étapes du processus strictement aux attentes client (QFD).',
+            },
+            tool: 'QFD',
+            options: [
+              { pt: 'Especificações internas rigidas geram custos de sobre-qualidade ocultos.', fr: 'Des spécifications internes rigides génèrent des coûts de sur-qualité cachés.' },
+              { pt: 'Falhas frequentes de comunicação entre comercial, engenharia e produção.', fr: 'Pertes d’information fréquentes entre commerce, bureau d’études et production.' },
+              { pt: 'Especificações revistas apenas caso a caso em novos projetos.', fr: 'Spécifications revues au cas par cas uniquement sur les nouveaux projets.' },
+              { pt: 'Matrizes QFD alinham requisitos do cliente aos parametros do processo.', fr: 'Des matrices QFD relient attentes client et paramètres critiques du processus.' },
+              { pt: 'Cada etapa operacional tem valor claro para o cliente; zero sobre-qualidade.', fr: 'Chaque étape apporte une valeur claire au client ; zéro sur-qualité tolérée.' },
+            ],
+          },
+          {
+            id: 'Q08',
+            principle: { pt: 'Principio 3 • Organizacao 5S', fr: 'Principe 3 • Organisation 5S' },
+            text: {
+              pt: 'Qual e o nível de implementacao e disciplina do 5S nos postos de trabalho e armazéns?',
+              fr: 'Quel est le niveau de déploiement et de discipline du 5S dans les ateliers et entrepôts ?',
+            },
+            action: {
+              pt: 'Executar um chantier 5S completo com quadros de sombras e auditorias visuais semanais.',
+              fr: 'Réaliser un chantier 5S complet avec panneaux d’ombres et audits visuels hebdomadaires.',
+            },
+            tool: '5S',
+            options: [
+              { pt: 'Desorganizacao visivel; perda de tempo diária a procura de ferramentas.', fr: 'Désordre visible ; perte de temps quotidienne à chercher outils ou documents.' },
+              { pt: 'Limpezas ocasionais antes de visitas, sem organizacao duradoura.', fr: 'Rangements occasionnels avant visites clients, sans pérennité.' },
+              { pt: 'Os 3 primeiros S (Separar, Ordenar, Limpar) aplicados em algumas zonas.', fr: 'Les 3 premiers S (Trier, Ranger, Nettoyer) appliqués sur certaines zones.' },
+              { pt: '5S padronizado com identificação visual e auditorias regulares.', fr: '5S standardisé avec marquage visuel et audits réguliers par les équipes.' },
+              { pt: 'Qualquer ferramenta em falta ou desvio deteta-se em menos de 3 segundos.', fr: 'Tout outil manquant ou écart est détecté en moins de 3 secondes.' },
+            ],
+          },
+          {
+            id: 'Q09',
+            principle: { pt: 'Principio 3 • Mapeamento VSM', fr: 'Principe 3 • Cartographie VSM' },
+            text: {
+              pt: 'Os fluxos de valor estão mapeados (VSM) para distinguir Valor Acrescentado de esperas?',
+              fr: 'Les flux de valeur sont-ils cartographiés (VSM) pour distinguer Valeur Ajoutée et attentes ?',
+            },
+            action: {
+              pt: 'Desenhar no terreno o VSM atual da familia principal para eliminar tempos de espera.',
+              fr: 'Tracer sur le terrain la VSM actuelle de la famille principale pour éliminer les attentes.',
+            },
+            tool: 'VSM',
+            options: [
+              { pt: 'Desconhecemos o Lead Time real e o tempo que o produto passa parado.', fr: 'Le Lead Time réel et la part de temps d’attente immobile sont inconnus.' },
+              { pt: 'Temos apenas fluxogramas teoricos desatualizados de gabinete.', fr: 'Seuls des organigrammes théoriques obsolètes existent.' },
+              { pt: 'Já realizamos um VSM pontual, mas sem plano de estado futuro ativo.', fr: 'Une VSM ponctuelle a été faite, sans déploiement d’un état futur cible.' },
+              { pt: 'Os fluxos principais tem VSM atualizado com projetos de corte de Lead Time.', fr: 'Les flux clés ont une VSM à jour avec des chantiers actifs de baisse du Lead Time.' },
+              { pt: 'O VSM guia a transformacao continua, maximizando o racio VA / Lead Time.', fr: 'La VSM pilote la transformation continue et maximise le ratio VA / Lead Time.' },
+            ],
+          },
+          {
+            id: 'Q10',
+            principle: { pt: 'Principio 3 • Eliminacao dos 7 Muda', fr: 'Principe 3 • Élimination des 7 Mudas' },
+            text: {
+              pt: 'Como são combatidos os 7 desperdicios (esperas, deslocacoes, transportes, defeitos, stocks)?',
+              fr: 'Comment les 7 gaspillages (attentes, déplacements, transports, défauts, stocks) sont-ils traités ?',
+            },
+            action: {
+              pt: 'Capacitar as equipas na caca aos 7 Muda nos postos para melhorar a margem sem CAPEX.',
+              fr: 'Former les équipes à la chasse aux 7 Mudas aux postes pour améliorer la marge sans CAPEX.',
+            },
+            tool: 'VSM',
+            options: [
+              { pt: 'Longas deslocacoes, esperas por materiais e retrabalhos são rotina.', fr: 'Longs déplacements, attentes matières et retouches sont acceptés comme routine.' },
+              { pt: 'Apenas defeitos graves com impacto no cliente são registados.', fr: 'Seuls les défauts majeurs impactant le client sont enregistrés.' },
+              { pt: 'As equipas conhecem os 7 Muda, mas aplicam-no esporadicamente.', fr: 'Les équipes connaissent les 7 Mudas mais les traquent épisodiquement.' },
+              { pt: 'Ergonomia de posto e logística interna otimizadas para cortar Muda.', fr: 'Ergonomie et logistique interne optimisées pour éliminer les Mudas.' },
+              { pt: 'Eliminacao sistemática dos 7 Muda gera ganhos continuos de margem.', fr: 'L’élimination systématique des 7 Mudas génère des gains continus de marge.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '03',
+        short: { pt: '03. Fluxo & Pull', fr: '03. Flux & Pull' },
+        title: { pt: 'Fluxo Continuo & Puxado', fr: 'Flux Continu & Tiré' },
+        questions: [
+          {
+            id: 'Q11',
+            principle: { pt: 'Principio 4 • Fluxo Continuo', fr: 'Principe 4 • Flux Continu' },
+            text: {
+              pt: 'Como circula o trabalho entre operações (lotes grandes parados vs. fluxo continuo)?',
+              fr: 'Comment le travail circule-t-il entre étapes (gros lots arrêtés vs flux continu) ?',
+            },
+            action: {
+              pt: 'Reduzir o tamanho dos lotes e aproximar postos sequenciais para criar fluxo continuo.',
+              fr: 'Réduire la taille des lots et rapprocher les postes pour créer un flux continu.',
+            },
+            tool: 'Balanceamento',
+            options: [
+              { pt: 'Trabalho em grandes lotes com montanhas de stock intermédio (WIP) parado.', fr: 'Travail par gros lots avec accumulation d’en-cours (WIP) arrêtés entre postes.' },
+              { pt: 'Fluxo frequentemente interrompido por esperas de materiais ou setup.', fr: 'Flux fréquemment interrompu par des attentes matière ou réglage.' },
+              { pt: 'Fluxo continuo numa linha piloto, mas ainda em grandes lotes no resto.', fr: 'Flux continu sur une ligne pilote, mais encore en gros lots ailleurs.' },
+              { pt: 'Lotes reduzidos e layout celular permitem passagem fluida peça a peça.', fr: 'Petits lots et implantation cellulaire permettent un passage fluide pièce à pièce.' },
+              { pt: 'Fluxo continuo sincronizado de ponta a ponta sem engarrafamentos.', fr: 'Flux continu synchronisé de bout en bout sans goulots ni attentes.' },
+            ],
+          },
+          {
+            id: 'Q12',
+            principle: { pt: 'Principio 4 • Takt Time & Balanceamento', fr: 'Principe 4 • Takt Time & Équilibrage' },
+            text: {
+              pt: 'Os postos de trabalho estão balanceados ao ritmo da procura do cliente (Takt Time)?',
+              fr: 'Les postes de travail sont-ils équilibrés sur le rythme de la demande (Takt Time) ?',
+            },
+            action: {
+              pt: 'Calcular o Takt Time e redistribuir micro-tarefas para eliminar postos gargalo.',
+              fr: 'Calculer le Takt Time et rééquilibrer les micro-tâches des postes goulots.',
+            },
+            tool: 'Balanceamento',
+            options: [
+              { pt: 'Não calculamos Takt Time; alguns postos saturam enquanto outros param.', fr: 'Le Takt Time n’est pas calculé ; certains postes saturent pendant que d’autres attendent.' },
+              { pt: 'Os gargalos são geridos com horas extraordinarias ou reforcos improvisados.', fr: 'Les goulots sont gérés par des heures supplémentaires ou renforts improvisés.' },
+              { pt: 'Tempos de ciclo medidos, mas o balanceamento raramente e ajustado.', fr: 'Temps de cycle mesurés, mais l’équilibrage est rarement ajusté.' },
+              { pt: 'Postos balanceados ao Takt Time com polivalencia entre operadores.', fr: 'Postes équilibrés au Takt Time avec polyvalence entre opérateurs.' },
+              { pt: 'Cadência estavel perfeitamente sincronizada com a procura real.', fr: 'Cadence stable parfaitement synchronisée à la demande réelle sans goulot.' },
+            ],
+          },
+          {
+            id: 'Q13',
+            principle: { pt: 'Principio 4 • Sistema Kanban', fr: 'Principe 4 • Système Kanban' },
+            text: {
+              pt: 'Utiliza sistemas visuais Kanban para limitar o trabalho em curso (WIP) e repor materiais?',
+              fr: 'Utilisez-vous des systèmes visuels Kanban pour limiter les en-cours (WIP) ?',
+            },
+            action: {
+              pt: 'Implementar caixas ou cartoes Kanban nas referências críticas para limitar o WIP.',
+              fr: 'Déployer des bacs ou cartes Kanban sur les références critiques pour limiter le WIP.',
+            },
+            tool: 'Kanban',
+            options: [
+              { pt: 'Sem limites de WIP; lancam-se ordens mesmo com postos já saturados.', fr: 'Aucune limite de WIP ; on lance des ordres même lorsque les postes sont saturés.' },
+              { pt: 'Reposição baseada em estimativas informais, gerando ruturas frequentes.', fr: 'Réapprovisionnement sur estimations informelles, générant des ruptures.' },
+              { pt: 'Kanban usado apenas em consumiveis ou numa area específica.', fr: 'Kanban utilisé uniquement sur les consommables ou une zone précise.' },
+              { pt: 'Sistema Kanban ativo regula o fluxo entre produção, armazém e fornecedores.', fr: 'Un système Kanban actif régule le flux entre production, magasin et fournisseurs.' },
+              { pt: 'Fluxo visual auto-regulado por Kanban com zero ruturas e WIP mínimo.', fr: 'Flux visuel auto-régulé par Kanban avec zéro rupture et WIP minimal.' },
+            ],
+          },
+          {
+            id: 'Q14',
+            principle: { pt: 'Principio 5 • Produção Puxada (JIT)', fr: 'Principe 5 • Production Tirée (JIT)' },
+            text: {
+              pt: 'A produção e compras são puxadas pela procura real (JIT) ou empurradas por previsões?',
+              fr: 'La production et les achats sont-ils tirés par la demande réelle (JIT) ou poussés ?',
+            },
+            action: {
+              pt: 'Substituir lotes empurrados por reposição puxada ao consumo real (JIT) para libertar caixa.',
+              fr: 'Remplacer les lots poussés par un réapprovisionnement tiré (JIT) pour libérer du cash.',
+            },
+            tool: 'JIT',
+            options: [
+              { pt: 'Produção empurrada para encher armazéns; elevado capital empatado.', fr: 'Production poussée pour remplir les stocks ; fort capital immobilisé.' },
+              { pt: 'Previsões rigidas geram excesso de uns artigos e falta urgente de outros.', fr: 'Les prévisions rigides créent des surstocks et des ruptures urgentes.' },
+              { pt: 'Sistema Pull aplicado aos produtos de maior rotacao; restantes empurrados.', fr: 'Flux tiré appliqué aux fortes rotations ; le reste demeure poussé.' },
+              { pt: 'Logica Just-in-Time governa o abastecimento conforme pedidos reais.', fr: 'La logique Just-in-Time pilote approvisionnements et montage selon commandes réelles.' },
+              { pt: 'Produção estritamente puxada: entrega certa, na hora e quantidade exata.', fr: 'Production strictement tirée : bon produit, au bon moment, en juste quantité.' },
+            ],
+          },
+          {
+            id: 'Q15',
+            principle: { pt: 'Principio 5 • Nivelamento Heijunka', fr: 'Principe 5 • Lissage Heijunka' },
+            text: {
+              pt: 'Como e nivelado o volume e o mix de produção (Heijunka) para evitar picos e paragens?',
+              fr: 'Comment le volume et le mix de production sont-ils lissés (Heijunka) ?',
+            },
+            action: {
+              pt: 'Fracionar grandes ordens numa sequência diária nivelada (Heijunka).',
+              fr: 'Fractionner les grosses séries en séquences quotidiennes lissées (Heijunka).',
+            },
+            tool: 'Heijunka',
+            options: [
+              { pt: 'Efeito chicote severo: semanas de sobrecarga seguidas de falta de trabalho.', fr: 'Effet coup de fouet sévère : semaines de surcharge suivies de sous-charge.' },
+              { pt: 'Planeamento alterado diariamente por urgências sem regras de nivelamento.', fr: 'Planning modifié chaque jour par les urgences sans règles de lissage.' },
+              { pt: 'Tentativa de nivelamento semanal em reunião, quebrada no terreno.', fr: 'Tentative de lissage hebdomadaire en réunion, souvent cassée sur le terrain.' },
+              { pt: 'Sequenciamento Heijunka nivela volume e mix, estabilizando a carga.', fr: 'Le séquencement Heijunka lisse volume et mix, stabilisant la charge.' },
+              { pt: 'Fluxo nivelado com trocas rápidas (SMED), eliminando sobrecargas.', fr: 'Flux lissé avec changements rapides (SMED), éliminant les surcharges.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '04',
+        short: { pt: '04. Padrão & Raiz', fr: '04. Standard & Racine' },
+        title: { pt: 'Padronização & Causa Raiz', fr: 'Standardisation & Cause Racine' },
+        questions: [
+          {
+            id: 'Q16',
+            principle: { pt: 'Principio 6 • Padrões Visuais (SOP)', fr: 'Principe 6 • Standards Visuels (SOP)' },
+            text: {
+              pt: 'Existem Procedimentos Operacionais Padrão (SOP) visuais e simples afixados nos postos?',
+              fr: 'Des Standards Opérationnels (SOP) visuels et simples sont-ils affichés aux postes ?',
+            },
+            action: {
+              pt: 'Co-construir com os operadores SOP visuais de 1 pagina ilustrados nos postos críticos.',
+              fr: 'Co-construire des SOP visuels d’une page illustrés par photos pour les postes clés.',
+            },
+            tool: 'SOP',
+            options: [
+              { pt: 'Não existem padrões; cada operador ou turno trabalha a sua maneira.', fr: 'Aucun standard ; chaque opérateur ou équipe travaille à sa manière.' },
+              { pt: 'Existem manuais extensos em pastas ou servidores que ninguém consulta.', fr: 'Des manuels longs existent dans des classeurs jamais consultés au poste.' },
+              { pt: 'Alguns postos tem instrucoes escritas, mas sem sequência visual.', fr: 'Certains postes ont des consignes écrites, sans séquence visuelle claire.' },
+              { pt: 'SOP visuais de 1 pagina estão afixados nos postos e orientam a formação.', fr: 'Des SOP visuels d’une page sont affichés aux postes et guident l’intégration.' },
+              { pt: 'SOP vivos, co-construidos no Gemba, atualizados após cada Kaizen.', fr: 'Des SOP vivants, co-construits au Gemba et mis à jour après chaque Kaizen.' },
+            ],
+          },
+          {
+            id: 'Q17',
+            principle: { pt: 'Principio 6 • Checklists & Estabilidade', fr: 'Principe 6 • Checklists & Stabilité' },
+            text: {
+              pt: 'São utilizadas checklists objetivas nos arranques, mudanças de série e controlos?',
+              fr: 'Des checklists objectives sont-elles utilisées aux démarrages et changements de série ?',
+            },
+            action: {
+              pt: 'Criar checklists rápidas de 4 a 6 pontos críticos para eliminar erros de arranque.',
+              fr: 'Créer des checklists rapides de 4 à 6 points critiques pour éliminer les erreurs de démarrage.',
+            },
+            tool: 'Checklists',
+            options: [
+              { pt: 'Arranques e mudanças de série dependem apenas da memoria do operador.', fr: 'Démarrages et changements de série reposent uniquement sur la mémoire individuelle.' },
+              { pt: 'Verificações feitas apenas após deteção de peças defeituosas.', fr: 'Contrôles effectués uniquement après détection de pièces non conformes.' },
+              { pt: 'Checklists em papel preenchidas mecanicamente sem auditoria real.', fr: 'Checklists papier cochées mécaniquement sans vérification réelle.' },
+              { pt: 'Checklists curtas e visuais validam segurança, qualidade e setup.', fr: 'Des checklists courtes et visuelles valident sécurité, qualité et réglage.' },
+              { pt: 'Disciplina de padrão total garante estabilidade previsivel nos turnos.', fr: 'Une discipline totale sur les standards assure une stabilité prévisible.' },
+            ],
+          },
+          {
+            id: 'Q18',
+            principle: { pt: 'Principio 7 • Cultura perante Problemas', fr: 'Principe 7 • Culture Problèmes' },
+            text: {
+              pt: 'Como reage a organizacao quando surge um erro ou desvio no terreno?',
+              fr: 'Comment l’organisation réagit-elle lorsqu’une erreur ou un écart survient sur le terrain ?',
+            },
+            action: {
+              pt: 'Instituir uma cultura não-punitiva de sinalização imediata de desvios no Gemba.',
+              fr: 'Instaurer une culture non punitive de signalement immédiat des écarts au Gemba.',
+            },
+            tool: '5 Porquês',
+            options: [
+              { pt: 'Procura-se culpados; as equipas escondem falhas por receio de repreensao.', fr: 'On cherche des coupables ; les équipes cachent les écarts par crainte.' },
+              { pt: 'Problemas são tolerados ou contornados com solucoes improvisadas.', fr: 'Les problèmes sont tolérés ou contournés par du bricolage quotidien.' },
+              { pt: 'Os problemas são reportados, mas acumulam-se sem tratamento.', fr: 'Les problèmes sont remontés mais s’accumulent sans traitement structuré.' },
+              { pt: 'Qualquer desvio e sinalizado imediatamente como oportunidade de melhoria.', fr: 'Tout écart est signalé immédiatement comme une opportunité de progrès.' },
+              { pt: 'Paragem imediata a anomalia (Andon) para resolver na origem.', fr: 'Arrêt immédiat à l’anomalie (Andon) pour traiter le problème à la source.' },
+            ],
+          },
+          {
+            id: 'Q19',
+            principle: { pt: 'Principio 7 • 5 Porquês & Ishikawa', fr: 'Principe 7 • 5 Pourquoi & Ishikawa' },
+            text: {
+              pt: 'As equipas utilizam 5 Porquês e Ishikawa para eliminar causas raiz em vez de sintomas?',
+              fr: 'Les équipes utilisent-elles 5 Pourquoi et Ishikawa pour éliminer les causes racines ?',
+            },
+            action: {
+              pt: 'Treinar lideres e operadores nos 5 Porquês / Ishikawa para os Top 5 problemas.',
+              fr: 'Former leaders et opérateurs aux 5 Pourquoi et Ishikawa sur les 5 problèmes majeurs.',
+            },
+            tool: 'Ishikawa',
+            options: [
+              { pt: 'Vivemos em modo bombeiro, aplicando remendos aos mesmos problemas.', fr: 'Mode pompier permanent avec des rustines appliquées aux mêmes pannes.' },
+              { pt: 'Ações corretivas limitam-se a pedir mais atenção aos operadores.', fr: 'Actions limitées à demander plus d’attention aux opérateurs.' },
+              { pt: 'Os 5 Porquês são usados apenas pela qualidade em reclamações graves.', fr: 'Les 5 Pourquoi ne sont utilisés que par la qualité sur réclamations majeures.' },
+              { pt: 'Equipas aplicam 5 Porquês e Ishikawa no terreno perante desvios.', fr: 'Les équipes appliquent 5 Pourquoi et Ishikawa sur le terrain face aux écarts.' },
+              { pt: 'Eliminacao sistemática na causa raiz impede a reincidencia de falhas.', fr: 'L’élimination systématique à la cause racine empêche toute récidive.' },
+            ],
+          },
+          {
+            id: 'Q20',
+            principle: { pt: 'Principio 7 • Prevenção Poka-Yoke', fr: 'Principe 7 • Prévention Poka-Yoke' },
+            text: {
+              pt: 'Os processos integram dispositivos a prova de erro (Poka-Yoke) para impedir defeitos?',
+              fr: 'Les processus intègrent-ils des dispositifs anti-erreur (Poka-Yoke) ?',
+            },
+            action: {
+              pt: 'Instalar Poka-Yokes simples nos pontos onde ocorrem erros humanos frequentes.',
+              fr: 'Installer des détrompeurs simples (Poka-Yoke) aux points d’erreur fréquents.',
+            },
+            tool: '5 Porquês',
+            options: [
+              { pt: 'A qualidade depende de inspeção final para separar peças defeituosas.', fr: 'La qualité repose sur le tri final pour séparer le bon du non-conforme.' },
+              { pt: 'Erros repetitivos de montagem ou registo continuam sem bloqueio.', fr: 'Des erreurs répétitives de montage ou saisie restent possibles sans blocage.' },
+              { pt: 'Existem alertas visuais básicos, mas o erro ainda avanca no processo.', fr: 'Des alertes visuelles basiques existent, mais le défaut peut encore passer.' },
+              { pt: 'Poka-Yokes físicos e digitais previnem erros nas operações críticas.', fr: 'Des Poka-Yokes physiques et numériques préviennent les erreurs clés.' },
+              { pt: 'Qualidade na fonte: impossivel produzir ou passar um defeito adiante.', fr: 'Qualité intégrée à la source : impossible de produire ou transmettre un défaut.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '05',
+        short: { pt: '05. Pessoas & Visual', fr: '05. Équipes & Visuel' },
+        title: { pt: 'Pessoas, Visual & PDCA', fr: 'Équipes, Visuel & PDCA' },
+        questions: [
+          {
+            id: 'Q21',
+            principle: { pt: 'Principio 8 • Ideias das Equipas', fr: 'Principe 8 • Idées des Équipes' },
+            text: {
+              pt: 'Como são ouvidas e testadas as ideias de melhoria de quem executa o trabalho?',
+              fr: 'Comment les idées d’amélioration de ceux qui font le travail sont-elles écoutées et testées ?',
+            },
+            action: {
+              pt: 'Instalar um quadro de ideias Kaizen no posto com teste rápido em 48 horas.',
+              fr: 'Installer un tableau d’idées Kaizen au poste avec test rapide sous 48 heures.',
+            },
+            tool: 'Gestão Visual',
+            options: [
+              { pt: 'Decisões tomadas de cima para baixo sem ouvir operadores ou técnicos.', fr: 'Décisions descendantes sans consulter les opérateurs ni techniciens.' },
+              { pt: 'Caixa de sugestoes esquecida onde ideias demoram meses sem resposta.', fr: 'Boîte à idées oubliée où les suggestions restent des mois sans réponse.' },
+              { pt: 'Equipas consultadas em projetos grandes, mas não na rotina diária.', fr: 'Équipes consultées sur de gros projets, mais pas au quotidien.' },
+              { pt: 'Ideias recolhidas nos rituais diários e testadas rapidamente no terreno.', fr: 'Idées collectées lors des rituels quotidiens et testées rapidement sur le terrain.' },
+              { pt: 'Operadores propoem, testam e padronizam melhorias todas as semanas.', fr: 'Les opérateurs proposent, testent et standardisent chaque semaine.' },
+            ],
+          },
+          {
+            id: 'Q22',
+            principle: { pt: 'Principio 8 • Gestão Visual (5 Segundos)', fr: 'Principe 8 • Management Visuel' },
+            text: {
+              pt: 'Os quadros visuais permitem perceber em 5 segundos se a equipa esta no verde ou vermelho?',
+              fr: 'Les tableaux visuels permettent-ils de voir en 5 secondes si l’équipe est au vert ou au rouge ?',
+            },
+            action: {
+              pt: 'Implantar quadros visuais físicos no Gemba com metas Verde/Vermelho atualizadas pelas equipas.',
+              fr: 'Déployer des tableaux visuels physiques au Gemba avec cibles Vert/Rouge tenus par les équipes.',
+            },
+            tool: 'Gestão Visual',
+            options: [
+              { pt: 'Indicadores escondidos em ficheiros Excel ou ERP inacessiveis no terreno.', fr: 'Indicateurs cachés dans des fichiers Excel ou ERP inaccessibles au terrain.' },
+              { pt: 'Quadros na parede com graficos desatualizados há semanas.', fr: 'Tableaux muraux affichant des graphiques obsolètes depuis des semaines.' },
+              { pt: 'Alguns KPIs afixados, mas sem distinguir visualmente alvo vs. desvio.', fr: 'Certains KPI affichés, sans distinction visuelle claire entre cible et écart.' },
+              { pt: 'Quadros visuais claros (Verde/Vermelho) permitem leitura em 5 segundos.', fr: 'Des tableaux visuels clairs (Vert/Rouge) permettent une lecture en 5 secondes.' },
+              { pt: 'Transparência total em tempo real (Andon + SQCDP) orienta ações imediatas.', fr: 'Transparence totale en temps réel (Andon + SQCDP) déclenche l’action immédiate.' },
+            ],
+          },
+          {
+            id: 'Q23',
+            principle: { pt: 'Principio 8 • Rituais Diários AIC', fr: 'Principe 8 • Rituels Quotidiens AIC' },
+            text: {
+              pt: 'Realizam-se reuniões curtas diárias (5–10 min) junto aos quadros para alinhar desvios?',
+              fr: 'Des points quotidiens courts (5–10 min) ont-ils lieu devant les tableaux pour traiter les écarts ?',
+            },
+            action: {
+              pt: 'Estabelecer rituais diários de 10 minutos em pe junto ao quadro SQCDP.',
+              fr: 'Instaurer des rituels quotidiens de 10 minutes debout devant le tableau SQCDP.',
+            },
+            tool: 'Gestão Visual',
+            options: [
+              { pt: 'Não existem reuniões diárias; a informacao circula por urgências.', fr: 'Aucun point quotidien ; l’information circule par rumeurs ou urgences.' },
+              { pt: 'Reuniões longas em sala fechada apenas entre chefias, longe do terreno.', fr: 'Réunions longues en salle fermée entre chefs uniquement, loin du terrain.' },
+              { pt: 'Passagens de turno informais sem registo de problemas nem planos.', fr: 'Passations de poste informelles sans enregistrement des écarts ni plan.' },
+              { pt: 'Rituais diários de 10 min no Gemba revisam indicadores e lancam ações.', fr: 'Rituels quotidiens de 10 min au Gemba revoient les KPI et lancent des actions.' },
+              { pt: 'Rituais em cascata eficazes ligam operadores, supervisores e direção.', fr: 'Rituels en cascade efficaces relient opérateurs, superviseurs et direction.' },
+            ],
+          },
+          {
+            id: 'Q24',
+            principle: { pt: 'Principio 9 • Ciclo PDCA', fr: 'Principe 9 • Cycle PDCA' },
+            text: {
+              pt: 'As melhorias são conduzidas de forma cientifica através do Ciclo PDCA (Plan-Do-Check-Act)?',
+              fr: 'Les améliorations sont-elles menées via le Cycle PDCA (Plan-Do-Check-Act) ?',
+            },
+            action: {
+              pt: 'Estruturar experiencias de melhoria em fichas PDCA: testar em pequena escala, medir e padronizar.',
+              fr: 'Structurer chaque expérimentation sur fiche PDCA : tester, mesurer et standardiser.',
+            },
+            tool: 'PDCA',
+            options: [
+              { pt: 'Mudanças feitas por intuicao sem medir o antes/depois nem atualizar SOP.', fr: 'Changements faits à l’intuition sans mesurer l’avant/après ni actualiser les SOP.' },
+              { pt: 'Planeia-se muito (Plan) mas falta verificação (Check) e consolidacao (Act).', fr: 'On planifie beaucoup (Plan) mais on néglige le contrôle (Check) et l’ancrage (Act).' },
+              { pt: 'PDCA aplicado apenas em projetos formais liderados pela engenharia.', fr: 'PDCA appliqué uniquement sur des projets formels menés par des spécialistes.' },
+              { pt: 'Equipas usam PDCA rápido para testar melhorias, medir e atualizar padrões.', fr: 'Les équipes utilisent un PDCA rapide pour tester, mesurer et actualiser les standards.' },
+              { pt: 'Experimentacao cientifica PDCA faz parte da rotina de toda a empresa.', fr: 'L’expérimentation scientifique PDCA fait partie de la routine de toute l’entreprise.' },
+            ],
+          },
+          {
+            id: 'Q25',
+            principle: { pt: 'Principio 9 • Kaizen Diário', fr: 'Principe 9 • Kaizen Quotidien' },
+            text: {
+              pt: 'Qual e o ritmo de melhoria continua diária (pequenos passos todos os dias vs. projetos raros)?',
+              fr: 'Quel est le rythme d’amélioration continue quotidienne (petits pas vs rares projets) ?',
+            },
+            action: {
+              pt: 'Promover micro-melhorias diárias (Kaizen rápido) em vez de esperar por planos trimestrais.',
+              fr: 'Encourager des micro-améliorations quotidiennes (Kaizen rapide) au quotidien.',
+            },
+            tool: 'PDCA',
+            options: [
+              { pt: 'Processos estagnados há anos («sempre fizemos assim»).', fr: 'Processus figés depuis des années (« on a toujours fait comme ça »).' },
+              { pt: 'A melhoria só acontece quando se compra uma máquina nova.', fr: 'L’amélioration n’a lieu que lors de l’achat d’une nouvelle machine.' },
+              { pt: 'Realizam-se 1 ou 2 eventos Kaizen por ano, com perda de folego entre eles.', fr: '1 à 2 événements Kaizen par an, avec essoufflement entre deux.' },
+              { pt: 'Melhorias incrementais acontecem semanalmente em todas as areas.', fr: 'Des améliorations incrémentales ont lieu chaque semaine dans tous les secteurs.' },
+              { pt: '«Melhorar um pouco todos os dias» e o motor cultural da organizacao.', fr: '« Améliorer un peu chaque jour » est le moteur culturel de l’organisation.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '06',
+        short: { pt: '06. Resultado', fr: '06. Résultat' },
+        title: { pt: 'Cultura & Impacto P&L', fr: 'Culture & Impact P&L' },
+        questions: [
+          {
+            id: 'Q26',
+            principle: { pt: 'Resultado • Sistema Integrado', fr: 'Résultat • Système Intégré' },
+            text: {
+              pt: 'O Lean e aplicado como um sistema integrado de habitos ou como ferramentas isoladas?',
+              fr: 'Le Lean est-il appliqué comme un système intégré d’habitudes ou des outils isolés ?',
+            },
+            action: {
+              pt: 'Conectar 5S, Padrões, Gestão Visual e PDCA num sistema único coerente no Gemba.',
+              fr: 'Relier 5S, Standards, Management Visuel et PDCA dans un système cohérent au Gemba.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'Apenas ferramentas pontuais isoladas (ex: etiquetas 5S) sem ligacao a gestão.', fr: 'Uniquement des outils ponctuels isolés sans lien managérial.' },
+              { pt: 'Visto como projeto técnico da responsabilidade exclusiva de um departamento.', fr: 'Perçu comme un projet technique relevant d’un seul service.' },
+              { pt: 'Varias ferramentas funcionam bem, mas falta ligacao entre estrategia e rotina.', fr: 'Plusieurs outils fonctionnent, mais le lien stratégie-routine reste partiel.' },
+              { pt: 'Mentalidade, fluxo, padrões e pessoas operam como um sistema coeso.', fr: 'Mentalité, flux, standards et équipes opèrent comme un système cohérent.' },
+              { pt: 'Sistema operacional completo: reflexao, ferramentas e habitos integrados.', fr: 'Système opérationnel complet : réflexion, outils et habitudes intégrés.' },
+            ],
+          },
+          {
+            id: 'Q27',
+            principle: { pt: 'Resultado • Envolvimento Global', fr: 'Résultat • Implication Globale' },
+            text: {
+              pt: 'Qual e a percentagem de colaboradores verdadeiramente envolvidos na melhoria continua?',
+              fr: 'Quel est le pourcentage de collaborateurs réellement impliqués dans le Kaizen ?',
+            },
+            action: {
+              pt: 'Envolver 100% das equipas operacionais e de suporte com objetivos claros.',
+              fr: 'Impliquer 100 % des équipes terrain et support via des objectifs clairs.',
+            },
+            tool: 'Gestão Visual',
+            options: [
+              { pt: 'Menos de 10%: apenas a direção ou um especialista tenta impulsionar mudanças.', fr: 'Moins de 10 % : seule la direction ou un spécialiste pousse le changement.' },
+              { pt: 'Cerca de 25%: apenas algumas chefias intermedias participam ativamente.', fr: 'Environ 25 % : seuls quelques managers intermédiaires participent.' },
+              { pt: 'Cerca de 50%: produção envolvida, mas servicos administrativos fora.', fr: 'Environ 50 % : production impliquée, mais services administratifs à l’écart.' },
+              { pt: 'Mais de 75%: grande maioria das equipas participa nos rituais e melhorias.', fr: 'Plus de 75 % : la majorité des équipes participe aux rituels et chantiers.' },
+              { pt: '100% da organizacao: todos os colaboradores são atores da excelencia.', fr: '100 % de l’organisation : chaque collaborateur est acteur de l’excellence.' },
+            ],
+          },
+          {
+            id: 'Q28',
+            principle: { pt: 'Resultado • Sustentacao de Ganhos', fr: 'Résultat • Pérennité des Gains' },
+            text: {
+              pt: 'As melhorias conquistadas mantém-se ao longo do tempo sem retrocessos?',
+              fr: 'Les améliorations acquises se maintiennent-elles dans la durée sans régression ?',
+            },
+            action: {
+              pt: 'Instituir auditorias escalonadas de padrão para garantir zero retrocesso.',
+              fr: 'Instaurer des audits étagés de standards pour garantir zéro régression.',
+            },
+            tool: 'PDCA',
+            options: [
+              { pt: 'Efeito ioio frequente: após cada esforco, tudo volta ao estado anterior.', fr: 'Effet yoyo fréquent : après chaque effort, tout revient à l’état initial.' },
+              { pt: 'A manutenção dos ganhos depende da vigilancia constante de um único lider.', fr: 'Le maintien des acquis dépend de la vigilance d’un seul leader.' },
+              { pt: 'Os ganhos mantém-se nas areas auditadas, mas oscilam noutras seccoes.', fr: 'Les acquis tiennent sur les zones auditées mais fluctuent ailleurs.' },
+              { pt: 'Auditorias visuais e padrões atualizados asseguram estabilidade duradoura.', fr: 'Audits visuels et standards à jour assurent une stabilité durable.' },
+              { pt: 'Consistência exemplar nas 9 práticas cria uma cultura solida.', fr: 'Une constance exemplaire sur les 9 pratiques ancre une culture durable.' },
+            ],
+          },
+          {
+            id: 'Q29',
+            principle: { pt: 'Resultado • Impacto Operacional (KPIs)', fr: 'Résultat • Impact KPI' },
+            text: {
+              pt: 'A prática Lean traduz-se em ganhos mensuraveis de prazo (Lead Time), qualidade e stock?',
+              fr: 'La démarche Lean se traduit-elle par des gains mesurables de délai, qualité et stock ?',
+            },
+            action: {
+              pt: 'Ligar cada chantier Lean a 2 ou 3 KPIs financeiros e operacionais (OTIF, Lead Time, Refugo).',
+              fr: 'Relier chaque chantier Lean à 2 ou 3 KPI financiers et opérationnels (OTIF, Lead Time, Rebuts).',
+            },
+            tool: 'VSM',
+            options: [
+              { pt: 'Sem impacto mensuravel; prazos atrasados, stocks altos e margens pressionadas.', fr: 'Aucun impact mesurable ; retards, stocks élevés et marges sous pression.' },
+              { pt: 'Ganhos locais pontuais sem reflexo visivel nos resultados globais.', fr: 'Gains locaux ponctuels sans reflet visible sur la performance globale.' },
+              { pt: 'Melhorias visiveis em organizacao, mas prazos e stocks ainda elevados.', fr: 'Progrès visibles en ordre, mais délais et stocks encore élevés.' },
+              { pt: 'Redução clara de Lead Time, defeitos e stock com ganho de capacidade.', fr: 'Baisse nette du Lead Time, des défauts et stocks avec gain de capacité.' },
+              { pt: 'Resultados financeiros e operacionais superiores sustentados ano após ano.', fr: 'Résultats financiers et opérationnels supérieurs soutenus chaque année.' },
+            ],
+          },
+          {
+            id: 'Q30',
+            principle: { pt: 'Resultado • Competitividade & Cliente', fr: 'Résultat • Compétitivité' },
+            text: {
+              pt: 'Como se reflete a cultura Lean na satisfacao dos clientes e competitividade da empresa?',
+              fr: 'Comment la culture Lean se reflète-t-elle sur la satisfaction client et la compétitivité ?',
+            },
+            action: {
+              pt: 'Consolidar a revisao estratégica anual Hoshin Kanri com indicadores de valor ao cliente.',
+              fr: 'Consolider la revue stratégique annuelle Hoshin Kanri avec des indicateurs de valeur client.',
+            },
+            tool: 'Hoshin Kanri',
+            options: [
+              { pt: 'Competimos apenas por preco baixo com reclamações recorrentes.', fr: 'Compétition uniquement par les prix bas avec réclamations récurrentes.' },
+              { pt: 'Satisfacao do cliente instavel, dependente de esforcos heroicos de ultima hora.', fr: 'Satisfaction client instable, dépendante d’efforts héroïques de dernière minute.' },
+              { pt: 'Clientes satisfeitos com a qualidade, mas exigindo prazos mais curtos.', fr: 'Clients satisfaits de la qualité mais demandant des délais plus courts.' },
+              { pt: 'Elevada fidelização gracas a entregas fiaveis e qualidade consistente.', fr: 'Forte fidélisation grâce à des livraisons fiables et une qualité constante.' },
+              { pt: 'Referência competitiva no setor: entrega máxima de valor sem desperdicio.', fr: 'Référence compétitive du secteur : valeur maximale délivrée sans gaspillage.' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    // Fiches techniques outils Lean
+    const TOOLS_TECHNICAL_SPECS = {
+      'Hoshin Kanri': {
+        principleTag: { pt: 'Principio 1 • Estrategia & Alinhamento', fr: 'Principe 1 • Stratégie & Alignement' },
+        title: 'Hoshin Kanri',
+        pt: {
+          what: 'Desdobramento estratégico que traduz a visao da direção em 3 a 5 prioridades anuais e planos de ação no terreno.',
+          when: 'No planeamento anual e nas revisoes mensais entre direção e equipas.',
+          impact: 'Eliminar projetos dispersos e alinhar todas as equipas nas mesmas metas de prazo e margem.',
+        },
+        fr: {
+          what: 'Déploiement stratégique traduisant la vision de la direction en 3 à 5 priorités annuelles et plans terrain.',
+          when: 'Lors de la planification annuelle et des revues mensuelles direction-équipes.',
+          impact: 'Supprimer les projets dispersés et aligner toutes les équipes sur les mêmes cibles délai et marge.',
+        },
+      },
+      'VoC': {
+        principleTag: { pt: 'Principio 2 • Valor pelo Cliente', fr: 'Principe 2 • Valeur Client' },
+        title: 'Voice of the Customer (VoC)',
+        pt: {
+          what: 'Recolha estruturada das necessidades reais e criterios pelos quais o cliente paga.',
+          when: 'Antes de desenhar ou rever processos, produtos ou níveis de servico.',
+          impact: 'Cortar atividades internas que não acrescentam valor percebido pelo cliente.',
+        },
+        fr: {
+          what: 'Collecte structurée des attentes réelles et critères pour lesquels le client paie.',
+          when: 'Avant de concevoir ou réviser processus, produits ou niveaux de service.',
+          impact: 'Couper les tâches internes sans valeur perçue par le client.',
+        },
+      },
+      'QFD': {
+        principleTag: { pt: 'Principio 2 • Valor pelo Cliente', fr: 'Principe 2 • Valeur Client' },
+        title: 'QFD — Quality Function Deployment',
+        pt: {
+          what: 'Matriz que converte a Voz do Cliente em especificações técnicas e parametros de controlo.',
+          when: 'No lancamento de novos produtos ou revisao de tolerâncias técnicas.',
+          impact: 'Evitar custos de sobre-qualidade interna e defeitos de conceção.',
+        },
+        fr: {
+          what: 'Matrice convertissant la Voix du Client en spécifications techniques et paramètres de contrôle.',
+          when: 'Lors du lancement de nouveaux produits ou de la révision des tolérances.',
+          impact: 'Éviter les coûts de sur-qualité interne et défauts de conception.',
+        },
+      },
+      '5S': {
+        principleTag: { pt: 'Principio 3 • Disciplina Visual', fr: 'Principe 3 • Discipline Visuelle' },
+        title: 'Metodologia 5S',
+        pt: {
+          what: 'Separar, Ordenar, Limpar, Padronizar e Manter para tornar qualquer anomalia visivel em segundos.',
+          when: 'Como base imediata em qualquer oficina, armazém ou escritorio.',
+          impact: 'Eliminar tempos perdidos a procurar ferramentas e reduzir acidentes.',
+        },
+        fr: {
+          what: 'Trier, Ranger, Nettoyer, Standardiser et Maintenir pour rendre toute anomalie visible en quelques secondes.',
+          when: 'Comme socle immédiat dans tout atelier, entrepôt ou bureau.',
+          impact: 'Éliminer les temps perdus à chercher des outils et réduire les accidents.',
+        },
+      },
+      'VSM': {
+        principleTag: { pt: 'Principio 3 • Corte de Desperdicios', fr: 'Principe 3 • Élimination des Pertes' },
+        title: 'VSM — Mapa do Fluxo de Valor',
+        pt: {
+          what: 'Mapeamento ponta-a-ponta do fluxo físico e de informacao para separar Valor Acrescentado de esperas.',
+          when: 'Para diagnosticar prazos longos e desenhar o fluxo futuro enxuto.',
+          impact: 'Reduzir o Lead Time total em 30% a 50% atacando tempos de espera.',
+        },
+        fr: {
+          what: 'Cartographie de bout en bout des flux physiques et d’information séparant Valeur Ajoutée et attentes.',
+          when: 'Pour diagnostiquer les délais longs et bâtir le flux futur cible.',
+          impact: 'Réduire le Lead Time total de 30 % à 50 % en éliminant les attentes.',
+        },
+      },
+      'Kanban': {
+        principleTag: { pt: 'Principio 4 • Fluxo Continuo', fr: 'Principe 4 • Flux Continu' },
+        title: 'Sistema Kanban',
+        pt: {
+          what: 'Sinalização visual que limita o trabalho em curso (WIP) e aciona reposicoes apenas ao consumo real.',
+          when: 'Entre postos de produção, armazém e fornecedores.',
+          impact: 'Eliminar ruturas de componentes e reduzir stock intermédio.',
+        },
+        fr: {
+          what: 'Signalisation visuelle limitant les en-cours (WIP) et déclenchant le réapprovisionnement à la consommation.',
+          when: 'Entre postes de production, magasin et fournisseurs.',
+          impact: 'Supprimer les ruptures de composants et réduire les en-cours.',
+        },
+      },
+      'Balanceamento': {
+        principleTag: { pt: 'Principio 4 • Fluxo & Takt Time', fr: 'Principe 4 • Flux & Takt Time' },
+        title: 'Balanceamento de Linha',
+        pt: {
+          what: 'Distribuicao equilibrada das tarefas pelos postos ao ritmo da procura (Takt Time).',
+          when: 'Sempre que existam postos gargalo a criar filas de espera.',
+          impact: 'Aumentar a cadência da linha sem comprar equipamento nem contratar.',
+        },
+        fr: {
+          what: 'Répartition équilibrée des tâches entre postes au rythme de la demande (Takt Time).',
+          when: 'Dès que des postes goulots créent des files d’attente.',
+          impact: 'Augmenter la cadence de la ligne sans investissement ni embauche.',
+        },
+      },
+      'JIT': {
+        principleTag: { pt: 'Principio 5 • Produção Puxada', fr: 'Principe 5 • Production Tirée' },
+        title: 'Just-in-Time (JIT)',
+        pt: {
+          what: 'Produzir e entregar apenas o artigo certo, na quantidade certa e no momento pedido.',
+          when: 'Para substituir lotes empurrados por previsões.',
+          impact: 'Libertar tesouraria imobilizada em stock e reduzir obsolescencia.',
+        },
+        fr: {
+          what: 'Produire et livrer uniquement le bon article, en juste quantité et au moment demandé.',
+          when: 'Pour remplacer les lots poussés sur prévisions.',
+          impact: 'Libérer la trésorerie immobilisée en stock et réduire l’obsolescence.',
+        },
+      },
+      'Heijunka': {
+        principleTag: { pt: 'Principio 5 • Nivelamento', fr: 'Principe 5 • Lissage' },
+        title: 'Heijunka (Nivelamento)',
+        pt: {
+          what: 'Nivelamento do volume e mix de produção numa sequência diária estavel.',
+          when: 'Em ambientes com procura variavel para evitar picos e horas extra.',
+          impact: 'Estabilizar a carga das equipas e fornecedores.',
+        },
+        fr: {
+          what: 'Lissage du volume et du mix de production sur une séquence quotidienne stable.',
+          when: 'Dans les environnements à demande variable pour éviter à-coups et heures supp.',
+          impact: 'Stabiliser la charge des équipes et des fournisseurs.',
+        },
+      },
+      'SOP': {
+        principleTag: { pt: 'Principio 6 • Padronização', fr: 'Principe 6 • Standardisation' },
+        title: 'SOP — Procedimentos Padrão Visuais',
+        pt: {
+          what: 'Folha visual de 1 pagina no posto com a melhor sequência, pontos críticos e tempo-referência.',
+          when: 'Para eliminar variabilidade entre turnos e acelerar a formação.',
+          impact: 'Reduzir o tempo de autonomia de novos operadores e estabilizar a qualidade.',
+        },
+        fr: {
+          what: 'Fiche visuelle d’une page au poste décrivant la meilleure séquence, les points clés et le temps standard.',
+          when: 'Pour supprimer la variabilité entre équipes et accélérer l’intégration.',
+          impact: 'Réduire le temps de montée en compétence et stabiliser la qualité.',
+        },
+      },
+      'Checklists': {
+        principleTag: { pt: 'Principio 6 • Estabilidade', fr: 'Principe 6 • Stabilité' },
+        title: 'Checklists Operacionais',
+        pt: {
+          what: 'Verificação objetiva de 4 a 6 pontos críticos antes do arranque ou mudança de série.',
+          when: 'Nos arranques de turno, setups e controlos de segurança.',
+          impact: 'Prevenir defeitos de arranque e paragens evitaveis.',
+        },
+        fr: {
+          what: 'Vérification objective de 4 à 6 points critiques avant démarrage ou changement de série.',
+          when: 'Aux prises de poste, réglages et contrôles sécurité.',
+          impact: 'Prévenir les défauts de démarrage et arrêts évitables.',
+        },
+      },
+      '5 Porquês': {
+        principleTag: { pt: 'Principio 7 • Causa Raiz', fr: 'Principe 7 • Cause Racine' },
+        title: 'Metodo dos 5 Porquês',
+        pt: {
+          what: 'Questionamento sucessivo no terreno até identificar a causa sistémica por tras do sintoma.',
+          when: 'Perante qualquer desvio, avaria ou defeito recorrente.',
+          impact: 'Erradicar problemas na origem em vez de aplicar remendos.',
+        },
+        fr: {
+          what: 'Questionnement successif sur le terrain jusqu’à identifier la cause systémique derrière le symptôme.',
+          when: 'Face à tout écart, panne ou défaut récurrent.',
+          impact: 'Éradiquer les problèmes à la source plutôt que d’appliquer des rustines.',
+        },
+      },
+      'Ishikawa': {
+        principleTag: { pt: 'Principio 7 • Causa Raiz', fr: 'Principe 7 • Cause Racine' },
+        title: 'Diagrama de Ishikawa (6M)',
+        pt: {
+          what: 'Análise estruturada em equipa das causas potenciais (Metodo, Máquina, Mão de obra, Material, Medida, Meio).',
+          when: 'Em problemas multifatoriais onde a causa raiz não e imediata.',
+          impact: 'Orientar ações corretivas eficazes baseadas em factos.',
+        },
+        fr: {
+          what: 'Analyse structurée en équipe des causes potentielles selon les 6M (Méthode, Machine, Main-d’œuvre, Matière, Mesure, Milieu).',
+          when: 'Sur les problèmes multifactoriels dont la cause n’est pas immédiate.',
+          impact: 'Orienter des actions correctives durables basées sur les faits.',
+        },
+      },
+      'Gestão Visual': {
+        principleTag: { pt: 'Principio 8 • Transparência & Equipas', fr: 'Principe 8 • Transparence & Équipes' },
+        title: 'Gestão Visual & Rituais SQCDP',
+        pt: {
+          what: 'Quadros visuais no terreno permitindo ler em 5 segundos o estado Verde/Vermelho da operação.',
+          when: 'Nas reuniões diárias de 10 minutos em pe junto a linha.',
+          impact: 'Reação no proprio dia aos desvios e envolvimento direto dos operadores.',
+        },
+        fr: {
+          what: 'Tableaux visuels terrain permettant de lire en 5 secondes l’état Vert/Rouge de l’opération.',
+          when: 'Lors des points quotidiens de 10 minutes debout devant la ligne.',
+          impact: 'Réaction le jour même aux écarts et implication directe des opérateurs.',
+        },
+      },
+      'PDCA': {
+        principleTag: { pt: 'Principio 9 • Kaizen Diário', fr: 'Principe 9 • Kaizen Quotidien' },
+        title: 'Ciclo PDCA (Plan · Do · Check · Act)',
+        pt: {
+          what: 'Metodo científico de melhoria continua: planear, testar em pequena escala, medir e padronizar.',
+          when: 'Em todas as melhorias diárias e resolução de problemas.',
+          impact: 'Consolidar pequenos ganhos diários sem retrocessos.',
+        },
+        fr: {
+          what: 'Méthode scientifique d’amélioration continue : planifier, tester à petite échelle, mesurer et standardiser.',
+          when: 'Dans toutes les améliorations quotidiennes et résolutions de problèmes.',
+          impact: 'Consolider les petits gains quotidiens sans retour en arrière.',
+        },
+      },
+    };
+
+    // État global
+    let currentLang = safeStorageGet(STORAGE_KEY_LANG) === 'fr' ? 'fr' : 'pt';
+    let currentView = 'overview';
+    let activeAxisIndex = 0;
+    let showBenchmark = true;
+
+    let answers = (() => {
+      try {
+        const saved = JSON.parse(safeStorageGet(STORAGE_KEY_ANSWERS));
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return {};
+    })();
+
+    const i18n = {
+      pt: {
+        navIntro: '01. Apresentação',
+        navQuiz: '02. Questionário',
+        navRadar: '03. Radar & Plano',
+        backLink: 'Avaliações de Maturidade',
+        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
+        heroTitle: 'MATURIDADE LEAN: 9 PRINCIPIOS PARA VENCER',
+        heroDesc: 'Este questionário avalia o nível de maturidade operacional da sua organizacao em 6 eixos chave — da mentalidade e fluxo puxado a padronização e cultura Kaizen. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.',
+        stat1: 'EIXOS GEMBA',
+        stat2: 'PERGUNTAS',
+        stat3: 'DURACAO',
+        stat4: 'NIVEIS MATURIDADE',
+        btnStart: 'Iniciar Diagnóstico (30 Perguntas)',
+        btnDemo: 'Ver Exemplo Radar',
+        scaleHeader: 'ESCALA DE MATURIDADE LEAN — NIVEIS 1 A 5',
+        card1Title: 'Questionário',
+        card1Desc: '30 situacoes observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual.',
+        card2Title: 'Pontuação',
+        card2Desc: 'Cada resposta vale de 1 a 5. A média aritmetica das 5 perguntas define o nível do eixo. O índice global corresponde a média dos 6 eixos.',
+        card3Title: 'Radar & Plano',
+        card3Desc: 'O gráfico Radar exibe os 6 eixos em simultaneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.',
+        btnReset: 'Reiniciar',
+        btnCompleteNow: 'Completar Questionário',
+        repReadyTitle: 'Resultado do Diagnóstico de Maturidade Lean',
+        btnEditAnswers: '✎ Rever Respostas',
+        radarCopyBtn: '📋 Copiar Resumo',
+        radarPrintBtn: '🖨 Exportar / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        legendOrg: 'A Sua Operação',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Pontuação nos 6 Eixos',
+        axesAvgHint: 'Média de 5 perguntas / eixo',
+        roadmapKicker: 'ROTEIRO PRATICO GEMBA',
+        roadmapTitle: 'Prioridades de Ação por Horizonte',
+        toolHint: 'Clique nas ferramentas para ver a ficha prática',
+        drawerWhatLabel: 'O QUE E',
+        drawerWhenLabel: 'QUANDO APLICAR',
+        drawerImpactLabel: 'EXEMPLO NO GEMBA',
+        drawerCloseBtn: 'Fechar',
+      },
+      fr: {
+        navIntro: '01. Présentation',
+        navQuiz: '02. Questionnaire',
+        navRadar: '03. Radar & Plan',
+        backLink: 'Évaluations de Maturité',
+        heroKicker: 'OUTIL DE DIAGNOSTIC OPEX LEAN',
+        heroTitle: 'MATURITÉ LEAN : 9 PRINCIPES POUR VAINCRE',
+        heroDesc: 'Ce questionnaire évalue le niveau de maturité opérationnelle de votre organisation sur 6 axes clés — de la mentalité et du flux tiré à la standardisation et la culture Kaizen. À la fin, vous recevez un graphique Radar immédiat, un score par axe et des priorités terrain.',
+        stat1: 'AXES GEMBA',
+        stat2: 'QUESTIONS',
+        stat3: 'DURÉE',
+        stat4: 'NIVEAUX MATURITÉ',
+        btnStart: 'Démarrer le Diagnostic (30 Questions)',
+        btnDemo: 'Voir Exemple Radar',
+        scaleHeader: 'ÉCHELLE DE MATURITÉ LEAN — NIVEAUX 1 À 5',
+        card1Title: 'Questionnaire',
+        card1Desc: '30 situations observables sur le terrain (5 questions pour chacun des 6 axes). Pour chaque question, sélectionnez l’affirmation de 1 à 5 qui décrit le mieux la réalité actuelle.',
+        card2Title: 'Notation',
+        card2Desc: 'Chaque réponse vaut de 1 à 5. La moyenne des 5 questions définit le niveau de l’axe. Le résultat global est la moyenne des 6 axes.',
+        card3Title: 'Radar & Plan',
+        card3Desc: 'Le Radar affiche les 6 axes simultanément face au benchmark industriel (3.50) et génère automatiquement les priorités pratiques pour le Gemba.',
+        btnReset: 'Réinitialiser',
+        btnCompleteNow: 'Compléter le Questionnaire',
+        repReadyTitle: 'Résultat du Diagnostic de Maturité Lean',
+        btnEditAnswers: '✎ Revoir les Réponses',
+        radarCopyBtn: '📋 Copier le Résumé',
+        radarPrintBtn: '🖨 Exporter / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURITÉ',
+        legendOrg: 'Votre Opération',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Score sur les 6 Axes',
+        axesAvgHint: 'Moyenne de 5 questions / axe',
+        roadmapKicker: 'FEUILLE DE ROUTE TERRAIN',
+        roadmapTitle: 'Priorités d’Action par Horizon',
+        toolHint: 'Cliquez sur les outils pour voir la fiche pratique',
+        drawerWhatLabel: 'QU’EST-CE QUE C’EST',
+        drawerWhenLabel: 'QUAND L’APPLIQUER',
+        drawerImpactLabel: 'EXEMPLE SUR LE GEMBA',
+        drawerCloseBtn: 'Fermer',
+      },
+    };
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-message');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function navigateTo(view) {
+      currentView = view;
+      ['overview', 'assessment', 'results'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('[data-view-tab]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-view-tab') === view;
+        btn.className = isActive
+          ? 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer flex items-center gap-1.5'
+          : 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'assessment') renderAssessment();
+      if (view === 'results') renderResults();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      safeStorageSet(STORAGE_KEY_LANG, lang);
+      document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'fr';
+
+      const btnPt = document.getElementById('btn-pt');
+      const btnFr = document.getElementById('btn-fr');
+      btnPt.className = lang === 'pt'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+      btnFr.className = lang === 'fr'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+
+      renderOverview();
+      updateGlobalProgress();
+      if (currentView === 'assessment') renderAssessment();
+      if (currentView === 'results') renderResults();
+    }
+
+    // =========================================================================
+    // VUE 1 : FRISE DES 5 NIVEAUX DE MATURITÉ
+    // =========================================================================
+    function renderOverview() {
+      const grid = document.getElementById('maturity-stepper-grid');
+      if (!grid) return;
+      const lang = currentLang;
+
+      grid.innerHTML = MATURITY_LEVELS.map((m) => `
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="w-10 h-10 rounded-full ${m.badgeStyle} border-4 border-white shadow font-mono font-extrabold text-sm flex items-center justify-center">
+            ${m.level}
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-brand-charcoal">${m.name[lang]}</div>
+            <div class="text-[11px] text-brand-muted">${m.subtitle[lang]}</div>
+          </div>
+          <div class="w-full flex-grow rounded-xl p-4 text-left border shadow-xs ${m.cardStyle} flex flex-col justify-between space-y-2">
+            <div>
+              <div class="font-mono text-[10px] opacity-80">${m.range}</div>
+              <div class="font-extrabold text-sm mt-0.5">${lang === 'pt' ? 'Nível' : 'Niveau'} ${m.level} — ${m.name[lang]}</div>
+              <p class="text-xs leading-relaxed mt-2 opacity-95">${m.description[lang]}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // VUE 2 : QUESTIONNAIRE FLUIDE (AUTO-FOCUS QUESTION SUIVANTE)
+    // =========================================================================
+    function updateGlobalProgress() {
+      const count = Object.keys(answers).length;
+      const pct = Math.round((count / 30) * 100);
+      const pill = document.getElementById('header-progress-pill');
+      const txt = document.getElementById('global-progress-text');
+      const bar = document.getElementById('global-progress-bar');
+
+      if (pill) pill.textContent = `${count}/30`;
+      if (txt) txt.textContent = `${count} / 30 (${pct}%)`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function renderAssessment() {
+      updateGlobalProgress();
+      const lang = currentLang;
+      const ax = AXES_DATA[activeAxisIndex];
+
+      // En-tête axe actif
+      const stepBadge = document.getElementById('axis-step-badge');
+      const headerTitle = document.getElementById('axis-header-title');
+      if (stepBadge) stepBadge.textContent = `${lang === 'pt' ? 'EIXO' : 'AXE'} ${ax.id}/06`;
+      if (headerTitle) headerTitle.textContent = ax.title[lang];
+
+      // Onglets des 6 axes
+      const tabsContainer = document.getElementById('axis-tabs-container');
+      if (tabsContainer) {
+        tabsContainer.innerHTML = AXES_DATA.map((item, idx) => {
+          const answeredCount = item.questions.filter((q) => answers[q.id]).length;
+          const isComplete = answeredCount === 5;
+          const isActive = idx === activeAxisIndex;
+
+          let style = 'bg-brand-bg text-brand-slate border-brand-border hover:border-brand-orange';
+          if (isActive) style = 'bg-brand-charcoal text-white border-brand-charcoal ring-2 ring-brand-orange/40';
+          else if (isComplete) style = 'bg-brand-orangeLight text-brand-charcoal border-brand-orange';
+
+          return `
+            <button type="button" onclick="selectAxis(${idx})"
+              class="p-2 rounded-lg border text-left transition flex items-center justify-between cursor-pointer ${style}">
+              <span class="text-[11px] font-mono font-bold truncate">${item.short[lang]}</span>
+              <span class="text-[11px] font-mono font-bold ${isActive || isComplete ? 'text-brand-orange' : 'text-brand-muted'}">
+                ${answeredCount}/5${isComplete ? ' ✓' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Les 5 questions de l'axe actif
+      const content = document.getElementById('active-axis-content');
+      if (content) {
+        content.innerHTML = ax.questions.map((q, qIdx) => {
+          const currentVal = answers[q.id] || 0;
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            const score = optIdx + 1;
+            const isSelected = currentVal === score;
+            return `
+              <button type="button" onclick="selectAnswer('${q.id}', ${score}, ${qIdx})"
+                class="option-card w-full text-left p-3 rounded-lg border border-brand-border bg-white flex items-start gap-3 cursor-pointer ${isSelected ? 'selected' : ''}">
+                <span class="w-6 h-6 rounded font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                  isSelected ? 'bg-brand-orange text-white' : 'bg-brand-bg text-brand-charcoal border border-brand-border'
+                }">
+                  ${score}
+                </span>
+                <span class="text-xs sm:text-sm leading-snug ${isSelected ? 'font-bold text-brand-charcoal' : 'text-brand-slate'}">
+                  ${opt[lang]}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div id="card-${q.id}" class="bg-white rounded-xl border ${currentVal ? 'border-brand-orange/50' : 'border-brand-border'} p-5 shadow-xs space-y-3.5 transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${q.id}</span>
+                    <span class="text-[11px] font-mono text-brand-muted">${q.principle[lang]}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-brand-charcoal">${q.text[lang]}</h3>
+                </div>
+                ${
+                  currentVal
+                    ? `<span class="shrink-0 text-xs font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${currentVal}/5</span>`
+                    : ''
+                }
+              </div>
+              <div class="space-y-2">${optionsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Boutons navigation
+      const btnPrev = document.getElementById('btn-prev-axis');
+      const btnNext = document.getElementById('btn-next-axis');
+      const statusHint = document.getElementById('axis-status-hint');
+
+      if (btnPrev) {
+        btnPrev.disabled = activeAxisIndex === 0;
+        btnPrev.textContent = lang === 'pt' ? '← Eixo Anterior' : '← Axe Précédent';
+      }
+
+      if (btnNext) {
+        if (activeAxisIndex === AXES_DATA.length - 1) {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Ver Radar &amp; Plano</span><span>✓</span>' : '<span>Voir Radar &amp; Plan</span><span>✓</span>';
+        } else {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Próximo Eixo</span><span>→</span>' : '<span>Axe Suivant</span><span>→</span>';
+        }
+      }
+
+      if (statusHint) {
+        const done = ax.questions.filter((q) => answers[q.id]).length;
+        statusHint.textContent = lang === 'pt'
+          ? `${done} de 5 perguntas respondidas neste eixo`
+          : `${done} sur 5 questions répondues sur cet axe`;
+      }
+    }
+
+    function selectAxis(idx) {
+      activeAxisIndex = idx;
+      renderAssessment();
+      window.scrollTo({ top: 70, behavior: 'smooth' });
+    }
+
+    function selectAnswer(questionId, score, qIdx) {
+      answers[questionId] = score;
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      renderAssessment();
+
+      // Fluidité UX : défilement doux vers la question suivante de l'axe
+      const ax = AXES_DATA[activeAxisIndex];
+      if (qIdx < ax.questions.length - 1) {
+        const nextQ = ax.questions[qIdx + 1];
+        const nextEl = document.getElementById(`card-${nextQ.id}`);
+        if (nextEl) {
+          setTimeout(() => {
+            nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 140);
+        }
+      } else {
+        // Si les 5 questions de l'axe sont complètes, défilement vers le bouton Suivant
+        const btnNext = document.getElementById('btn-next-axis');
+        if (btnNext) {
+          setTimeout(() => {
+            btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 140);
+        }
+      }
+    }
+
+    function prevAxis() {
+      if (activeAxisIndex > 0) {
+        activeAxisIndex--;
+        renderAssessment();
+        window.scrollTo({ top: 70, behavior: 'smooth' });
+      }
+    }
+
+    function nextAxis() {
+      if (activeAxisIndex < AXES_DATA.length - 1) {
+        activeAxisIndex++;
+        renderAssessment();
+        window.scrollTo({ top: 70, behavior: 'smooth' });
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    function resetAssessment() {
+      answers = {};
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      activeAxisIndex = 0;
+      renderAssessment();
+      showToast(currentLang === 'pt' ? 'Questionário reiniciado.' : 'Questionnaire réinitialisé.');
+    }
+
+    function loadSampleDiagnostic() {
+      answers = {
+        Q01: 3, Q02: 2, Q03: 2, Q04: 3, Q05: 2,
+        Q06: 3, Q07: 2, Q08: 4, Q09: 3, Q10: 3,
+        Q11: 2, Q12: 2, Q13: 3, Q14: 2, Q15: 2,
+        Q16: 3, Q17: 3, Q18: 3, Q19: 2, Q20: 2,
+        Q21: 4, Q22: 3, Q23: 4, Q24: 3, Q25: 3,
+        Q26: 3, Q27: 3, Q28: 2, Q29: 3, Q30: 3,
+      };
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      updateGlobalProgress();
+      navigateTo('results');
+    }
+
+    // =========================================================================
+    // VUE 3 : CALCULS, RADAR SVG & PLAN D'ACTION
+    // =========================================================================
+    function computeMetrics() {
+      const axisResults = AXES_DATA.map((ax) => {
+        let sum = 0;
+        let answered = 0;
+        ax.questions.forEach((q) => {
+          if (answers[q.id]) {
+            sum += answers[q.id];
+            answered++;
+          } else {
+            sum += 1;
+          }
+        });
+        return {
+          ...ax,
+          score: Number((sum / ax.questions.length).toFixed(2)),
+          answered,
+        };
+      });
+
+      const globalScore = Number((axisResults.reduce((acc, a) => acc + a.score, 0) / axisResults.length).toFixed(2));
+
+      let levelObj = MATURITY_LEVELS[0];
+      if (globalScore > 4.2) levelObj = MATURITY_LEVELS[4];
+      else if (globalScore > 3.4) levelObj = MATURITY_LEVELS[3];
+      else if (globalScore > 2.6) levelObj = MATURITY_LEVELS[2];
+      else if (globalScore > 1.8) levelObj = MATURITY_LEVELS[1];
+
+      const allQuestions = [];
+      AXES_DATA.forEach((ax) => {
+        ax.questions.forEach((q) => {
+          allQuestions.push({
+            ...q,
+            axisShort: ax.short[currentLang],
+            score: answers[q.id] || 1,
+          });
+        });
+      });
+      allQuestions.sort((a, b) => a.score - b.score);
+
+      return {
+        axisResults,
+        globalScore,
+        levelObj,
+        totalAnswered: Object.keys(answers).length,
+        priorities: allQuestions.slice(0, 6),
+      };
+    }
+
+    function toggleBenchmark() {
+      showBenchmark = !showBenchmark;
+      const btn = document.getElementById('btn-toggle-benchmark');
+      const legend = document.getElementById('legend-benchmark');
+      if (btn) btn.textContent = showBenchmark ? 'Benchmark: ON' : 'Benchmark: OFF';
+      if (legend) legend.style.opacity = showBenchmark ? '1' : '0.35';
+      renderResults();
+    }
+
+    function renderResults() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+
+      const warningEl = document.getElementById('incomplete-warning');
+      const warningText = document.getElementById('incomplete-warning-text');
+      if (warningEl) {
+        if (metrics.totalAnswered < 30) {
+          warningEl.classList.remove('hidden');
+          if (warningText) {
+            warningText.textContent = lang === 'pt'
+              ? `Respondeu a ${metrics.totalAnswered} de 30 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              : `Vous avez répondu à ${metrics.totalAnswered} sur 30 questions. Les questions en attente prennent la valeur minimale (1.00).`;
+          }
+        } else {
+          warningEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
+
+      drawRadarChart(metrics.axisResults);
+
+      // Breakdown par axe
+      const breakdownEl = document.getElementById('axes-breakdown-list');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = metrics.axisResults.map((ax, idx) => {
+          const pct = (ax.score / 5) * 100;
+          const diff = (ax.score - 3.5).toFixed(2);
+          const diffSign = diff >= 0 ? `+${diff}` : diff;
+          return `
+            <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-charcoal text-white">${ax.id}</span>
+                  <span class="font-bold text-xs sm:text-sm text-brand-charcoal">${ax.title[lang]}</span>
+                </div>
+                <div class="flex items-center gap-2.5 font-mono text-xs">
+                  <span class="${diff >= 0 ? 'text-emerald-700' : 'text-brand-orange'} font-semibold">${diffSign}</span>
+                  <span class="font-extrabold text-brand-charcoal">${ax.score.toFixed(2)} / 5.00</span>
+                </div>
+              </div>
+              <div class="relative w-full h-2 bg-white rounded-full overflow-hidden border border-brand-border">
+                <div class="h-full bg-brand-orange rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-brand-charcoal" style="left: 70%;"></div>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="selectAxisAndGo(${idx})" class="text-[11px] font-mono font-bold text-brand-slate hover:text-brand-orange cursor-pointer">
+                  ${lang === 'pt' ? 'Ajustar perguntas →' : 'Ajuster questions →'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Plan d'action 3 horizons
+      const actionGrid = document.getElementById('action-plan-grid');
+      if (actionGrid) {
+        const horizons = [
+          {
+            title: lang === 'pt' ? '0–30 Dias · Quick Wins Gemba' : '0–30 Jours · Quick Wins Gemba',
+            badge: 'PRIORIDADE 1',
+            badgeClass: 'bg-brand-orange text-white',
+            items: metrics.priorities.slice(0, 2),
+          },
+          {
+            title: lang === 'pt' ? '30–90 Dias · Fluxo & Padrões' : '30–90 Jours · Flux & Standards',
+            badge: 'PRIORIDADE 2',
+            badgeClass: 'bg-brand-charcoal text-white',
+            items: metrics.priorities.slice(2, 4),
+          },
+          {
+            title: lang === 'pt' ? '90+ Dias · Cultura Kaizen' : '90+ Jours · Culture Kaizen',
+            badge: 'PRIORIDADE 3',
+            badgeClass: 'bg-brand-slate text-white',
+            items: metrics.priorities.slice(4, 6),
+          },
+        ];
+
+        actionGrid.innerHTML = horizons.map((h) => `
+          <div class="rounded-xl border border-brand-border bg-brand-bg/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${h.badgeClass}">${h.badge}</span>
+            </div>
+            <h4 class="font-bold text-sm text-brand-charcoal border-b border-brand-border pb-2">${h.title}</h4>
+            <div class="space-y-2.5">
+              ${h.items.map((item) => `
+                <div class="p-3 rounded-lg bg-white border border-brand-border space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-brand-orange font-bold">${item.axisShort} · ${item.id}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-brand-bg text-brand-charcoal font-bold">${item.score}/5</span>
+                  </div>
+                  <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
+                  <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
+                  <div class="pt-1">
+                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${item.tool}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectAxisAndGo(idx) {
+      activeAxisIndex = idx;
+      navigateTo('assessment');
+    }
+
+    function drawRadarChart(axisResults) {
+      const svg = document.getElementById('radar-svg');
+      if (!svg) return;
+
+      const cx = 190;
+      const cy = 170;
+      const maxR = 108;
+      const numAxes = 6;
+      const levels = [1, 2, 3, 4, 5];
+
+      const getPoint = (index, value) => {
+        const angle = (Math.PI * 2 * index) / numAxes - Math.PI / 2;
+        const r = (value / 5) * maxR;
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+      };
+
+      let html = '';
+      levels.forEach((lvl) => {
+        const pts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, lvl);
+          pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="#D4D6DA" stroke-width="${lvl === 5 ? '1.5' : '1'}" stroke-dasharray="${lvl === 5 ? 'none' : '3 3'}" />`;
+        html += `<text x="${cx + 4}" y="${(cy - (lvl / 5) * maxR + 10).toFixed(1)}" fill="#64748B" font-size="9" font-family="JetBrains Mono, monospace">${lvl}</text>`;
+      });
+
+      for (let i = 0; i < numAxes; i++) {
+        const pEnd = getPoint(i, 5);
+        html += `<line x1="${cx}" y1="${cy}" x2="${pEnd.x.toFixed(1)}" y2="${pEnd.y.toFixed(1)}" stroke="#D4D6DA" stroke-width="1" />`;
+
+        const pLabel = getPoint(i, 5.95);
+        let anchor = 'middle';
+        if (pLabel.x < cx - 15) anchor = 'end';
+        else if (pLabel.x > cx + 15) anchor = 'start';
+
+        html += `<text x="${pLabel.x.toFixed(1)}" y="${(pLabel.y + 3).toFixed(1)}" text-anchor="${anchor}" fill="#1E2229" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">${axisResults[i].short[currentLang]}</text>`;
+      }
+
+      if (showBenchmark) {
+        const benchPts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, 3.5);
+          benchPts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${benchPts.join(' ')}" fill="rgba(66, 75, 90, 0.10)" stroke="#424B5A" stroke-width="1.5" stroke-dasharray="5 3" />`;
+      }
+
+      const orgPts = axisResults.map((ax, i) => getPoint(i, ax.score));
+      const orgPolygon = orgPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      html += `<polygon points="${orgPolygon}" fill="rgba(215, 87, 0, 0.25)" stroke="#D75700" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      orgPts.forEach((p, i) => {
+        const safeName = escapeHtml(axisResults[i].title[currentLang]);
+        const scoreVal = axisResults[i].score.toFixed(2);
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#D75700" stroke="#1E2229" stroke-width="1.5" class="cursor-pointer"
+          onmouseenter="showRadarTooltip(event, '${safeName}', '${scoreVal}')" onmouseleave="hideRadarTooltip()" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function showRadarTooltip(event, name, score) {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (!tooltip) return;
+      tooltip.innerHTML = `<div class="font-bold text-orange-300">${name}</div><div class="font-mono text-xs mt-0.5">${score} / 5.00</div>`;
+      tooltip.classList.remove('hidden');
+      const rect = event.target.ownerSVGElement.parentElement.getBoundingClientRect();
+      tooltip.style.left = `${Math.min(event.clientX - rect.left + 12, rect.width - 150)}px`;
+      tooltip.style.top = `${Math.max(event.clientY - rect.top - 10, 10)}px`;
+    }
+
+    function hideRadarTooltip() {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (tooltip) tooltip.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODALE OUTIL LEAN
+    // =========================================================================
+    function openToolDrawer(toolKey) {
+      const spec = TOOLS_TECHNICAL_SPECS[toolKey];
+      if (!spec) return;
+      const content = spec[currentLang];
+      document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
+      document.getElementById('drawer-tool-title').textContent = spec.title;
+      document.getElementById('drawer-what-text').textContent = content.what;
+      document.getElementById('drawer-when-text').textContent = content.when;
+      document.getElementById('drawer-impact-text').textContent = content.impact;
+      document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+    }
+
+    function closeToolDrawer(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('tool-drawer-overlay').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // EXPORTATION (COPIER & PDF)
+    // =========================================================================
+    function copyReportSummary() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const lines = [
+        `OPEX LEAN · MATURIDADE LEAN (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+        '',
+        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        '',
+        `${lang === 'pt' ? 'Top 3 Prioridades Gemba:' : 'Top 3 Priorités Gemba :'}`,
+        ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
+      ];
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function exportPrintableReport() {
+      window.print();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+      navigateTo('overview');
+    });
+  </script>
+</body>
+</html>

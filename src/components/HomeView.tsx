@@ -1,7 +1,9 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Building2,
+  Calendar,
   Check,
   ChevronDown,
   Copy,
@@ -9,27 +11,40 @@ import {
   Lock,
   Pause,
   Play,
-  Printer,
   Quote,
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { AppView, DiagnosticSubmission, IndustrialTool, Language, ToolCategory } from '../types';
+import { AppView, DiagnosticSubmission, Language } from '../types';
 import { useModalA11y } from '../utils/useModalA11y';
+
+const ToolsCatalogModal = lazy(() =>
+  import('./ToolsCatalogModal').then((m) => ({ default: m.ToolsCatalogModal }))
+);
+const Fiches73Section = lazy(() =>
+  import('./Fiches73Section').then((m) => ({ default: m.Fiches73Section }))
+);
+const CashTrsSimulator = lazy(() =>
+  import('./CashTrsSimulator').then((m) => ({ default: m.CashTrsSimulator }))
+);
 import {
+  CALENDAR_CONTACT_URL,
   CONTACT_EMAIL,
   homeCopy,
-  industrialTools,
-  LINKEDIN_URL,
   WHATSAPP_NUMBER,
 } from '../data/homeData';
 
 const HERO_GEMBA_IMAGE = '/src/assets/images/hero_gemba_factory_1795511926506.jpg';
+const APPROACH_GEMBA_IMAGE = '/src/assets/images/approach_gemba_coaching_1796113014418.jpg';
+const DIAG_BRIEFING_IMAGE = '/src/assets/images/diag_gemba_briefing_1796113017013.jpg';
 const GEMBA_BOARD_IMAGE = '/src/assets/images/gemba_visual_board_1795511926674.jpg';
 const CASE_IMAGES = [
-  '/src/assets/images/case_aerospace_ops_1795511927919.jpg',
-  '/src/assets/images/case_chemical_plant_1795511928045.jpg',
-  '/src/assets/images/case_kaizen_assembly_1795511928523.jpg',
+  '/src/assets/images/case_03_aero_lab_1795798890628.jpg',
+  '/src/assets/images/case_02_rolling_mill_1795798891030.jpg',
+  '/src/assets/images/case_12_org_turnaround_1795798891261.jpg',
+  '/src/assets/images/case_10_procurement_1795798891947.jpg',
+  '/src/assets/images/case_07_seveso_chemical_1795798893245.jpg',
+  '/src/assets/images/case_05_retail_clean_1795798913802.jpg',
 ];
 
 function ResilientImage({
@@ -41,6 +56,7 @@ function ResilientImage({
   fetchPriority,
   width = 1280,
   height = 720,
+  useWebp = true,
 }: {
   src: string;
   alt: string;
@@ -50,6 +66,7 @@ function ResilientImage({
   fetchPriority?: 'high' | 'low' | 'auto';
   width?: number;
   height?: number;
+  useWebp?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -58,17 +75,18 @@ function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`bg-gradient-to-br from-slate-900 via-slate-800 to-[#0F172A] flex flex-col items-center justify-center gap-2 p-6 text-slate-300 ${className}`}
+        className={`bg-gradient-to-br from-slate-900 via-slate-800 to-opex-dark flex flex-col items-center justify-center gap-2 p-6 text-slate-300 ${className}`}
       >
-        <Factory className="w-8 h-8 text-[#D96B43]" />
+        <Factory className="w-8 h-8 text-opex-orange-bright" />
         <span className="text-xs font-mono tracking-wide text-slate-400 text-center">{fallbackLabel}</span>
       </div>
     );
   }
 
-  const webpSrc = /\.(jpg|jpeg|png)$/i.test(src)
-    ? src.replace(/\.(jpg|jpeg|png)$/i, '.webp')
-    : null;
+  const webpSrc =
+    useWebp && /\.(jpg|jpeg|png)$/i.test(src)
+      ? src.replace(/\.(jpg|jpeg|png)$/i, '.webp')
+      : null;
 
   return (
     <picture className="block w-full h-full">
@@ -91,32 +109,28 @@ function ResilientImage({
 
 interface HomeViewProps {
   lang: Language;
-  onNavigate: (view: AppView, sectionId?: string, prefillNotes?: string) => void;
+  onChangeLang?: (lang: Language) => void;
+  onNavigate: (
+    view: AppView,
+    sectionId?: string,
+    prefillNotes?: string,
+    hubToolId?: string | null
+  ) => void;
   prefillNotes?: string | null;
   onConsumedPrefill?: () => void;
 }
 
 export function HomeView({
   lang,
+  onChangeLang,
   onNavigate,
   prefillNotes = null,
   onConsumedPrefill,
 }: HomeViewProps) {
   const t = homeCopy[lang];
 
-  // ROI Simulator state
-  const [sectorWaste, setSectorWaste] = useState<number>(0.22);
-  const [operators, setOperators] = useState<number>(20);
-  const [hourlyCost, setHourlyCost] = useState<number>(18);
-
-  const totalHours = operators * 520;
-  const recoveredHours = Math.round(totalHours * sectorWaste * 0.5);
-  const quarterSavings = recoveredHours * hourlyCost;
-  const annualSavings = quarterSavings * 4;
-
-  // Tools Library state
-  const [toolFilter, setToolFilter] = useState<ToolCategory>('all');
-  const [selectedTool, setSelectedTool] = useState<IndustrialTool | null>(null);
+  // 73 Fiches Terrain Catalog Modal state
+  const [catalogOpen, setCatalogOpen] = useState(false);
 
   // Lean Success Stories Modal state
   const [selectedCaseIdx, setSelectedCaseIdx] = useState<number | null>(null);
@@ -158,11 +172,9 @@ export function HomeView({
   const [transferNotice, setTransferNotice] = useState<string | null>(null);
 
   const caseModalRef = useRef<HTMLDivElement>(null);
-  const toolModalRef = useRef<HTMLDivElement>(null);
 
   // Accessible modals: Escape, scroll-lock, focus trap & focus restoration
   useModalA11y(selectedCaseIdx !== null, caseModalRef, () => setSelectedCaseIdx(null));
-  useModalA11y(selectedTool !== null, toolModalRef, () => setSelectedTool(null));
 
   // Sync select defaults when language changes if untouched
   useEffect(() => {
@@ -187,8 +199,8 @@ export function HomeView({
     }));
     setTransferNotice(
       lang === 'fr'
-        ? 'Synthèse du Radar de Maturité (1–9) préremplie ci-dessous.'
-        : 'Síntese do Radar de Maturidade (1–9) pré-preenchida abaixo.'
+        ? 'Synthèse du Diagnostic Maturité (6 Axes / 30 Questions) préremplie ci-dessous.'
+        : 'Síntese do Diagnóstico Maturidade (6 Eixos / 30 Perguntas) pré-preenchida abaixo.'
     );
     onConsumedPrefill?.();
   }, [prefillNotes, onConsumedPrefill, lang]);
@@ -208,27 +220,19 @@ export function HomeView({
     return () => window.clearInterval(timer);
   }, [carouselPaused, carouselHovered, t.testimonials.items.length]);
 
-  const filteredTools =
-    toolFilter === 'all'
-      ? industrialTools
-      : industrialTools.filter((item) => item.category === toolFilter);
-
-  const numberLocale = lang === 'fr' ? 'fr-FR' : 'pt-PT';
-
-  const handleTransferRoiToForm = () => {
-    const formatted = quarterSavings.toLocaleString(numberLocale);
-    const prefix =
-      lang === 'fr'
-        ? `[Simulation ROI : ${operators} opérateurs | Potentiel estimé : ${formatted} € / 90j] `
-        : `[Simulação ROI: ${operators} operadores | Potencial estimado: ${formatted} € / 90d] `;
+  const handleTransferRoiToForm = (summaryLine: string) => {
     setFormState((prev) => ({
       ...prev,
-      notes: prev.notes.startsWith('[Simul') ? prev.notes : `${prefix}${prev.notes}`,
+      notes: prev.notes.includes('[Simulation Cash') || prev.notes.includes('[Simulação Cash')
+        ? `${summaryLine}\n${prev.notes.replace(/^\[Simula[^\n]*\n?/, '')}`
+        : prev.notes
+          ? `${summaryLine}\n${prev.notes}`
+          : summaryLine,
     }));
     setTransferNotice(
       lang === 'fr'
-        ? `Simulation ROI (${formatted} € / 90j) jointe aux notes de votre demande.`
-        : `Simulação ROI (${formatted} € / 90d) anexada às notas do seu pedido.`
+        ? 'Simulation financière Cash & TRS (OEE) jointe aux notes de votre demande.'
+        : 'Simulação financeira Cash & TRS (OEE) anexada às notas do seu pedido.'
     );
     onNavigate('home', 'diagnostico');
   };
@@ -249,17 +253,6 @@ export function HomeView({
         : `Referência "${sector} — ${title}" adicionada ao seu pedido.`
     );
     onNavigate('home', 'diagnostico');
-  };
-
-  const handlePrintRoi = () => {
-    document.body.classList.add('roi-print-mode');
-    const cleanup = () => {
-      document.body.classList.remove('roi-print-mode');
-      window.removeEventListener('afterprint', cleanup);
-    };
-    window.addEventListener('afterprint', cleanup);
-    window.print();
-    window.setTimeout(cleanup, 1200);
   };
 
   const handleFormSubmit = async (e: FormEvent) => {
@@ -361,70 +354,78 @@ export function HomeView({
     }
   };
 
-  const waDefaultUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    lang === 'fr'
-      ? 'Bonjour Armandino, je souhaite échanger sur l’Excellence Opérationnelle et le Lean dans mon entreprise.'
-      : 'Olá Armandino, gostaria de falar sobre Excelência Operacional e Lean na minha empresa.'
-  )}`;
-
   return (
     <div id="top">
       {/* 1. HERO SECTION */}
-      <section className="bg-[#F8F9FA] border-b border-slate-200">
+      <section className="bg-opex-bg border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-14 pb-16 lg:pb-24">
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
-              <div className="space-y-6">
-                <p className="text-xs sm:text-sm font-semibold text-[#D96B43] tracking-wide flex items-center gap-2">
+              <div className="space-y-5">
+                <p className="text-xs sm:text-sm font-semibold text-opex-orange tracking-wide uppercase flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
                   <span>{t.hero.guarantee}</span>
                 </p>
 
-                <h1 className="font-display font-extrabold text-slate-950 tracking-tight leading-[1.08] text-balance text-[clamp(2.25rem,4vw,3.75rem)]">
-                  {t.hero.title1}
-                  <span className="block text-[#D96B43] mt-1">{t.hero.title2}</span>
+                <h1 className="font-display font-extrabold text-opex-dark tracking-tight leading-[1.12] text-balance text-[clamp(1.85rem,3.1vw,2.85rem)]">
+                  {t.hero.title1}{' '}
+                  <span className="text-opex-orange">{t.hero.title2}</span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                   {t.hero.subtitle}
                 </p>
+
+                <ul className="pt-2 space-y-2.5 border-t border-slate-200/80 max-w-2xl">
+                  {t.hero.anchors.map((anchor) => (
+                    <li key={anchor.lead} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <Check className="w-4 h-4 text-opex-orange shrink-0 mt-0.5" />
+                      <span>
+                        <strong className="font-semibold text-opex-dark">{anchor.lead}</strong>
+                        <span className="text-slate-400 mx-1.5" aria-hidden="true">:</span>
+                        <span>{anchor.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="#diagnostico"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('home', 'diagnostico');
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-semibold text-sm sm:text-base transition-colors sm:whitespace-nowrap text-center"
                 >
                   <span>{t.hero.ctaPrimary}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
                 <a
-                  href="#simulador"
+                  href="#casos"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('home', 'simulador');
+                    onNavigate('home', 'casos');
                   }}
-                  className="inline-flex items-center px-5 py-3.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-5 py-3.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-semibold text-sm sm:text-base transition-colors sm:whitespace-nowrap text-center"
                 >
                   {t.hero.ctaSecondary}
                 </a>
                 <button
                   type="button"
-                  onClick={() => onNavigate('principles')}
-                  className="text-sm font-semibold text-slate-800 hover:text-[#D96B43] underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap px-1 py-2"
+                  onClick={() => onNavigate('hub')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-colors cursor-pointer sm:whitespace-nowrap text-center"
                 >
-                  {t.hero.ctaPrinciples}
+                  <span>{t.hero.ctaPrinciples}</span>
+                  <ArrowRight className="w-4 h-4 text-opex-orange-bright shrink-0" />
                 </button>
               </div>
             </div>
 
             {/* Right Commitment Surface with Editorial Factory Visual */}
-            <div className="lg:col-span-5 bg-[#0F172A] text-white rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-opex-dark text-white rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between">
               <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
                 <ResilientImage
                   src={HERO_GEMBA_IMAGE}
@@ -438,17 +439,17 @@ export function HomeView({
                   fetchPriority="high"
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-opex-dark via-opex-dark/45 to-transparent" />
                 <div className="absolute bottom-3 left-6 right-6 flex items-end justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
+                    <p className="text-[11px] font-mono font-semibold text-opex-orange-bright uppercase tracking-wider">
                       {t.hero.panelTitle}
                     </p>
                     <p className="font-display font-bold text-base sm:text-lg text-white leading-snug">
                       {t.hero.panelSubtitle}
                     </p>
                   </div>
-                  <span className="font-mono text-xs font-bold text-emerald-400 tabular-nums whitespace-nowrap shrink-0">
+                  <span className="font-mono text-xs font-bold text-opex-orange-glow tabular-nums whitespace-nowrap shrink-0">
                     {t.hero.panelTag}
                   </span>
                 </div>
@@ -457,11 +458,11 @@ export function HomeView({
               <div className="p-6 sm:px-8 sm:pb-7 sm:pt-3 divide-y divide-slate-800">
                 {t.hero.metrics.map((m) => (
                   <div key={m.label} className="py-3.5 first:pt-2 last:pb-0 flex items-start gap-4">
-                    <span className="font-mono font-bold text-xl text-[#D96B43] tabular-nums w-14 shrink-0">
+                    <span className="font-mono font-bold text-xl text-opex-orange-bright tabular-nums w-14 shrink-0">
                       {m.value}
                     </span>
                     <div>
-                      <h3 className="font-semibold text-sm text-white">{m.label}</h3>
+                      <p className="font-semibold text-sm text-white">{m.label}</p>
                       <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{m.desc}</p>
                     </div>
                   </div>
@@ -473,18 +474,18 @@ export function HomeView({
       </section>
 
       {/* 2. APPROACH COMPARISON */}
-      <section id="abordagem" className="py-20 lg:py-24 bg-white border-b border-slate-200 scroll-mt-[65px]">
+      <section id="abordagem" className="py-20 lg:py-24 bg-white border-b border-slate-200 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">{t.comparison.kicker}</p>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 mt-2 text-balance">
+            <p className="text-xs font-semibold uppercase tracking-wider text-opex-orange">{t.comparison.kicker}</p>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-opex-dark mt-2 text-balance">
               {t.comparison.title}
             </h2>
             <p className="text-base sm:text-lg text-slate-600 mt-3 leading-relaxed">{t.comparison.subtitle}</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 items-stretch">
-            <div className="rounded-2xl bg-[#F8F9FA] border border-slate-200 p-8 flex flex-col justify-between">
+            <div className="rounded-2xl bg-opex-bg border border-slate-200 p-8 flex flex-col justify-between">
               <div>
                 <p className="text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider">
                   {t.comparison.tradTag}
@@ -495,7 +496,7 @@ export function HomeView({
                 <ul className="divide-y divide-slate-200">
                   {t.comparison.tradItems.map((item) => (
                     <li key={item} className="py-3.5 flex items-start gap-3 text-sm sm:text-base text-slate-600">
-                      <X className="w-4 h-4 text-red-600 shrink-0 mt-1" />
+                      <X className="w-4 h-4 text-opex-slate shrink-0 mt-1" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -503,9 +504,9 @@ export function HomeView({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#0F172A] text-white border border-slate-800 p-8 flex flex-col justify-between">
+            <div className="rounded-2xl bg-opex-dark text-white border border-slate-800 p-8 flex flex-col justify-between">
               <div>
-                <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
+                <p className="text-xs font-mono font-semibold text-opex-orange-bright uppercase tracking-wider">
                   {t.comparison.opexTag}
                 </p>
                 <h3 className="font-display font-bold text-2xl text-white mt-2 mb-6">
@@ -514,7 +515,7 @@ export function HomeView({
                 <ul className="divide-y divide-slate-800">
                   {t.comparison.opexItems.map((item) => (
                     <li key={item.lead} className="py-3.5 flex items-start gap-3 text-sm sm:text-base text-slate-200">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                      <Check className="w-4 h-4 text-opex-orange-bright shrink-0 mt-1" />
                       <span>
                         <strong className="text-white">{item.lead}</strong> {item.text}
                       </span>
@@ -524,258 +525,298 @@ export function HomeView({
               </div>
             </div>
           </div>
+
+          {/* Field Gemba Coaching Spotlight */}
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-opex-bg overflow-hidden grid lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange">
+                  {lang === 'fr' ? '90 % Temps Terrain · Coaching Actif' : '90% Tempo no Terreno · Coaching Ativo'}
+                </p>
+                <h3 className="font-display font-extrabold text-2xl text-opex-dark text-balance">
+                  {lang === 'fr'
+                    ? 'À côté de vos superviseurs, au pied des lignes dès le Jour 1'
+                    : 'Ao lado das suas chefias, junto às linhas desde o Dia 1'}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {lang === 'fr'
+                    ? 'Les transformations échouent dans les salles de réunion. Nous formons vos chefs d’équipe en situation réelle sur le poste : résolution A3 immédiate, arbitrage cadence/qualité et ancrage des standards.'
+                    : 'As transformações falham em salas de reunião. Formamos os seus chefes de equipa no posto real: resolução A3 imediata, equilíbrio ritmo/qualidade e consolidação dos padrões.'}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span className="font-mono text-xs font-semibold text-slate-600">
+                  {lang === 'fr' ? 'Garantie contrat 3 KPI · J90' : 'Contrato 3 KPI · Garantia D90'}
+                </span>
+                <a
+                  href="#metodologia"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('home', 'metodologia');
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-opex-orange hover:text-opex-orange-hover transition-colors sm:whitespace-nowrap"
+                >
+                  <span>{lang === 'fr' ? 'Voir la cadence 90 jours' : 'Ver cadência 90 dias'}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+            </div>
+            <div className="lg:col-span-6 aspect-video lg:aspect-auto lg:min-h-[280px] bg-slate-900 overflow-hidden">
+              <ResilientImage
+                src={APPROACH_GEMBA_IMAGE}
+                alt={
+                  lang === 'fr'
+                    ? 'Conseiller Lean et chef d’équipe accompagnant les opérateurs devant un tableau visuel en usine'
+                    : 'Consultor Lean e chefe de equipa a acompanhar operadores junto ao quadro visual fabril'
+                }
+                fallbackLabel="OpEx Lean · Gemba Coaching"
+                useWebp={false}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 3. METHODOLOGY & 90-DAY ROADMAP */}
-      <section id="metodologia" className="py-20 lg:py-24 bg-[#F8F9FA] border-b border-slate-200 scroll-mt-[65px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-          {/* 4-Step Methodology */}
-          <div>
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">{t.methodology.kicker}</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 mt-2 text-balance">
-                {t.methodology.title}
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 mt-3 leading-relaxed">{t.methodology.subtitle}</p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {t.methodology.steps.map((step) => (
-                <div
-                  key={step.num}
-                  className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2 pb-4 border-b border-slate-100 mb-4">
-                      <span className="font-mono font-bold text-xl text-[#D96B43] tabular-nums">{step.num}</span>
-                      <span className="font-mono text-xs text-slate-500">{step.phase}</span>
-                    </div>
-                    <h3 className="font-display font-bold text-lg text-slate-950 mb-2">{step.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Field Visual Management Spotlight */}
-            <div className="mt-10 bg-white rounded-2xl border border-slate-200 overflow-hidden grid lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-7 aspect-video lg:aspect-auto lg:min-h-[300px] bg-slate-900 overflow-hidden">
-                <ResilientImage
-                  src={GEMBA_BOARD_IMAGE}
-                  alt={
-                    lang === 'fr'
-                      ? 'Tableau de management visuel SQCDP au cœur de l’atelier'
-                      : 'Quadro de gestão visual SQCDP no chão de fábrica'
-                  }
-                  fallbackLabel="SQCDP · Gemba Management"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-              <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D96B43]">
-                    {lang === 'fr' ? 'Pilotage Visuel · Gemba' : 'Gestão Visual · Terreno'}
-                  </p>
-                  <h3 className="font-display font-extrabold text-2xl text-slate-950 text-balance">
-                    {lang === 'fr'
-                      ? 'Rituels SQCDP quotidiens et autonomie des équipes'
-                      : 'Rituais SQCDP diários e autonomia das equipas'}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {lang === 'fr'
-                      ? 'Chaque poste dispose d’indicateurs visuels clairs (Sécurité, Qualité, Coût, Délai, Personnel) pour détecter les écarts en moins de 15 minutes et agir à la source.'
-                      : 'Cada célula opera com indicadores visuais claros (Segurança, Qualidade, Custo, Prazo, Pessoas) para detetar desvios em minutos e eliminar causas raiz no terreno.'}
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                  <span className="text-xs font-mono text-slate-500">
-                    {lang === 'fr' ? '9 Principes · Évaluation 1–9' : '9 Princípios · Avaliação 1–9'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('principles')}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D96B43] hover:text-[#B8532D] transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <span>{lang === 'fr' ? 'Lancer l’autodiagnostic' : 'Iniciar autodiagnóstico'}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+      {/* 3. METHODOLOGY */}
+      <section id="metodologia" className="py-20 lg:py-24 bg-opex-bg border-b border-slate-200 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-opex-orange">{t.methodology.kicker}</p>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-opex-dark mt-2 text-balance">
+              {t.methodology.title}
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 mt-3 leading-relaxed">{t.methodology.subtitle}</p>
           </div>
 
-          {/* 90-Day Roadmap */}
-          <div id="roteiro" className="scroll-mt-20">
-            <div className="max-w-3xl mb-10">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">{t.roadmap.kicker}</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 mt-2 text-balance">
-                {t.roadmap.title}
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600 mt-3 leading-relaxed">{t.roadmap.subtitle}</p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {t.roadmap.phases.map((phase) => (
-                <div key={phase.num} className="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-slate-500 pb-4 border-b border-slate-100 mb-4">
-                      <span className="font-semibold text-slate-900">{phase.days}</span>
-                      <span>{phase.num}</span>
-                    </div>
-                    <h3 className="font-display font-bold text-xl text-slate-950 mb-3">{phase.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-5">{phase.desc}</p>
+          {/* 4 Sequential Transformation Steps */}
+          <div className="grid md:grid-cols-2 gap-6">
+            {t.methodology.steps.map((step) => (
+              <div
+                key={step.num}
+                className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+                    <span className="font-mono font-bold text-2xl text-opex-orange tabular-nums">{step.num}</span>
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      {step.phase}
+                    </span>
                   </div>
-                  <ul className="space-y-2 pt-4 border-t border-slate-100 text-xs font-medium text-slate-700">
-                    {phase.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#D96B43] shrink-0 mt-0.5" />
-                        <span>{b}</span>
+                  <h3 className="font-display font-bold text-xl text-opex-dark mb-3 text-balance">{step.title}</h3>
+                  <div className="rounded-xl bg-opex-bg border border-slate-200/80 px-4 py-3 mb-5">
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      <strong className="text-opex-dark">
+                        {lang === 'fr' ? `${t.methodology.objectiveLabel} : ` : `${t.methodology.objectiveLabel}: `}
+                      </strong>
+                      {step.objective}
+                    </p>
+                  </div>
+                  <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                    {t.methodology.actionsLabel}
+                  </p>
+                  <ul className="space-y-3">
+                    {step.actions.map((action, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
+                        <Check className="w-4 h-4 text-opex-orange shrink-0 mt-0.5" />
+                        <span>
+                          {action.lead && <strong className="text-opex-dark">{action.lead} </strong>}
+                          {action.text}
+                        </span>
                       </li>
                     ))}
                   </ul>
                 </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 3-Commitment Summary Banner + CTA */}
+          <div className="bg-opex-dark text-white rounded-2xl border border-slate-800 p-6 sm:p-8 lg:p-10 space-y-6">
+            <div className="grid md:grid-cols-3 gap-6 pb-6 border-b border-slate-800">
+              {t.methodology.summaryItems.map((item) => (
+                <div key={item.lead} className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-opex-orange-bright shrink-0 mt-1" />
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    <strong className="text-white block mb-1">{item.lead}</strong>
+                    {item.text}
+                  </p>
+                </div>
               ))}
             </div>
-
-            {/* Contractual Guarantee Bar */}
-            <div className="mt-8 bg-[#0F172A] text-white rounded-2xl border border-slate-800 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-              <div className="flex items-start gap-4">
-                <ShieldCheck className="w-7 h-7 text-[#D96B43] shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-white">{t.roadmap.guaranteeTitle}</h3>
-                  <p className="text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">{t.roadmap.guaranteeDesc}</p>
-                </div>
-              </div>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                {lang === 'fr'
+                  ? '0 Théorie · Cadence 90 jours sans CAPEX lourd'
+                  : '0 Teoria · Cadência de 90 dias sem CAPEX pesado'}
+              </p>
               <a
                 href="#diagnostico"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('home', 'diagnostico');
                 }}
-                className="px-5 py-3 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-semibold text-sm transition-colors sm:whitespace-nowrap sm:shrink-0 text-center"
               >
-                {t.roadmap.guaranteeCta}
+                <span>{t.methodology.cta}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
+            </div>
+          </div>
+
+          {/* Field Visual Management Spotlight */}
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden grid lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-7 aspect-video lg:aspect-auto lg:min-h-[300px] bg-slate-900 overflow-hidden">
+              <ResilientImage
+                src={GEMBA_BOARD_IMAGE}
+                alt={
+                  lang === 'fr'
+                    ? 'Tableau de management visuel SQCDP au cœur de l’atelier'
+                    : 'Quadro de gestão visual SQCDP no chão de fábrica'
+                }
+                fallbackLabel="SQCDP · Gemba Management"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+            <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange">
+                  {lang === 'fr' ? 'Pilotage Visuel · Gemba' : 'Gestão Visual · Terreno'}
+                </p>
+                <h3 className="font-display font-extrabold text-2xl text-opex-dark text-balance">
+                  {lang === 'fr'
+                    ? 'Rituels SQCDP quotidiens et autonomie des équipes'
+                    : 'Rituais SQCDP diários e autonomia das equipas'}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {lang === 'fr'
+                    ? 'Chaque poste dispose d’indicateurs visuels clairs (Sécurité, Qualité, Coût, Délai, Personnel) pour détecter les écarts en moins de 15 minutes et agir à la source.'
+                    : 'Cada célula opera com indicadores visuais claros (Segurança, Qualidade, Custo, Prazo, Pessoas) para detetar desvios em minutos e eliminar causas raiz no terreno.'}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-slate-500">
+                  {lang === 'fr' ? 'Audit 01 · 6 Axes (30 Questions)' : 'Auditoria 01 · 6 Eixos (30 Perguntas)'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('hub', undefined, undefined, 'maturidade-lean')}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-opex-orange hover:text-opex-orange-hover transition-colors cursor-pointer sm:whitespace-nowrap"
+                >
+                  <span>{lang === 'fr' ? 'Lancer l’autodiagnostic' : 'Iniciar autodiagnóstico'}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. FOUNDER, REAL CASE STUDIES & RECOMMENDATIONS */}
-      <section id="fundador" className="py-20 lg:py-24 bg-white border-b border-slate-200 scroll-mt-[65px]">
+      {/* 4. FOUNDER SPOTLIGHT, REAL CASE STUDIES & RECOMMENDATIONS */}
+      <section id="fundador" className="py-20 lg:py-24 bg-white border-b border-slate-200 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {/* Founder Profile */}
-          <div className="rounded-2xl border border-slate-200 overflow-hidden grid lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-5 bg-[#0F172A] text-white p-8 sm:p-10 flex flex-col justify-between space-y-8">
-              <div className="space-y-5">
-                <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                  {t.founder.kicker}
-                </p>
-                <div className="flex items-center gap-5">
-                  <div className="w-24 h-28 rounded-xl overflow-hidden bg-slate-800 border border-slate-700 shrink-0 flex items-center justify-center">
-                    {!portraitError ? (
-                      <picture className="block w-full h-full">
-                        <source srcSet="/assets/aistudio/armandino_3d0f8cc6.webp" type="image/webp" />
-                        <img
-                          src="/assets/aistudio/armandino_3d0f8cc6.png"
-                          alt="Armandino Seixas"
-                          width={96}
-                          height={112}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={() => setPortraitError(true)}
-                          className="w-full h-full object-cover"
-                        />
-                      </picture>
-                    ) : (
-                      <span className="font-display font-bold text-2xl text-slate-300">AS</span>
-                    )}
-                  </div>
-                  <div>
-                    <h2 className="font-display font-extrabold text-2xl text-white">Armandino Seixas</h2>
-                    <p className="text-xs sm:text-sm font-medium text-emerald-400 mt-1">{t.founder.role}</p>
-                    <p className="text-xs text-slate-400 mt-1">{t.founder.location}</p>
-                  </div>
+          {/* Founder Spotlight Card linking to dedicated Founder page */}
+          <div className="rounded-2xl bg-opex-dark text-white border border-slate-800 p-6 sm:p-8 lg:p-10 space-y-8">
+            <div className="flex flex-col lg:flex-row items-start justify-between gap-8">
+              <div className="flex flex-col sm:flex-row items-start gap-6 flex-1 min-w-0">
+                <div className="w-24 h-32 sm:w-28 sm:h-36 rounded-xl overflow-hidden bg-slate-800 border border-slate-700 shrink-0 flex items-center justify-center">
+                  {!portraitError ? (
+                    <picture className="block w-full h-full">
+                      <source srcSet="/assets/aistudio/armandino_3d0f8cc6.webp" type="image/webp" />
+                      <img
+                        src="/assets/aistudio/armandino_3d0f8cc6.png"
+                        alt={
+                          lang === 'fr'
+                            ? 'Armandino Seixas, fondateur d’OpEx Lean'
+                            : 'Armandino Seixas, fundador da OpEx Lean'
+                        }
+                        width={112}
+                        height={144}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setPortraitError(true)}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </picture>
+                  ) : (
+                    <span className="font-display font-bold text-2xl text-slate-300">AS</span>
+                  )}
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed">{t.founder.bio}</p>
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  <a
-                    href={LINKEDIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
-                  >
-                    {t.founder.linkedinBtn}
-                  </a>
-                  <a
-                    href={waDefaultUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 text-xs font-bold transition-colors"
-                  >
-                    WhatsApp
-                  </a>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700 transition-colors"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
+
+                <div className="space-y-3 max-w-3xl min-w-0 flex-1">
+                  <p className="text-xs font-mono font-semibold text-opex-orange-bright uppercase tracking-wider">
+                    {t.founder.kicker}
+                  </p>
+                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight text-balance">
+                    {t.founder.headline}
+                  </h2>
+                  <div className="space-y-2.5 text-sm text-slate-300 leading-relaxed pt-1">
+                    {t.founder.bioParagraphs.map((para, i) => (
+                      <p key={i} className={i === 2 ? 'text-white font-medium' : ''}>
+                        {para}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800">
-                {t.founder.stats.map((st) => (
-                  <div key={st.label}>
-                    <p className="font-mono font-bold text-xl text-[#D96B43] tabular-nums">{st.value}</p>
-                    <p className="text-xs text-slate-400 mt-1 leading-snug">{st.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 bg-[#F8F9FA] p-8 sm:p-10 flex flex-col justify-between space-y-8">
-              <div>
-                <h3 className="font-display font-extrabold text-2xl text-slate-950 mb-3">{t.founder.expTitle}</h3>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{t.founder.expDesc}</p>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-                  {t.founder.sectors.map((sec) => (
-                    <div
-                      key={sec}
-                      className="px-3 py-2.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-800"
-                    >
-                      {sec}
+              <div className="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-800 lg:pl-8 shrink-0">
+                <div className="flex items-center gap-6">
+                  {t.founder.stats.slice(0, 2).map((st) => (
+                    <div key={st.label}>
+                      <p className="font-mono font-bold text-lg text-opex-orange-bright tabular-nums">{st.value}</p>
+                      <p className="text-[11px] text-slate-400 leading-snug max-w-[130px]">{st.label}</p>
                     </div>
                   ))}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('founder')}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white text-sm font-semibold transition-colors cursor-pointer sm:whitespace-nowrap text-center"
+                >
+                  <span>{t.founder.pageCta}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
               </div>
+            </div>
 
-              <blockquote className="bg-white border border-slate-200 rounded-xl p-6">
-                <p className="text-slate-900 font-medium text-sm sm:text-base italic leading-relaxed">
-                  {t.founder.quote}
-                </p>
-                <footer className="text-xs font-semibold text-[#D96B43] mt-3">— Armandino Seixas</footer>
-              </blockquote>
+            {/* 4 Key Benchmarks */}
+            <div className="pt-6 border-t border-slate-800">
+              <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 mb-4">
+                {t.founder.credentialsTitle}
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {t.founder.credentials.map((cred) => (
+                  <div
+                    key={cred.code}
+                    className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-1.5"
+                  >
+                    <p className="font-mono text-[11px] font-bold text-opex-orange-bright uppercase tracking-wider">
+                      {cred.code}
+                    </p>
+                    <h3 className="font-display font-bold text-sm text-white leading-snug">{cred.title}</h3>
+                    <p className="text-xs text-slate-300 leading-relaxed">{cred.detail}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Lean Success Stories / Real Case Studies (Adjacent Proof) */}
           <div id="casos" className="scroll-mt-20">
             <div className="max-w-3xl mb-10">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">{t.cases.kicker}</p>
-              <h2 className="font-display font-extrabold text-3xl text-slate-950 mt-2">{t.cases.title}</h2>
+              <p className="text-xs font-semibold uppercase tracking-wider text-opex-orange">{t.cases.kicker}</p>
+              <h2 className="font-display font-extrabold text-3xl text-opex-dark mt-2">{t.cases.title}</h2>
               <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">{t.cases.subtitle}</p>
             </div>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {t.cases.items.map((c, idx) => (
                 <button
                   key={c.id}
                   type="button"
                   onClick={() => setSelectedCaseIdx(idx)}
-                  className="text-left bg-[#F8F9FA] rounded-2xl border border-slate-200 hover:border-[#D96B43] overflow-hidden flex flex-col justify-between group cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B43]"
+                  className="text-left bg-opex-bg rounded-2xl border border-slate-200 hover:border-opex-orange overflow-hidden flex flex-col justify-between group cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-opex-orange"
                 >
                   <div>
                     <div className="aspect-[4/3] w-full overflow-hidden bg-slate-900">
@@ -785,30 +826,31 @@ export function HomeView({
                         fallbackLabel={c.sector}
                         width={800}
                         height={600}
+                        useWebp={false}
                         className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
                       />
                     </div>
                     <div className="p-7 pb-0">
-                      <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-3">
-                        <span className="font-semibold text-[#D96B43]">{c.sector}</span>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono text-slate-500 mb-3">
+                        <span className="font-semibold text-opex-orange">{c.sector}</span>
                         <span aria-hidden="true">·</span>
                         <span>{c.meta}</span>
                       </div>
-                      <h3 className="font-display font-bold text-lg text-slate-950 group-hover:text-[#D96B43] transition-colors mb-2">
+                      <h3 className="font-display font-bold text-lg text-opex-dark group-hover:text-opex-orange transition-colors mb-2">
                         {c.title}
                       </h3>
                       <p className="text-sm text-slate-600 leading-relaxed">{c.desc}</p>
                     </div>
                   </div>
                   <div className="p-7 pt-5 w-full">
-                    <div className="pt-4 border-t border-slate-200 flex items-baseline justify-between">
+                    <div className="pt-4 border-t border-slate-200 flex items-baseline justify-between gap-2">
                       <div>
-                        <span className="font-mono font-extrabold text-2xl text-slate-950 tabular-nums">{c.metric}</span>
+                        <span className="font-mono font-bold text-2xl text-opex-dark tabular-nums">{c.metric}</span>
                         <span className="block text-xs text-slate-500 mt-0.5">{c.metricLabel}</span>
                       </div>
-                      <span className="text-xs font-mono text-slate-600">{c.method}</span>
+                      <span className="text-xs font-mono text-slate-600 text-right shrink-0">{c.method}</span>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-900 group-hover:text-[#D96B43] transition-colors">
+                    <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-900 group-hover:text-opex-orange transition-colors">
                       <span>{t.cases.cardAction}</span>
                       <ArrowRight className="w-4 h-4" />
                     </div>
@@ -816,6 +858,9 @@ export function HomeView({
                 </button>
               ))}
             </div>
+            {t.cases.disclaimer && (
+              <p className="text-xs text-slate-500 mt-5">{t.cases.disclaimer}</p>
+            )}
           </div>
 
           {/* Client Testimonials Carousel (Attributable Executive Proof) */}
@@ -838,10 +883,10 @@ export function HomeView({
           >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-3xl">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-opex-orange">
                   {t.testimonials.kicker}
                 </p>
-                <h2 className="font-display font-extrabold text-3xl text-slate-950 mt-2">
+                <h2 className="font-display font-extrabold text-3xl text-opex-dark mt-2">
                   {t.testimonials.title}
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
@@ -858,7 +903,7 @@ export function HomeView({
                   onClick={() => setCarouselPaused((prev) => !prev)}
                   aria-label={carouselPaused ? t.testimonials.playLabel : t.testimonials.pauseLabel}
                   title={carouselPaused ? t.testimonials.playLabel : t.testimonials.pauseLabel}
-                  className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:border-slate-300 text-slate-700 hover:text-slate-950 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:border-slate-300 text-slate-700 hover:text-opex-dark flex items-center justify-center transition-colors cursor-pointer"
                 >
                   {carouselPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                 </button>
@@ -871,7 +916,7 @@ export function HomeView({
                   }
                   aria-label={t.testimonials.prevLabel}
                   title={t.testimonials.prevLabel}
-                  className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:border-[#D96B43] text-slate-800 hover:text-[#D96B43] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:border-opex-orange text-slate-800 hover:text-opex-orange flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
@@ -882,7 +927,7 @@ export function HomeView({
                   }
                   aria-label={t.testimonials.nextLabel}
                   title={t.testimonials.nextLabel}
-                  className="w-10 h-10 rounded-lg border border-slate-200 bg-[#0F172A] hover:bg-[#D96B43] text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg border border-slate-200 bg-opex-dark hover:bg-opex-orange text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -896,18 +941,18 @@ export function HomeView({
                 <div className="space-y-4">
                   {/* Main Spotlight Slide */}
                   <div
-                    id={`testimonial-panel-${activeTestimonialIdx}`}
+                    id="testimonial-panel"
                     role="tabpanel"
                     aria-live="polite"
-                    className="bg-[#0F172A] text-white rounded-2xl border border-slate-800 p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8"
+                    className="bg-opex-dark text-white rounded-2xl border border-slate-800 p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                        <span className="text-[#D96B43] font-semibold">{activeRec.sector}</span>
+                        <span className="text-opex-orange-bright font-semibold">{activeRec.sector}</span>
                         <span aria-hidden="true">·</span>
                         <span>{activeRec.focus}</span>
                       </div>
-                      <span className="text-xs font-mono text-emerald-400">
+                      <span className="text-xs font-mono text-opex-orange-glow">
                         {t.testimonials.verifiedLabel}
                       </span>
                     </div>
@@ -915,7 +960,7 @@ export function HomeView({
                     <div className="flex items-start gap-4 sm:gap-6">
                       <Quote
                         aria-hidden="true"
-                        className="w-8 h-8 sm:w-10 sm:h-10 text-[#D96B43] shrink-0 mt-1"
+                        className="w-8 h-8 sm:w-10 sm:h-10 text-opex-orange-bright shrink-0 mt-1"
                       />
                       <blockquote className="font-display font-semibold text-lg sm:text-xl lg:text-2xl text-white leading-relaxed text-balance">
                         {activeRec.quote}
@@ -924,15 +969,16 @@ export function HomeView({
 
                     <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-[#D96B43] text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">
-                          {activeRec.initials}
+                        <div className="w-12 h-12 rounded-full bg-opex-orange text-white flex items-center justify-center shrink-0 shadow-sm">
+                          <Building2 className="w-6 h-6 text-white" aria-hidden="true" />
                         </div>
                         <div>
                           <p className="font-display font-bold text-base sm:text-lg text-white">
-                            {activeRec.author}
+                            {activeRec.role}
                           </p>
                           <p className="text-xs sm:text-sm text-slate-300">
-                            {activeRec.role} · <span className="font-semibold text-white">{activeRec.org}</span>
+                            <span className="font-semibold text-white">{activeRec.sector}</span>
+                            <span className="text-slate-400"> · {activeRec.focus}</span>
                           </p>
                         </div>
                       </div>
@@ -954,53 +1000,57 @@ export function HomeView({
                       >
                         {t.testimonials.items.map((item, idx) => (
                           <button
-                            key={item.author}
+                            key={`${item.role}-${idx}`}
                             type="button"
                             role="tab"
                             aria-selected={activeTestimonialIdx === idx}
-                            aria-controls={`testimonial-panel-${idx}`}
-                            aria-label={`${item.author} — ${item.org}`}
+                            aria-controls="testimonial-panel"
+                            aria-label={`${item.role} — ${item.sector}`}
                             onClick={() => setActiveTestimonialIdx(idx)}
-                            className={`h-2 rounded-full transition-all cursor-pointer ${
-                              activeTestimonialIdx === idx
-                                ? 'w-8 bg-[#D96B43]'
-                                : 'w-2 bg-slate-600 hover:bg-slate-400'
-                            }`}
-                          />
+                            className="py-2 px-0.5 flex items-center cursor-pointer"
+                          >
+                            <span
+                              className={`block h-2 rounded-full transition-all ${
+                                activeTestimonialIdx === idx
+                                  ? 'w-8 bg-opex-orange-bright'
+                                  : 'w-2.5 bg-slate-600 hover:bg-slate-400'
+                              }`}
+                            />
+                          </button>
                         ))}
                       </div>
                     </div>
                   </div>
 
                   {/* Quick Executive Selector Strip */}
-                  <div className="grid md:grid-cols-3 gap-4">
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {t.testimonials.items.map((rec, idx) => {
                       const isActive = activeTestimonialIdx === idx;
                       return (
                         <button
-                          key={rec.author}
+                          key={`${rec.role}-${idx}`}
                           type="button"
                           aria-current={isActive ? 'true' : undefined}
                           onClick={() => setActiveTestimonialIdx(idx)}
                           className={`text-left rounded-xl p-5 border transition-colors flex items-center gap-3.5 cursor-pointer ${
                             isActive
-                              ? 'bg-white border-[#D96B43]'
-                              : 'bg-[#F8F9FA] border-slate-200 hover:border-slate-300'
+                              ? 'bg-white border-opex-orange'
+                              : 'bg-opex-bg border-slate-200 hover:border-slate-300'
                           }`}
                         >
                           <div
-                            className={`w-10 h-10 rounded-full font-mono text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
+                            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                               isActive
-                                ? 'bg-[#D96B43] text-white'
-                                : 'bg-[#0F172A] text-white'
+                                ? 'bg-opex-orange text-white'
+                                : 'bg-opex-dark text-white'
                             }`}
                           >
-                            {rec.initials}
+                            <Building2 className="w-4 h-4 text-white" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-semibold text-sm text-slate-950 truncate">{rec.author}</p>
+                            <p className="font-semibold text-sm text-opex-dark truncate">{rec.role}</p>
                             <p className="text-xs text-slate-500 truncate">
-                              {rec.role} · {rec.org}
+                              {rec.sector}
                             </p>
                           </div>
                         </button>
@@ -1014,209 +1064,175 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 5. INTERACTIVE ROI SIMULATOR */}
-      <section id="simulador" className="py-20 lg:py-24 bg-[#0F172A] text-white scroll-mt-[65px]">
+      {/* 5. INTERACTIVE CASH & TRS (OEE) FINANCIAL SIMULATOR */}
+      <Suspense
+        fallback={
+          <section
+            id="roi"
+            className="py-16 lg:py-20 bg-opex-bg border-b border-slate-200 scroll-mt-20"
+            aria-busy="true"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="h-72 rounded-2xl bg-white border border-slate-200 animate-pulse" />
+            </div>
+          </section>
+        }
+      >
+        <CashTrsSimulator
+          lang={lang}
+          onTransferToDiagnostic={handleTransferRoiToForm}
+        />
+      </Suspense>
+
+      {/* 6. DIAGNOSTIC TOOLS HUB INVITATION (AUTO-ÉVALUATION BEFORE 73 FICHES) */}
+      <section
+        id="hub-diagnosticos"
+        className="py-16 lg:py-20 bg-white border-b border-slate-200 scroll-mt-20"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Executive Print-Only Letterhead */}
-          <div className="hidden print:flex items-center justify-between border-b border-slate-300 pb-4 mb-6">
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider">OPEX LEAN · ARMANDINO SEIXAS</p>
-              <p className="font-display font-extrabold text-xl">
-                {lang === 'fr' ? 'Simulation Exécutive ROI — 90 Jours' : 'Simulação Executiva ROI — 90 Dias'}
+          <div className="rounded-2xl bg-opex-dark text-white border border-slate-800 p-7 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange-bright">
+                {lang === 'fr'
+                  ? 'AUTO-ÉVALUATION GRATUITE · HUB DES OUTILS'
+                  : 'AUTOAVALIAÇÃO GRATUITA · HUB DE FERRAMENTAS'}
               </p>
-            </div>
-            <div className="text-right font-mono text-xs">
-              <p>https://opex-lean.eu</p>
-              <p>{new Date().toISOString().slice(0, 10)}</p>
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">{t.simulator.kicker}</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white text-balance">
-                {t.simulator.title}
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight text-balance">
+                {lang === 'fr'
+                  ? 'Évaluez votre situation gratuitement avec nos outils de diagnostic'
+                  : 'Avalie a sua situação gratuitamente com as nossas ferramentas de diagnóstico'}
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{t.simulator.subtitle}</p>
-
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
-                <div>
-                  <label htmlFor="sim-sector" className="block text-sm font-medium text-slate-200 mb-2">
-                    {t.simulator.sectorLabel}
-                  </label>
-                  <select
-                    id="sim-sector"
-                    value={sectorWaste}
-                    onChange={(e) => setSectorWaste(parseFloat(e.target.value))}
-                    className="w-full bg-[#0F172A] border border-slate-700 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D96B43]"
-                  >
-                    {t.simulator.sectors.map((sec) => (
-                      <option key={sec.label} value={sec.value}>
-                        {sec.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-2">
-                    <label htmlFor="sim-operators" className="text-sm font-medium text-slate-200">
-                      {t.simulator.opsLabel}
-                    </label>
-                    <span className="font-mono font-bold text-base text-[#D96B43] tabular-nums">{operators}</span>
-                  </div>
-                  <input
-                    id="sim-operators"
-                    type="range"
-                    min={5}
-                    max={50}
-                    value={operators}
-                    onChange={(e) => setOperators(parseInt(e.target.value, 10))}
-                    className="opex-slider"
-                  />
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-2">
-                    <label htmlFor="sim-cost" className="text-sm font-medium text-slate-200">
-                      {t.simulator.costLabel}
-                    </label>
-                    <span className="font-mono font-bold text-sm text-white tabular-nums">{hourlyCost} €/h</span>
-                  </div>
-                  <input
-                    id="sim-cost"
-                    type="range"
-                    min={12}
-                    max={35}
-                    value={hourlyCost}
-                    onChange={(e) => setHourlyCost(parseInt(e.target.value, 10))}
-                    className="opex-slider"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="bg-slate-900 border border-slate-700 rounded-2xl p-8 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#D96B43]">
-                    {t.simulator.resHeader}
-                  </span>
-                  <span className="text-xs text-slate-400">{t.simulator.resNote}</span>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="bg-[#0F172A] border border-slate-800 rounded-xl p-5">
-                    <p className="text-xs text-slate-400 uppercase font-medium">{t.simulator.resHours}</p>
-                    <p className="font-mono font-extrabold text-3xl text-white mt-2 tabular-nums">
-                      {recoveredHours.toLocaleString(numberLocale)}{' '}
-                      <span className="text-sm font-normal text-slate-400">{t.simulator.resHoursUnit}</span>
-                    </p>
-                  </div>
-                  <div className="bg-[#0F172A] border border-[#D96B43]/50 rounded-xl p-5">
-                    <p className="text-xs text-[#D96B43] uppercase font-medium">{t.simulator.resSavings}</p>
-                    <p className="font-mono font-extrabold text-3xl text-emerald-400 mt-2 tabular-nums">
-                      {quarterSavings.toLocaleString(numberLocale)} €
-                    </p>
-                  </div>
-                </div>
-
-                <div className="bg-[#0F172A] border border-slate-800 rounded-xl p-5 space-y-2">
-                  <p className="text-xs text-slate-300">{t.simulator.resAnnualLabel}</p>
-                  <p className="font-mono font-bold text-2xl text-white tabular-nums">
-                    {annualSavings.toLocaleString(numberLocale)} €{' '}
-                    <span className="text-xs font-sans font-normal text-slate-400">{t.simulator.resAnnualSub}</span>
-                  </p>
-                  <p className="text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-800 tabular-nums">
-                    {lang === 'fr'
-                      ? `Hypothèse : ${operators} op. × 520 h/trim. × ${Math.round(sectorWaste * 100)}% Muda × 50% captation × ${hourlyCost} €/h`
-                      : `Base de cálculo: ${operators} op. × 520 h/trim. × ${Math.round(sectorWaste * 100)}% Muda × 50% captação × ${hourlyCost} €/h`}
-                  </p>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 no-print">
-                  <button
-                    type="button"
-                    onClick={handleTransferRoiToForm}
-                    className="flex-1 px-5 py-3.5 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white font-semibold text-sm transition-colors cursor-pointer"
-                  >
-                    {t.simulator.cta}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handlePrintRoi}
-                    className="px-4 py-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <Printer className="w-4 h-4" />
-                    <span>{t.simulator.printBtn}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. INDUSTRIAL TOOLS LIBRARY */}
-      <section id="ferramentas" className="py-20 lg:py-24 bg-[#F8F9FA] border-b border-slate-200 scroll-mt-[65px]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">{t.toolsSection.kicker}</p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-950 mt-2">
-                {t.toolsSection.title}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-2">{t.toolsSection.subtitle}</p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start">
-              {t.toolsSection.filters.map((f) => (
-                <button
-                  key={f.key}
-                  type="button"
-                  onClick={() => setToolFilter(f.key)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-                    toolFilter === f.key
-                      ? 'bg-white text-slate-950 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-950'
-                  }`}
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                {lang === 'fr'
+                  ? 'En 5 à 10 minutes, mesurez le niveau de maturité réel de votre opération en Lean, Leadership, Planification, Achats, Maintenance TPM et Qualité. Obtenez immédiatement votre graphique Radar face au benchmark industriel et identifiez vos priorités d’action.'
+                  : 'Em 5 a 10 minutos, avalie o nível real de maturidade da sua operação em Lean, Liderança, Planeamento, Compras, Manutenção TPM e Qualidade. Obtenha de imediato o seu gráfico Radar face ao benchmark industrial e identifique as prioridades de ação.'}
+              </p>
+              <div className="pt-2">
+                <a
+                  href={`/${lang === 'fr' ? '?view=hub&lang=fr' : '?view=hub'}`}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate('hub');
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-semibold text-sm sm:text-base transition-colors shadow-xs sm:whitespace-nowrap"
                 >
-                  {f.label}
-                </button>
+                  <span>
+                    {lang === 'fr'
+                      ? 'Accéder au Hub des Outils de Diagnostic'
+                      : 'Aceder ao Hub de Ferramentas de Diagnóstico'}
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+              {[
+                {
+                  id: 'maturidade-lean',
+                  num: '01',
+                  label: lang === 'fr' ? 'Maturité Lean' : 'Maturidade Lean',
+                  meta: lang === 'fr' ? '6 axes · 30 q.' : '6 eixos · 30 p.',
+                },
+                {
+                  id: 'lideranca',
+                  num: '02',
+                  label: lang === 'fr' ? 'Leadership & Culture' : 'Liderança & Cultura',
+                  meta: lang === 'fr' ? '5 piliers · 25 q.' : '5 pilares · 25 p.',
+                },
+                {
+                  id: 'planeamento',
+                  num: '03',
+                  label: lang === 'fr' ? 'Planification' : 'Planeamento',
+                  meta: lang === 'fr' ? '5 piliers · 25 q.' : '5 pilares · 25 p.',
+                },
+                {
+                  id: 'compras',
+                  num: '04',
+                  label: lang === 'fr' ? 'Achats & TCO' : 'Compras & TCO',
+                  meta: lang === 'fr' ? '5 piliers · 25 q.' : '5 pilares · 25 p.',
+                },
+                {
+                  id: 'manutencao',
+                  num: '05',
+                  label: lang === 'fr' ? 'Maintenance TPM' : 'Manutenção TPM',
+                  meta: lang === 'fr' ? '5 piliers · 30 q.' : '5 pilares · 30 p.',
+                },
+                {
+                  id: 'qualidade',
+                  num: '06',
+                  label: lang === 'fr' ? 'Qualité & CNQ' : 'Qualidade & CNQ',
+                  meta: lang === 'fr' ? '5 piliers · 25 q.' : '5 pilares · 25 p.',
+                },
+              ].map((item) => (
+                <a
+                  key={item.num}
+                  href={`/${lang === 'fr' ? `?view=hub&tool=${item.id}&lang=fr` : `?view=hub&tool=${item.id}`}`}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate('hub', undefined, undefined, item.id);
+                  }}
+                  className="rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-opex-orange p-3.5 transition-colors group"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-mono text-xs font-bold text-opex-orange-bright">{item.num}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-opex-orange-bright group-hover:translate-x-0.5 transition-all" />
+                  </div>
+                  <p className="font-display font-bold text-xs sm:text-sm text-white leading-snug">
+                    {item.label}
+                  </p>
+                  <p className="font-mono text-[11px] text-slate-400 mt-0.5">{item.meta}</p>
+                </a>
               ))}
             </div>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTools.map((tool) => (
-              <button
-                key={tool.id}
-                type="button"
-                onClick={() => setSelectedTool(tool)}
-                className="text-left bg-white rounded-2xl border border-slate-200 hover:border-[#D96B43] p-6 transition-colors flex flex-col justify-between group cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 mb-3">
-                    <span>{tool.tag[lang]}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono font-semibold text-[#D96B43] tabular-nums">
-                      {typeof tool.kpi === 'string' ? tool.kpi : tool.kpi[lang]}
-                    </span>
-                  </div>
-                  <h3 className="font-display font-bold text-lg text-slate-950 group-hover:text-[#D96B43] transition-colors mb-2">
-                    {tool.title[lang]}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{tool.summary[lang]}</p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-900 group-hover:text-[#D96B43]">
-                  <span>{t.toolsSection.cardAction}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </div>
-              </button>
-            ))}
-          </div>
         </div>
       </section>
+
+      {/* 7. 73 ILLUSTRATED FIELD SHEETS (FICHES TERRAIN) */}
+      <Suspense
+        fallback={
+          <section
+            id="ferramentas"
+            className="py-16 lg:py-20 bg-white border-b border-slate-200 scroll-mt-20"
+            aria-busy="true"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="h-72 rounded-2xl bg-opex-bg border border-slate-200 animate-pulse" />
+            </div>
+          </section>
+        }
+      >
+        <Fiches73Section
+          lang={lang}
+          onChangeLang={onChangeLang}
+          kicker={t.toolsSection.kicker}
+          title={t.toolsSection.title}
+          subtitle={t.toolsSection.subtitle}
+          openCatalogBtn={t.toolsSection.openCatalogBtn}
+          openDiagnosticBtn={t.toolsSection.openDiagnosticBtn}
+          onOpenFullCatalog={() => setCatalogOpen(true)}
+          onOpenPrinciples={() => onNavigate('hub')}
+          onDeployFiche={(ficheTitle) => {
+            const prefix =
+              lang === 'fr'
+                ? `[Fiche terrain ciblée : ${ficheTitle}] `
+                : `[Ficha de terreno selecionada: ${ficheTitle}] `;
+            setFormState((prev) => ({
+              ...prev,
+              notes: prev.notes.includes(ficheTitle) ? prev.notes : `${prefix}${prev.notes}`,
+            }));
+            setTransferNotice(
+              lang === 'fr'
+                ? `Fiche terrain « ${ficheTitle} » ajoutée à votre demande.`
+                : `Ficha de terreno "${ficheTitle}" adicionada ao seu pedido.`
+            );
+            onNavigate('home', 'diagnostico');
+          }}
+        />
+      </Suspense>
 
       {/* Lean Success Story Deep-Dive Modal */}
       {selectedCaseIdx !== null && t.cases.items[selectedCaseIdx] && (() => {
@@ -1228,7 +1244,7 @@ export function HomeView({
             aria-modal="true"
             aria-labelledby="case-study-modal-title"
             onClick={() => setSelectedCaseIdx(null)}
-            className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-opex-dark/80 backdrop-blur-xs flex items-center justify-center p-4"
           >
             <div
               ref={caseModalRef}
@@ -1242,20 +1258,21 @@ export function HomeView({
                   src={CASE_IMAGES[selectedCaseIdx % CASE_IMAGES.length]}
                   alt={`${activeCase.sector} — ${activeCase.title}`}
                   fallbackLabel={activeCase.sector}
+                  useWebp={false}
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/55 to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-opex-dark via-opex-dark/55 to-black/20" />
                 <button
                   type="button"
                   onClick={() => setSelectedCaseIdx(null)}
                   aria-label={lang === 'fr' ? 'Fermer' : 'Fechar'}
-                  className="absolute top-4 right-4 p-2 rounded-lg bg-slate-950/70 hover:bg-slate-950 text-white border border-white/20 transition-colors cursor-pointer"
+                  className="absolute top-4 right-4 p-2 rounded-lg bg-opex-dark/75 hover:bg-opex-dark text-white border border-white/20 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
                 <div className="absolute bottom-5 left-6 right-6 text-white">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-300 mb-1.5">
-                    <span className="font-semibold text-[#D96B43]">{activeCase.sector}</span>
+                    <span className="font-semibold text-opex-orange-bright">{activeCase.sector}</span>
                     <span aria-hidden="true">·</span>
                     <span>{activeCase.meta}</span>
                     <span aria-hidden="true">·</span>
@@ -1280,25 +1297,33 @@ export function HomeView({
                     <p className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
                       {t.cases.modalDurationLabel}
                     </p>
-                    <p className="font-mono font-bold text-base text-slate-950 mt-1 tabular-nums">{activeCase.duration}</p>
+                    <p className="font-mono font-bold text-sm text-opex-dark mt-1 tabular-nums">{activeCase.duration}</p>
                   </div>
                   <div className="sm:col-span-3">
                     <p className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500">
                       {t.cases.modalScopeLabel}
                     </p>
-                    <p className="text-sm font-semibold text-slate-950 mt-1">{activeCase.teamScope}</p>
+                    <p className="text-sm font-semibold text-opex-dark mt-1">{activeCase.teamScope}</p>
                   </div>
+                  {activeCase.objective && (
+                    <div className="sm:col-span-12 pt-3 border-t border-slate-100">
+                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange">
+                        {t.cases.modalObjectiveLabel}
+                      </p>
+                      <p className="text-sm font-medium text-slate-900 leading-relaxed mt-1">{activeCase.objective}</p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Quantified KPI Impact Row */}
                 <div>
-                  <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#D96B43] mb-3">
+                  <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange mb-3">
                     {t.cases.modalResultsTitle}
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4">
                     {activeCase.kpis.map((k) => (
-                      <div key={k.label} className="bg-[#0F172A] text-white rounded-xl p-4 border border-slate-800">
-                        <p className="font-mono font-extrabold text-2xl text-emerald-400 tabular-nums">{k.value}</p>
+                      <div key={k.label} className="bg-opex-dark text-white rounded-xl p-4 border border-slate-800">
+                        <p className="font-mono font-bold text-xl sm:text-2xl text-opex-orange-glow tabular-nums">{k.value}</p>
                         <p className="text-xs font-semibold text-white mt-1">{k.label}</p>
                         <p className="text-xs font-mono text-slate-400 mt-0.5 tabular-nums">{k.delta}</p>
                       </div>
@@ -1308,14 +1333,14 @@ export function HomeView({
 
                 {/* Before vs Gemba Intervention Comparison */}
                 <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="bg-[#F8F9FA] rounded-xl p-5 border border-slate-200 space-y-3">
+                  <div className="bg-opex-bg rounded-xl p-5 border border-slate-200 space-y-3">
                     <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
                       {t.cases.modalBeforeTitle}
                     </h4>
                     <ul className="space-y-2.5 text-sm text-slate-600">
                       {activeCase.beforeItems.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
-                          <X className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                          <X className="w-4 h-4 text-opex-slate shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -1323,19 +1348,35 @@ export function HomeView({
                   </div>
 
                   <div className="bg-white rounded-xl p-5 border border-slate-200 space-y-3">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#D96B43]">
+                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-opex-orange">
                       {t.cases.modalActionsTitle}
                     </h4>
                     <ul className="space-y-2.5 text-sm text-slate-700">
                       {activeCase.interventionItems.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-opex-orange shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
+
+                {activeCase.sustain && (
+                  <div className="bg-opex-bg rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
+                        {t.cases.modalSustainLabel}
+                      </p>
+                      <p className="text-sm text-slate-700 mt-0.5 leading-relaxed">{activeCase.sustain}</p>
+                    </div>
+                    {t.cases.disclaimer && (
+                      <p className="text-[11px] text-slate-500 sm:text-right shrink-0 max-w-xs">
+                        {t.cases.disclaimer}
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {/* Modal Stepper & Primary CTA */}
                 <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
@@ -1361,10 +1402,10 @@ export function HomeView({
                   <button
                     type="button"
                     onClick={() => handleTransferCaseToForm(activeCase.sector, activeCase.title)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white text-sm font-semibold transition-colors cursor-pointer sm:whitespace-nowrap text-center"
                   >
                     <span>{t.cases.modalCta}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 </div>
               </div>
@@ -1373,87 +1414,76 @@ export function HomeView({
         );
       })()}
 
-      {/* Tool Detail Modal */}
-      {selectedTool && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="home-tool-modal-title"
-          onClick={() => setSelectedTool(null)}
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
-        >
-          <div
-            ref={toolModalRef}
-            tabIndex={-1}
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-slate-200 shadow-2xl space-y-6 focus:outline-none"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                  <span>{selectedTool.tag[lang]}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono font-semibold text-[#D96B43]">
-                    {typeof selectedTool.kpi === 'string' ? selectedTool.kpi : selectedTool.kpi[lang]}
-                  </span>
-                </div>
-                <h3 id="home-tool-modal-title" className="font-display font-extrabold text-2xl text-slate-950">
-                  {selectedTool.title[lang]}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedTool(null)}
-                aria-label={lang === 'fr' ? 'Fermer' : 'Fechar'}
-                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{selectedTool.summary[lang]}</p>
-
-            <div className="bg-[#F8F9FA] rounded-xl p-5 border border-slate-200 space-y-3">
-              <h4 className="font-semibold text-xs uppercase tracking-wider text-slate-900">
-                {t.toolsSection.modalStepHeader}
-              </h4>
-              <ul className="space-y-2.5 text-sm text-slate-700">
-                {selectedTool.steps[lang].map((step) => (
-                  <li key={step} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#D96B43] shrink-0 mt-0.5" />
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <a
-              href="#diagnostico"
-              onClick={(e) => {
-                e.preventDefault();
-                setSelectedTool(null);
-                onNavigate('home', 'diagnostico');
-              }}
-              className="block w-full text-center px-6 py-3.5 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] text-white font-semibold text-sm transition-colors"
-            >
-              {t.toolsSection.modalCta}
-            </a>
-          </div>
-        </div>
+      {catalogOpen && (
+        <Suspense fallback={null}>
+          <ToolsCatalogModal
+            open={catalogOpen}
+            lang={lang}
+            onChangeLang={onChangeLang}
+            onClose={() => setCatalogOpen(false)}
+            onDeployTool={(toolTitle) => {
+              setCatalogOpen(false);
+              const prefix =
+                lang === 'fr'
+                  ? `[Fiche terrain ciblée : ${toolTitle}] `
+                  : `[Ficha de terreno selecionada: ${toolTitle}] `;
+              setFormState((prev) => ({
+                ...prev,
+                notes: prev.notes.includes(toolTitle) ? prev.notes : `${prefix}${prev.notes}`,
+              }));
+              setTransferNotice(
+                lang === 'fr'
+                  ? `Fiche terrain « ${toolTitle} » ajoutée à votre demande.`
+                  : `Ficha de terreno "${toolTitle}" adicionada ao seu pedido.`
+              );
+              onNavigate('home', 'diagnostico');
+            }}
+          />
+        </Suspense>
       )}
 
-      {/* 7. DIAGNOSTIC FORM & FAQ */}
-      <section id="diagnostico" className="py-20 lg:py-24 bg-white scroll-mt-[65px]">
+      {/* 8. DIAGNOSTIC FORM & FAQ */}
+      <section id="diagnostico" className="py-20 lg:py-24 bg-white scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="rounded-2xl border border-slate-200 overflow-hidden bg-[#F8F9FA]">
-            <div className="bg-[#0F172A] px-6 sm:px-10 py-8 text-white">
-              <p className="text-xs font-mono font-semibold text-[#D96B43] uppercase tracking-wider">
-                {t.form.kicker}
-              </p>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
-                {t.form.title}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">{t.form.subtitle}</p>
+          <div className="rounded-2xl border border-slate-200 overflow-hidden bg-opex-bg">
+            <div className="bg-opex-dark text-white grid lg:grid-cols-12 items-stretch border-b border-slate-800">
+              <div className="lg:col-span-7 px-6 sm:px-10 py-8 flex flex-col justify-between space-y-5">
+                <div>
+                  <p className="text-xs font-mono font-semibold text-opex-orange-bright uppercase tracking-wider">
+                    {t.form.kicker}
+                  </p>
+                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
+                    {t.form.title}
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300 mt-2 leading-relaxed">{t.form.subtitle}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={CALENDAR_CONTACT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white text-xs sm:text-sm font-semibold transition-colors"
+                  >
+                    <Calendar className="w-4 h-4 shrink-0" />
+                    <span>{lang === 'fr' ? 'Contacter via l’Agenda Direct' : 'Contactar via Calendário Direto'}</span>
+                  </a>
+                </div>
+              </div>
+              <div className="lg:col-span-5 relative min-h-[210px] lg:min-h-full bg-slate-900 overflow-hidden">
+                <ResilientImage
+                  src={DIAG_BRIEFING_IMAGE}
+                  alt={
+                    lang === 'fr'
+                      ? 'Directeur d’usine et conseiller Lean examinant une cartographie VSM en atelier'
+                      : 'Diretor industrial e consultor Lean a analisar mapeamento VSM na fábrica'
+                  }
+                  fallbackLabel="OpEx Lean · Gemba Briefing"
+                  useWebp={false}
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-opex-dark/80 via-opex-dark/25 to-transparent lg:block hidden" />
+                <div className="absolute inset-0 bg-gradient-to-t from-opex-dark/70 via-transparent to-transparent lg:hidden" />
+              </div>
             </div>
 
             {!submittedData ? (
@@ -1461,21 +1491,21 @@ export function HomeView({
                 {transferNotice && !formError && (
                   <div
                     role="status"
-                    className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium flex items-center justify-between gap-3"
+                    className="p-3.5 rounded-xl bg-opex-orange-soft border border-opex-orange/30 text-opex-dark text-xs sm:text-sm font-medium flex items-center justify-between gap-3"
                   >
                     <span>{transferNotice}</span>
                     <button
                       type="button"
                       onClick={() => setTransferNotice(null)}
                       aria-label={lang === 'fr' ? 'Fermer' : 'Fechar'}
-                      className="text-emerald-700 hover:text-emerald-950 cursor-pointer shrink-0"
+                      className="text-opex-orange hover:text-opex-dark cursor-pointer shrink-0"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                 )}
                 {formError && (
-                  <div role="alert" className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium">
+                  <div role="alert" className="p-4 rounded-xl bg-opex-orange-soft border border-opex-orange text-opex-dark text-sm font-semibold">
                     {formError}
                   </div>
                 )}
@@ -1497,8 +1527,8 @@ export function HomeView({
                         if (invalidFields.name) setInvalidFields((prev) => ({ ...prev, name: false }));
                       }}
                       placeholder={t.form.namePh}
-                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43] ${
-                        invalidFields.name ? 'border-red-500' : 'border-slate-300'
+                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange ${
+                        invalidFields.name ? 'border-opex-orange ring-1 ring-opex-orange/30' : 'border-slate-300'
                       }`}
                     />
                   </div>
@@ -1518,8 +1548,8 @@ export function HomeView({
                         if (invalidFields.company) setInvalidFields((prev) => ({ ...prev, company: false }));
                       }}
                       placeholder={t.form.companyPh}
-                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43] ${
-                        invalidFields.company ? 'border-red-500' : 'border-slate-300'
+                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange ${
+                        invalidFields.company ? 'border-opex-orange ring-1 ring-opex-orange/30' : 'border-slate-300'
                       }`}
                     />
                   </div>
@@ -1542,8 +1572,8 @@ export function HomeView({
                         if (invalidFields.email) setInvalidFields((prev) => ({ ...prev, email: false }));
                       }}
                       placeholder={t.form.emailPh}
-                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43] ${
-                        invalidFields.email ? 'border-red-500' : 'border-slate-300'
+                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange ${
+                        invalidFields.email ? 'border-opex-orange ring-1 ring-opex-orange/30' : 'border-slate-300'
                       }`}
                     />
                   </div>
@@ -1563,8 +1593,8 @@ export function HomeView({
                         if (invalidFields.phone) setInvalidFields((prev) => ({ ...prev, phone: false }));
                       }}
                       placeholder={t.form.phonePh}
-                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43] ${
-                        invalidFields.phone ? 'border-red-500' : 'border-slate-300'
+                      className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange ${
+                        invalidFields.phone ? 'border-opex-orange ring-1 ring-opex-orange/30' : 'border-slate-300'
                       }`}
                     />
                   </div>
@@ -1576,7 +1606,7 @@ export function HomeView({
                       id="f-region"
                       value={formState.region}
                       onChange={(e) => setFormState({ ...formState, region: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43]"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange"
                     >
                       {t.form.regions.map((r) => (
                         <option key={r} value={r}>
@@ -1596,7 +1626,7 @@ export function HomeView({
                       id="f-size"
                       value={formState.size}
                       onChange={(e) => setFormState({ ...formState, size: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43]"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange"
                     >
                       {t.form.sizes.map((s) => (
                         <option key={s} value={s}>
@@ -1613,7 +1643,7 @@ export function HomeView({
                       id="f-priority"
                       value={formState.priority}
                       onChange={(e) => setFormState({ ...formState, priority: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43]"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange"
                     >
                       {t.form.priorities.map((p) => (
                         <option key={p} value={p}>
@@ -1634,7 +1664,7 @@ export function HomeView({
                     value={formState.notes}
                     onChange={(e) => setFormState({ ...formState, notes: e.target.value })}
                     placeholder={t.form.notesPh}
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#D96B43]"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-opex-orange"
                   />
                 </div>
 
@@ -1642,13 +1672,13 @@ export function HomeView({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full px-6 py-4 rounded-lg bg-[#D96B43] hover:bg-[#B8532D] disabled:opacity-60 disabled:cursor-wait text-white font-bold text-base transition-colors cursor-pointer"
+                    className="w-full px-6 py-4 rounded-lg bg-opex-orange hover:bg-opex-orange-hover disabled:opacity-60 disabled:cursor-wait text-white font-bold text-base transition-colors cursor-pointer"
                   >
                     {isSubmitting ? t.form.submitting : t.form.submit}
                   </button>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      <Lock className="w-3.5 h-3.5 text-opex-orange shrink-0" />
                       <span>{t.form.privacyNote}</span>
                     </span>
                     <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-slate-900 hover:underline">
@@ -1659,17 +1689,17 @@ export function HomeView({
               </form>
             ) : (
               <div className="p-8 sm:p-12 text-center space-y-6">
-                <div className="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 bg-opex-orange-soft text-opex-orange rounded-full flex items-center justify-center mx-auto">
                   <Check className="w-7 h-7" />
                 </div>
                 <div>
-                  <h3 className="font-display font-extrabold text-2xl text-slate-950">{t.form.confTitle}</h3>
+                  <h3 className="font-display font-extrabold text-2xl text-opex-dark">{t.form.confTitle}</h3>
                   <p className="text-sm text-slate-600 mt-2 max-w-lg mx-auto">{t.form.confDesc}</p>
                 </div>
 
                 <div className="bg-white border border-slate-200 rounded-xl p-5 max-w-md mx-auto text-left text-sm space-y-2 text-slate-800">
                   {submittedRefId && (
-                    <p className="font-mono text-xs text-[#D96B43] font-bold pb-2 border-b border-slate-100">
+                    <p className="font-mono text-xs text-opex-orange font-bold pb-2 border-b border-slate-100">
                       {t.form.refLabel}: {submittedRefId}
                     </p>
                   )}
@@ -1684,10 +1714,19 @@ export function HomeView({
 
                 <div className="flex flex-wrap justify-center gap-3">
                   <a
+                    href={CALENDAR_CONTACT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-semibold text-sm transition-colors"
+                  >
+                    <Calendar className="w-4 h-4 shrink-0" />
+                    <span>{lang === 'fr' ? 'Agenda Direct Armandino' : 'Calendário Direto'}</span>
+                  </a>
+                  <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildSummaryText(submittedData))}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-bold text-sm transition-colors"
+                    className="px-5 py-3 rounded-lg bg-opex-whatsapp hover:bg-opex-whatsapp-hover text-opex-dark font-bold text-sm transition-colors"
                   >
                     {t.form.confWa}
                   </a>
@@ -1697,7 +1736,7 @@ export function HomeView({
                         ? `Diagnostic Flash OpEx Lean - ${submittedData.company}`
                         : `Diagnóstico Flash OpEx Lean - ${submittedData.company}`
                     )}&body=${encodeURIComponent(buildSummaryText(submittedData))}`}
-                    className="px-5 py-3 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm transition-colors"
+                    className="px-5 py-3 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-semibold text-sm transition-colors"
                   >
                     {t.form.confMail}
                   </a>
@@ -1707,7 +1746,7 @@ export function HomeView({
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#D96B43] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-opex-orange hover:underline cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>{copiedSummary ? t.form.confCopied : t.form.confCopy}</span>
@@ -1731,8 +1770,8 @@ export function HomeView({
           {/* FAQ */}
           <div id="faq" className="space-y-6 scroll-mt-24">
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D96B43]">{t.faq.kicker}</p>
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-950">{t.faq.title}</h3>
+              <p className="text-xs font-semibold uppercase tracking-wider text-opex-orange">{t.faq.kicker}</p>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-opex-dark">{t.faq.title}</h2>
               {t.faq.subtitle && (
                 <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">{t.faq.subtitle}</p>
               )}
@@ -1754,8 +1793,8 @@ export function HomeView({
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[#0F172A] text-white shadow-xs'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-950'
+                          ? 'bg-opex-dark text-white shadow-xs'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-opex-dark'
                       }`}
                     >
                       {cat.label}
@@ -1779,31 +1818,31 @@ export function HomeView({
                         onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                         aria-expanded={isOpen}
                         aria-controls={answerId}
-                        className="w-full py-3.5 flex items-start justify-between gap-4 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B43]"
+                        className="w-full py-3.5 flex items-start justify-between gap-4 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-opex-orange"
                       >
                         <div className="space-y-1">
                           {categoryObj && activeFaqCategory === 'all' && (
-                            <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-wider text-[#D96B43] bg-orange-50 px-2 py-0.5 rounded border border-orange-200/60">
+                            <span className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-opex-orange">
                               {categoryObj.label}
                             </span>
                           )}
-                          <h4
+                          <h3
                             className={`font-semibold text-base transition-colors leading-snug ${
-                              isOpen ? 'text-[#D96B43]' : 'text-slate-950 group-hover:text-[#D96B43]'
+                              isOpen ? 'text-opex-orange' : 'text-opex-dark group-hover:text-opex-orange'
                             }`}
                           >
                             {item.q}
-                          </h4>
+                          </h3>
                         </div>
                         <ChevronDown
                           className={`w-5 h-5 shrink-0 mt-1 transition-transform duration-200 ${
-                            isOpen ? 'rotate-180 text-[#D96B43]' : 'text-slate-400 group-hover:text-slate-700'
+                            isOpen ? 'rotate-180 text-opex-orange' : 'text-slate-400 group-hover:text-slate-700'
                           }`}
                         />
                       </button>
                       {isOpen && (
                         <div id={answerId} className="pb-5 pr-8 pl-1">
-                          <p className="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                          <p className="text-sm text-slate-700 leading-relaxed bg-opex-bg p-4 rounded-xl border border-slate-200/70">
                             {item.a}
                           </p>
                         </div>

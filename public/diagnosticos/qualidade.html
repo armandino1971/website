@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPEX LEAN · MATURIDADE EM QUALIDADE TERRENO &amp; CNQ (5 EIXOS · 25 PERGUNTAS)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              orange: 'rgb(var(--opex-orange-rgb) / <alpha-value>)',
+              orangeHover: 'rgb(var(--opex-orange-hover-rgb) / <alpha-value>)',
+              orangeBright: 'rgb(var(--opex-orange-bright-rgb) / <alpha-value>)',
+              orangeLight: 'rgb(var(--opex-orange-soft-rgb) / <alpha-value>)',
+              charcoal: 'rgb(var(--opex-dark-rgb) / <alpha-value>)',
+              slate: 'rgb(var(--opex-slate-rgb) / <alpha-value>)',
+              muted: 'rgb(var(--opex-muted-rgb) / <alpha-value>)',
+              bg: 'rgb(var(--opex-bg-rgb) / <alpha-value>)',
+              border: 'rgb(var(--opex-border-rgb) / <alpha-value>)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --opex-bg: #F4F4F5;
+      --opex-bg-rgb: 244 244 245;
+      --opex-surface: #FFFFFF;
+      --opex-dark: #1E2229;
+      --opex-dark-rgb: 30 34 41;
+      --opex-slate: #424B5A;
+      --opex-slate-rgb: 66 75 90;
+      --opex-muted: #64748B;
+      --opex-muted-rgb: 100 116 139;
+      --opex-orange: #D75700;
+      --opex-orange-rgb: 215 87 0;
+      --opex-orange-hover: #B84800;
+      --opex-orange-hover-rgb: 184 72 0;
+      --opex-orange-bright: #F97300;
+      --opex-orange-bright-rgb: 249 115 0;
+      --opex-orange-soft: #FFF5EE;
+      --opex-orange-soft-rgb: 255 245 238;
+      --opex-orange-soft-hover: #FFFBF7;
+      --opex-border: #D5D8DE;
+      --opex-border-rgb: 213 216 222;
+      --opex-text-on-dark-muted: #CBD2D9;
+    }
+
+    body {
+      background-color: var(--opex-bg);
+      color: var(--opex-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-waves {
+      background-color: var(--opex-dark);
+      background-image:
+        radial-gradient(circle at 12% 85%, rgb(var(--opex-orange-rgb) / 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgb(var(--opex-orange-bright-rgb) / 0.08) 0%, transparent 40%),
+        repeating-radial-gradient(circle at 0% 100%, transparent 0, transparent 28px, rgb(255 255 255 / 0.03) 29px, transparent 30px);
+    }
+
+    .option-card {
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft-hover);
+      transform: translateX(2px);
+    }
+    .option-card.selected {
+      border-color: var(--opex-orange);
+      background-color: var(--opex-orange-soft);
+      box-shadow: 0 0 0 1px var(--opex-orange);
+    }
+
+    .view-fade {
+      animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background-color: var(--opex-surface) !important; }
+      section, article { break-inside: avoid; box-shadow: none !important; }
+    }
+  
+    .topbar {
+      background-color: var(--opex-dark);
+      color: var(--opex-surface);
+      border-bottom: 3px solid var(--opex-orange);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--opex-surface);
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      background-color: var(--opex-orange);
+      color: var(--opex-surface);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .brand-text {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--opex-surface);
+    }
+    .nav-link {
+      color: var(--opex-text-on-dark-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: var(--opex-orange-bright);
+    }
+    .nav-link.active {
+      color: var(--opex-orange-bright);
+      border-bottom-color: var(--opex-orange);
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 959px) {
+      .topbar-steps {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 10px 16px;
+      }
+      .topbar-left {
+        gap: 12px;
+      }
+      .brand-text {
+        font-size: 14px;
+      }
+      .nav-link {
+        font-size: 12.5px;
+      }
+    }
+
+  
+    .is-embedded .topbar { display: none !important; }
+    .is-embedded .embedded-hide { display: none !important; }
+    .is-embedded a[href="index.html"] { display: none !important; }
+
+  </style>
+  <script>
+    if (window.location.search.indexOf('embedded=1') !== -1 || window.self !== window.top) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange shadow-2xl font-mono text-xs no-print">
+    <span class="text-brand-orange font-bold">✓</span>
+    <span id="toast-message">Ação concluída</span>
+  </div>
+
+  <!-- =====================================================================
+       1. BARRA SUPERIOR COMPACTA (IDENTIDADE OPEX LEAN + ETAPAS + PT/FR)
+  ====================================================================== -->
+  <header class="topbar sticky top-0 z-40 shadow-md no-print">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="index.html" class="brand">
+          <span class="brand-badge">OX</span>
+          <span class="brand-text">OPEX LEAN</span>
+        </a>
+        <a href="index.html" class="nav-link active" data-pt="Diagnósticos" data-fr="Outils de diagnostic">Diagnósticos</a>
+      </div>
+
+      <!-- Navegação fluida 3 etapas -->
+      <nav aria-label="Etapas do diagnóstico" class="topbar-steps flex items-center gap-1 sm:gap-2 bg-brand-slate/60 p-1 rounded-lg border border-gray-600">
+        <button type="button" onclick="navigateTo('overview')" data-view-tab="overview"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer" data-i18n="navIntro">
+          01. Apresentação
+        </button>
+        <button type="button" onclick="navigateTo('assessment')" data-view-tab="assessment"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+          <span data-i18n="navQuiz">02. Questionário</span>
+          <span id="header-progress-pill" class="px-1.5 py-0.2 rounded bg-brand-charcoal text-brand-orangeBright text-[10px] font-bold">0/25</span>
+        </button>
+        <button type="button" onclick="navigateTo('results')" data-view-tab="results"
+          class="px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer" data-i18n="navRadar">
+          03. Radar &amp; Plano
+        </button>
+      </nav>
+
+      <!-- Seletor idioma PT / FR -->
+      <div class="lang-switch bg-brand-slate p-0.5 rounded border border-gray-600" role="group" aria-label="Idioma">
+        <button id="btn-pt" type="button" onclick="setLanguage('pt')" aria-pressed="true"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer">
+          PT
+        </button>
+        <button id="btn-fr" type="button" onclick="setLanguage('fr')" aria-pressed="false"
+          class="px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer">
+          FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. CONTEUDO PRINCIPAL (3 VISTAS FLUIDAS)
+  ====================================================================== -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ===================================================================
+         VISTA 1 : APRESENTACAO DEPURADA
+    ==================================================================== -->
+    <section id="view-overview" class="view-fade space-y-6">
+      
+      <!-- Ligação de regresso ao Hub dos diagnósticos -->
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-orange hover:text-brand-orangeHover transition-colors">
+          <span>←</span>
+          <span data-i18n="backLink">Avaliações de Maturidade</span>
+        </a>
+      </div>
+
+      <!-- Banner principal depurado (Hero Card) -->
+      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+        <div class="max-w-3xl space-y-4">
+          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          </div>
+
+          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            MATURIDADE EM QUALIDADE TERRENO &amp; CNQ
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
+            Avaliação estruturada da maturidade da qualidade operacional — da prevenção no Gemba (Autocontrolo, Andon e Poka-Yoke) e auditorias LPA, até a resolução 8D / 5 Porquês, capabilidade SPC e gestão financeira dos Custos de Não-Qualidade (CNQ). Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
+          </p>
+
+          <!-- 4 Numeros Chave -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">PILARES QUALIDADE</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">25</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat2">PERGUNTAS</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+            </div>
+          </div>
+
+          <!-- Botoes de acao imediatos -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <button type="button" onclick="navigateTo('assessment')"
+              class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
+              <span data-i18n="btnStart">Iniciar Diagnóstico (25 Perguntas)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="loadSampleDiagnostic()"
+              class="px-5 py-3 rounded-lg bg-brand-slate/80 hover:bg-brand-slate text-white border border-gray-500 font-semibold text-sm transition cursor-pointer" data-i18n="btnDemo">
+              Ver Exemplo Radar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escala de Maturidade Qualidade & CNQ — Friso horizontal Niveis 1 a 5 -->
+      <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
+          ESCALA DE MATURIDADE QUALIDADE &amp; CNQ — NIVEIS 1 A 5
+        </div>
+
+        <div class="relative pt-2">
+          <div class="hidden lg:block absolute top-6 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand-slate via-brand-orange to-brand-orangeBright z-0"></div>
+          <div id="maturity-stepper-grid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 3 Cartoes Metodologicos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card1Title">Questionário</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card1Desc">
+            25 práticas observáveis (5 perguntas por cada um dos 5 pilares de Qualidade Terreno &amp; CNQ). Para cada questão, selecione a afirmação de 1 a 5 que reflete a realidade operacional.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-charcoal p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card2Title">Pontuação</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card2Desc">
+            Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do pilar e a média global posiciona a operação face ao benchmark.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card3Title">Radar &amp; Plano</h3>
+          <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card3Desc">
+            O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de Poka-Yoke, auditorias LPA, 8D e redução de CNQ.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         VISTA 2 : QUESTIONARIO FLUIDO (5 EIXOS x 5 PERGUNTAS = 25)
+    ==================================================================== -->
+    <section id="view-assessment" class="hidden view-fade space-y-5">
+      
+      <!-- Cabecalho de progressao + Separadores dos 5 eixos -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 sm:p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-brand-charcoal text-white font-mono text-xs font-bold" id="axis-step-badge">EIXO 01/05</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-brand-charcoal" id="axis-header-title">Qualidade na Fonte &amp; Poka-Yoke</h2>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="global-progress-text" class="text-xs font-mono font-bold text-brand-orange">0 / 25 (0%)</span>
+            <button type="button" onclick="resetAssessment()" class="text-xs font-mono text-brand-muted hover:text-brand-orange underline cursor-pointer" data-i18n="btnReset">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progressao -->
+        <div class="w-full h-2 bg-brand-bg rounded-full overflow-hidden border border-brand-border">
+          <div id="global-progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Seletor rapido dos 5 eixos -->
+        <div id="axis-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-1"></div>
+      </div>
+
+      <!-- Lista das 5 perguntas do eixo ativo -->
+      <div id="active-axis-content" class="space-y-4"></div>
+
+      <!-- Barra de navegacao inferior -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <button id="btn-prev-axis" type="button" onclick="prevAxis()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-bold text-xs sm:text-sm border border-brand-border transition disabled:opacity-40 cursor-pointer">
+          ← Eixo Anterior
+        </button>
+
+        <div id="axis-status-hint" class="text-xs font-mono text-brand-muted text-center"></div>
+
+        <button id="btn-next-axis" type="button" onclick="nextAxis()"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Próximo Eixo →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA 3 : RESULTADOS, RADAR 5 EIXOS & PLANO DE ACAO GEMBA
+    ==================================================================== -->
+    <section id="view-results" class="hidden view-fade space-y-6">
+      
+      <!-- Alerta se questionario incompleto -->
+      <div id="incomplete-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-amber-900 text-xs sm:text-sm">
+          <span class="font-bold text-base">⚠️</span>
+          <span id="incomplete-warning-text">Respondeu a apenas parte das 25 perguntas.</span>
+        </div>
+        <button type="button" onclick="navigateTo('assessment')"
+          class="shrink-0 px-3.5 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-mono font-bold hover:bg-amber-800 transition cursor-pointer" data-i18n="btnCompleteNow">
+          Completar Questionário
+        </button>
+      </div>
+
+      <!-- Barra de acoes do relatorio -->
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+          <span class="text-sm font-extrabold text-brand-charcoal" data-i18n="repReadyTitle">
+            Resultado do Diagnóstico de Qualidade Terreno &amp; CNQ
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('assessment')"
+            class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
+            ✎ Rever Respostas
+          </button>
+          <button type="button" onclick="copyReportSummary()"
+            class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
+            📋 Copiar Resumo
+          </button>
+          <button type="button" onclick="exportPrintableReport()"
+            class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
+            🖨 Exportar / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Radar 5 Eixos (Esquerda) + Detalhe por Eixo (Direita) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Radar SVG Pentagonal -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
+                <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
+              </div>
+              <div class="mt-2">
+                <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
+                  NIVEL 1
+                </span>
+              </div>
+            </div>
+
+            <button id="btn-toggle-benchmark" type="button" onclick="toggleBenchmark()"
+              class="px-2.5 py-1.5 rounded border border-brand-border bg-brand-bg text-xs font-mono font-semibold text-brand-charcoal hover:border-brand-orange transition cursor-pointer no-print">
+              Benchmark: ON
+            </button>
+          </div>
+
+          <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
+
+          <div class="relative flex flex-col items-center pt-1">
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Grafico Radar 5 Eixos Qualidade Terreno e CNQ OpEx Lean"></svg>
+            <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-brand-orange/30 border-2 border-brand-orange inline-block"></span>
+                <span class="text-brand-charcoal font-bold" data-i18n="legendOrg">A Sua Operação</span>
+              </div>
+              <div id="legend-benchmark" class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-xs bg-slate-500/20 border-2 border-dashed border-brand-slate inline-block"></span>
+                <span class="text-brand-muted" data-i18n="legendBench">Benchmark (3.50)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score par Eixo -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+            <h3 class="text-lg font-extrabold text-brand-charcoal" data-i18n="axesBreakdownTitle">
+              Análise de Gaps nos 5 Eixos
+            </h3>
+            <span class="text-xs font-mono text-brand-muted" data-i18n="axesAvgHint">Média de 5 perguntas / eixo</span>
+          </div>
+
+          <div id="axes-breakdown-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Plano de acao prioritario em 3 horizontes -->
+      <div class="bg-white rounded-xl border border-brand-border border-t-4 border-t-brand-orange p-6 shadow-xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
+              ROTEIRO PRATICO GEMBA-FIRST
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
+              Plano de Ação Prioritário por Horizonte
+            </h3>
+          </div>
+          <span class="text-[11px] font-mono text-brand-muted" data-i18n="toolHint">Clique nas ferramentas para ver a ficha prática</span>
+        </div>
+
+        <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       3. MODAL FICHA FERRAMENTA QUALIDADE & CNQ
+  ====================================================================== -->
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
+      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+        <div>
+          <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Alavanca Qualidade</span>
+          <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">Poka-Yoke &amp; 1ª Peça Boa</h3>
+        </div>
+        <button id="drawer-close-x" type="button" onclick="closeToolDrawer()" class="w-8 h-8 rounded bg-brand-slate hover:bg-brand-orange text-white font-mono font-bold flex items-center justify-center transition cursor-pointer" aria-label="Fechar">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5 text-sm text-brand-slate">
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
+          <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+          <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">IMPACTO NO TERRENO &amp; P&amp;L</div>
+          <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="bg-brand-bg px-5 py-3 border-t border-brand-border flex justify-end">
+        <button type="button" onclick="closeToolDrawer()" class="px-4 py-1.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-xs font-bold transition cursor-pointer" data-i18n="drawerCloseBtn">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. RODAPE SOBRIO
+  ====================================================================== -->
+  <footer class="bg-brand-charcoal text-gray-400 border-t-2 border-brand-orange py-4 px-4 text-center text-xs font-mono no-print">
+    OPEX LEAN · <a href="https://opex-lean.eu" target="_blank" rel="noopener noreferrer" class="text-brand-orangeBright hover:underline">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu" class="text-gray-300 hover:text-white">geral@opex-lean.eu</a>
+  </footer>
+
+  <!-- =====================================================================
+       5. JAVASCRIPT (DADOS + LOGICA FLUIDA)
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEY_ANSWERS = 'opex_lean_quality_cnq_25q_v1';
+    const STORAGE_KEY_LANG = 'opex_lean_quality_cnq_lang_v1';
+
+    function safeStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // 5 Niveis de Maturidade Qualidade & CNQ
+    const MATURITY_LEVELS = [
+      {
+        level: 1,
+        range: '1.00 – 1.80',
+        name: { pt: 'Reativo', fr: 'Réactif' },
+        subtitle: { pt: 'Inspeção Final & Bombeiros', fr: 'Inspection Finale & Pompiers' },
+        description: {
+          pt: 'Qualidade depende de triagens finais a posteriori. Defeitos atravessam toda a linha, gerando retrabalho constante e CNQ ocultos.',
+          fr: 'Qualité basée sur le tri final a posteriori. Les défauts traversent la ligne, générant retouches constantes et CNQ cachés.',
+        },
+        cardStyle: 'bg-brand-charcoal text-white border-brand-charcoal',
+        badgeStyle: 'bg-brand-slate text-white',
+      },
+      {
+        level: 2,
+        range: '1.81 – 2.60',
+        name: { pt: 'Estruturado', fr: 'Structuré' },
+        subtitle: { pt: 'Controlos & Registo Básico', fr: 'Contrôles & Relevés Basiques' },
+        description: {
+          pt: 'Existem planos de controlo básicos e registo de refugo, mas a reação aos desvios ainda e lenta e os mesmos defeitos repetem-se.',
+          fr: 'Des plans de contrôle basiques et relevés de rebuts existent, mais la réaction reste lente et les mêmes défauts reviennent.',
+        },
+        cardStyle: 'bg-brand-slate text-white border-brand-slate',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 3,
+        range: '2.61 – 3.40',
+        name: { pt: 'Integrado', fr: 'Intégré' },
+        subtitle: { pt: 'Qualidade na Fonte & 8D', fr: 'Qualité à la Source & 8D' },
+        description: {
+          pt: 'Autocontrolo instalado nos postos, primeiros Poka-Yoke, auditorias LPA regulares e 8D / 5 Porquês aplicados na causa raiz.',
+          fr: 'Autocontrôle installé aux postes, premiers Poka-Yoke, audits LPA réguliers et 8D / 5 Pourquoi appliqués à la cause racine.',
+        },
+        cardStyle: 'bg-white text-brand-charcoal border-2 border-brand-charcoal',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 4,
+        range: '3.41 – 4.20',
+        name: { pt: 'Otimizado', fr: 'Optimisé' },
+        subtitle: { pt: 'Prevenção Poka-Yoke & SPC', fr: 'Prévention Poka-Yoke & SPC' },
+        description: {
+          pt: 'Prevenção robusta na origem: sistemas Andon ativos, Poka-Yoke físicos, cartas SPC (Cpk > 1.33) e gestão financeira mensal dos CNQ.',
+          fr: 'Prévention robuste à la source : Andon actifs, Poka-Yoke physiques, cartes SPC (Cpk > 1.33) et suivi financier des CNQ.',
+        },
+        cardStyle: 'bg-brand-orange text-white border-brand-orange',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+      {
+        level: 5,
+        range: '4.21 – 5.00',
+        name: { pt: 'Orquestrado', fr: 'Orchestré' },
+        subtitle: { pt: 'Zero Defeitos & Cultura', fr: 'Zéro Défaut & Culture' },
+        description: {
+          pt: 'Cultura de Zero Defeitos autossustentada: processos capazes (Cpk >= 1.67), Poka-Yoke generalizados, FPY > 98% e CNQ residuais.',
+          fr: 'Culture Zéro Défaut auto-entretenue : procédés capables (Cpk >= 1.67), Poka-Yoke généralisés, FPY > 98 % et CNQ résiduels.',
+        },
+        cardStyle: 'bg-brand-orangeBright text-white border-brand-orangeBright',
+        badgeStyle: 'bg-brand-charcoal text-white',
+      },
+    ];
+
+    // 5 Eixos x 5 Perguntas = 25 Situacoes Observaveis
+    const AXES_DATA = [
+      {
+        id: '01',
+        short: { pt: '01. Qualidade na Fonte', fr: '01. Qualité Source' },
+        title: { pt: 'Qualidade na Fonte & Poka-Yoke', fr: 'Qualité à la Source & Poka-Yoke' },
+        questions: [
+          {
+            id: 'Q01',
+            principle: { pt: 'Eixo 1 • Autocontrolo no Posto de Trabalho', fr: 'Axe 1 • Autocontrôle au Poste de Travail' },
+            text: {
+              pt: 'Como e praticado o autocontrolo da qualidade pelos operadores diretamente em cada posto?',
+              fr: 'Comment l’autocontrôle qualité est-il pratiqué par les opérateurs directement à chaque poste ?',
+            },
+            action: {
+              pt: 'Integrar os 3 pontos críticos de verificação diretamente na sequência padrão (SOP) de cada posto com calibres passa/não-passa.',
+              fr: 'Intégrer les 3 points critiques de vérification dans le SOP de chaque poste avec calibres passe/passe-pas dédiés.',
+            },
+            tool: 'Autocontrolo & Andon',
+            options: [
+              { pt: 'Não existe autocontrolo no posto; a verificação depende apenas de um inspetor final ou do cliente.', fr: 'Aucun autocontrôle au poste ; la vérification dépend uniquement d’un contrôleur final ou du client.' },
+              { pt: 'Verificação visual informal sem criterios claros de aceitacao/rejeicao nem instrumentos no posto.', fr: 'Vérification visuelle informelle sans critères clairs d’acceptation/rejet ni instruments au poste.' },
+              { pt: 'Autocontrolo definido para postos críticos, mas executado irregularmente sob pressao de cadência.', fr: 'Autocontrôle défini sur les postes critiques, mais exécuté irrégulièrement sous pression de cadence.' },
+              { pt: 'Autocontrolo padronizado no ciclo de trabalho de todos os postos com meios de controlo dedicados.', fr: 'Autocontrôle standardisé dans le cycle de travail de tous les postes avec moyens dédiés.' },
+              { pt: 'Regra «Não receber, não produzir, não passar defeito» 100% enraizada em cada operação.', fr: 'Règle « Ne pas recevoir, ne pas produire, ne pas transmettre de défaut » 100 % ancrée à chaque poste.' },
+            ],
+          },
+          {
+            id: 'Q02',
+            principle: { pt: 'Eixo 1 • Sistema Andon & Direito de Parar a Linha', fr: 'Axe 1 • Système Andon & Droit d’Arrêter la Ligne' },
+            text: {
+              pt: 'Os operadores tem autoridade real e meios (Andon) para parar a produção ao detetar uma anomalia?',
+              fr: 'Les opérateurs ont-ils l’autorité réelle et les moyens (Andon) d’arrêter la production face à une anomalie ?',
+            },
+            action: {
+              pt: 'Instalar sinalização Andon (visual/sonora) e validar publicamente o dever de parar a linha perante qualquer duvida de qualidade.',
+              fr: 'Installer une signalisation Andon et valider publiquement le devoir d’arrêter la ligne au moindre doute qualité.',
+            },
+            tool: 'Autocontrolo & Andon',
+            options: [
+              { pt: 'Parar a linha por qualidade e mal visto ou punido; continua-se a produzir mesmo peças mas.', fr: 'Arrêter la ligne pour qualité est mal vu ou sanctionné ; on continue à produire même des pièces mauvaises.' },
+              { pt: 'O operador avisa apenas quando o supervisor passa, acumulando dezenas de peças não conformes.', fr: 'L’opérateur prévient uniquement au passage du superviseur, accumulant des dizaines de pièces non conformes.' },
+              { pt: 'Direito teórico de parar existe, mas sem botao/sinal Andon rápido nem tempo definido de resposta.', fr: 'Droit théorique d’arrêt existant, mais sans signal Andon rapide ni délai de réponse défini.' },
+              { pt: 'Sistema Andon ativo alerta imediatamente o Team Leader, que intervém em menos de 3 minutos.', fr: 'Système Andon actif alertant immédiatement le Team Leader, qui intervient en moins de 3 minutes.' },
+              { pt: 'Paragem imediata valorizada pela chefia como ato de rigor; zero produção de lotes defeituosos.', fr: 'Arrêt immédiat valorisé par l’encadrement comme acte de rigueur ; zéro production de lots défectueux.' },
+            ],
+          },
+          {
+            id: 'Q03',
+            principle: { pt: 'Eixo 1 • Dispositivos Anti-Erro (Poka-Yoke)', fr: 'Axe 1 • Dispositifs Anti-Erreur (Poka-Yoke)' },
+            text: {
+              pt: 'Qual o nível de implementacao de dispositivos físicos ou sensoriais (Poka-Yoke) contra erros humanos?',
+              fr: 'Quel est le niveau de déploiement de détrompeurs physiques ou capteurs (Poka-Yoke) contre les erreurs humaines ?',
+            },
+            action: {
+              pt: 'Mapear os Top 5 defeitos por erro de montagem/posicionamento e instalar Poka-Yoke físicos simples (pinos guia, sensores).',
+              fr: 'Cartographier le Top 5 des défauts de montage/positionnement et installer des Poka-Yoke physiques simples.',
+            },
+            tool: 'Poka-Yoke & 1ª Peça Boa',
+            options: [
+              { pt: 'Zero Poka-Yoke; tudo depende exclusivamente da atenção e memoria do operador.', fr: 'Zéro Poka-Yoke ; tout repose exclusivement sur la vigilance et la mémoire de l’opérateur.' },
+              { pt: 'Apenas avisos escritos («Atenção ao lado certo») colados nas máquinas sem bloqueio físico.', fr: 'Uniquement des affichettes (« Attention au sens ») collées sur les machines sans blocage physique.' },
+              { pt: 'Alguns Poka-Yoke instalados após reclamações graves, mas sem verificação diária de funcionamento.', fr: 'Quelques Poka-Yoke installés après réclamations graves, mais sans vérification quotidienne.' },
+              { pt: 'Poka-Yoke ativos nos modos de falha críticos com verificação funcional obrigatória no arranque.', fr: 'Poka-Yoke actifs sur les modes critiques avec vérification fonctionnelle obligatoire au démarrage.' },
+              { pt: 'Engenharia orientada para Poka-Yoke desde a conceção do posto; erro inadvertido impossivel.', fr: 'Ingénierie orientée Poka-Yoke dès la conception du poste ; erreur involontaire rendue impossible.' },
+            ],
+          },
+          {
+            id: 'Q04',
+            principle: { pt: 'Eixo 1 • Validação de Primeira Peça Boa (Setup)', fr: 'Axe 1 • Validation de Première Pièce Bonne (Réglage)' },
+            text: {
+              pt: 'Como e validado o arranque de produção após cada mudança de série (SMED) ou inicio de turno?',
+              fr: 'Comment le démarrage de production est-il validé après chaque changement de série (SMED) ou début de poste ?',
+            },
+            action: {
+              pt: 'Tornar obrigatória a ficha de validação de «Primeira Peça Boa» antes de libertar o lote para produção em cadência.',
+              fr: 'Rendre obligatoire la fiche de validation « Première Pièce Bonne » avant de libérer le lot en cadence nominale.',
+            },
+            tool: 'Poka-Yoke & 1ª Peça Boa',
+            options: [
+              { pt: 'Arranque direto em velocidade máxima sem verificar a primeira peça; desvios descobertos tarde.', fr: 'Démarrage direct à pleine cadence sans vérifier la première pièce ; dérives découvertes trop tard.' },
+              { pt: 'Verificação rápida feita pelo afinador sem registo nem validação formal dos parametros.', fr: 'Vérification rapide par le régleur sans enregistrement ni validation formelle des paramètres.' },
+              { pt: 'Validação de primeira peça exigida apenas em referências novas ou clientes exigentes.', fr: 'Validation première pièce exigée uniquement sur nouvelles références ou clients exigeants.' },
+              { pt: 'Procedimento obrigatório de 1.ª Peça Boa com checklist de parametros antes de iniciar o lote.', fr: 'Procédure obligatoire de 1re Pièce Bonne avec checklist paramètres avant de lancer le lot.' },
+              { pt: 'Liberacao bloqueada até aprovacao integral da 1.ª Peça Boa e dos dispositivos Poka-Yoke.', fr: 'Libération verrouillée jusqu’à validation intégrale de la 1re Pièce Bonne et des Poka-Yoke.' },
+            ],
+          },
+          {
+            id: 'Q05',
+            principle: { pt: 'Eixo 1 • Segregação & Contenção de Não-Conformes', fr: 'Axe 1 • Ségrégation & Confinement des Non-Conformes' },
+            text: {
+              pt: 'Como são identificadas, isoladas e geridas as peças suspeitas ou não conformes no chao de fábrica?',
+              fr: 'Comment les pièces suspectes ou non conformes sont-elles identifiées, isolées et gérées sur le terrain ?',
+            },
+            action: {
+              pt: 'Instalar contentores vermelhos identificados (Red Bins) em cada celula com etiqueta de anomalia obrigatória e revisao diária.',
+              fr: 'Installer des bacs rouges identifiés dans chaque cellule avec étiquette d’anomalie obligatoire et revue quotidienne.',
+            },
+            tool: 'Autocontrolo & Andon',
+            options: [
+              { pt: 'Peças mas ficam misturadas junto as boas em paletes ou bancadas, gerando risco de envio ao cliente.', fr: 'Les pièces mauvaises restent mélangées près des bonnes, créant un risque majeur d’envoi client.' },
+              { pt: 'Caixas de refugo existem mas sem identificação da causa, turno ou quantidade.', fr: 'Bacs à rebuts existants mais sans identification de la cause, de l’équipe ni de la quantité.' },
+              { pt: 'Zonas de quarentena definidas na fábrica, mas frequentemente cheias de material antigo sem decisão.', fr: 'Zones de quarantaine définies dans l’usine, mais souvent encombrées de lots anciens sans décision.' },
+              { pt: 'Contenção imediata em contentores vermelhos com etiqueta de rastreabilidade e decisão em 24h.', fr: 'Confinement immédiat en bacs rouges avec étiquette de traçabilité et décision sous 24h.' },
+              { pt: 'Gestão visual exemplar de não-conformes (Red Bins) analisada diariamente no ritual AIC da equipa.', fr: 'Gestion visuelle exemplaire des non-conformes (Red Bins) analysée chaque jour au rituel AIC.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '02',
+        short: { pt: '02. Padrões & LPA', fr: '02. Standards & LPA' },
+        title: { pt: 'Padrões & Auditorias de Processo (LPA)', fr: 'Standards & Audits de Processus (LPA)' },
+        questions: [
+          {
+            id: 'Q06',
+            principle: { pt: 'Eixo 2 • SOPs Visuais & Amostras Limite OK/NOK', fr: 'Axe 2 • SOP Visuels & Échantillons Limites OK/NOK' },
+            text: {
+              pt: 'Os padrões de operação (SOP) e limites de aceitacao (OK / NOK) estão visiveis e claros no posto?',
+              fr: 'Les standards opératoires (SOP) et limites d’acceptation (OK / NOK) sont-ils visibles et clairs au poste ?',
+            },
+            action: {
+              pt: 'Substituir textos longos por fichas visuais de 1 pagina no posto com fotos reais e amostras físicas OK vs. NOK.',
+              fr: 'Remplacer les textes longs par des fiches visuelles d’1 page au poste avec photos réelles et panoplie OK vs NOK.',
+            },
+            tool: 'SOP Visual & Auditorias LPA',
+            options: [
+              { pt: 'Não há SOPs no posto ou existem apenas documentos antigos e sujos que ninguém consulta.', fr: 'Aucun SOP au poste ou uniquement des documents anciens et illisibles que personne ne consulte.' },
+              { pt: 'Textos extensos em linguagem técnica dificil, sem fotos nem amostras limite OK/NOK.', fr: 'Textes longs en jargon technique complexe, sans photos ni échantillons limites OK/NOK.' },
+              { pt: 'SOPs atualizados nos postos principais, mas falta padronização visual em operações auxiliares.', fr: 'SOP à jour sur les postes principaux, mais manque de standardisation sur les opérations annexes.' },
+              { pt: 'SOPs visuais claros no posto com fotos OK/NOK e amostras físicas de referência.', fr: 'SOP visuels clairs au poste avec photos OK/NOK et panoplie de défauts de référence.' },
+              { pt: 'Padrões vivos co-construidos com os operadores, legiveis em segundos e rigorosamente seguidos.', fr: 'Standards vivants co-construits avec les opérateurs, lisibles en secondes et rigoureusement suivis.' },
+            ],
+          },
+          {
+            id: 'Q07',
+            principle: { pt: 'Eixo 2 • Identificação de Pontos Críticos (CTQ)', fr: 'Axe 2 • Identification des Points Critiques (CTQ)' },
+            text: {
+              pt: 'As caracteristicas críticas (CTQ) e parametros de máquina críticos estão sinalizados visualmente no terreno?',
+              fr: 'Les caractéristiques critiques (CTQ) et paramètres machines clés sont-ils signalés visuellement sur le terrain ?',
+            },
+            action: {
+              pt: 'Marcar visualmente nos equipamentos e planos os parametros CTQ com faixas verde/vermelho nos manometros e visores.',
+              fr: 'Repérer visuellement sur équipements et plans les paramètres CTQ avec zones vert/rouge sur les afficheurs.',
+            },
+            tool: 'SOP Visual & Auditorias LPA',
+            options: [
+              { pt: 'Todas as cotas e parametros são tratados igual; operadores não sabem o que e crítico para o cliente.', fr: 'Toutes les cotes et paramètres sont traités à l’identique ; les opérateurs ignorent ce qui est critique.' },
+              { pt: 'Pontos críticos definidos apenas nos planos da engenharia sem traducao visual na máquina.', fr: 'Points critiques définis uniquement sur les plans bureau d’études sans repérage sur machine.' },
+              { pt: 'Parametros críticos listados na ficha de regulação, mas sem controlo visual rápido de desvio.', fr: 'Paramètres critiques listés sur fiche de réglage, mais sans contrôle visuel rapide de dérive.' },
+              { pt: 'Pontos CTQ sinalizados visualmente no posto e nas máquinas com limites claros de alarme.', fr: 'Points CTQ signalés visuellement au poste et sur machines avec seuils d’alarme clairs.' },
+              { pt: 'Controlo rigoroso e bloqueio automático caso qualquer parametro CTQ saia da janela nominal.', fr: 'Surveillance rigoureuse et verrouillage automatique si un paramètre CTQ sort de sa fenêtre nominale.' },
+            ],
+          },
+          {
+            id: 'Q08',
+            principle: { pt: 'Eixo 2 • Auditorias Curtas Escalonadas no Terreno (LPA)', fr: 'Axe 2 • Audits Courts Échelonnés sur le Terrain (LPA)' },
+            text: {
+              pt: 'A linha hierarquica realiza auditorias curtas e frequentes ao cumprimento dos padrões no terreno (LPA)?',
+              fr: 'La ligne hiérarchique réalise-t-elle des audits courts et fréquents du respect des standards terrain (LPA) ?',
+            },
+            action: {
+              pt: 'Lancar auditorias LPA de 10 minutos (checklist de 8 perguntas críticas) realizadas semanalmente por supervisores e direção.',
+              fr: 'Lancer des audits LPA de 10 minutes (checklist de 8 questions critiques) menés chaque semaine par supervisores et direction.',
+            },
+            tool: 'SOP Visual & Auditorias LPA',
+            options: [
+              { pt: 'Só existem auditorias anuais ISO/cliente preparadas a pressa na vespera.', fr: 'Seuls existent des audits annuels ISO/client préparés dans l’urgence la veille.' },
+              { pt: 'Auditorias internas feitas apenas pelo departamento da Qualidade com relatorios burocráticos.', fr: 'Audits internes menés uniquement par le service Qualité avec des rapports bureaucratiques.' },
+              { pt: 'Verificações pontuais de 5S, mas sem auditar o cumprimento real do metodo e dos Poka-Yoke.', fr: 'Vérifications ponctuelles 5S, mais sans auditer le respect réel du mode opératoire et Poka-Yoke.' },
+              { pt: 'Calendario LPA ativo envolve Team Leaders, Supervisores e Direção com correcao imediata.', fr: 'Calendrier LPA actif impliquant Team Leaders, Superviseurs et Direction avec correction immédiate.' },
+              { pt: 'Disciplina LPA exemplar previne erosao de padrões e reforca o dialogo técnico diário.', fr: 'Discipline LPA exemplaire empêchant toute dérive des standards et nourrissant le dialogue technique.' },
+            ],
+          },
+          {
+            id: 'Q09',
+            principle: { pt: 'Eixo 2 • Gestão de Alterações Imprevistas (Regra 4M)', fr: 'Axe 2 • Gestion des Changements Imprévus (Règle 4M)' },
+            text: {
+              pt: 'Como são controladas as mudanças imprevistas de 4M (Mão de obra, Máquina, Material, Metodo) no turno?',
+              fr: 'Comment les changements imprévus de 4M (Main-d’œuvre, Machine, Matière, Méthode) sont-ils maîtrisés ?',
+            },
+            action: {
+              pt: 'Implementar etiqueta «Alerta 4M» no posto para sinalizar qualquer substituição de operador, lote de materia ou ajuste.',
+              fr: 'Mettre en place un repère « Alerte 4M » au poste pour signaler tout remplacement opérateur, lot matière ou réglage.',
+            },
+            tool: 'Gestão 4M & Rastreabilidade',
+            options: [
+              { pt: 'Mudanças de materia, ferramentas ou operadores ocorrem sem aviso nem reforco de controlo.', fr: 'Changements de matière, d’outils ou d’opérateurs faits sans alerte ni renforcement de contrôle.' },
+              { pt: 'Alterações descobertas apenas depois de aparecerem defeitos no lote produzido.', fr: 'Modifications découvertes uniquement après l’apparition de défauts sur le lot produit.' },
+              { pt: 'Gestão de mudanças formalizada apenas para alterações de engenharia planeadas.', fr: 'Gestion des modifications formalisée uniquement pour les évolutions ingénierie planifiées.' },
+              { pt: 'Qualquer alteração 4M no turno dispara verificação reforcada nas primeiras peças produzidas.', fr: 'Tout changement 4M dans l’équipe déclenche un contrôle renforcé sur les premières pièces.' },
+              { pt: 'Matriz 4M rigorosa bloqueia variações não autorizadas e garante estabilidade total do processo.', fr: 'Matrice 4M rigoureuse bloquant les variations non autorisées et garantissant la stabilité du procédé.' },
+            ],
+          },
+          {
+            id: 'Q10',
+            principle: { pt: 'Eixo 2 • Rastreabilidade & Qualificação ILUO', fr: 'Axe 2 • Traçabilité & Qualification ILUO' },
+            text: {
+              pt: 'Os operadores são qualificados (ILUO) e a rastreabilidade de lotes permite isolar desvios rapidamente?',
+              fr: 'Les opérateurs sont-ils qualifiés (ILUO) et la traçabilité des lots permet-elle d’isoler rapidement un écart ?',
+            },
+            action: {
+              pt: 'Vincular a Matriz ILUO a libertacao de qualidade no posto e padronizar identificação de lote/turno em cada contentor.',
+              fr: 'Lier la Matrice ILUO à l’habilitation qualité au poste et standardiser l’identification lot/équipe par contenant.',
+            },
+            tool: 'Gestão 4M & Rastreabilidade',
+            options: [
+              { pt: 'Operadores sem treino formal e rastreabilidade quebrada (obriga a bloquear semanas de produção).', fr: 'Opérateurs sans formation formelle et traçabilité rompue (oblige à bloquer des semaines de production).' },
+              { pt: 'Formação informal «por imitação» e registos em papel dispersos que demoram dias a cruzar.', fr: 'Formation informelle « sur le tas » et relevés papier dispersés prenant des jours à croiser.' },
+              { pt: 'Matriz ILUO e rastreabilidade diária existem, mas falham sob substituições de urgência.', fr: 'Matrice ILUO et traçabilité journalière existantes, mais fragilisées lors des remplacements d’urgence.' },
+              { pt: 'Apenas colaboradores nível «U» operam postos críticos e lotes são isolados em menos de 30 minutos.', fr: 'Seuls des opérateurs niveau « U » tiennent les postes clés et tout lot est isolé en moins de 30 min.' },
+              { pt: 'Treino TWI rigoroso e rastreabilidade unitaria em tempo real (MES) garantem contenção cirurgica.', fr: 'Formation TWI rigoureuse et traçabilité unitaire temps réel (MES) garantissant un confinement chirurgical.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '03',
+        short: { pt: '03. Resolução 8D / 5P', fr: '03. Résolution 8D / 5P' },
+        title: { pt: 'Resolução de Problemas (8D / 5 Porquês)', fr: 'Résolution de Problèmes (8D / 5 Pourquoi)' },
+        questions: [
+          {
+            id: 'Q11',
+            principle: { pt: 'Eixo 3 • Reação Rápida no Gemba (QRQC Sem Culpa)', fr: 'Axe 3 • Réaction Rapide au Gemba (QRQC Sans Blâme)' },
+            text: {
+              pt: 'Quando surge um defeito relevante, a investigação comeca imediatamente no posto com a peça real ou em sala?',
+              fr: 'Lorsqu’un défaut majeur survient, l’enquête démarre-t-elle immédiatement au poste avec la pièce réelle ou en salle ?',
+            },
+            action: {
+              pt: 'Tornar obrigatória a abertura de qualquer QRQC / 8D junto ao posto comparando lado a lado peça BOA vs. peça MA.',
+              fr: 'Rendre obligatoire l’ouverture de tout QRQC / 8D au pied du poste en comparant pièce BONNE vs pièce MAUVAISE.',
+            },
+            tool: 'QRQC & 8D / 5 Porquês',
+            options: [
+              { pt: 'Reuniões em sala dias depois sem a peça defeituosa, focadas em encontrar um culpado.', fr: 'Réunions en salle des jours plus tard sans la pièce défectueuse, centrées sur la recherche d’un coupable.' },
+              { pt: 'Análise feita isoladamente pelo técnico de qualidade no laboratorio longe do operador.', fr: 'Analyse menée isolément par le technicien qualité au labo loin de l’opérateur.' },
+              { pt: 'Ida ao terreno acontece apenas em reclamações graves de clientes externos.', fr: 'Déplacement sur le terrain uniquement lors de réclamations graves de clients externes.' },
+              { pt: 'Análise imediata no Gemba (QRQC) comparando peça boa vs. defeituosa no posto com a equipa.', fr: 'Analyse immédiate au Gemba (QRQC) comparant pièce bonne vs défectueuse au poste avec l’équipe.' },
+              { pt: 'Cultura exemplar de abertura de problemas no posto com segurança psicológica e rigor factual.', fr: 'Culture exemplaire d’ouverture des problèmes au poste avec sécurité psychologique et rigueur factuelle.' },
+            ],
+          },
+          {
+            id: 'Q12',
+            principle: { pt: 'Eixo 3 • Profundidade dos 5 Porquês & Ishikawa', fr: 'Axe 3 • Profondeur des 5 Pourquoi & Ishikawa' },
+            text: {
+              pt: 'As analises de causa raiz (5 Porquês / Ishikawa) chegam a verdadeira causa sistémica do processo?',
+              fr: 'Les analyses de cause racine (5 Pourquoi / Ishikawa) remontent-elles jusqu’à la vraie cause systémique ?',
+            },
+            action: {
+              pt: 'Proibir «erro humano / falta de atenção» como causa raiz final nos 8D; exigir sempre «Porquê o processo permitiu o erro?».',
+              fr: 'Interdire « erreur humaine / manque d’attention » comme cause finale ; exiger « Pourquoi le système a permis l’erreur ? ».',
+            },
+            tool: 'QRQC & 8D / 5 Porquês',
+            options: [
+              { pt: 'Não se usa qualquer metodologia; aplicam-se apenas remendos imediatos sem investigar porque.', fr: 'Aucune méthodologie utilisée ; uniquement des rustines immédiates sans chercher le pourquoi.' },
+              { pt: '5 Porquês preenchidos formalmente mas param sempre em «desatenção do operador — sensibilizar».', fr: '5 Pourquoi remplis pour la forme mais s’arrêtant toujours à « inattention opérateur — sensibiliser ».' },
+              { pt: 'Identifica-se a causa técnica imediata, mas sem analisar a falha do sistema de deteção/controlo.', fr: 'Identification de la cause technique immédiate, sans analyser la faille du système de détection.' },
+              { pt: '5 Porquês aplicados em dois eixos (Ocorrência + Não-Deteção) até a causa sistémica.', fr: '5 Pourquoi menés sur deux axes (Occurrence + Non-Détection) jusqu’à la cause systémique.' },
+              { pt: 'Dominio científico de 8D / A3 / Ishikawa erradica tanto a causa técnica como a falha de gestão.', fr: 'Maîtrise scientifique 8D / A3 / Ishikawa éradiquant tant la cause technique que la faille managériale.' },
+            ],
+          },
+          {
+            id: 'Q13',
+            principle: { pt: 'Eixo 3 • Taxa de Reincidencia & Validação de Eficácia', fr: 'Axe 3 • Taux de Récurrence & Validation d’Efficacité' },
+            text: {
+              pt: 'Qual a taxa de reincidencia dos problemas dados como «resolvidos» e como e validada a eficácia antes do fecho?',
+              fr: 'Quel est le taux de récurrence des problèmes déclarés « résolus » et comment l’efficacité est-elle validée ?',
+            },
+            action: {
+              pt: 'Exigir validação de eficácia durante 30 dias / 3 lotes consecutivos antes de encerrar qualquer relatorio 8D.',
+              fr: 'Exiger une validation d’efficacité sur 30 jours / 3 lots consécutifs avant de clôturer tout rapport 8D.',
+            },
+            tool: 'QRQC & 8D / 5 Porquês',
+            options: [
+              { pt: 'Os mesmos defeitos repetem-se todos os meses; planos de ação são apenas papel para o cliente.', fr: 'Les mêmes défauts reviennent chaque mois ; les plans d’action ne sont que du papier pour le client.' },
+              { pt: 'Ações fechadas assim que o documento 8D e enviado, sem confirmar resultados na linha.', fr: 'Actions closes dès l’envoi du document 8D, sans vérifier les résultats sur ligne.' },
+              { pt: 'Reincidencia controlada em defeitos maiores, mas problemas internos cronicos persistem.', fr: 'Récurrence maîtrisée sur les défauts majeurs, mais les irritants internes chroniques persistent.' },
+              { pt: 'Verificação de eficácia durante 30 dias / 3 lotes antes do fecho garante baixa reincidencia (< 10%).', fr: 'Vérification d’efficacité sur 30 jours / 3 lots avant clôture garantissant une faible récurrence (< 10 %).' },
+              { pt: 'Taxa de reincidencia próxima de zero; cada problema fechado fortalece definitivamente o processo.', fr: 'Taux de récurrence proche de zéro ; chaque problème clos renforce définitivement le processus.' },
+            ],
+          },
+          {
+            id: 'Q14',
+            principle: { pt: 'Eixo 3 • Atualização de Padrões, Planos & FMEA Viva', fr: 'Axe 3 • Mise à Jour Standards, Plans & AMDEC Vivante' },
+            text: {
+              pt: 'Após eliminar uma causa raiz, os SOPs, Planos de Controlo e AMDEC/FMEA são sistematicamente atualizados?',
+              fr: 'Après élimination d’une cause racine, les SOP, Plans de Contrôle et AMDEC/FMEA sont-ils mis à jour ?',
+            },
+            action: {
+              pt: 'Incluir a rubrica bloqueante «D7 — Atualização de SOP, Plano de Controlo e FMEA» antes de fechar qualquer 8D.',
+              fr: 'Intégrer la rubrique bloquante « D7 — Mise à jour SOP, Plan de Contrôle et AMDEC » avant toute clôture 8D.',
+            },
+            tool: 'FMEA Viva & Yokoten',
+            options: [
+              { pt: 'FMEA e Planos de Controlo são documentos estaticos criados no arranque e nunca revistos.', fr: 'AMDEC et Plans de Contrôle sont des documents figés créés au démarrage et jamais mis à jour.' },
+              { pt: 'Atualização feita apenas quando exigida explicitamente por um auditor externo.', fr: 'Mise à jour faite uniquement lorsqu’exigée explicitement par un auditeur externe.' },
+              { pt: 'SOPs atualizados pontualmente, mas sem refletir a lição na FMEA nem nos planos de controlo.', fr: 'SOP mis à jour ponctuellement, sans répercuter la leçon dans l’AMDEC ni les plans de contrôle.' },
+              { pt: 'Todo 8D concluído atualiza sistematicamente SOPs, Planos de Controlo e matriz FMEA.', fr: 'Tout 8D clôturé met à jour systématiquement SOP, Plans de Contrôle et matrice AMDEC.' },
+              { pt: 'FMEA viva funciona como memoria técnica ativa de toda a fábrica, prevenindo falhas futuras.', fr: 'L’AMDEC vivante sert de mémoire technique active à toute l’usine, prévenant les défaillances futures.' },
+            ],
+          },
+          {
+            id: 'Q15',
+            principle: { pt: 'Eixo 3 • Partilha Transversal (Yokoten) & Equipas Gemba', fr: 'Axe 3 • Déploiement Transverse (Yokoten) & Équipes Gemba' },
+            text: {
+              pt: 'Os operadores participam na resolução e as solucoes são replicadas transversalmente (Yokoten) noutras linhas?',
+              fr: 'Les opérateurs participent-ils à la résolution et les solutions sont-elles déployées transversalement (Yokoten) ?',
+            },
+            action: {
+              pt: 'Incluir operador e afinador em cada 8D e adicionar passo obrigatório de «Yokoten» nas linhas irmas via Lições de Um Ponto (OPL).',
+              fr: 'Inclure opérateur et régleur dans chaque 8D et systématiser le « Yokoten » sur les lignes sœurs via OPL.',
+            },
+            tool: 'FMEA Viva & Yokoten',
+            options: [
+              { pt: 'Operadores excluidos e zero partilha entre linhas; o mesmo defeito ocorre meses depois na Linha B.', fr: 'Opérateurs exclus et zéro partage entre lignes ; le même défaut survient des mois plus tard en Ligne B.' },
+              { pt: 'Operadores apenas interrogados e alertas afixados temporariamente sem mudança técnica.', fr: 'Opérateurs uniquement interrogés et alertes temporaires sans modification technique sur autres lignes.' },
+              { pt: 'Participacao ocasional das equipas e partilha informal entre técnicos sem plano estruturado.', fr: 'Participation occasionnelle des équipes et partage informel sans plan structuré de déploiement.' },
+              { pt: 'Equipas multidisciplinares resolvem juntas e OPL / checklist Yokoten replicam nas linhas similares.', fr: 'Équipes pluridisciplinaires résolvant ensemble et OPL / Yokoten répliquant sur lignes similaires.' },
+              { pt: 'Operadores lideram pequenos ciclos PDCA e Yokoten sistemático multiplica ganhos por toda a fábrica.', fr: 'Opérateurs pilotant de petits PDCA et Yokoten systématique multipliant les gains sur tout le site.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '04',
+        short: { pt: '04. Controlo & SPC', fr: '04. Maîtrise & SPC' },
+        title: { pt: 'Controlo de Processos & Capabilidade', fr: 'Maîtrise des Processus & Capabilité' },
+        questions: [
+          {
+            id: 'Q16',
+            principle: { pt: 'Eixo 4 • Controlo Estatístico do Processo (Cartas SPC)', fr: 'Axe 4 • Maîtrise Statistique des Procédés (Cartes SPC)' },
+            text: {
+              pt: 'As caracteristicas críticas são monitorizadas por cartas SPC para agir antes de produzir peças fora de cota?',
+              fr: 'Les caractéristiques critiques sont-elles suivies par cartes SPC pour agir avant de produire hors tolérance ?',
+            },
+            action: {
+              pt: 'Implementar cartas SPC (limites LSC/LIC) nas 3 operações críticas com regras claras de reação perante tendências de desvio.',
+              fr: 'Déployer des cartes SPC (limites LSC/LIC) sur les 3 opérations critiques avec règles claires de réaction aux dérives.',
+            },
+            tool: 'Cartas SPC & Capabilidade Cpk',
+            options: [
+              { pt: 'Zero SPC; apenas verificação «passa/não-passa» quando o defeito já foi produzido.', fr: 'Zéro SPC ; uniquement du contrôle « bon/mauvais » une fois le défaut déjà produit.' },
+              { pt: 'Medições registadas em folhas ou Excel apenas para arquivo, sem cálculo de limites de controlo.', fr: 'Mesures notées sur feuilles ou Excel pour archivage, sans calcul de limites de contrôle.' },
+              { pt: 'Cartas SPC instaladas em algumas máquinas, mas operadores não sabem interpretar tendências.', fr: 'Cartes SPC installées sur quelques machines, mais opérateurs non formés aux règles de dérive.' },
+              { pt: 'Cartas SPC vivas no posto com regras claras de reação imediata perante tendências ou pontos fora.', fr: 'Cartes SPC vivantes au poste avec règles claires de réaction face aux tendances ou points hors limites.' },
+              { pt: 'Monitorização SPC em tempo real com ajuste preventivo impede qualquer saida de especificação.', fr: 'Surveillance SPC temps réel avec ajustement préventif empêchant toute sortie de spécification.' },
+            ],
+          },
+          {
+            id: 'Q17',
+            principle: { pt: 'Eixo 4 • Capabilidade de Processo (Cp / Cpk >= 1.33)', fr: 'Axe 4 • Capabilité des Processus (Cp / Cpk >= 1.33)' },
+            text: {
+              pt: 'A capabilidade (Cp / Cpk) dos processos críticos e conhecida, monitorizada e mantida acima de 1.33?',
+              fr: 'La capabilité (Cp / Cpk) des processus critiques est-elle connue, suivie et maintenue au-dessus de 1.33 ?',
+            },
+            action: {
+              pt: 'Calcular o Cpk real dos processos críticos e lancar planos de redução de dispersao em qualquer operação com Cpk < 1.33.',
+              fr: 'Calculer le Cpk réel des processus critiques et lancer des plans de réduction de dispersion sur tout poste < 1.33.',
+            },
+            tool: 'Cartas SPC & Capabilidade Cpk',
+            options: [
+              { pt: 'Índices Cp/Cpk desconhecidos; processos operam no limite das tolerâncias com ajustes constantes.', fr: 'Índices Cp/Cpk inconnus ; les procédés tournent en limite de tolérance avec réglages permanents.' },
+              { pt: 'Capabilidade calculada apenas na qualificação inicial da máquina, nunca reavaliada.', fr: 'Capabilité calculée uniquement lors de la qualification machine initiale, jamais réévaluée.' },
+              { pt: 'Cpk monitorizado em caracteristicas exigidas pelo cliente, mas varios processos internos < 1.00.', fr: 'Cpk suivi sur cotes exigées par le client, mais plusieurs processus internes < 1.00.' },
+              { pt: 'Painel de capabilidade revisto regularmente mantém Cpk >= 1.33 nas caracteristicas críticas.', fr: 'Tableau de bord capabilité revu régulièrement maintenant Cpk >= 1.33 sur les caractéristiques clés.' },
+              { pt: 'Processos altamente capazes (Cpk >= 1.67) garantem robustez natural e estabilidade exemplar.', fr: 'Processus hautement capables (Cpk >= 1.67) garantissant robustesse naturelle et stabilité exemplaire.' },
+            ],
+          },
+          {
+            id: 'Q18',
+            principle: { pt: 'Eixo 4 • Calibração & Fiabilidade de Medição (MSA / R&R)', fr: 'Axe 4 • Étalonnage & Fiabilité de Mesure (MSA / R&R)' },
+            text: {
+              pt: 'Os instrumentos de medição estão calibrados e a sua fiabilidade (estudos R&R / MSA) e validada?',
+              fr: 'Les instruments de mesure sont-ils étalonnés et leur fiabilité (études R&R / MSA) est-elle validée ?',
+            },
+            action: {
+              pt: 'Auditar 100% dos calibres no Gemba para remover instrumentos fora de validade e realizar estudos R&R nos meios críticos.',
+              fr: 'Auditer 100 % des calibres au Gemba pour retirer ceux hors validité et mener des études R&R sur les moyens critiques.',
+            },
+            tool: 'Cartas SPC & Capabilidade Cpk',
+            options: [
+              { pt: 'Instrumentos danificados ou com calibração expirada em uso no terreno; medições pouco fiaveis.', fr: 'Instruments endommagés ou hors étalonnage utilisés sur le terrain ; mesures peu fiables.' },
+              { pt: 'Calibração feita apenas uma vez por ano sem verificação intermédia nem estudos R&R.', fr: 'Étalonnage réalisé une fois par an sans contrôle intermédiaire ni études R&R.' },
+              { pt: 'Parque metrológico controlado, mas falta formação sobre repetibilidade e reprodutibilidade.', fr: 'Parc métrologique suivi, mais manque de maîtrise de la répétabilité et reproductibilité.' },
+              { pt: 'Gestão metrológica rigorosa com estudos MSA (R&R < 10%) validados nos meios críticos.', fr: 'Gestion métrologique rigoureuse avec études MSA (R&R < 10 %) validées sur les moyens critiques.' },
+              { pt: 'Excelencia metrológica e meios automatizados garantem fiabilidade total de decisão.', fr: 'Excellence métrologique et moyens automatisés garantissant une fiabilité totale de décision.' },
+            ],
+          },
+          {
+            id: 'Q19',
+            principle: { pt: 'Eixo 4 • Qualidade Fornecedores & Controlo de Receção', fr: 'Axe 4 • Qualité Fournisseurs & Contrôle Réception' },
+            text: {
+              pt: 'Como e gerida a qualidade das materias-primas e componentes recebidos dos fornecedores?',
+              fr: 'Comment la qualité des matières premières et composants reçus des fournisseurs est-elle maîtrisée ?',
+            },
+            action: {
+              pt: 'Classificar fornecedores por risco/PPM, aplicar controlo dinâmico na receção e exigir 8D formal perante qualquer lote não conforme.',
+              fr: 'Classer les fournisseurs par risque/PPM, appliquer un contrôle dynamique réception et exiger un 8D sur tout lot non conforme.',
+            },
+            tool: 'QRQC & 8D / 5 Porquês',
+            options: [
+              { pt: 'Materiais entram direto para produção sem controlo; defeitos descobertos apenas quando param a linha.', fr: 'Les matières entrent directement en production sans contrôle ; défauts découverts à l’arrêt ligne.' },
+              { pt: 'Controlo de receção lento cria filas no armazém ou obriga a libertar lotes «sob urgência».', fr: 'Contrôle réception lent créant des goulots ou obligeant à libérer des lots « sous urgence ».' },
+              { pt: 'Registo de não-conformidades de fornecedores, mas fraco acompanhamento dos planos de ação.', fr: 'Enregistrement des non-conformités fournisseurs, mais faible suivi de leurs plans d’action.' },
+              { pt: 'Controlo dinâmico na receção, indicadores PPM/OTD por fornecedor e 8D exigidos nos desvios.', fr: 'Contrôle dynamique réception, suivi PPM/OTD par fournisseur et 8D exigés sur les écarts.' },
+              { pt: 'Parceria de qualidade na origem (auditorias processo e co-desenvolvimento) garante entregas sem defeitos.', fr: 'Partenariat qualité à la source (audits procédé et co-développement) garantissant des livraisons sans défaut.' },
+            ],
+          },
+          {
+            id: 'Q20',
+            principle: { pt: 'Eixo 4 • Manutenção Qualidade (QM) & Rigor nas Derrogações', fr: 'Axe 4 • Maintenance Qualité (QM) & Rigueur Dérogations' },
+            text: {
+              pt: 'O desgaste de equipamentos/moldes e gerido preventivamente (QM) e as derrogações são estritamente controladas?',
+              fr: 'L’usure des équipements/moules est-elle pilotée préventivement (QM) et les dérogations strictement maîtrisées ?',
+            },
+            action: {
+              pt: 'Proibir derrogações verbais e cruzar o Pareto de defeitos com o plano preventivo TPM de moldes e ferramentas.',
+              fr: 'Interdire les dérogations verbales et croiser le Pareto défauts avec le plan préventif TPM des moules/outillages.',
+            },
+            tool: 'SOP Visual & Auditorias LPA',
+            options: [
+              { pt: 'Máquinas trabalham até degradar a qualidade e derrogações verbais («manda seguir assim») são frequentes.', fr: 'Machines tournant jusqu’à dégradation qualité et dérogations verbales (« laisse passer ») fréquentes.' },
+              { pt: 'Manutenção chamada só na avaria e derrogações renovadas sem plano para corrigir o processo.', fr: 'Maintenance appelée uniquement en panne et dérogations reconduites sans plan correctif.' },
+              { pt: 'Preventiva básica sem foco na precisao e formulario de derrogação usado para evitar parar a linha.', fr: 'Préventive basique sans focus précision et formulaire de dérogation utilisé par facilité.' },
+              { pt: 'Matriz Qualidade-Máquina (QM) ativa e derrogações raras, limitadas no tempo e validadas pelo cliente.', fr: 'Matrice Qualité-Machine (QM) active et dérogations rares, bornées et validées par le client.' },
+              { pt: 'Manutenção preditiva mantém condicoes base perfeitas e zero envio fora de especificação.', fr: 'Maintenance prédictive maintenant les conditions de base parfaites et zéro livraison hors spécification.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: '05',
+        short: { pt: '05. CNQ & Voz Cliente', fr: '05. CNQ & Voix Client' },
+        title: { pt: 'Custos de Não-Qualidade (CNQ) & Voz do Cliente', fr: 'Coûts de Non-Qualité (CNQ) & Voix du Client' },
+        questions: [
+          {
+            id: 'Q21',
+            principle: { pt: 'Eixo 5 • Medição Financeira Mensal dos CNQ', fr: 'Axe 5 • Mesure Financière Mensuelle des CNQ' },
+            text: {
+              pt: 'Os Custos de Não-Qualidade internos e externos (refugo, retrabalho, triagens, garantias) são medidos em euros todos os meses?',
+              fr: 'Les Coûts de Non-Qualité internes et externes (rebuts, retouches, tris, garanties) sont-ils chiffrés en euros chaque mois ?',
+            },
+            action: {
+              pt: 'Construir matriz mensal de CNQ em euros (Refugo + Horas de Retrabalho + Triagens + Garantias) validada com Controlo de Gestão.',
+              fr: 'Construire une matrice mensuelle des CNQ en euros (Rebuts + Heures Retouche + Tris + Garanties) validée avec la Finance.',
+            },
+            tool: 'Matriz CNQ & FPY Diário',
+            options: [
+              { pt: 'Não existe medição financeira dos CNQ; os custos da ma qualidade estão escondidos nas contas gerais.', fr: 'Aucune mesure financière des CNQ ; les coûts de non-qualité sont noyés dans les comptes généraux.' },
+              { pt: 'Mede-se apenas o valor da materia refugada, ignorando horas de retrabalho, triagem e fretes urgentes.', fr: 'Seule la matière rebutée est valorisée, ignorant heures de retouche, tri et transports urgents.' },
+              { pt: 'Cálculo anual ou pontual feito pela contabilidade sem visibilidade operacional para as equipas.', fr: 'Calcul annuel ou ponctuel par la comptabilité sans visibilité opérationnelle pour les équipes.' },
+              { pt: 'Painel mensal de CNQ internos e externos (% do volume de negócios) revisto pela direção.', fr: 'Tableau de bord mensuel des CNQ internes et externes (% du CA) revu par la direction.' },
+              { pt: 'Gestão financeira granular dos CNQ por linha e defeito orienta investimentos de melhoria com ROI claro.', fr: 'Pilotage financier granulaire des CNQ par ligne et défaut guidant les investissements à fort ROI.' },
+            ],
+          },
+          {
+            id: 'Q22',
+            principle: { pt: 'Eixo 5 • Indicador First Pass Yield (FPY) por Linha', fr: 'Axe 5 • Indicateur First Pass Yield (FPY) par Ligne' },
+            text: {
+              pt: 'O indicador First Pass Yield (FPY — % de peças boas a primeira sem retrabalho) e medido e visivel no terreno?',
+              fr: 'L’indicateur Taux de Pièces Bonnes du Premier Coup (FPY — % sans retouche) est-il affiché au terrain ?',
+            },
+            action: {
+              pt: 'Implementar o indicador FPY real (excluindo peças retrabalhadas) nos quadros diários SQCDP de cada linha.',
+              fr: 'Mettre en place l’indicateur FPY réel (excluant les pièces retouchées) sur les tableaux quotidiens SQCDP.',
+            },
+            tool: 'Matriz CNQ & FPY Diário',
+            options: [
+              { pt: 'FPY desconhecido; peças retrabalhadas são contadas como produção normal, mascarando perdas.', fr: 'FPY inconnu ; les pièces retouchées sont comptées comme production normale, masquant les pertes.' },
+              { pt: 'Apenas a taxa de refugo final e seguida, sem medir quantas peças precisaram de retoque.', fr: 'Seul le taux de rebut final est suivi, sans mesurer combien de pièces ont nécessité une reprise.' },
+              { pt: 'FPY calculado mensalmente em Excel para algumas linhas, mas ausente nos quadros do Gemba.', fr: 'FPY calculé mensuellement sous Excel pour quelques lignes, mais absent des tableaux Gemba.' },
+              { pt: 'FPY diário visivel nos quadros SQCDP de cada linha com análise Pareto das causas de perda.', fr: 'FPY quotidien affiché sur les tableaux SQCDP de chaque ligne avec analyse Pareto des pertes.' },
+              { pt: 'FPY > 98% sustentado em todas as linhas, eliminando a «fábrica oculta» do retrabalho.', fr: 'FPY > 98 % maintenu sur toutes les lignes, éliminant l’« usine cachée » de la retouche.' },
+            ],
+          },
+          {
+            id: 'Q23',
+            principle: { pt: 'Eixo 5 • Gestão de Reclamações Clientes (SLA 8D)', fr: 'Axe 5 • Gestion des Réclamations Clients (SLA 8D)' },
+            text: {
+              pt: 'Como são geridas as reclamações de clientes (tempo de resposta, contenção de stock e fecho de 8D)?',
+              fr: 'Comment sont gérées les réclamations clients (délai de réponse, sécurisation stock et clôture des 8D) ?',
+            },
+            action: {
+              pt: 'Estabelecer o SLA «24h Contenção (D3) / 10 dias Causa Raiz (D5) / 20 dias Fecho (D8)» com acompanhamento visual.',
+              fr: 'Instaurer le SLA « 24h Sécurisation (D3) / 10 jours Cause Racine (D5) / 20 jours Clôture (D8) » avec suivi visuel.',
+            },
+            tool: 'QRQC & 8D / 5 Porquês',
+            options: [
+              { pt: 'Respostas lentas e defensivas aos clientes; reclamações repetidas geram perda de contratos.', fr: 'Réponses lentes et défensives aux clients ; les réclamations répétées entraînent des pertes de marchés.' },
+              { pt: 'Contenção demora varios dias e frequentemente falham lotes em transito ou armazém.', fr: 'La sécurisation prend plusieurs jours et oublie souvent les lots en transit ou en stock.' },
+              { pt: 'Resposta inicial rápida (< 24h), mas encerramento dos 8D arrasta-se durante meses.', fr: 'Réponse initiale rapide (< 24h), mais la clôture des 8D traîne pendant des mois.' },
+              { pt: 'Processo 8D rigoroso (< 24h contenção, < 15 dias causa raiz) mantém confiança elevada dos clientes.', fr: 'Processus 8D rigoureux (< 24h sécurisation, < 15 jours cause racine) maintenant une forte confiance client.' },
+              { pt: 'Zero reclamações recorrentes e reconhecimento formal dos clientes pela excelencia de qualidade.', fr: 'Zéro réclamation récurrente et reconnaissance formelle des clients pour l’excellence qualité.' },
+            ],
+          },
+          {
+            id: 'Q24',
+            principle: { pt: 'Eixo 5 • Erradicacao da «Fábrica Oculta» (Retrabalho)', fr: 'Axe 5 • Éradication de l’« Usine Cachée » (Retouche)' },
+            text: {
+              pt: 'Como a gestão controla zonas e horas dedicadas a retrabalho, triagens e recuperação de peças?',
+              fr: 'Comment le management maîtrise-t-il les zones et heures dédiées aux retouches, tris et reprises ?',
+            },
+            action: {
+              pt: 'Exigir ordem formal para qualquer hora de retrabalho/triagem, contabiliza-las nos CNQ e atacar as 3 maiores fontes.',
+              fr: 'Soumettre à autorisation toute heure de retouche/tri, la chiffrer dans les CNQ et éliminer les 3 sources majeures.',
+            },
+            tool: 'Matriz CNQ & FPY Diário',
+            options: [
+              { pt: 'Postos permanentes de retrabalho estão integrados como algo normal no fluxo da fábrica.', fr: 'Des postes permanents de retouche sont intégrés comme normaux dans le flux de l’usine.' },
+              { pt: 'Operadores fazem pequenos retoques informais no posto sem registo, ocultando falhas do processo.', fr: 'Les opérateurs font de petites retouches informelles au poste sans enregistrement, masquant les dérives.' },
+              { pt: 'Horas de triagem são registadas quando há reclamação, mas retrabalho interno não e medido.', fr: 'Les heures de tri sont notées sur réclamation, mais la retouche interne n’est pas mesurée.' },
+              { pt: 'Todo retrabalho exige ordem específica, e contabilizado nos CNQ e tem plano de redução ativo.', fr: 'Toute retouche exige un ordre dédié, est comptabilisée dans les CNQ et fait l’objet d’un plan de baisse.' },
+              { pt: 'Zero postos permanentes de retrabalho; fluxo direto limpo sem desperdicio de correcao.', fr: 'Zéro poste permanent de retouche ; flux direct propre sans gaspillage de correction.' },
+            ],
+          },
+          {
+            id: 'Q25',
+            principle: { pt: 'Eixo 5 • Voz do Cliente (VoC) & Rituais de Revisao CNQ', fr: 'Axe 5 • Voix du Client (VoC) & Rituels de Revue CNQ' },
+            text: {
+              pt: 'As equipas conhecem a Voz do Cliente (VoC) e a liderança reve os CNQ e Pareto de defeitos com regularidade?',
+              fr: 'Les équipes connaissent-elles la Voix du Client (VoC) et le leadership revoit-il régulièrement les CNQ ?',
+            },
+            action: {
+              pt: 'Expor a VoC nos quadros SQCDP e instituir revisao mensal executiva de CNQ combinada com Pareto semanal de defeitos.',
+              fr: 'Afficher la VoC sur les tableaux SQCDP et instaurer une revue mensuelle exécutive CNQ couplée au Pareto hebdomadaire.',
+            },
+            tool: 'Matriz CNQ & FPY Diário',
+            options: [
+              { pt: 'Operadores desconhecem o cliente final e a qualidade só e discutida em crises graves ou auditorias.', fr: 'Les opérateurs ignorent le client final et la qualité n’est discutée qu’en crise grave ou audit.' },
+              { pt: 'Cliente mencionado apenas para repreender e revisao mensal burocrática sem ações concluídas.', fr: 'Client cité uniquement pour réprimander et revue mensuelle bureaucratique sans actions closes.' },
+              { pt: 'Acompanhamento diário de reclamações, mas falta foco preventivo nos CNQ internos e VoC no posto.', fr: 'Suivi quotidien des réclamations, mais manque de pilotage préventif des CNQ internes et VoC au poste.' },
+              { pt: 'VoC visivel nos quadros e cadência estruturada (AIC diário + Pareto semanal + revisao mensal CNQ).', fr: 'VoC affichée et cadence structurée (AIC quotidien + Pareto hebdo + revue mensuelle CNQ).' },
+              { pt: 'Cultura centrada no cliente e governanca exemplar alinham direção e terreno rumo ao Zero Defeitos.', fr: 'Culture centrée client et gouvernance exemplaire alignant direction et terrain vers le Zéro Défaut.' },
+            ],
+          },
+        ],
+      },
+    ];
+
+    // Fichas tecnicas ferramentas Qualidade & CNQ
+    const TOOLS_TECHNICAL_SPECS = {
+      'Autocontrolo & Andon': {
+        principleTag: { pt: 'Eixo 1 • Qualidade na Fonte', fr: 'Axe 1 • Qualité à la Source' },
+        title: 'Autocontrolo no Posto, Sistema Andon & Red Bins',
+        pt: {
+          what: 'Integração dos criterios críticos de inspeção no ciclo de trabalho do operador, apoiada pelo direito imediato de parar a linha (Andon) e contentores vermelhos de segregação.',
+          when: 'Em todas as operações de produção, a cada ciclo e imediatamente perante qualquer anomalia.',
+          impact: 'Impede que defeitos avancem para o posto seguinte, reduzindo drasticamente lotes refugados e triagens finais.',
+        },
+        fr: {
+          what: 'Intégration des critères critiques de contrôle dans le cycle opérateur, appuyée par le droit d’arrêt immédiat (Andon) et les bacs rouges de ségrégation.',
+          when: 'Sur toutes les opérations de production, à chaque cycle et immédiatement face à toute anomalie.',
+          impact: 'Empêche les défauts de progresser vers l’aval, réduisant drastiquement les lots rebutés et les tris finaux.',
+        },
+      },
+      'Poka-Yoke & 1ª Peça Boa': {
+        principleTag: { pt: 'Eixo 1 • Prevenção de Erros', fr: 'Axe 1 • Prévention des Erreurs' },
+        title: 'Dispositivos Poka-Yoke & Validação 1ª Peça Boa',
+        pt: {
+          what: 'Dispositivos físicos ou sensoriais que tornam impossivel o erro inadvertido (posicionamento, contagem, presença), combinados com validação obrigatória da primeira peça após setup.',
+          when: 'No arranque de cada lote/turno e nos postos identificados no Top 5 de defeitos por erro humano.',
+          impact: 'Elimina defeitos de arranque e erros repetitivos sem depender apenas da vigilancia humana.',
+        },
+        fr: {
+          what: 'Détrompeurs physiques ou capteurs rendant l’erreur involontaire impossible, combinés à la validation obligatoire de la 1re pièce bonne après réglage.',
+          when: 'Au démarrage de chaque lot/équipe et sur les postes identifiés dans le Top 5 des défauts humains.',
+          impact: 'Élimine les défauts de démarrage et les erreurs répétitives sans dépendre de la seule vigilance humaine.',
+        },
+      },
+      'SOP Visual & Auditorias LPA': {
+        principleTag: { pt: 'Eixo 2 • Padrões & Disciplina', fr: 'Axe 2 • Standards & Discipline' },
+        title: 'SOP Visual (OK/NOK) & Auditorias Escalonadas (LPA)',
+        pt: {
+          what: 'Fichas visuais de 1 pagina no posto com fotos/amostras OK vs. NOK e pontos CTQ, verificadas semanalmente por toda a hierarquia através de auditorias curtas LPA (10 min).',
+          when: 'SOPs permanentes no posto; auditorias LPA semanais por Team Leaders, Supervisores e Direção.',
+          impact: 'Estabiliza o metodo entre turnos, previne a erosao dos padrões e reforca o coaching técnico no Gemba.',
+        },
+        fr: {
+          what: 'Fiches visuelles d’1 page au poste avec photos/panoplies OK vs NOK et points CTQ, vérifiées chaque semaine par la hiérarchie via audits courts LPA (10 min).',
+          when: 'SOP permanents au poste ; audits LPA hebdomadaires par Team Leaders, Superviseurs et Direction.',
+          impact: 'Stabilise le mode opératoire entre équipes, prévient la dérive des standards et renforce le coaching terrain.',
+        },
+      },
+      'Gestão 4M & Rastreabilidade': {
+        principleTag: { pt: 'Eixo 2 • Controlo de Variação', fr: 'Axe 2 • Maîtrise des Variations' },
+        title: 'Alerta 4M, Matriz ILUO & Rastreabilidade de Lotes',
+        pt: {
+          what: 'Controlo sistemático de qualquer alteração imprevista de Mão de obra, Máquina, Material ou Metodo (4M), aliado a habilitacao ILUO no posto e identificação rigorosa de lotes.',
+          when: 'Sempre que ocorre substituição de operador, mudança de lote de materia ou intervencao de manutenção.',
+          impact: 'Bloqueia defeitos causados por mudanças não controladas e reduz o tempo de contenção de lotes suspeitos para < 30 min.',
+        },
+        fr: {
+          what: 'Maîtrise systématique de tout changement imprévu 4M, couplée à l’habilitation ILUO au poste et à l’identification rigoureuse des lots.',
+          when: 'À chaque remplacement opérateur, changement de lot matière ou intervention de maintenance.',
+          impact: 'Bloque les défauts liés aux variations non maîtrisées et ramène le temps d’isolement des lots suspects à < 30 min.',
+        },
+      },
+      'QRQC & 8D / 5 Porquês': {
+        principleTag: { pt: 'Eixo 3 • Causa Raiz', fr: 'Axe 3 • Cause Racine' },
+        title: 'Reação Rápida QRQC & Metodologia 8D / 5 Porquês',
+        pt: {
+          what: 'Análise imediata no posto comparando peça boa vs. defeituosa (QRQC), seguida de investigação 8D com 5 Porquês duplos (Ocorrência + Não-Deteção) e validação em 3 lotes.',
+          when: 'Imediatamente perante qualquer reclamação cliente, falha de fornecedor ou desvio interno recorrente.',
+          impact: 'Erradica definitivamente as causas sistémicas e reduz a reincidencia de defeitos para menos de 10%.',
+        },
+        fr: {
+          what: 'Analyse immédiate au poste comparant pièce bonne vs défectueuse (QRQC), suivie d’un 8D avec double 5 Pourquoi (Occurrence + Non-Détection) validé sur 3 lots.',
+          when: 'Immédiatement face à toute réclamation client, dérive fournisseur ou défaut interne récurrent.',
+          impact: 'Éradique durablement les causes systémiques et réduit le taux de récurrence des défauts sous 10 %.',
+        },
+      },
+      'FMEA Viva & Yokoten': {
+        principleTag: { pt: 'Eixo 3 • Capitalizacao', fr: 'Axe 3 • Capitalisation' },
+        title: 'FMEA Viva & Replicação Transversal (Yokoten)',
+        pt: {
+          what: 'Atualização obrigatória dos SOPs, Planos de Controlo e AMDEC/FMEA após cada 8D, acompanhada da replicação horizontal (Yokoten) da solucao nas linhas similares.',
+          when: 'Na etapa D7/D8 de encerramento de cada 8D e na revisao semanal de engenharia/qualidade.',
+          impact: 'Multiplica cada ganho de qualidade por toda a fábrica e impede que o mesmo problema ocorra noutra linha.',
+        },
+        fr: {
+          what: 'Mise à jour obligatoire des SOP, Plans de Contrôle et AMDEC après chaque 8D, accompagnée du déploiement horizontal (Yokoten) sur les lignes sœurs.',
+          when: 'À l’étape D7/D8 de clôture de chaque 8D et en revue hebdomadaire méthodes/qualité.',
+          impact: 'Multiplie chaque progrès qualité sur tout le site et empêche qu’un défaut résolu survienne sur une autre ligne.',
+        },
+      },
+      'Cartas SPC & Capabilidade Cpk': {
+        principleTag: { pt: 'Eixo 4 • Controlo Estatístico', fr: 'Axe 4 • Maîtrise Statistique' },
+        title: 'Cartas de Controlo SPC, Capabilidade Cpk & MSA',
+        pt: {
+          what: 'Monitorização estatistica das cotas críticas no posto com limites de controlo (LSC/LIC), garantia de meios de medição fiaveis (R&R < 10%) e índice Cpk >= 1.33.',
+          when: 'Em continuo nos processos críticos com tolerâncias apertadas ou elevada dispersao.',
+          impact: 'Permite ajustar o processo antes de sair da tolerância, eliminando refugo por deriva gradual.',
+        },
+        fr: {
+          what: 'Surveillance statistique des cotes critiques au poste avec limites de contrôle (LSC/LIC), moyens de mesure fiables (R&R < 10 %) et índice Cpk >= 1.33.',
+          when: 'En continu sur les processus critiques à tolérances serrées ou forte dispersion.',
+          impact: 'Permet de corriger le procédé avant toute sortie de tolérance, supprimant les rebuts par dérive lente.',
+        },
+      },
+      'Matriz CNQ & FPY Diário': {
+        principleTag: { pt: 'Eixo 5 • Impacto Financeiro', fr: 'Axe 5 • Impact Financier' },
+        title: 'Matriz Mensal de CNQ (EUR) & First Pass Yield (FPY)',
+        pt: {
+          what: 'Contabilização mensal em euros de todos os custos de não-qualidade (refugo, horas de retrabalho, triagens, garantias) e acompanhamento diário da % de peças boas a primeira (FPY).',
+          when: 'FPY medido diariamente nos quadros SQCDP; matriz financeira CNQ revista mensalmente pela direção.',
+          impact: 'Torna visivel a «fábrica oculta» do retrabalho e orienta os projetos Kaizen para o maior retorno financeiro.',
+        },
+        fr: {
+          what: 'Chiffrage mensuel en euros de tous les coûts de non-qualité (rebuts, heures retouche, tris, garanties) et suivi quotidien du taux de pièces bonnes du premier coup (FPY).',
+          when: 'FPY suivi chaque jour sur les tableaux SQCDP ; matrice financière CNQ revue mensuellement en comité.',
+          impact: 'Rend visible l’« usine cachée » des retouches et oriente les chantiers Kaizen vers le meilleur ROI.',
+        },
+      },
+    };
+
+    // Estado global
+    let currentLang = (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get('lang') || '').toLowerCase();
+        if (urlLang === 'fr' || urlLang === 'pt') return urlLang;
+        var hubLang = safeStorageGet('opex_lean_hub_lang');
+        if (hubLang === 'fr' || hubLang === 'pt') return hubLang;
+      } catch (e) {}
+      return safeStorageGet(STORAGE_KEY_LANG) === 'fr' ? 'fr' : 'pt';
+    })();
+    let currentView = 'overview';
+    let activeAxisIndex = 0;
+    let showBenchmark = true;
+
+    let answers = (() => {
+      try {
+        const saved = JSON.parse(safeStorageGet(STORAGE_KEY_ANSWERS));
+        if (saved && typeof saved === 'object') return saved;
+      } catch (e) {}
+      return {};
+    })();
+
+    const i18n = {
+      pt: {
+        navIntro: '01. Apresentação',
+        navQuiz: '02. Questionário',
+        navRadar: '03. Radar & Plano',
+        backLink: 'Avaliações de Maturidade',
+        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
+        heroTitle: 'MATURIDADE EM QUALIDADE TERRENO & CNQ',
+        heroDesc: 'Avaliação estruturada da maturidade da qualidade operacional — da prevenção no Gemba (Autocontrolo, Andon e Poka-Yoke) e auditorias LPA, até a resolução 8D / 5 Porquês, capabilidade SPC e gestão financeira dos Custos de Não-Qualidade (CNQ). Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
+        stat1: 'PILARES QUALIDADE',
+        stat2: 'PERGUNTAS',
+        stat3: 'DURACAO',
+        stat4: 'NIVEIS MATURIDADE',
+        btnStart: 'Iniciar Diagnóstico (25 Perguntas)',
+        btnDemo: 'Ver Exemplo Radar',
+        scaleHeader: 'ESCALA DE MATURIDADE QUALIDADE & CNQ — NIVEIS 1 A 5',
+        card1Title: 'Questionário',
+        card1Desc: '25 práticas observáveis (5 perguntas por cada um dos 5 pilares de Qualidade Terreno & CNQ). Para cada questão, selecione a afirmação de 1 a 5 que reflete a realidade operacional.',
+        card2Title: 'Pontuação',
+        card2Desc: 'Cada resposta vale de 1 a 5 pontos. A média das 5 perguntas determina a maturidade do pilar e a média global posiciona a operação face ao benchmark.',
+        card3Title: 'Radar & Plano',
+        card3Desc: 'O gráfico Radar de 5 eixos evidencia os gaps face ao benchmark (3.50) e gera prioridades concretas de Poka-Yoke, auditorias LPA, 8D e redução de CNQ.',
+        btnReset: 'Reiniciar',
+        btnCompleteNow: 'Completar Questionário',
+        repReadyTitle: 'Resultado do Diagnóstico de Qualidade Terreno & CNQ',
+        btnEditAnswers: '✎ Rever Respostas',
+        radarCopyBtn: '📋 Copiar Resumo',
+        radarPrintBtn: '🖨 Exportar / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        legendOrg: 'A Sua Operação',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Análise de Gaps nos 5 Eixos',
+        axesAvgHint: 'Média de 5 perguntas / eixo',
+        roadmapKicker: 'ROTEIRO PRATICO GEMBA-FIRST',
+        roadmapTitle: 'Plano de Ação Prioritário por Horizonte',
+        toolHint: 'Clique nas ferramentas para ver a ficha prática',
+        drawerWhatLabel: 'O QUE E',
+        drawerWhenLabel: 'QUANDO APLICAR',
+        drawerImpactLabel: 'IMPACTO NO TERRENO & P&L',
+        drawerCloseBtn: 'Fechar',
+      },
+      fr: {
+        navIntro: '01. Présentation',
+        navQuiz: '02. Questionnaire',
+        navRadar: '03. Radar & Plan',
+        backLink: 'Évaluations de Maturité',
+        heroKicker: 'OUTIL DE DIAGNOSTIC OPEX LEAN',
+        heroTitle: 'MATURITÉ QUALITÉ TERRAIN & CNQ',
+        heroDesc: 'Évaluation structurée de la maturité qualité opérationnelle — de la prévention au Gemba (Autocontrôle, Andon et Poka-Yoke) et audits LPA, jusqu’à la résolution 8D / 5 Pourquoi, capabilité SPC et pilotage financier des Coûts de Non-Qualité (CNQ). Recevez un diagnostic visuel à 5 axes, une analyse des écarts et un plan d’action Gemba-First.',
+        stat1: 'PILIERS QUALITÉ',
+        stat2: 'QUESTIONS',
+        stat3: 'DURÉE',
+        stat4: 'NIVEAUX MATURITÉ',
+        btnStart: 'Démarrer le Diagnostic (25 Questions)',
+        btnDemo: 'Voir Exemple Radar',
+        scaleHeader: 'ÉCHELLE DE MATURITÉ QUALITÉ & CNQ — NIVEAUX 1 À 5',
+        card1Title: 'Questionnaire',
+        card1Desc: '25 pratiques observables (5 questions pour chacun des 5 piliers Qualité Terrain & CNQ). Pour chaque question, sélectionnez l’affirmation de 1 à 5 reflétant la réalité opérationnelle.',
+        card2Title: 'Notation',
+        card2Desc: 'Chaque réponse vaut de 1 à 5 points. La moyenne des 5 questions détermine le niveau du pilier et la moyenne globale positionne l’opération face au benchmark.',
+        card3Title: 'Radar & Plan',
+        card3Desc: 'Le graphique Radar à 5 axes met en évidence les écarts face au benchmark (3.50) et génère des priorités concrètes de Poka-Yoke, audits LPA, 8D et baisse des CNQ.',
+        btnReset: 'Réinitialiser',
+        btnCompleteNow: 'Compléter le Questionnaire',
+        repReadyTitle: 'Résultat du Diagnostic Qualité Terrain & CNQ',
+        btnEditAnswers: '✎ Revoir les Réponses',
+        radarCopyBtn: '📋 Copier le Résumé',
+        radarPrintBtn: '🖨 Exporter / PDF',
+        globalScoreLabel: 'INDICE GLOBAL DE MATURITÉ',
+        legendOrg: 'Votre Opération',
+        legendBench: 'Benchmark (3.50)',
+        axesBreakdownTitle: 'Analyse des Gaps sur les 5 Axes',
+        axesAvgHint: 'Moyenne de 5 questions / axe',
+        roadmapKicker: 'FEUILLE DE ROUTE GEMBA-FIRST',
+        roadmapTitle: 'Plan d’Action Prioritaire par Horizon',
+        toolHint: 'Cliquez sur les outils pour voir la fiche pratique',
+        drawerWhatLabel: 'QU’EST-CE QUE C’EST',
+        drawerWhenLabel: 'QUAND L’APPLIQUER',
+        drawerImpactLabel: 'IMPACT TERRAIN & P&L',
+        drawerCloseBtn: 'Fermer',
+      },
+    };
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-message');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    let answerScrollTimer = null;
+
+    function notifyParentScroll(offsetTop) {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage(
+            { type: 'OPEX_IFRAME_SCROLL', offsetTop: Math.max(0, Math.round(offsetTop || 0)) },
+            '*'
+          );
+        } catch (e) {}
+      }
+    }
+
+    function scrollToAxisStart() {
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      requestAnimationFrame(() => {
+        const assessmentEl = document.getElementById('view-assessment');
+        const firstQuestion = document.querySelector('#active-axis-content > div');
+        const targetEl = assessmentEl || firstQuestion;
+        const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          const docTop = rect.top + window.scrollY;
+          if (isEmbedded) {
+            notifyParentScroll(docTop);
+          } else {
+            window.scrollTo({ top: Math.max(0, docTop - 76), behavior: 'smooth' });
+          }
+        } else if (isEmbedded) {
+          notifyParentScroll(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    function navigateTo(view) {
+      currentView = view;
+      ['overview', 'assessment', 'results'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('[data-view-tab]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-view-tab') === view;
+        btn.className = isActive
+          ? 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase bg-brand-orange text-white transition cursor-pointer flex items-center gap-1.5'
+          : 'px-2.5 sm:px-3 py-1 rounded text-[11px] sm:text-xs font-mono font-bold uppercase text-gray-200 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+      });
+
+      if (view === 'assessment') {
+        renderAssessment();
+        scrollToAxisStart();
+        return;
+      }
+      if (view === 'results') renderResults();
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded) notifyParentScroll(0);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'fr' ? 'fr' : 'pt';
+      safeStorageSet(STORAGE_KEY_LANG, currentLang);
+      safeStorageSet('opex_lean_hub_lang', currentLang);
+      safeStorageSet('opex_lean_lang_v3', currentLang);
+      document.querySelectorAll('[data-pt][data-fr]').forEach(function(el) {
+        var txt = el.getAttribute('data-' + currentLang);
+        if (txt !== null) el.textContent = txt;
+      });
+      document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'fr';
+
+      const btnPt = document.getElementById('btn-pt');
+      const btnFr = document.getElementById('btn-fr');
+      btnPt.className = lang === 'pt'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+      btnFr.className = lang === 'fr'
+        ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
+        : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+
+      renderOverview();
+      updateGlobalProgress();
+      if (currentView === 'assessment') renderAssessment();
+      if (currentView === 'results') renderResults();
+    }
+
+    // =========================================================================
+    // VISTA 1 : FRISO DOS 5 NIVEIS DE MATURIDADE
+    // =========================================================================
+    function renderOverview() {
+      const grid = document.getElementById('maturity-stepper-grid');
+      if (!grid) return;
+      const lang = currentLang;
+
+      grid.innerHTML = MATURITY_LEVELS.map((m) => `
+        <div class="flex flex-col items-center text-center space-y-3">
+          <div class="w-10 h-10 rounded-full ${m.badgeStyle} border-4 border-white shadow font-mono font-extrabold text-sm flex items-center justify-center">
+            ${m.level}
+          </div>
+          <div>
+            <div class="font-extrabold text-sm text-brand-charcoal">${m.name[lang]}</div>
+            <div class="text-[11px] text-brand-muted">${m.subtitle[lang]}</div>
+          </div>
+          <div class="w-full flex-grow rounded-xl p-4 text-left border shadow-xs ${m.cardStyle} flex flex-col justify-between space-y-2">
+            <div>
+              <div class="font-mono text-[10px] opacity-80">${m.range}</div>
+              <div class="font-extrabold text-sm mt-0.5">${lang === 'pt' ? 'Nível' : 'Niveau'} ${m.level} — ${m.name[lang]}</div>
+              <p class="text-xs leading-relaxed mt-2 opacity-95">${m.description[lang]}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // VISTA 2 : QUESTIONARIO FLUIDO (AUTO-FOCUS PERGUNTA SEGUINTE)
+    // =========================================================================
+    function updateGlobalProgress() {
+      const count = Object.keys(answers).length;
+      const pct = Math.round((count / 25) * 100);
+      const pill = document.getElementById('header-progress-pill');
+      const txt = document.getElementById('global-progress-text');
+      const bar = document.getElementById('global-progress-bar');
+
+      if (pill) pill.textContent = `${count}/25`;
+      if (txt) txt.textContent = `${count} / 25 (${pct}%)`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function renderAssessment() {
+      updateGlobalProgress();
+      const lang = currentLang;
+      const ax = AXES_DATA[activeAxisIndex];
+
+      const stepBadge = document.getElementById('axis-step-badge');
+      const headerTitle = document.getElementById('axis-header-title');
+      if (stepBadge) stepBadge.textContent = `${lang === 'pt' ? 'EIXO' : 'AXE'} ${ax.id}/05`;
+      if (headerTitle) headerTitle.textContent = ax.title[lang];
+
+      const tabsContainer = document.getElementById('axis-tabs-container');
+      if (tabsContainer) {
+        tabsContainer.innerHTML = AXES_DATA.map((item, idx) => {
+          const answeredCount = item.questions.filter((q) => answers[q.id]).length;
+          const isComplete = answeredCount === 5;
+          const isActive = idx === activeAxisIndex;
+
+          let style = 'bg-brand-bg text-brand-slate border-brand-border hover:border-brand-orange';
+          if (isActive) style = 'bg-brand-charcoal text-white border-brand-charcoal ring-2 ring-brand-orange/40';
+          else if (isComplete) style = 'bg-brand-orangeLight text-brand-charcoal border-brand-orange';
+
+          return `
+            <button type="button" onclick="selectAxis(${idx})"
+              class="p-2 rounded-lg border text-left transition flex items-center justify-between cursor-pointer ${style}">
+              <span class="text-[11px] font-mono font-bold truncate">${item.short[lang]}</span>
+              <span class="text-[11px] font-mono font-bold ${isActive || isComplete ? 'text-brand-orange' : 'text-brand-muted'}">
+                ${answeredCount}/5${isComplete ? ' ✓' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const content = document.getElementById('active-axis-content');
+      if (content) {
+        content.innerHTML = ax.questions.map((q, qIdx) => {
+          const currentVal = answers[q.id] || 0;
+          const optionsHtml = q.options.map((opt, optIdx) => {
+            const score = optIdx + 1;
+            const isSelected = currentVal === score;
+            return `
+              <button type="button" onclick="selectAnswer('${q.id}', ${score}, ${qIdx})"
+                class="option-card w-full text-left p-3 rounded-lg border border-brand-border bg-white flex items-start gap-3 cursor-pointer ${isSelected ? 'selected' : ''}">
+                <span class="w-6 h-6 rounded font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                  isSelected ? 'bg-brand-orange text-white' : 'bg-brand-bg text-brand-charcoal border border-brand-border'
+                }">
+                  ${score}
+                </span>
+                <span class="text-xs sm:text-sm leading-snug ${isSelected ? 'font-bold text-brand-charcoal' : 'text-brand-slate'}">
+                  ${opt[lang]}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div id="card-${q.id}" class="bg-white rounded-xl border ${currentVal ? 'border-brand-orange/50' : 'border-brand-border'} p-5 shadow-xs space-y-3.5 transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${q.id}</span>
+                    <span class="text-[11px] font-mono text-brand-muted">${q.principle[lang]}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-brand-charcoal">${q.text[lang]}</h3>
+                </div>
+                ${
+                  currentVal
+                    ? `<span class="shrink-0 text-xs font-mono font-bold text-brand-orange bg-brand-orangeLight px-2 py-0.5 rounded">${currentVal}/5</span>`
+                    : ''
+                }
+              </div>
+              <div class="space-y-2">${optionsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const btnPrev = document.getElementById('btn-prev-axis');
+      const btnNext = document.getElementById('btn-next-axis');
+      const statusHint = document.getElementById('axis-status-hint');
+
+      if (btnPrev) {
+        btnPrev.disabled = activeAxisIndex === 0;
+        btnPrev.textContent = lang === 'pt' ? '← Eixo Anterior' : '← Axe Précédent';
+      }
+
+      if (btnNext) {
+        if (activeAxisIndex === AXES_DATA.length - 1) {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Ver Radar &amp; Plano</span><span>✓</span>' : '<span>Voir Radar &amp; Plan</span><span>✓</span>';
+        } else {
+          btnNext.innerHTML = lang === 'pt' ? '<span>Próximo Eixo</span><span>→</span>' : '<span>Axe Suivant</span><span>→</span>';
+        }
+      }
+
+      if (statusHint) {
+        const done = ax.questions.filter((q) => answers[q.id]).length;
+        statusHint.textContent = lang === 'pt'
+          ? `${done} de 5 perguntas respondidas neste eixo`
+          : `${done} sur 5 questions répondues sur cet axe`;
+      }
+    }
+
+    function selectAxis(idx) {
+      activeAxisIndex = idx;
+      renderAssessment();
+      scrollToAxisStart();
+    }
+
+    function selectAnswer(questionId, score, qIdx) {
+      answers[questionId] = score;
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      renderAssessment();
+
+      if (answerScrollTimer) {
+        clearTimeout(answerScrollTimer);
+        answerScrollTimer = null;
+      }
+
+      const ax = AXES_DATA[activeAxisIndex];
+      if (qIdx < ax.questions.length - 1) {
+        const nextQ = ax.questions[qIdx + 1];
+        const nextEl = document.getElementById(`card-${nextQ.id}`);
+        if (nextEl) {
+          answerScrollTimer = setTimeout(() => {
+            nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 140);
+        }
+      } else {
+        const btnNext = document.getElementById('btn-next-axis');
+        if (btnNext) {
+          answerScrollTimer = setTimeout(() => {
+            btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 140);
+        }
+      }
+    }
+
+    function prevAxis() {
+      if (activeAxisIndex > 0) {
+        activeAxisIndex--;
+        renderAssessment();
+        scrollToAxisStart();
+      }
+    }
+
+    function nextAxis() {
+      if (activeAxisIndex < AXES_DATA.length - 1) {
+        activeAxisIndex++;
+        renderAssessment();
+        scrollToAxisStart();
+      } else {
+        navigateTo('results');
+      }
+    }
+
+    function resetAssessment() {
+      answers = {};
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      activeAxisIndex = 0;
+      renderAssessment();
+      showToast(currentLang === 'pt' ? 'Questionário reiniciado.' : 'Questionnaire réinitialisé.');
+    }
+
+    function loadSampleDiagnostic() {
+      answers = {
+        Q01: 3, Q02: 2, Q03: 2, Q04: 3, Q05: 3,
+        Q06: 4, Q07: 3, Q08: 2, Q09: 3, Q10: 3,
+        Q11: 3, Q12: 2, Q13: 2, Q14: 3, Q15: 2,
+        Q16: 2, Q17: 2, Q18: 3, Q19: 3, Q20: 3,
+        Q21: 2, Q22: 2, Q23: 3, Q24: 2, Q25: 3,
+      };
+      safeStorageSet(STORAGE_KEY_ANSWERS, JSON.stringify(answers));
+      updateGlobalProgress();
+      navigateTo('results');
+    }
+
+    // =========================================================================
+    // VISTA 3 : CALCULOS, RADAR PENTAGONAL (5 EIXOS) & PLANO DE ACAO
+    // =========================================================================
+    function computeMetrics() {
+      const axisResults = AXES_DATA.map((ax) => {
+        let sum = 0;
+        let answered = 0;
+        ax.questions.forEach((q) => {
+          if (answers[q.id]) {
+            sum += answers[q.id];
+            answered++;
+          } else {
+            sum += 1;
+          }
+        });
+        return {
+          ...ax,
+          score: Number((sum / ax.questions.length).toFixed(2)),
+          answered,
+        };
+      });
+
+      const globalScore = Number((axisResults.reduce((acc, a) => acc + a.score, 0) / axisResults.length).toFixed(2));
+
+      let levelObj = MATURITY_LEVELS[0];
+      if (globalScore > 4.2) levelObj = MATURITY_LEVELS[4];
+      else if (globalScore > 3.4) levelObj = MATURITY_LEVELS[3];
+      else if (globalScore > 2.6) levelObj = MATURITY_LEVELS[2];
+      else if (globalScore > 1.8) levelObj = MATURITY_LEVELS[1];
+
+      const allQuestions = [];
+      AXES_DATA.forEach((ax) => {
+        ax.questions.forEach((q) => {
+          allQuestions.push({
+            ...q,
+            axisShort: ax.short[currentLang],
+            score: answers[q.id] || 1,
+          });
+        });
+      });
+      allQuestions.sort((a, b) => a.score - b.score);
+
+      return {
+        axisResults,
+        globalScore,
+        levelObj,
+        totalAnswered: Object.keys(answers).length,
+        priorities: allQuestions.slice(0, 6),
+      };
+    }
+
+    function toggleBenchmark() {
+      showBenchmark = !showBenchmark;
+      const btn = document.getElementById('btn-toggle-benchmark');
+      const legend = document.getElementById('legend-benchmark');
+      if (btn) btn.textContent = showBenchmark ? 'Benchmark: ON' : 'Benchmark: OFF';
+      if (legend) legend.style.opacity = showBenchmark ? '1' : '0.35';
+      renderResults();
+    }
+
+    function renderResults() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+
+      const warningEl = document.getElementById('incomplete-warning');
+      const warningText = document.getElementById('incomplete-warning-text');
+      if (warningEl) {
+        if (metrics.totalAnswered < 25) {
+          warningEl.classList.remove('hidden');
+          if (warningText) {
+            warningText.textContent = lang === 'pt'
+              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              : `Vous avez répondu à ${metrics.totalAnswered} sur 25 questions. Les questions en attente prennent la valeur minimale (1.00).`;
+          }
+        } else {
+          warningEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
+
+      drawRadarChart(metrics.axisResults);
+
+      // Breakdown por eixo com desvio (Gap) vs Benchmark 3.50
+      const breakdownEl = document.getElementById('axes-breakdown-list');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = metrics.axisResults.map((ax, idx) => {
+          const pct = (ax.score / 5) * 100;
+          const diff = (ax.score - 3.5).toFixed(2);
+          const diffLabel = diff >= 0
+            ? (lang === 'pt' ? `Acima (+${diff})` : `Au-dessus (+${diff})`)
+            : (lang === 'pt' ? `Gap (${diff})` : `Écart (${diff})`);
+
+          return `
+            <div class="p-3 rounded-lg bg-brand-bg/50 border border-brand-border space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-brand-charcoal text-white">${ax.id}</span>
+                  <span class="font-bold text-xs sm:text-sm text-brand-charcoal">${ax.title[lang]}</span>
+                </div>
+                <div class="flex items-center gap-2.5 font-mono text-xs">
+                  <span class="${diff >= 0 ? 'text-emerald-700' : 'text-brand-orange'} font-semibold">${diffLabel}</span>
+                  <span class="font-extrabold text-brand-charcoal">${ax.score.toFixed(2)} / 5.00</span>
+                </div>
+              </div>
+              <div class="relative w-full h-2 bg-white rounded-full overflow-hidden border border-brand-border">
+                <div class="h-full bg-brand-orange rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-brand-charcoal" style="left: 70%;"></div>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="selectAxisAndGo(${idx})" class="text-[11px] font-mono font-bold text-brand-slate hover:text-brand-orange cursor-pointer">
+                  ${lang === 'pt' ? 'Ajustar perguntas →' : 'Ajuster questions →'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Plano de acao 3 horizontes
+      const actionGrid = document.getElementById('action-plan-grid');
+      if (actionGrid) {
+        const horizons = [
+          {
+            title: lang === 'pt' ? '0–30 Dias · Contenção & Qualidade na Fonte' : '0–30 Jours · Confinement & Qualité Source',
+            badge: 'PRIORIDADE 1',
+            badgeClass: 'bg-brand-orange text-white',
+            items: metrics.priorities.slice(0, 2),
+          },
+          {
+            title: lang === 'pt' ? '30–90 Dias · Padrões, LPA & Causa Raiz 8D' : '30–90 Jours · Standards, LPA & Cause Racine 8D',
+            badge: 'PRIORIDADE 2',
+            badgeClass: 'bg-brand-charcoal text-white',
+            items: metrics.priorities.slice(2, 4),
+          },
+          {
+            title: lang === 'pt' ? '90+ Dias · Capabilidade SPC & Redução CNQ' : '90+ Jours · Capabilité SPC & Réduction CNQ',
+            badge: 'PRIORIDADE 3',
+            badgeClass: 'bg-brand-slate text-white',
+            items: metrics.priorities.slice(4, 6),
+          },
+        ];
+
+        actionGrid.innerHTML = horizons.map((h) => `
+          <div class="rounded-xl border border-brand-border bg-brand-bg/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase ${h.badgeClass}">${h.badge}</span>
+            </div>
+            <h4 class="font-bold text-sm text-brand-charcoal border-b border-brand-border pb-2">${h.title}</h4>
+            <div class="space-y-2.5">
+              ${h.items.map((item) => `
+                <div class="p-3 rounded-lg bg-white border border-brand-border space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-mono">
+                    <span class="text-brand-orange font-bold">${item.axisShort} · ${item.id}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-brand-bg text-brand-charcoal font-bold">${item.score}/5</span>
+                  </div>
+                  <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
+                  <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
+                  <div class="pt-1">
+                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${item.tool}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectAxisAndGo(idx) {
+      activeAxisIndex = idx;
+      navigateTo('assessment');
+    }
+
+    // Radar Pentagonal (5 Eixos)
+    function drawRadarChart(axisResults) {
+      const svg = document.getElementById('radar-svg');
+      if (!svg) return;
+
+      const cx = 190;
+      const cy = 175;
+      const maxR = 110;
+      const numAxes = 5;
+      const levels = [1, 2, 3, 4, 5];
+
+      const getPoint = (index, value) => {
+        const angle = (Math.PI * 2 * index) / numAxes - Math.PI / 2;
+        const r = (value / 5) * maxR;
+        return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+      };
+
+      let html = '';
+      levels.forEach((lvl) => {
+        const pts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, lvl);
+          pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--opex-border)" stroke-width="${lvl === 5 ? '1.5' : '1'}" stroke-dasharray="${lvl === 5 ? 'none' : '3 3'}" />`;
+        html += `<text x="${cx + 4}" y="${(cy - (lvl / 5) * maxR + 10).toFixed(1)}" fill="var(--opex-muted)" font-size="9" font-family="JetBrains Mono, monospace">${lvl}</text>`;
+      });
+
+      for (let i = 0; i < numAxes; i++) {
+        const pEnd = getPoint(i, 5);
+        html += `<line x1="${cx}" y1="${cy}" x2="${pEnd.x.toFixed(1)}" y2="${pEnd.y.toFixed(1)}" stroke="var(--opex-border)" stroke-width="1" />`;
+
+        const pLabel = getPoint(i, 6.0);
+        let anchor = 'middle';
+        if (pLabel.x < cx - 15) anchor = 'end';
+        else if (pLabel.x > cx + 15) anchor = 'start';
+
+        html += `<text x="${pLabel.x.toFixed(1)}" y="${(pLabel.y + 3).toFixed(1)}" text-anchor="${anchor}" fill="var(--opex-dark)" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">${axisResults[i].short[currentLang]}</text>`;
+      }
+
+      if (showBenchmark) {
+        const benchPts = [];
+        for (let i = 0; i < numAxes; i++) {
+          const p = getPoint(i, 3.5);
+          benchPts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+        }
+        html += `<polygon points="${benchPts.join(' ')}" fill="rgb(var(--opex-slate-rgb) / 0.10)" stroke="var(--opex-slate)" stroke-width="1.5" stroke-dasharray="5 3" />`;
+      }
+
+      const orgPts = axisResults.map((ax, i) => getPoint(i, ax.score));
+      const orgPolygon = orgPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      html += `<polygon points="${orgPolygon}" fill="rgb(var(--opex-orange-rgb) / 0.25)" stroke="var(--opex-orange)" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      orgPts.forEach((p, i) => {
+        const safeName = escapeHtml(axisResults[i].title[currentLang]);
+        const scoreVal = axisResults[i].score.toFixed(2);
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="var(--opex-orange)" stroke="var(--opex-dark)" stroke-width="1.5" class="cursor-pointer"
+          onmouseenter="showRadarTooltip(event, '${safeName}', '${scoreVal}')" onmouseleave="hideRadarTooltip()" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function showRadarTooltip(event, name, score) {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (!tooltip) return;
+      tooltip.innerHTML = `<div class="font-bold text-orange-300">${name}</div><div class="font-mono text-xs mt-0.5">${score} / 5.00</div>`;
+      tooltip.classList.remove('hidden');
+      const rect = event.target.ownerSVGElement.parentElement.getBoundingClientRect();
+      tooltip.style.left = `${Math.min(event.clientX - rect.left + 12, rect.width - 150)}px`;
+      tooltip.style.top = `${Math.max(event.clientY - rect.top - 10, 10)}px`;
+    }
+
+    function hideRadarTooltip() {
+      const tooltip = document.getElementById('radar-tooltip');
+      if (tooltip) tooltip.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODAL FERRAMENTA QUALIDADE & CNQ
+    // =========================================================================
+    function openToolDrawer(toolKey) {
+      const spec = TOOLS_TECHNICAL_SPECS[toolKey];
+      if (!spec) return;
+      const content = spec[currentLang];
+      document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
+      document.getElementById('drawer-tool-title').textContent = spec.title;
+      document.getElementById('drawer-what-text').textContent = content.what;
+      document.getElementById('drawer-when-text').textContent = content.when;
+      document.getElementById('drawer-impact-text').textContent = content.impact;
+      document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+    }
+
+    function closeToolDrawer(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('tool-drawer-overlay').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // EXPORTACAO (COPIAR & PDF)
+    // =========================================================================
+    function copyReportSummary() {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const lines = [
+        `OPEX LEAN · MATURIDADE EM QUALIDADE TERRENO & CNQ (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+        '',
+        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        '',
+        `${lang === 'pt' ? 'Top 3 Prioridades Gemba-First:' : 'Top 3 Priorités Gemba-First :'}`,
+        ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
+      ];
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function exportPrintableReport() {
+      window.print();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(currentLang);
+      navigateTo('overview');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{
+  "applets": [{
+    "lastAccessTime": "2026-11-26T20:46:37.059588Z",
+    "firstAccessTime": "2026-11-23T20:04:54.853009Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "f7b33e74-7012-444e-9acb-22fa8db0d6ca"
+      }
+    },
+    "name": "OpEx Lean — Consultoria Lean \u0026 Excelência Operacional",
+    "description": "Consultoria prática de Excelência Operacional, Lean Manufacturing e Melhoria Contínua no terreno (Gemba) para PMEs industriais em Portugal e França. Inclui Simulador ROI, Fichas Técnicas e Radar de Maturidade Lean 1–9.",
+    "runtimeType": 1
+  }, {
+    "lastAccessTime": "2026-11-25T17:43:09.134895Z",
+    "firstAccessTime": "2026-11-25T17:42:34.857460Z",
+    "source": {
+      "sourceType": "SPANNER",
+      "spanner": {
+        "id": "c75766c0-e941-4e6a-abae-5d0e56a44c13"
+      }
+    }
+  }, {
+    "lastAccessTime": "2025-12-16T15:20:48.192477Z",
+    "firstAccessTime": "2025-11-02T20:22:57.761605Z",
+    "source": {
+      "sourceType": "BUNDLED",
+      "bundled": {
+        "id": "veo_studio"
+      }
+    },
+    "name": "Veo Studio",
+    "description": "Describe any scene and get a stunning video in seconds. An effortless video generator powered by Veo."
+  }, {
+    "lastAccessTime": "2025-11-15T17:17:30.933008Z",
+    "firstAccessTime": "2025-11-15T17:17:30.933008Z",
+    "source": {
+      "drive": {
+        "resourceId": "1NDkNY4-ykLJ9k25pcVQAaYn2aMVmiXub",
+        "revisionId": "0B5rpLr8Qt4tSbWNTSWRCNmZ5ZlIrOXlvUldiTVBsMGNXdjVjPQ"
+      }
+    },
+    "name": "Animate Images with Veo",
+    "description": "Upload a photo, write a prompt, and generate a short video using Google\u0027s Veo model. This application demonstrates the power of generative video AI to bring static images to life."
+  }, {
+    "lastAccessTime": "2025-11-04T09:17:33.836309Z",
+    "firstAccessTime": "2025-10-06T07:55:59.382039Z",
+    "source": {
+      "sourceType": "BUNDLED",
+      "bundled": {
+        "id": "genai_videos_with_veo"
+      }
+    },
+    "name": "Veo",
+    "description": "Sample from Veo models to generate videos"
+  }, {
+    "lastAccessTime": "2025-11-04T09:13:27.451820Z",
+    "firstAccessTime": "2025-11-04T09:13:27.451820Z",
+    "source": {
+      "drive": {
+        "resourceId": "1F26GS9uDOe_J5H1E0jRhg_J_ZEACFE4z",
+        "revisionId": "0B5rpLr8Qt4tSSXFzbmJoR1dZT0FYY1M4OHkyYUtnNE9ORWI4PQ"
+      }
+    },
+    "name": "Veo Video Generator",
+    "description": "An application that allows users to upload a photo and generate a short video using the Veo video generation model from the Gemini API."
+  }, {
+    "lastAccessTime": "2025-11-02T20:22:40.107251Z",
+    "firstAccessTime": "2025-11-02T20:22:05.437810Z",
+    "source": {
+      "drive": {
+        "resourceId": "1IOnZcbd637cn1hA7PDT_LJ2ad3HyPLOI",
+        "revisionId": "0B5rpLr8Qt4tSaHFXS1I3MnVweldwMnd6MUQveE1uVUdrdk1vPQ"
+      }
+    },
+    "name": "Armondino Coffee Ad",
+    "description": "An animated product advertisement concept for Armondino Coffee, showcasing a premium feel through subtle animations and a clean UI."
+  }]
+}
