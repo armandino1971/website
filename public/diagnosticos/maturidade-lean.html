@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="/assets/diagnosticExportStandalone.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -275,19 +277,19 @@
         </a>
       </div>
 
-      <!-- Bannière principale épurée (Hero Card) -->
-      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+      <!-- Bannière principale unifiée (Anthracite #1E2229 + Badge #D75700) -->
+      <div class="hero-waves bg-[#1E2229] rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-[#D75700]">
         <div class="max-w-3xl space-y-4">
-          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
-            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          <div class="inline-flex items-center px-3 py-1 rounded bg-[#D75700] text-white font-mono text-[11px] font-bold uppercase tracking-widest" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNÓSTICO OPEX LEAN
           </div>
 
-          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
-            MATURIDADE LEAN: 9 PRINCIPIOS PARA VENCER
+          <h1 class="font-extrabold text-2xl sm:text-4xl text-white tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            MATURIDADE LEAN: 9 PRINCÍPIOS PARA VENCER
           </h1>
 
-          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
-            Este questionário avalia o nível de maturidade operacional da sua organizacao em 6 eixos chave — da mentalidade e fluxo puxado a padronização e cultura Kaizen. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="heroDesc">
+            Este questionário avalia o nível de maturidade operacional da sua organização em 6 eixos chave — da mentalidade e fluxo puxado à padronização e cultura Kaizen. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.
           </p>
 
           <!-- 4 Chiffres Clés (Alignés à gauche comme sur la maquette) -->
@@ -302,11 +304,11 @@
             </div>
             <div>
               <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~10 min</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURAÇÃO</div>
             </div>
             <div>
-              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">1–5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NÍVEIS MATURIDADE</div>
             </div>
           </div>
 
@@ -328,7 +330,7 @@
       <!-- Échelle de Maturité Lean — Frise horizontale Niveaux 1 à 5 -->
       <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
         <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
-          ESCALA DE MATURIDADE LEAN — NIVEIS 1 A 5
+          ESCALA DE MATURIDADE LEAN — NÍVEIS 1 A 5
         </div>
 
         <!-- Frise connectée 1 -> 5 -->
@@ -343,21 +345,21 @@
         <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
           <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card1Title">Questionário</h3>
           <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card1Desc">
-            30 situacoes observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual.
+            30 situações observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual.
           </p>
         </div>
 
         <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-charcoal p-5 shadow-xs space-y-1.5">
           <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card2Title">Pontuação</h3>
           <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card2Desc">
-            Cada resposta vale de 1 a 5. A média aritmetica das 5 perguntas define o nível do eixo. O índice global corresponde a média dos 6 eixos.
+            Cada resposta vale de 1 a 5. A média aritmética das 5 perguntas define o nível do eixo. O índice global corresponde à média dos 6 eixos.
           </p>
         </div>
 
         <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
           <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card3Title">Radar &amp; Plano</h3>
           <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card3Desc">
-            O gráfico Radar exibe os 6 eixos em simultaneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.
+            O gráfico Radar exibe os 6 eixos em simultâneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.
           </p>
         </div>
       </div>
@@ -444,11 +446,11 @@
             class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
             ✎ Rever Respostas
           </button>
-          <button type="button" onclick="copyReportSummary()"
+          <button type="button" onclick="copyReportSummary(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
             📋 Copiar Resumo
           </button>
-          <button type="button" onclick="exportPrintableReport()"
+          <button type="button" onclick="exportPrintableReport(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
             🖨 Exportar / PDF
           </button>
@@ -462,14 +464,14 @@
         <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
           <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
             <div>
-              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">ÍNDICE GLOBAL DE MATURIDADE</span>
               <div class="flex items-baseline gap-2 mt-1">
                 <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
                 <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
               </div>
               <div class="mt-2">
                 <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
-                  NIVEL 1
+                  NÍVEL 1
                 </span>
               </div>
             </div>
@@ -517,7 +519,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
           <div>
             <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
-              ROTEIRO PRATICO GEMBA
+              ROTEIRO PRÁTICO GEMBA
             </span>
             <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
               Prioridades de Ação por Horizonte
@@ -529,6 +531,32 @@
         <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
       </div>
 
+      <!-- Bandeau Contact Direct Fin de Diagnostic -->
+      <div class="bg-[#1E2229] text-white rounded-xl border border-gray-700 border-l-4 border-l-[#D75700] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <p class="text-xs sm:text-sm font-medium text-gray-200" data-i18n="contactStripPrompt">
+          Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="contact-calendar-link"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=geral@opex-lean.eu"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#D75700] hover:bg-[#B84800] text-white font-mono text-xs font-bold transition">
+            <span data-i18n="contactCalendarBtn">Calendário Direto</span>
+          </a>
+          <a id="contact-whatsapp-link"
+            href="https://wa.me/351912771681"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-[#1E2229] font-mono text-xs font-bold transition">
+            WhatsApp
+          </a>
+          <a id="contact-email-link"
+            href="mailto:geral@opex-lean.eu"
+            class="px-3.5 py-2 rounded-lg bg-[#424B5A] hover:bg-gray-600 text-white font-mono text-xs font-semibold transition">
+            geral@opex-lean.eu
+          </a>
+        </div>
+      </div>
+
     </section>
 
   </main>
@@ -536,11 +564,11 @@
   <!-- =====================================================================
        3. MODALE FICHE OUTIL LEAN
   ====================================================================== -->
-  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
-    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
-      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/80 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade my-auto">
+      <div class="bg-[#1E2229] text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#D75700]">
         <div>
-          <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Principio Lean</span>
+          <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Princípio Lean</span>
           <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">5S</h3>
         </div>
         <button id="drawer-close-x" type="button" onclick="closeToolDrawer()" class="w-8 h-8 rounded bg-brand-slate hover:bg-brand-orange text-white font-mono font-bold flex items-center justify-center transition cursor-pointer" aria-label="Fechar">
@@ -550,14 +578,14 @@
 
       <div class="p-5 space-y-3.5 text-sm text-brand-slate">
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
-          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE É</div>
           <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
           <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
           <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
-        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+        <div class="p-3.5 rounded-lg bg-[#1E2229] text-white border-l-4 border-l-[#D75700]">
           <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">EXEMPLO NO GEMBA</div>
           <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
         </div>
@@ -599,7 +627,7 @@
         name: { pt: 'Reativo', fr: 'Réactif' },
         subtitle: { pt: 'Sem Padrão Formal', fr: 'Sans Standard Formel' },
         description: {
-          pt: 'Gestão ditada por urgências diárias, ausência de padrões visuais, elevado desperdicio oculto e silos.',
+          pt: 'Gestão ditada por urgências diárias, ausência de padrões visuais, elevado desperdício oculto e silos.',
           fr: 'Gestion dictée par les urgences quotidiennes, absence de standards visuels, gaspillages cachés et silos.',
         },
         cardStyle: 'bg-brand-charcoal text-white border-brand-charcoal',
@@ -611,7 +639,7 @@
         name: { pt: 'Estruturado', fr: 'Structuré' },
         subtitle: { pt: '5S & Pilotos Emergentes', fr: '5S & Pilotes Émergents' },
         description: {
-          pt: 'Primeiras iniciativas 5S e VSM lancadas em zonas piloto, mas ainda dependentes do impulso das chefias.',
+          pt: 'Primeiras iniciativas 5S e VSM lançadas em zonas piloto, mas ainda dependentes do impulso das chefias.',
           fr: 'Premières initiatives 5S et VSM lancées en zones pilotes, encore dépendantes de l’impulsion du management.',
         },
         cardStyle: 'bg-brand-slate text-white border-brand-slate',
@@ -623,7 +651,7 @@
         name: { pt: 'Integrado', fr: 'Intégré' },
         subtitle: { pt: 'Padrões & Rituais Visuais', fr: 'Standards & Rituels Visuels' },
         description: {
-          pt: 'SOP visuais nos postos, rituais diários SQCDP e inicio de fluxos puxados (Kanban) nas linhas principais.',
+          pt: 'SOP visuais nos postos, rituais diários SQCDP e início de fluxos puxados (Kanban) nas linhas principais.',
           fr: 'SOP visuels aux postes, rituels quotidiens SQCDP et début de flux tirés (Kanban) sur les lignes clés.',
         },
         cardStyle: 'bg-white text-brand-charcoal border-2 border-brand-charcoal',
@@ -647,7 +675,7 @@
         name: { pt: 'Orquestrado', fr: 'Orchestré' },
         subtitle: { pt: 'Cultura Kaizen Autónoma', fr: 'Culture Kaizen Autonome' },
         description: {
-          pt: 'Melhoria continua diária em todos os níveis, processos a prova de erro (Poka-Yoke) e foco total no cliente.',
+          pt: 'Melhoria contínua diária em todos os níveis, processos à prova de erro (Poka-Yoke) e foco total no cliente.',
           fr: 'Amélioration continue quotidienne à tous les niveaux, processus anti-erreur (Poka-Yoke) et focus client total.',
         },
         cardStyle: 'bg-brand-orangeBright text-white border-brand-orangeBright',
@@ -660,33 +688,33 @@
       {
         id: '01',
         short: { pt: '01. Mentalidade', fr: '01. Mentalité' },
-        title: { pt: 'Mentalidade & Estrategia', fr: 'Mentalité & Stratégie' },
+        title: { pt: 'Mentalidade & Estratégia', fr: 'Mentalité & Stratégie' },
         questions: [
           {
             id: 'Q01',
-            principle: { pt: 'Principio 1 • Mentalidade', fr: 'Principe 1 • Mentalité' },
+            principle: { pt: 'Princípio 1 • Mentalidade', fr: 'Principe 1 • Mentalité' },
             text: {
-              pt: 'Como e encarada a identificação e eliminacao de desperdicios no dia a dia das equipas?',
+              pt: 'Como é encarada a identificação e eliminação de desperdícios no dia a dia das equipas?',
               fr: 'Comment l’identification et l’élimination des gaspillages sont-elles vécues au quotidien ?',
             },
             action: {
-              pt: 'Instituir caminhadas Gemba semanais para identificar e eliminar 3 desperdicios concretos por semana.',
+              pt: 'Instituir caminhadas Gemba semanais para identificar e eliminar 3 desperdícios concretos por semana.',
               fr: 'Instaurer des marches Gemba hebdomadaires pour supprimer 3 gaspillages concrets par semaine.',
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'O desperdicio e visto como custo normal e inevitavel da operação.', fr: 'Le gaspillage est perçu comme un coût normal et inévitable.' },
-              { pt: 'Só se procura reduzir desperdicios em momentos de crise financeira.', fr: 'On ne cherche à réduire les pertes qu’en période de crise.' },
-              { pt: 'Existem campanhas pontuais de redução de perdas em areas piloto.', fr: 'Des campagnes ponctuelles existent dans quelques zones pilotes.' },
-              { pt: 'Chefias e equipas eliminam desperdicios semanalmente no terreno.', fr: 'Managers et équipes éliminent des gaspillages chaque semaine sur le terrain.' },
-              { pt: 'Rejeitar desperdicio e procurar valor e um habito diário em toda a empresa.', fr: 'Rejeter le gaspillage et chercher la valeur est un réflexe quotidien généralisé.' },
+              { pt: 'O desperdício é visto como custo normal e inevitável da operação.', fr: 'Le gaspillage est perçu comme un coût normal et inévitable.' },
+              { pt: 'Só se procura reduzir desperdícios em momentos de crise financeira.', fr: 'On ne cherche à réduire les pertes qu’en période de crise.' },
+              { pt: 'Existem campanhas pontuais de redução de perdas em áreas piloto.', fr: 'Des campagnes ponctuelles existent dans quelques zones pilotes.' },
+              { pt: 'Chefias e equipas eliminam desperdícios semanalmente no terreno.', fr: 'Managers et équipes éliminent des gaspillages chaque semaine sur le terrain.' },
+              { pt: 'Rejeitar desperdício e procurar valor é um hábito diário em toda a empresa.', fr: 'Rejeter le gaspillage et chercher la valeur est un réflexe quotidien généralisé.' },
             ],
           },
           {
             id: 'Q02',
-            principle: { pt: 'Principio 1 • Liderança no Gemba', fr: 'Principe 1 • Leadership Gemba' },
+            principle: { pt: 'Princípio 1 • Liderança no Gemba', fr: 'Principe 1 • Leadership Gemba' },
             text: {
-              pt: 'Qual e o grau de presença e apoio direto da liderança no terreno (Gemba)?',
+              pt: 'Qual é o grau de presença e apoio direto da liderança no terreno (Gemba)?',
               fr: 'Quel est le degré de présence et de soutien direct du leadership sur le terrain (Gemba) ?',
             },
             action: {
@@ -695,18 +723,18 @@
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'A gestão decide quase exclusivamente a partir de relatorios de gabinete.', fr: 'Le management décide quasi uniquement depuis des rapports de bureau.' },
-              { pt: 'Os lideres só vao ao terreno quando ocorre uma reclamação ou avaria grave.', fr: 'Les leaders ne vont sur le terrain qu’en cas de crise ou panne grave.' },
-              { pt: 'Existem visitas periodicas ao terreno, mas focadas apenas em cobranca.', fr: 'Des visites périodiques existent, mais axées uniquement sur le contrôle.' },
-              { pt: 'Os lideres praticam Gemba Walks regulares para ouvir e remover obstaculos.', fr: 'Les leaders pratiquent des Gemba Walks réguliers pour lever les obstacles.' },
+              { pt: 'A gestão decide quase exclusivamente a partir de relatórios de gabinete.', fr: 'Le management décide quasi uniquement depuis des rapports de bureau.' },
+              { pt: 'Os líderes só vão ao terreno quando ocorre uma reclamação ou avaria grave.', fr: 'Les leaders ne vont sur le terrain qu’en cas de crise ou panne grave.' },
+              { pt: 'Existem visitas periódicas ao terreno, mas focadas apenas em cobrança.', fr: 'Des visites périodiques existent, mais axées uniquement sur le contrôle.' },
+              { pt: 'Os líderes praticam Gemba Walks regulares para ouvir e remover obstáculos.', fr: 'Les leaders pratiquent des Gemba Walks réguliers pour lever les obstacles.' },
               { pt: 'A liderança treina e apoia as equipas diariamente no posto de trabalho.', fr: 'Le leadership coache et soutient les équipes chaque jour au poste de travail.' },
             ],
           },
           {
             id: 'Q03',
-            principle: { pt: 'Principio 1 • Hoshin Kanri', fr: 'Principe 1 • Hoshin Kanri' },
+            principle: { pt: 'Princípio 1 • Hoshin Kanri', fr: 'Principe 1 • Hoshin Kanri' },
             text: {
-              pt: 'Como e desdobrada a estrategia da direção até as prioridades diárias de cada equipa (Hoshin Kanri)?',
+              pt: 'Como é desdobrada a estratégia da direção até às prioridades diárias de cada equipa (Hoshin Kanri)?',
               fr: 'Comment la stratégie est-elle déclinée jusqu’aux priorités quotidiennes de chaque équipe ?',
             },
             action: {
@@ -715,16 +743,16 @@
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'A estrategia fica restrita a direção; as equipas desconhecem os objetivos.', fr: 'La stratégie reste au niveau direction ; les équipes ignorent les objectifs.' },
-              { pt: 'Objetivos comunicados uma vez por ano sem traducao para o dia a dia.', fr: 'Objectifs présentés une fois par an sans déclinaison opérationnelle.' },
-              { pt: 'Existem metas departamentais, mas sem ligacao aos indicadores de turno.', fr: 'Des objectifs par service existent, sans lien avec les indicateurs quotidiens.' },
+              { pt: 'A estratégia fica restrita à direção; as equipas desconhecem os objetivos.', fr: 'La stratégie reste au niveau direction ; les équipes ignorent les objectifs.' },
+              { pt: 'Objetivos comunicados uma vez por ano sem tradução para o dia a dia.', fr: 'Objectifs présentés une fois par an sans déclinaison opérationnelle.' },
+              { pt: 'Existem metas departamentais, mas sem ligação aos indicadores de turno.', fr: 'Des objectifs par service existent, sans lien avec les indicateurs quotidiens.' },
               { pt: 'O Hoshin Kanri alinha prioridades anuais e indicadores visuais por equipa.', fr: 'Le Hoshin Kanri aligne priorités annuelles et indicateurs visuels d’équipe.' },
-              { pt: 'Cada colaborador sabe como o seu trabalho diário contribui para a estrategia.', fr: 'Chaque collaborateur sait comment son action quotidienne sert la stratégie.' },
+              { pt: 'Cada colaborador sabe como o seu trabalho diário contribui para a estratégia.', fr: 'Chaque collaborateur sait comment son action quotidienne sert la stratégie.' },
             ],
           },
           {
             id: 'Q04',
-            principle: { pt: 'Principio 1 • Fim dos Silos', fr: 'Principe 1 • Fin des Silos' },
+            principle: { pt: 'Princípio 1 • Fim dos Silos', fr: 'Principe 1 • Fin des Silos' },
             text: {
               pt: 'Como funciona a colaboração entre departamentos (Comercial, Produção, Logística, Qualidade)?',
               fr: 'Comment fonctionne la collaboration entre services (Commercial, Production, Logistique, Qualité) ?',
@@ -736,30 +764,30 @@
             tool: 'Hoshin Kanri',
             options: [
               { pt: 'Cada departamento puxa para o seu lado e culpa os outros pelos atrasos.', fr: 'Chaque service tire dans son coin et rejette la faute des retards.' },
-              { pt: 'Metas locais geram conflitos frequentes (ex: vendas promete prazos impossiveis).', fr: 'Les objectifs locaux créent des conflits (ex : délais promis irréalistes).' },
-              { pt: 'A coordenacao só acontece em reuniões de crise após impacto no cliente.', fr: 'La coordination se fait en cellule de crise une fois le client impacté.' },
-              { pt: 'Existem objetivos partilhados ponta-a-ponta e rituais entre areas.', fr: 'Des objectifs partagés de bout en bout et des rituels inter-services sont actifs.' },
-              { pt: 'Toda a organizacao opera alinhada numa visao única de fluxo sem silos.', fr: 'Toute l’organisation opère dans une vision unifiée de flux sans silos.' },
+              { pt: 'Metas locais geram conflitos frequentes (ex: vendas promete prazos impossíveis).', fr: 'Les objectifs locaux créent des conflits (ex : délais promis irréalistes).' },
+              { pt: 'A coordenação só acontece em reuniões de crise após impacto no cliente.', fr: 'La coordination se fait en cellule de crise une fois le client impacté.' },
+              { pt: 'Existem objetivos partilhados ponta-a-ponta e rituais entre áreas.', fr: 'Des objectifs partagés de bout en bout et des rituels inter-services sont actifs.' },
+              { pt: 'Toda a organização opera alinhada numa visão única de fluxo sem silos.', fr: 'Toute l’organisation opère dans une vision unifiée de flux sans silos.' },
             ],
           },
           {
             id: 'Q05',
-            principle: { pt: 'Principio 1 • Foco & Execução', fr: 'Principe 1 • Focus & Exécution' },
+            principle: { pt: 'Princípio 1 • Foco & Execução', fr: 'Principe 1 • Focus & Exécution' },
             text: {
-              pt: 'Como são geridos e concluidos os projetos de melhoria na organizacao?',
+              pt: 'Como são geridos e concluídos os projetos de melhoria na organização?',
               fr: 'Comment les chantiers d’amélioration sont-ils pilotés et menés à terme ?',
             },
             action: {
-              pt: 'Congelar iniciativas secundarias e focar na conclusao rápida de 2 a 3 projetos críticos.',
+              pt: 'Congelar iniciativas secundárias e focar na conclusão rápida de 2 a 3 projetos críticos.',
               fr: 'Geler les initiatives secondaires et achever rapidement 2 à 3 chantiers critiques.',
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'Excesso de projetos lancados em simultaneo que raramente chegam ao fim.', fr: 'Trop de projets lancés en parallèle qui n’aboutissent presque jamais.' },
+              { pt: 'Excesso de projetos lançados em simultâneo que raramente chegam ao fim.', fr: 'Trop de projets lancés en parallèle qui n’aboutissent presque jamais.' },
               { pt: 'As urgências diárias interrompem constantemente os planos de melhoria.', fr: 'Les urgences quotidiennes interrompent sans cesse les plans d’action.' },
-              { pt: 'Alguns projetos avancam, mas sem acompanhamento rigoroso de prazo ou ganho.', fr: 'Certains projets avancent, sans suivi rigoureux des délais ni des gains.' },
-              { pt: 'Priorizacao clara com responsaveis, marcos visuais e fecho sistemático.', fr: 'Priorisation claire avec pilotes, jalons visuels et clôture systématique.' },
-              { pt: 'Poucas prioridades estratégicas executadas até resultados mensuraveis.', fr: 'Peu de priorités exécutées jusqu’à l’obtention de résultats mesurables.' },
+              { pt: 'Alguns projetos avançam, mas sem acompanhamento rigoroso de prazo ou ganho.', fr: 'Certains projets avancent, sans suivi rigoureux des délais ni des gains.' },
+              { pt: 'Priorização clara com responsáveis, marcos visuais e fecho sistemático.', fr: 'Priorisation claire avec pilotes, jalons visuels et clôture systématique.' },
+              { pt: 'Poucas prioridades estratégicas executadas até resultados mensuráveis.', fr: 'Peu de priorités exécutées jusqu’à l’obtention de résultats mesurables.' },
             ],
           },
         ],
@@ -767,11 +795,11 @@
       {
         id: '02',
         short: { pt: '02. Valor & 5S', fr: '02. Valeur & 5S' },
-        title: { pt: 'Valor, 5S & Desperdicios', fr: 'Valeur, 5S & Gaspillages' },
+        title: { pt: 'Valor, 5S & Desperdícios', fr: 'Valeur, 5S & Gaspillages' },
         questions: [
           {
             id: 'Q06',
-            principle: { pt: 'Principio 2 • Voz do Cliente (VoC)', fr: 'Principe 2 • Voix du Client (VoC)' },
+            principle: { pt: 'Princípio 2 • Voz do Cliente (VoC)', fr: 'Principe 2 • Voix du Client (VoC)' },
             text: {
               pt: 'Como são recolhidas e atualizadas as necessidades reais do cliente (Voice of the Customer)?',
               fr: 'Comment les attentes réelles du client (VoC) sont-elles recueillies et actualisées ?',
@@ -784,14 +812,14 @@
             options: [
               { pt: 'Assumimos internamente o que o cliente quer sem o consultar.', fr: 'Nous supposons en interne ce que veut le client sans enquête structurée.' },
               { pt: 'Só ouvimos o cliente quando surge uma reclamação ou perda de encomenda.', fr: 'Nous n’écoutons le client qu’en cas de réclamation ou perte de commande.' },
-              { pt: 'Inqueritos anuais genericos pouco ligados aos processos operacionais.', fr: 'Enquêtes annuelles génériques peu reliées aux opérations terrain.' },
+              { pt: 'Inquéritos anuais genéricos pouco ligados aos processos operacionais.', fr: 'Enquêtes annuelles génériques peu reliées aux opérations terrain.' },
               { pt: 'Recolhemos VoC sistematicamente e distinguimos requisitos críticos.', fr: 'Collecte systématique de la VoC en distinguant l’essentiel du superflu.' },
-              { pt: 'Escuta ativa continua do cliente orienta cada decisão de produto e prazo.', fr: 'L’écoute active continue du client pilote chaque décision produit et délai.' },
+              { pt: 'Escuta ativa contínua do cliente orienta cada decisão de produto e prazo.', fr: 'L’écoute active continue du client pilote chaque décision produit et délai.' },
             ],
           },
           {
             id: 'Q07',
-            principle: { pt: 'Principio 2 • Especificação QFD', fr: 'Principe 2 • Spécification QFD' },
+            principle: { pt: 'Princípio 2 • Especificação QFD', fr: 'Principe 2 • Spécification QFD' },
             text: {
               pt: 'Como são traduzidos os requisitos do cliente em especificações técnicas sem sobre-qualidade?',
               fr: 'Comment les exigences client sont-elles traduites en spécifications sans sur-qualité ?',
@@ -802,18 +830,18 @@
             },
             tool: 'QFD',
             options: [
-              { pt: 'Especificações internas rigidas geram custos de sobre-qualidade ocultos.', fr: 'Des spécifications internes rigides génèrent des coûts de sur-qualité cachés.' },
+              { pt: 'Especificações internas rígidas geram custos de sobre-qualidade ocultos.', fr: 'Des spécifications internes rigides génèrent des coûts de sur-qualité cachés.' },
               { pt: 'Falhas frequentes de comunicação entre comercial, engenharia e produção.', fr: 'Pertes d’information fréquentes entre commerce, bureau d’études et production.' },
               { pt: 'Especificações revistas apenas caso a caso em novos projetos.', fr: 'Spécifications revues au cas par cas uniquement sur les nouveaux projets.' },
-              { pt: 'Matrizes QFD alinham requisitos do cliente aos parametros do processo.', fr: 'Des matrices QFD relient attentes client et paramètres critiques du processus.' },
+              { pt: 'Matrizes QFD alinham requisitos do cliente aos parâmetros do processo.', fr: 'Des matrices QFD relient attentes client et paramètres critiques du processus.' },
               { pt: 'Cada etapa operacional tem valor claro para o cliente; zero sobre-qualidade.', fr: 'Chaque étape apporte une valeur claire au client ; zéro sur-qualité tolérée.' },
             ],
           },
           {
             id: 'Q08',
-            principle: { pt: 'Principio 3 • Organizacao 5S', fr: 'Principe 3 • Organisation 5S' },
+            principle: { pt: 'Princípio 3 • Organização 5S', fr: 'Principe 3 • Organisation 5S' },
             text: {
-              pt: 'Qual e o nível de implementacao e disciplina do 5S nos postos de trabalho e armazéns?',
+              pt: 'Qual é o nível de implementação e disciplina do 5S nos postos de trabalho e armazéns?',
               fr: 'Quel est le niveau de déploiement et de discipline du 5S dans les ateliers et entrepôts ?',
             },
             action: {
@@ -822,8 +850,8 @@
             },
             tool: '5S',
             options: [
-              { pt: 'Desorganizacao visivel; perda de tempo diária a procura de ferramentas.', fr: 'Désordre visible ; perte de temps quotidienne à chercher outils ou documents.' },
-              { pt: 'Limpezas ocasionais antes de visitas, sem organizacao duradoura.', fr: 'Rangements occasionnels avant visites clients, sans pérennité.' },
+              { pt: 'Desorganização visível; perda de tempo diária à procura de ferramentas.', fr: 'Désordre visible ; perte de temps quotidienne à chercher outils ou documents.' },
+              { pt: 'Limpezas ocasionais antes de visitas, sem organização duradoura.', fr: 'Rangements occasionnels avant visites clients, sans pérennité.' },
               { pt: 'Os 3 primeiros S (Separar, Ordenar, Limpar) aplicados em algumas zonas.', fr: 'Les 3 premiers S (Trier, Ranger, Nettoyer) appliqués sur certaines zones.' },
               { pt: '5S padronizado com identificação visual e auditorias regulares.', fr: '5S standardisé avec marquage visuel et audits réguliers par les équipes.' },
               { pt: 'Qualquer ferramenta em falta ou desvio deteta-se em menos de 3 segundos.', fr: 'Tout outil manquant ou écart est détecté en moins de 3 secondes.' },
@@ -831,42 +859,42 @@
           },
           {
             id: 'Q09',
-            principle: { pt: 'Principio 3 • Mapeamento VSM', fr: 'Principe 3 • Cartographie VSM' },
+            principle: { pt: 'Princípio 3 • Mapeamento VSM', fr: 'Principe 3 • Cartographie VSM' },
             text: {
               pt: 'Os fluxos de valor estão mapeados (VSM) para distinguir Valor Acrescentado de esperas?',
               fr: 'Les flux de valeur sont-ils cartographiés (VSM) pour distinguer Valeur Ajoutée et attentes ?',
             },
             action: {
-              pt: 'Desenhar no terreno o VSM atual da familia principal para eliminar tempos de espera.',
+              pt: 'Desenhar no terreno o VSM atual da família principal para eliminar tempos de espera.',
               fr: 'Tracer sur le terrain la VSM actuelle de la famille principale pour éliminer les attentes.',
             },
             tool: 'VSM',
             options: [
               { pt: 'Desconhecemos o Lead Time real e o tempo que o produto passa parado.', fr: 'Le Lead Time réel et la part de temps d’attente immobile sont inconnus.' },
-              { pt: 'Temos apenas fluxogramas teoricos desatualizados de gabinete.', fr: 'Seuls des organigrammes théoriques obsolètes existent.' },
-              { pt: 'Já realizamos um VSM pontual, mas sem plano de estado futuro ativo.', fr: 'Une VSM ponctuelle a été faite, sans déploiement d’un état futur cible.' },
-              { pt: 'Os fluxos principais tem VSM atualizado com projetos de corte de Lead Time.', fr: 'Les flux clés ont une VSM à jour avec des chantiers actifs de baisse du Lead Time.' },
-              { pt: 'O VSM guia a transformacao continua, maximizando o racio VA / Lead Time.', fr: 'La VSM pilote la transformation continue et maximise le ratio VA / Lead Time.' },
+              { pt: 'Temos apenas fluxogramas teóricos desatualizados de gabinete.', fr: 'Seuls des organigrammes théoriques obsolètes existent.' },
+              { pt: 'Já realizámos um VSM pontual, mas sem plano de estado futuro ativo.', fr: 'Une VSM ponctuelle a été faite, sans déploiement d’un état futur cible.' },
+              { pt: 'Os fluxos principais têm VSM atualizado com projetos de corte de Lead Time.', fr: 'Les flux clés ont une VSM à jour avec des chantiers actifs de baisse du Lead Time.' },
+              { pt: 'O VSM guia a transformação contínua, maximizando o rácio VA / Lead Time.', fr: 'La VSM pilote la transformation continue et maximise le ratio VA / Lead Time.' },
             ],
           },
           {
             id: 'Q10',
-            principle: { pt: 'Principio 3 • Eliminacao dos 7 Muda', fr: 'Principe 3 • Élimination des 7 Mudas' },
+            principle: { pt: 'Princípio 3 • Eliminação dos 7 Muda', fr: 'Principe 3 • Élimination des 7 Mudas' },
             text: {
-              pt: 'Como são combatidos os 7 desperdicios (esperas, deslocacoes, transportes, defeitos, stocks)?',
+              pt: 'Como são combatidos os 7 desperdícios (esperas, deslocações, transportes, defeitos, stocks)?',
               fr: 'Comment les 7 gaspillages (attentes, déplacements, transports, défauts, stocks) sont-ils traités ?',
             },
             action: {
-              pt: 'Capacitar as equipas na caca aos 7 Muda nos postos para melhorar a margem sem CAPEX.',
+              pt: 'Capacitar as equipas na caça aos 7 Muda nos postos para melhorar a margem sem CAPEX.',
               fr: 'Former les équipes à la chasse aux 7 Mudas aux postes pour améliorer la marge sans CAPEX.',
             },
             tool: 'VSM',
             options: [
-              { pt: 'Longas deslocacoes, esperas por materiais e retrabalhos são rotina.', fr: 'Longs déplacements, attentes matières et retouches sont acceptés comme routine.' },
+              { pt: 'Longas deslocações, esperas por materiais e retrabalhos são rotina.', fr: 'Longs déplacements, attentes matières et retouches sont acceptés comme routine.' },
               { pt: 'Apenas defeitos graves com impacto no cliente são registados.', fr: 'Seuls les défauts majeurs impactant le client sont enregistrés.' },
               { pt: 'As equipas conhecem os 7 Muda, mas aplicam-no esporadicamente.', fr: 'Les équipes connaissent les 7 Mudas mais les traquent épisodiquement.' },
               { pt: 'Ergonomia de posto e logística interna otimizadas para cortar Muda.', fr: 'Ergonomie et logistique interne optimisées pour éliminer les Mudas.' },
-              { pt: 'Eliminacao sistemática dos 7 Muda gera ganhos continuos de margem.', fr: 'L’élimination systématique des 7 Mudas génère des gains continus de marge.' },
+              { pt: 'Eliminação sistemática dos 7 Muda gera ganhos contínuos de margem.', fr: 'L’élimination systématique des 7 Mudas génère des gains continus de marge.' },
             ],
           },
         ],
@@ -874,31 +902,31 @@
       {
         id: '03',
         short: { pt: '03. Fluxo & Pull', fr: '03. Flux & Pull' },
-        title: { pt: 'Fluxo Continuo & Puxado', fr: 'Flux Continu & Tiré' },
+        title: { pt: 'Fluxo Contínuo & Puxado', fr: 'Flux Continu & Tiré' },
         questions: [
           {
             id: 'Q11',
-            principle: { pt: 'Principio 4 • Fluxo Continuo', fr: 'Principe 4 • Flux Continu' },
+            principle: { pt: 'Princípio 4 • Fluxo Contínuo', fr: 'Principe 4 • Flux Continu' },
             text: {
-              pt: 'Como circula o trabalho entre operações (lotes grandes parados vs. fluxo continuo)?',
+              pt: 'Como circula o trabalho entre operações (lotes grandes parados vs. fluxo contínuo)?',
               fr: 'Comment le travail circule-t-il entre étapes (gros lots arrêtés vs flux continu) ?',
             },
             action: {
-              pt: 'Reduzir o tamanho dos lotes e aproximar postos sequenciais para criar fluxo continuo.',
+              pt: 'Reduzir o tamanho dos lotes e aproximar postos sequenciais para criar fluxo contínuo.',
               fr: 'Réduire la taille des lots et rapprocher les postes pour créer un flux continu.',
             },
             tool: 'Balanceamento',
             options: [
               { pt: 'Trabalho em grandes lotes com montanhas de stock intermédio (WIP) parado.', fr: 'Travail par gros lots avec accumulation d’en-cours (WIP) arrêtés entre postes.' },
               { pt: 'Fluxo frequentemente interrompido por esperas de materiais ou setup.', fr: 'Flux fréquemment interrompu par des attentes matière ou réglage.' },
-              { pt: 'Fluxo continuo numa linha piloto, mas ainda em grandes lotes no resto.', fr: 'Flux continu sur une ligne pilote, mais encore en gros lots ailleurs.' },
+              { pt: 'Fluxo contínuo numa linha piloto, mas ainda em grandes lotes no resto.', fr: 'Flux continu sur une ligne pilote, mais encore en gros lots ailleurs.' },
               { pt: 'Lotes reduzidos e layout celular permitem passagem fluida peça a peça.', fr: 'Petits lots et implantation cellulaire permettent un passage fluide pièce à pièce.' },
-              { pt: 'Fluxo continuo sincronizado de ponta a ponta sem engarrafamentos.', fr: 'Flux continu synchronisé de bout en bout sans goulots ni attentes.' },
+              { pt: 'Fluxo contínuo sincronizado de ponta a ponta sem engarrafamentos.', fr: 'Flux continu synchronisé de bout en bout sans goulots ni attentes.' },
             ],
           },
           {
             id: 'Q12',
-            principle: { pt: 'Principio 4 • Takt Time & Balanceamento', fr: 'Principe 4 • Takt Time & Équilibrage' },
+            principle: { pt: 'Princípio 4 • Takt Time & Balanceamento', fr: 'Principe 4 • Takt Time & Équilibrage' },
             text: {
               pt: 'Os postos de trabalho estão balanceados ao ritmo da procura do cliente (Takt Time)?',
               fr: 'Les postes de travail sont-ils équilibrés sur le rythme de la demande (Takt Time) ?',
@@ -910,35 +938,35 @@
             tool: 'Balanceamento',
             options: [
               { pt: 'Não calculamos Takt Time; alguns postos saturam enquanto outros param.', fr: 'Le Takt Time n’est pas calculé ; certains postes saturent pendant que d’autres attendent.' },
-              { pt: 'Os gargalos são geridos com horas extraordinarias ou reforcos improvisados.', fr: 'Les goulots sont gérés par des heures supplémentaires ou renforts improvisés.' },
-              { pt: 'Tempos de ciclo medidos, mas o balanceamento raramente e ajustado.', fr: 'Temps de cycle mesurés, mais l’équilibrage est rarement ajusté.' },
-              { pt: 'Postos balanceados ao Takt Time com polivalencia entre operadores.', fr: 'Postes équilibrés au Takt Time avec polyvalence entre opérateurs.' },
-              { pt: 'Cadência estavel perfeitamente sincronizada com a procura real.', fr: 'Cadence stable parfaitement synchronisée à la demande réelle sans goulot.' },
+              { pt: 'Os gargalos são geridos com horas extraordinárias ou reforços improvisados.', fr: 'Les goulots sont gérés par des heures supplémentaires ou renforts improvisés.' },
+              { pt: 'Tempos de ciclo medidos, mas o balanceamento raramente é ajustado.', fr: 'Temps de cycle mesurés, mais l’équilibrage est rarement ajusté.' },
+              { pt: 'Postos balanceados ao Takt Time com polivalência entre operadores.', fr: 'Postes équilibrés au Takt Time avec polyvalence entre opérateurs.' },
+              { pt: 'Cadência estável perfeitamente sincronizada com a procura real.', fr: 'Cadence stable parfaitement synchronisée à la demande réelle sans goulot.' },
             ],
           },
           {
             id: 'Q13',
-            principle: { pt: 'Principio 4 • Sistema Kanban', fr: 'Principe 4 • Système Kanban' },
+            principle: { pt: 'Princípio 4 • Sistema Kanban', fr: 'Principe 4 • Système Kanban' },
             text: {
               pt: 'Utiliza sistemas visuais Kanban para limitar o trabalho em curso (WIP) e repor materiais?',
               fr: 'Utilisez-vous des systèmes visuels Kanban pour limiter les en-cours (WIP) ?',
             },
             action: {
-              pt: 'Implementar caixas ou cartoes Kanban nas referências críticas para limitar o WIP.',
+              pt: 'Implementar caixas ou cartões Kanban nas referências críticas para limitar o WIP.',
               fr: 'Déployer des bacs ou cartes Kanban sur les références critiques pour limiter le WIP.',
             },
             tool: 'Kanban',
             options: [
-              { pt: 'Sem limites de WIP; lancam-se ordens mesmo com postos já saturados.', fr: 'Aucune limite de WIP ; on lance des ordres même lorsque les postes sont saturés.' },
+              { pt: 'Sem limites de WIP; lançam-se ordens mesmo com postos já saturados.', fr: 'Aucune limite de WIP ; on lance des ordres même lorsque les postes sont saturés.' },
               { pt: 'Reposição baseada em estimativas informais, gerando ruturas frequentes.', fr: 'Réapprovisionnement sur estimations informelles, générant des ruptures.' },
-              { pt: 'Kanban usado apenas em consumiveis ou numa area específica.', fr: 'Kanban utilisé uniquement sur les consommables ou une zone précise.' },
+              { pt: 'Kanban usado apenas em consumíveis ou numa área específica.', fr: 'Kanban utilisé uniquement sur les consommables ou une zone précise.' },
               { pt: 'Sistema Kanban ativo regula o fluxo entre produção, armazém e fornecedores.', fr: 'Un système Kanban actif régule le flux entre production, magasin et fournisseurs.' },
               { pt: 'Fluxo visual auto-regulado por Kanban com zero ruturas e WIP mínimo.', fr: 'Flux visuel auto-régulé par Kanban avec zéro rupture et WIP minimal.' },
             ],
           },
           {
             id: 'Q14',
-            principle: { pt: 'Principio 5 • Produção Puxada (JIT)', fr: 'Principe 5 • Production Tirée (JIT)' },
+            principle: { pt: 'Princípio 5 • Produção Puxada (JIT)', fr: 'Principe 5 • Production Tirée (JIT)' },
             text: {
               pt: 'A produção e compras são puxadas pela procura real (JIT) ou empurradas por previsões?',
               fr: 'La production et les achats sont-ils tirés par la demande réelle (JIT) ou poussés ?',
@@ -950,17 +978,17 @@
             tool: 'JIT',
             options: [
               { pt: 'Produção empurrada para encher armazéns; elevado capital empatado.', fr: 'Production poussée pour remplir les stocks ; fort capital immobilisé.' },
-              { pt: 'Previsões rigidas geram excesso de uns artigos e falta urgente de outros.', fr: 'Les prévisions rigides créent des surstocks et des ruptures urgentes.' },
-              { pt: 'Sistema Pull aplicado aos produtos de maior rotacao; restantes empurrados.', fr: 'Flux tiré appliqué aux fortes rotations ; le reste demeure poussé.' },
-              { pt: 'Logica Just-in-Time governa o abastecimento conforme pedidos reais.', fr: 'La logique Just-in-Time pilote approvisionnements et montage selon commandes réelles.' },
+              { pt: 'Previsões rígidas geram excesso de uns artigos e falta urgente de outros.', fr: 'Les prévisions rigides créent des surstocks et des ruptures urgentes.' },
+              { pt: 'Sistema Pull aplicado aos produtos de maior rotação; restantes empurrados.', fr: 'Flux tiré appliqué aux fortes rotations ; le reste demeure poussé.' },
+              { pt: 'Lógica Just-in-Time governa o abastecimento conforme pedidos reais.', fr: 'La logique Just-in-Time pilote approvisionnements et montage selon commandes réelles.' },
               { pt: 'Produção estritamente puxada: entrega certa, na hora e quantidade exata.', fr: 'Production strictement tirée : bon produit, au bon moment, en juste quantité.' },
             ],
           },
           {
             id: 'Q15',
-            principle: { pt: 'Principio 5 • Nivelamento Heijunka', fr: 'Principe 5 • Lissage Heijunka' },
+            principle: { pt: 'Princípio 5 • Nivelamento Heijunka', fr: 'Principe 5 • Lissage Heijunka' },
             text: {
-              pt: 'Como e nivelado o volume e o mix de produção (Heijunka) para evitar picos e paragens?',
+              pt: 'Como é nivelado o volume e o mix de produção (Heijunka) para evitar picos e paragens?',
               fr: 'Comment le volume et le mix de production sont-ils lissés (Heijunka) ?',
             },
             action: {
@@ -985,27 +1013,27 @@
         questions: [
           {
             id: 'Q16',
-            principle: { pt: 'Principio 6 • Padrões Visuais (SOP)', fr: 'Principe 6 • Standards Visuels (SOP)' },
+            principle: { pt: 'Princípio 6 • Padrões Visuais (SOP)', fr: 'Principe 6 • Standards Visuels (SOP)' },
             text: {
               pt: 'Existem Procedimentos Operacionais Padrão (SOP) visuais e simples afixados nos postos?',
               fr: 'Des Standards Opérationnels (SOP) visuels et simples sont-ils affichés aux postes ?',
             },
             action: {
-              pt: 'Co-construir com os operadores SOP visuais de 1 pagina ilustrados nos postos críticos.',
+              pt: 'Co-construir com os operadores SOP visuais de 1 página ilustrados nos postos críticos.',
               fr: 'Co-construire des SOP visuels d’une page illustrés par photos pour les postes clés.',
             },
             tool: 'SOP',
             options: [
-              { pt: 'Não existem padrões; cada operador ou turno trabalha a sua maneira.', fr: 'Aucun standard ; chaque opérateur ou équipe travaille à sa manière.' },
+              { pt: 'Não existem padrões; cada operador ou turno trabalha à sua maneira.', fr: 'Aucun standard ; chaque opérateur ou équipe travaille à sa manière.' },
               { pt: 'Existem manuais extensos em pastas ou servidores que ninguém consulta.', fr: 'Des manuels longs existent dans des classeurs jamais consultés au poste.' },
-              { pt: 'Alguns postos tem instrucoes escritas, mas sem sequência visual.', fr: 'Certains postes ont des consignes écrites, sans séquence visuelle claire.' },
-              { pt: 'SOP visuais de 1 pagina estão afixados nos postos e orientam a formação.', fr: 'Des SOP visuels d’une page sont affichés aux postes et guident l’intégration.' },
-              { pt: 'SOP vivos, co-construidos no Gemba, atualizados após cada Kaizen.', fr: 'Des SOP vivants, co-construits au Gemba et mis à jour après chaque Kaizen.' },
+              { pt: 'Alguns postos têm instruções escritas, mas sem sequência visual.', fr: 'Certains postes ont des consignes écrites, sans séquence visuelle claire.' },
+              { pt: 'SOP visuais de 1 página estão afixados nos postos e orientam a formação.', fr: 'Des SOP visuels d’une page sont affichés aux postes et guident l’intégration.' },
+              { pt: 'SOP vivos, co-construídos no Gemba, atualizados após cada Kaizen.', fr: 'Des SOP vivants, co-construits au Gemba et mis à jour après chaque Kaizen.' },
             ],
           },
           {
             id: 'Q17',
-            principle: { pt: 'Principio 6 • Checklists & Estabilidade', fr: 'Principe 6 • Checklists & Stabilité' },
+            principle: { pt: 'Princípio 6 • Checklists & Estabilidade', fr: 'Principe 6 • Checklists & Stabilité' },
             text: {
               pt: 'São utilizadas checklists objetivas nos arranques, mudanças de série e controlos?',
               fr: 'Des checklists objectives sont-elles utilisées aux démarrages et changements de série ?',
@@ -1016,18 +1044,18 @@
             },
             tool: 'Checklists',
             options: [
-              { pt: 'Arranques e mudanças de série dependem apenas da memoria do operador.', fr: 'Démarrages et changements de série reposent uniquement sur la mémoire individuelle.' },
+              { pt: 'Arranques e mudanças de série dependem apenas da memória do operador.', fr: 'Démarrages et changements de série reposent uniquement sur la mémoire individuelle.' },
               { pt: 'Verificações feitas apenas após deteção de peças defeituosas.', fr: 'Contrôles effectués uniquement après détection de pièces non conformes.' },
               { pt: 'Checklists em papel preenchidas mecanicamente sem auditoria real.', fr: 'Checklists papier cochées mécaniquement sans vérification réelle.' },
               { pt: 'Checklists curtas e visuais validam segurança, qualidade e setup.', fr: 'Des checklists courtes et visuelles valident sécurité, qualité et réglage.' },
-              { pt: 'Disciplina de padrão total garante estabilidade previsivel nos turnos.', fr: 'Une discipline totale sur les standards assure une stabilité prévisible.' },
+              { pt: 'Disciplina de padrão total garante estabilidade previsível nos turnos.', fr: 'Une discipline totale sur les standards assure une stabilité prévisible.' },
             ],
           },
           {
             id: 'Q18',
-            principle: { pt: 'Principio 7 • Cultura perante Problemas', fr: 'Principe 7 • Culture Problèmes' },
+            principle: { pt: 'Princípio 7 • Cultura perante Problemas', fr: 'Principe 7 • Culture Problèmes' },
             text: {
-              pt: 'Como reage a organizacao quando surge um erro ou desvio no terreno?',
+              pt: 'Como reage a organização quando surge um erro ou desvio no terreno?',
               fr: 'Comment l’organisation réagit-elle lorsqu’une erreur ou un écart survient sur le terrain ?',
             },
             action: {
@@ -1036,22 +1064,22 @@
             },
             tool: '5 Porquês',
             options: [
-              { pt: 'Procura-se culpados; as equipas escondem falhas por receio de repreensao.', fr: 'On cherche des coupables ; les équipes cachent les écarts par crainte.' },
-              { pt: 'Problemas são tolerados ou contornados com solucoes improvisadas.', fr: 'Les problèmes sont tolérés ou contournés par du bricolage quotidien.' },
+              { pt: 'Procura-se culpados; as equipas escondem falhas por receio de repreensão.', fr: 'On cherche des coupables ; les équipes cachent les écarts par crainte.' },
+              { pt: 'Problemas são tolerados ou contornados com soluções improvisadas.', fr: 'Les problèmes sont tolérés ou contournés par du bricolage quotidien.' },
               { pt: 'Os problemas são reportados, mas acumulam-se sem tratamento.', fr: 'Les problèmes sont remontés mais s’accumulent sans traitement structuré.' },
-              { pt: 'Qualquer desvio e sinalizado imediatamente como oportunidade de melhoria.', fr: 'Tout écart est signalé immédiatement comme une opportunité de progrès.' },
-              { pt: 'Paragem imediata a anomalia (Andon) para resolver na origem.', fr: 'Arrêt immédiat à l’anomalie (Andon) pour traiter le problème à la source.' },
+              { pt: 'Qualquer desvio é sinalizado imediatamente como oportunidade de melhoria.', fr: 'Tout écart est signalé immédiatement comme une opportunité de progrès.' },
+              { pt: 'Paragem imediata à anomalia (Andon) para resolver na origem.', fr: 'Arrêt immédiat à l’anomalie (Andon) pour traiter le problème à la source.' },
             ],
           },
           {
             id: 'Q19',
-            principle: { pt: 'Principio 7 • 5 Porquês & Ishikawa', fr: 'Principe 7 • 5 Pourquoi & Ishikawa' },
+            principle: { pt: 'Princípio 7 • 5 Porquês & Ishikawa', fr: 'Principe 7 • 5 Pourquoi & Ishikawa' },
             text: {
               pt: 'As equipas utilizam 5 Porquês e Ishikawa para eliminar causas raiz em vez de sintomas?',
               fr: 'Les équipes utilisent-elles 5 Pourquoi et Ishikawa pour éliminer les causes racines ?',
             },
             action: {
-              pt: 'Treinar lideres e operadores nos 5 Porquês / Ishikawa para os Top 5 problemas.',
+              pt: 'Treinar líderes e operadores nos 5 Porquês / Ishikawa para os Top 5 problemas.',
               fr: 'Former leaders et opérateurs aux 5 Pourquoi et Ishikawa sur les 5 problèmes majeurs.',
             },
             tool: 'Ishikawa',
@@ -1060,14 +1088,14 @@
               { pt: 'Ações corretivas limitam-se a pedir mais atenção aos operadores.', fr: 'Actions limitées à demander plus d’attention aux opérateurs.' },
               { pt: 'Os 5 Porquês são usados apenas pela qualidade em reclamações graves.', fr: 'Les 5 Pourquoi ne sont utilisés que par la qualité sur réclamations majeures.' },
               { pt: 'Equipas aplicam 5 Porquês e Ishikawa no terreno perante desvios.', fr: 'Les équipes appliquent 5 Pourquoi et Ishikawa sur le terrain face aux écarts.' },
-              { pt: 'Eliminacao sistemática na causa raiz impede a reincidencia de falhas.', fr: 'L’élimination systématique à la cause racine empêche toute récidive.' },
+              { pt: 'Eliminação sistemática na causa raiz impede a reincidência de falhas.', fr: 'L’élimination systématique à la cause racine empêche toute récidive.' },
             ],
           },
           {
             id: 'Q20',
-            principle: { pt: 'Principio 7 • Prevenção Poka-Yoke', fr: 'Principe 7 • Prévention Poka-Yoke' },
+            principle: { pt: 'Princípio 7 • Prevenção Poka-Yoke', fr: 'Principe 7 • Prévention Poka-Yoke' },
             text: {
-              pt: 'Os processos integram dispositivos a prova de erro (Poka-Yoke) para impedir defeitos?',
+              pt: 'Os processos integram dispositivos à prova de erro (Poka-Yoke) para impedir defeitos?',
               fr: 'Les processus intègrent-ils des dispositifs anti-erreur (Poka-Yoke) ?',
             },
             action: {
@@ -1078,9 +1106,9 @@
             options: [
               { pt: 'A qualidade depende de inspeção final para separar peças defeituosas.', fr: 'La qualité repose sur le tri final pour séparer le bon du non-conforme.' },
               { pt: 'Erros repetitivos de montagem ou registo continuam sem bloqueio.', fr: 'Des erreurs répétitives de montage ou saisie restent possibles sans blocage.' },
-              { pt: 'Existem alertas visuais básicos, mas o erro ainda avanca no processo.', fr: 'Des alertes visuelles basiques existent, mais le défaut peut encore passer.' },
+              { pt: 'Existem alertas visuais básicos, mas o erro ainda avança no processo.', fr: 'Des alertes visuelles basiques existent, mais le défaut peut encore passer.' },
               { pt: 'Poka-Yokes físicos e digitais previnem erros nas operações críticas.', fr: 'Des Poka-Yokes physiques et numériques préviennent les erreurs clés.' },
-              { pt: 'Qualidade na fonte: impossivel produzir ou passar um defeito adiante.', fr: 'Qualité intégrée à la source : impossible de produire ou transmettre un défaut.' },
+              { pt: 'Qualidade na fonte: impossível produzir ou passar um defeito adiante.', fr: 'Qualité intégrée à la source : impossible de produire ou transmettre un défaut.' },
             ],
           },
         ],
@@ -1092,7 +1120,7 @@
         questions: [
           {
             id: 'Q21',
-            principle: { pt: 'Principio 8 • Ideias das Equipas', fr: 'Principe 8 • Idées des Équipes' },
+            principle: { pt: 'Princípio 8 • Ideias das Equipas', fr: 'Principe 8 • Idées des Équipes' },
             text: {
               pt: 'Como são ouvidas e testadas as ideias de melhoria de quem executa o trabalho?',
               fr: 'Comment les idées d’amélioration de ceux qui font le travail sont-elles écoutées et testées ?',
@@ -1104,17 +1132,17 @@
             tool: 'Gestão Visual',
             options: [
               { pt: 'Decisões tomadas de cima para baixo sem ouvir operadores ou técnicos.', fr: 'Décisions descendantes sans consulter les opérateurs ni techniciens.' },
-              { pt: 'Caixa de sugestoes esquecida onde ideias demoram meses sem resposta.', fr: 'Boîte à idées oubliée où les suggestions restent des mois sans réponse.' },
+              { pt: 'Caixa de sugestões esquecida onde ideias demoram meses sem resposta.', fr: 'Boîte à idées oubliée où les suggestions restent des mois sans réponse.' },
               { pt: 'Equipas consultadas em projetos grandes, mas não na rotina diária.', fr: 'Équipes consultées sur de gros projets, mais pas au quotidien.' },
               { pt: 'Ideias recolhidas nos rituais diários e testadas rapidamente no terreno.', fr: 'Idées collectées lors des rituels quotidiens et testées rapidement sur le terrain.' },
-              { pt: 'Operadores propoem, testam e padronizam melhorias todas as semanas.', fr: 'Les opérateurs proposent, testent et standardisent chaque semaine.' },
+              { pt: 'Operadores propõem, testam e padronizam melhorias todas as semanas.', fr: 'Les opérateurs proposent, testent et standardisent chaque semaine.' },
             ],
           },
           {
             id: 'Q22',
-            principle: { pt: 'Principio 8 • Gestão Visual (5 Segundos)', fr: 'Principe 8 • Management Visuel' },
+            principle: { pt: 'Princípio 8 • Gestão Visual (5 Segundos)', fr: 'Principe 8 • Management Visuel' },
             text: {
-              pt: 'Os quadros visuais permitem perceber em 5 segundos se a equipa esta no verde ou vermelho?',
+              pt: 'Os quadros visuais permitem perceber em 5 segundos se a equipa está no verde ou vermelho?',
               fr: 'Les tableaux visuels permettent-ils de voir en 5 secondes si l’équipe est au vert ou au rouge ?',
             },
             action: {
@@ -1123,8 +1151,8 @@
             },
             tool: 'Gestão Visual',
             options: [
-              { pt: 'Indicadores escondidos em ficheiros Excel ou ERP inacessiveis no terreno.', fr: 'Indicateurs cachés dans des fichiers Excel ou ERP inaccessibles au terrain.' },
-              { pt: 'Quadros na parede com graficos desatualizados há semanas.', fr: 'Tableaux muraux affichant des graphiques obsolètes depuis des semaines.' },
+              { pt: 'Indicadores escondidos em ficheiros Excel ou ERP inacessíveis no terreno.', fr: 'Indicateurs cachés dans des fichiers Excel ou ERP inaccessibles au terrain.' },
+              { pt: 'Quadros na parede com gráficos desatualizados há semanas.', fr: 'Tableaux muraux affichant des graphiques obsolètes depuis des semaines.' },
               { pt: 'Alguns KPIs afixados, mas sem distinguir visualmente alvo vs. desvio.', fr: 'Certains KPI affichés, sans distinction visuelle claire entre cible et écart.' },
               { pt: 'Quadros visuais claros (Verde/Vermelho) permitem leitura em 5 segundos.', fr: 'Des tableaux visuels clairs (Vert/Rouge) permettent une lecture en 5 secondes.' },
               { pt: 'Transparência total em tempo real (Andon + SQCDP) orienta ações imediatas.', fr: 'Transparence totale en temps réel (Andon + SQCDP) déclenche l’action immédiate.' },
@@ -1132,49 +1160,49 @@
           },
           {
             id: 'Q23',
-            principle: { pt: 'Principio 8 • Rituais Diários AIC', fr: 'Principe 8 • Rituels Quotidiens AIC' },
+            principle: { pt: 'Princípio 8 • Rituais Diários AIC', fr: 'Principe 8 • Rituels Quotidiens AIC' },
             text: {
               pt: 'Realizam-se reuniões curtas diárias (5–10 min) junto aos quadros para alinhar desvios?',
               fr: 'Des points quotidiens courts (5–10 min) ont-ils lieu devant les tableaux pour traiter les écarts ?',
             },
             action: {
-              pt: 'Estabelecer rituais diários de 10 minutos em pe junto ao quadro SQCDP.',
+              pt: 'Estabelecer rituais diários de 10 minutos em pé junto ao quadro SQCDP.',
               fr: 'Instaurer des rituels quotidiens de 10 minutes debout devant le tableau SQCDP.',
             },
             tool: 'Gestão Visual',
             options: [
-              { pt: 'Não existem reuniões diárias; a informacao circula por urgências.', fr: 'Aucun point quotidien ; l’information circule par rumeurs ou urgences.' },
+              { pt: 'Não existem reuniões diárias; a informação circula por urgências.', fr: 'Aucun point quotidien ; l’information circule par rumeurs ou urgences.' },
               { pt: 'Reuniões longas em sala fechada apenas entre chefias, longe do terreno.', fr: 'Réunions longues en salle fermée entre chefs uniquement, loin du terrain.' },
               { pt: 'Passagens de turno informais sem registo de problemas nem planos.', fr: 'Passations de poste informelles sans enregistrement des écarts ni plan.' },
-              { pt: 'Rituais diários de 10 min no Gemba revisam indicadores e lancam ações.', fr: 'Rituels quotidiens de 10 min au Gemba revoient les KPI et lancent des actions.' },
+              { pt: 'Rituais diários de 10 min no Gemba revisam indicadores e lançam ações.', fr: 'Rituels quotidiens de 10 min au Gemba revoient les KPI et lancent des actions.' },
               { pt: 'Rituais em cascata eficazes ligam operadores, supervisores e direção.', fr: 'Rituels en cascade efficaces relient opérateurs, superviseurs et direction.' },
             ],
           },
           {
             id: 'Q24',
-            principle: { pt: 'Principio 9 • Ciclo PDCA', fr: 'Principe 9 • Cycle PDCA' },
+            principle: { pt: 'Princípio 9 • Ciclo PDCA', fr: 'Principe 9 • Cycle PDCA' },
             text: {
-              pt: 'As melhorias são conduzidas de forma cientifica através do Ciclo PDCA (Plan-Do-Check-Act)?',
+              pt: 'As melhorias são conduzidas de forma científica através do Ciclo PDCA (Plan-Do-Check-Act)?',
               fr: 'Les améliorations sont-elles menées via le Cycle PDCA (Plan-Do-Check-Act) ?',
             },
             action: {
-              pt: 'Estruturar experiencias de melhoria em fichas PDCA: testar em pequena escala, medir e padronizar.',
+              pt: 'Estruturar experiências de melhoria em fichas PDCA: testar em pequena escala, medir e padronizar.',
               fr: 'Structurer chaque expérimentation sur fiche PDCA : tester, mesurer et standardiser.',
             },
             tool: 'PDCA',
             options: [
-              { pt: 'Mudanças feitas por intuicao sem medir o antes/depois nem atualizar SOP.', fr: 'Changements faits à l’intuition sans mesurer l’avant/après ni actualiser les SOP.' },
-              { pt: 'Planeia-se muito (Plan) mas falta verificação (Check) e consolidacao (Act).', fr: 'On planifie beaucoup (Plan) mais on néglige le contrôle (Check) et l’ancrage (Act).' },
+              { pt: 'Mudanças feitas por intuição sem medir o antes/depois nem atualizar SOP.', fr: 'Changements faits à l’intuition sans mesurer l’avant/après ni actualiser les SOP.' },
+              { pt: 'Planeia-se muito (Plan) mas falta verificação (Check) e consolidação (Act).', fr: 'On planifie beaucoup (Plan) mais on néglige le contrôle (Check) et l’ancrage (Act).' },
               { pt: 'PDCA aplicado apenas em projetos formais liderados pela engenharia.', fr: 'PDCA appliqué uniquement sur des projets formels menés par des spécialistes.' },
               { pt: 'Equipas usam PDCA rápido para testar melhorias, medir e atualizar padrões.', fr: 'Les équipes utilisent un PDCA rapide pour tester, mesurer et actualiser les standards.' },
-              { pt: 'Experimentacao cientifica PDCA faz parte da rotina de toda a empresa.', fr: 'L’expérimentation scientifique PDCA fait partie de la routine de toute l’entreprise.' },
+              { pt: 'Experimentação científica PDCA faz parte da rotina de toda a empresa.', fr: 'L’expérimentation scientifique PDCA fait partie de la routine de toute l’entreprise.' },
             ],
           },
           {
             id: 'Q25',
-            principle: { pt: 'Principio 9 • Kaizen Diário', fr: 'Principe 9 • Kaizen Quotidien' },
+            principle: { pt: 'Princípio 9 • Kaizen Diário', fr: 'Principe 9 • Kaizen Quotidien' },
             text: {
-              pt: 'Qual e o ritmo de melhoria continua diária (pequenos passos todos os dias vs. projetos raros)?',
+              pt: 'Qual é o ritmo de melhoria contínua diária (pequenos passos todos os dias vs. projetos raros)?',
               fr: 'Quel est le rythme d’amélioration continue quotidienne (petits pas vs rares projets) ?',
             },
             action: {
@@ -1185,9 +1213,9 @@
             options: [
               { pt: 'Processos estagnados há anos («sempre fizemos assim»).', fr: 'Processus figés depuis des années (« on a toujours fait comme ça »).' },
               { pt: 'A melhoria só acontece quando se compra uma máquina nova.', fr: 'L’amélioration n’a lieu que lors de l’achat d’une nouvelle machine.' },
-              { pt: 'Realizam-se 1 ou 2 eventos Kaizen por ano, com perda de folego entre eles.', fr: '1 à 2 événements Kaizen par an, avec essoufflement entre deux.' },
-              { pt: 'Melhorias incrementais acontecem semanalmente em todas as areas.', fr: 'Des améliorations incrémentales ont lieu chaque semaine dans tous les secteurs.' },
-              { pt: '«Melhorar um pouco todos os dias» e o motor cultural da organizacao.', fr: '« Améliorer un peu chaque jour » est le moteur culturel de l’organisation.' },
+              { pt: 'Realizam-se 1 ou 2 eventos Kaizen por ano, com perda de fôlego entre eles.', fr: '1 à 2 événements Kaizen par an, avec essoufflement entre deux.' },
+              { pt: 'Melhorias incrementais acontecem semanalmente em todas as áreas.', fr: 'Des améliorations incrémentales ont lieu chaque semaine dans tous les secteurs.' },
+              { pt: '«Melhorar um pouco todos os dias» é o motor cultural da organização.', fr: '« Améliorer un peu chaque jour » est le moteur culturel de l’organisation.' },
             ],
           },
         ],
@@ -1201,7 +1229,7 @@
             id: 'Q26',
             principle: { pt: 'Resultado • Sistema Integrado', fr: 'Résultat • Système Intégré' },
             text: {
-              pt: 'O Lean e aplicado como um sistema integrado de habitos ou como ferramentas isoladas?',
+              pt: 'O Lean é aplicado como um sistema integrado de hábitos ou como ferramentas isoladas?',
               fr: 'Le Lean est-il appliqué comme un système intégré d’habitudes ou des outils isolés ?',
             },
             action: {
@@ -1210,18 +1238,18 @@
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'Apenas ferramentas pontuais isoladas (ex: etiquetas 5S) sem ligacao a gestão.', fr: 'Uniquement des outils ponctuels isolés sans lien managérial.' },
+              { pt: 'Apenas ferramentas pontuais isoladas (ex: etiquetas 5S) sem ligação à gestão.', fr: 'Uniquement des outils ponctuels isolés sans lien managérial.' },
               { pt: 'Visto como projeto técnico da responsabilidade exclusiva de um departamento.', fr: 'Perçu comme un projet technique relevant d’un seul service.' },
-              { pt: 'Varias ferramentas funcionam bem, mas falta ligacao entre estrategia e rotina.', fr: 'Plusieurs outils fonctionnent, mais le lien stratégie-routine reste partiel.' },
+              { pt: 'Várias ferramentas funcionam bem, mas falta ligação entre estratégia e rotina.', fr: 'Plusieurs outils fonctionnent, mais le lien stratégie-routine reste partiel.' },
               { pt: 'Mentalidade, fluxo, padrões e pessoas operam como um sistema coeso.', fr: 'Mentalité, flux, standards et équipes opèrent comme un système cohérent.' },
-              { pt: 'Sistema operacional completo: reflexao, ferramentas e habitos integrados.', fr: 'Système opérationnel complet : réflexion, outils et habitudes intégrés.' },
+              { pt: 'Sistema operacional completo: reflexão, ferramentas e hábitos integrados.', fr: 'Système opérationnel complet : réflexion, outils et habitudes intégrés.' },
             ],
           },
           {
             id: 'Q27',
             principle: { pt: 'Resultado • Envolvimento Global', fr: 'Résultat • Implication Globale' },
             text: {
-              pt: 'Qual e a percentagem de colaboradores verdadeiramente envolvidos na melhoria continua?',
+              pt: 'Qual é a percentagem de colaboradores verdadeiramente envolvidos na melhoria contínua?',
               fr: 'Quel est le pourcentage de collaborateurs réellement impliqués dans le Kaizen ?',
             },
             action: {
@@ -1231,17 +1259,17 @@
             tool: 'Gestão Visual',
             options: [
               { pt: 'Menos de 10%: apenas a direção ou um especialista tenta impulsionar mudanças.', fr: 'Moins de 10 % : seule la direction ou un spécialiste pousse le changement.' },
-              { pt: 'Cerca de 25%: apenas algumas chefias intermedias participam ativamente.', fr: 'Environ 25 % : seuls quelques managers intermédiaires participent.' },
-              { pt: 'Cerca de 50%: produção envolvida, mas servicos administrativos fora.', fr: 'Environ 50 % : production impliquée, mais services administratifs à l’écart.' },
+              { pt: 'Cerca de 25%: apenas algumas chefias intermédias participam ativamente.', fr: 'Environ 25 % : seuls quelques managers intermédiaires participent.' },
+              { pt: 'Cerca de 50%: produção envolvida, mas serviços administrativos fora.', fr: 'Environ 50 % : production impliquée, mais services administratifs à l’écart.' },
               { pt: 'Mais de 75%: grande maioria das equipas participa nos rituais e melhorias.', fr: 'Plus de 75 % : la majorité des équipes participe aux rituels et chantiers.' },
-              { pt: '100% da organizacao: todos os colaboradores são atores da excelencia.', fr: '100 % de l’organisation : chaque collaborateur est acteur de l’excellence.' },
+              { pt: '100% da organização: todos os colaboradores são atores da excelência.', fr: '100 % de l’organisation : chaque collaborateur est acteur de l’excellence.' },
             ],
           },
           {
             id: 'Q28',
-            principle: { pt: 'Resultado • Sustentacao de Ganhos', fr: 'Résultat • Pérennité des Gains' },
+            principle: { pt: 'Resultado • Sustentação de Ganhos', fr: 'Résultat • Pérennité des Gains' },
             text: {
-              pt: 'As melhorias conquistadas mantém-se ao longo do tempo sem retrocessos?',
+              pt: 'As melhorias conquistadas mantêm-se ao longo do tempo sem retrocessos?',
               fr: 'Les améliorations acquises se maintiennent-elles dans la durée sans régression ?',
             },
             action: {
@@ -1250,18 +1278,18 @@
             },
             tool: 'PDCA',
             options: [
-              { pt: 'Efeito ioio frequente: após cada esforco, tudo volta ao estado anterior.', fr: 'Effet yoyo fréquent : après chaque effort, tout revient à l’état initial.' },
-              { pt: 'A manutenção dos ganhos depende da vigilancia constante de um único lider.', fr: 'Le maintien des acquis dépend de la vigilance d’un seul leader.' },
-              { pt: 'Os ganhos mantém-se nas areas auditadas, mas oscilam noutras seccoes.', fr: 'Les acquis tiennent sur les zones auditées mais fluctuent ailleurs.' },
+              { pt: 'Efeito ioió frequente: após cada esforço, tudo volta ao estado anterior.', fr: 'Effet yoyo fréquent : après chaque effort, tout revient à l’état initial.' },
+              { pt: 'A manutenção dos ganhos depende da vigilância constante de um único líder.', fr: 'Le maintien des acquis dépend de la vigilance d’un seul leader.' },
+              { pt: 'Os ganhos mantêm-se nas áreas auditadas, mas oscilam noutras secções.', fr: 'Les acquis tiennent sur les zones auditées mais fluctuent ailleurs.' },
               { pt: 'Auditorias visuais e padrões atualizados asseguram estabilidade duradoura.', fr: 'Audits visuels et standards à jour assurent une stabilité durable.' },
-              { pt: 'Consistência exemplar nas 9 práticas cria uma cultura solida.', fr: 'Une constance exemplaire sur les 9 pratiques ancre une culture durable.' },
+              { pt: 'Consistência exemplar nas 9 práticas cria uma cultura sólida.', fr: 'Une constance exemplaire sur les 9 pratiques ancre une culture durable.' },
             ],
           },
           {
             id: 'Q29',
             principle: { pt: 'Resultado • Impacto Operacional (KPIs)', fr: 'Résultat • Impact KPI' },
             text: {
-              pt: 'A prática Lean traduz-se em ganhos mensuraveis de prazo (Lead Time), qualidade e stock?',
+              pt: 'A prática Lean traduz-se em ganhos mensuráveis de prazo (Lead Time), qualidade e stock?',
               fr: 'La démarche Lean se traduit-elle par des gains mesurables de délai, qualité et stock ?',
             },
             action: {
@@ -1270,9 +1298,9 @@
             },
             tool: 'VSM',
             options: [
-              { pt: 'Sem impacto mensuravel; prazos atrasados, stocks altos e margens pressionadas.', fr: 'Aucun impact mesurable ; retards, stocks élevés et marges sous pression.' },
-              { pt: 'Ganhos locais pontuais sem reflexo visivel nos resultados globais.', fr: 'Gains locaux ponctuels sans reflet visible sur la performance globale.' },
-              { pt: 'Melhorias visiveis em organizacao, mas prazos e stocks ainda elevados.', fr: 'Progrès visibles en ordre, mais délais et stocks encore élevés.' },
+              { pt: 'Sem impacto mensurável; prazos atrasados, stocks altos e margens pressionadas.', fr: 'Aucun impact mesurable ; retards, stocks élevés et marges sous pression.' },
+              { pt: 'Ganhos locais pontuais sem reflexo visível nos resultados globais.', fr: 'Gains locaux ponctuels sans reflet visible sur la performance globale.' },
+              { pt: 'Melhorias visíveis em organização, mas prazos e stocks ainda elevados.', fr: 'Progrès visibles en ordre, mais délais et stocks encore élevés.' },
               { pt: 'Redução clara de Lead Time, defeitos e stock com ganho de capacidade.', fr: 'Baisse nette du Lead Time, des défauts et stocks avec gain de capacité.' },
               { pt: 'Resultados financeiros e operacionais superiores sustentados ano após ano.', fr: 'Résultats financiers et opérationnels supérieurs soutenus chaque année.' },
             ],
@@ -1281,20 +1309,20 @@
             id: 'Q30',
             principle: { pt: 'Resultado • Competitividade & Cliente', fr: 'Résultat • Compétitivité' },
             text: {
-              pt: 'Como se reflete a cultura Lean na satisfacao dos clientes e competitividade da empresa?',
+              pt: 'Como se reflete a cultura Lean na satisfação dos clientes e competitividade da empresa?',
               fr: 'Comment la culture Lean se reflète-t-elle sur la satisfaction client et la compétitivité ?',
             },
             action: {
-              pt: 'Consolidar a revisao estratégica anual Hoshin Kanri com indicadores de valor ao cliente.',
+              pt: 'Consolidar a revisão estratégica anual Hoshin Kanri com indicadores de valor ao cliente.',
               fr: 'Consolider la revue stratégique annuelle Hoshin Kanri avec des indicateurs de valeur client.',
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'Competimos apenas por preco baixo com reclamações recorrentes.', fr: 'Compétition uniquement par les prix bas avec réclamations récurrentes.' },
-              { pt: 'Satisfacao do cliente instavel, dependente de esforcos heroicos de ultima hora.', fr: 'Satisfaction client instable, dépendante d’efforts héroïques de dernière minute.' },
+              { pt: 'Competimos apenas por preço baixo com reclamações recorrentes.', fr: 'Compétition uniquement par les prix bas avec réclamations récurrentes.' },
+              { pt: 'Satisfação do cliente instável, dependente de esforços heroicos de última hora.', fr: 'Satisfaction client instable, dépendante d’efforts héroïques de dernière minute.' },
               { pt: 'Clientes satisfeitos com a qualidade, mas exigindo prazos mais curtos.', fr: 'Clients satisfaits de la qualité mais demandant des délais plus courts.' },
-              { pt: 'Elevada fidelização gracas a entregas fiaveis e qualidade consistente.', fr: 'Forte fidélisation grâce à des livraisons fiables et une qualité constante.' },
-              { pt: 'Referência competitiva no setor: entrega máxima de valor sem desperdicio.', fr: 'Référence compétitive du secteur : valeur maximale délivrée sans gaspillage.' },
+              { pt: 'Elevada fidelização graças a entregas fiáveis e qualidade consistente.', fr: 'Forte fidélisation grâce à des livraisons fiables et une qualité constante.' },
+              { pt: 'Referência competitiva no setor: entrega máxima de valor sem desperdício.', fr: 'Référence compétitive du secteur : valeur maximale délivrée sans gaspillage.' },
             ],
           },
         ],
@@ -1304,11 +1332,11 @@
     // Fiches techniques outils Lean
     const TOOLS_TECHNICAL_SPECS = {
       'Hoshin Kanri': {
-        principleTag: { pt: 'Principio 1 • Estrategia & Alinhamento', fr: 'Principe 1 • Stratégie & Alignement' },
+        principleTag: { pt: 'Princípio 1 • Estratégia & Alinhamento', fr: 'Principe 1 • Stratégie & Alignement' },
         title: 'Hoshin Kanri',
         pt: {
-          what: 'Desdobramento estratégico que traduz a visao da direção em 3 a 5 prioridades anuais e planos de ação no terreno.',
-          when: 'No planeamento anual e nas revisoes mensais entre direção e equipas.',
+          what: 'Desdobramento estratégico que traduz a visão da direção em 3 a 5 prioridades anuais e planos de ação no terreno.',
+          when: 'No planeamento anual e nas revisões mensais entre direção e equipas.',
           impact: 'Eliminar projetos dispersos e alinhar todas as equipas nas mesmas metas de prazo e margem.',
         },
         fr: {
@@ -1318,11 +1346,11 @@
         },
       },
       'VoC': {
-        principleTag: { pt: 'Principio 2 • Valor pelo Cliente', fr: 'Principe 2 • Valeur Client' },
+        principleTag: { pt: 'Princípio 2 • Valor pelo Cliente', fr: 'Principe 2 • Valeur Client' },
         title: 'Voice of the Customer (VoC)',
         pt: {
-          what: 'Recolha estruturada das necessidades reais e criterios pelos quais o cliente paga.',
-          when: 'Antes de desenhar ou rever processos, produtos ou níveis de servico.',
+          what: 'Recolha estruturada das necessidades reais e critérios pelos quais o cliente paga.',
+          when: 'Antes de desenhar ou rever processos, produtos ou níveis de serviço.',
           impact: 'Cortar atividades internas que não acrescentam valor percebido pelo cliente.',
         },
         fr: {
@@ -1332,11 +1360,11 @@
         },
       },
       'QFD': {
-        principleTag: { pt: 'Principio 2 • Valor pelo Cliente', fr: 'Principe 2 • Valeur Client' },
+        principleTag: { pt: 'Princípio 2 • Valor pelo Cliente', fr: 'Principe 2 • Valeur Client' },
         title: 'QFD — Quality Function Deployment',
         pt: {
-          what: 'Matriz que converte a Voz do Cliente em especificações técnicas e parametros de controlo.',
-          when: 'No lancamento de novos produtos ou revisao de tolerâncias técnicas.',
+          what: 'Matriz que converte a Voz do Cliente em especificações técnicas e parâmetros de controlo.',
+          when: 'No lançamento de novos produtos ou revisão de tolerâncias técnicas.',
           impact: 'Evitar custos de sobre-qualidade interna e defeitos de conceção.',
         },
         fr: {
@@ -1346,12 +1374,12 @@
         },
       },
       '5S': {
-        principleTag: { pt: 'Principio 3 • Disciplina Visual', fr: 'Principe 3 • Discipline Visuelle' },
+        principleTag: { pt: 'Princípio 3 • Disciplina Visual', fr: 'Principe 3 • Discipline Visuelle' },
         title: 'Metodologia 5S',
         pt: {
-          what: 'Separar, Ordenar, Limpar, Padronizar e Manter para tornar qualquer anomalia visivel em segundos.',
-          when: 'Como base imediata em qualquer oficina, armazém ou escritorio.',
-          impact: 'Eliminar tempos perdidos a procurar ferramentas e reduzir acidentes.',
+          what: 'Separar, Ordenar, Limpar, Padronizar e Manter para tornar qualquer anomalia visível em segundos.',
+          when: 'Como base imediata em qualquer oficina, armazém ou escritório.',
+          impact: 'Eliminar tempos perdidos à procura de ferramentas e reduzir acidentes.',
         },
         fr: {
           what: 'Trier, Ranger, Nettoyer, Standardiser et Maintenir pour rendre toute anomalie visible en quelques secondes.',
@@ -1360,10 +1388,10 @@
         },
       },
       'VSM': {
-        principleTag: { pt: 'Principio 3 • Corte de Desperdicios', fr: 'Principe 3 • Élimination des Pertes' },
+        principleTag: { pt: 'Princípio 3 • Corte de Desperdícios', fr: 'Principe 3 • Élimination des Pertes' },
         title: 'VSM — Mapa do Fluxo de Valor',
         pt: {
-          what: 'Mapeamento ponta-a-ponta do fluxo físico e de informacao para separar Valor Acrescentado de esperas.',
+          what: 'Mapeamento ponta-a-ponta do fluxo físico e de informação para separar Valor Acrescentado de esperas.',
           when: 'Para diagnosticar prazos longos e desenhar o fluxo futuro enxuto.',
           impact: 'Reduzir o Lead Time total em 30% a 50% atacando tempos de espera.',
         },
@@ -1374,10 +1402,10 @@
         },
       },
       'Kanban': {
-        principleTag: { pt: 'Principio 4 • Fluxo Continuo', fr: 'Principe 4 • Flux Continu' },
+        principleTag: { pt: 'Princípio 4 • Fluxo Contínuo', fr: 'Principe 4 • Flux Continu' },
         title: 'Sistema Kanban',
         pt: {
-          what: 'Sinalização visual que limita o trabalho em curso (WIP) e aciona reposicoes apenas ao consumo real.',
+          what: 'Sinalização visual que limita o trabalho em curso (WIP) e aciona reposições apenas ao consumo real.',
           when: 'Entre postos de produção, armazém e fornecedores.',
           impact: 'Eliminar ruturas de componentes e reduzir stock intermédio.',
         },
@@ -1388,10 +1416,10 @@
         },
       },
       'Balanceamento': {
-        principleTag: { pt: 'Principio 4 • Fluxo & Takt Time', fr: 'Principe 4 • Flux & Takt Time' },
+        principleTag: { pt: 'Princípio 4 • Fluxo & Takt Time', fr: 'Principe 4 • Flux & Takt Time' },
         title: 'Balanceamento de Linha',
         pt: {
-          what: 'Distribuicao equilibrada das tarefas pelos postos ao ritmo da procura (Takt Time).',
+          what: 'Distribuição equilibrada das tarefas pelos postos ao ritmo da procura (Takt Time).',
           when: 'Sempre que existam postos gargalo a criar filas de espera.',
           impact: 'Aumentar a cadência da linha sem comprar equipamento nem contratar.',
         },
@@ -1402,12 +1430,12 @@
         },
       },
       'JIT': {
-        principleTag: { pt: 'Principio 5 • Produção Puxada', fr: 'Principe 5 • Production Tirée' },
+        principleTag: { pt: 'Princípio 5 • Produção Puxada', fr: 'Principe 5 • Production Tirée' },
         title: 'Just-in-Time (JIT)',
         pt: {
           what: 'Produzir e entregar apenas o artigo certo, na quantidade certa e no momento pedido.',
           when: 'Para substituir lotes empurrados por previsões.',
-          impact: 'Libertar tesouraria imobilizada em stock e reduzir obsolescencia.',
+          impact: 'Libertar tesouraria imobilizada em stock e reduzir obsolescência.',
         },
         fr: {
           what: 'Produire et livrer uniquement le bon article, en juste quantité et au moment demandé.',
@@ -1416,11 +1444,11 @@
         },
       },
       'Heijunka': {
-        principleTag: { pt: 'Principio 5 • Nivelamento', fr: 'Principe 5 • Lissage' },
+        principleTag: { pt: 'Princípio 5 • Nivelamento', fr: 'Principe 5 • Lissage' },
         title: 'Heijunka (Nivelamento)',
         pt: {
-          what: 'Nivelamento do volume e mix de produção numa sequência diária estavel.',
-          when: 'Em ambientes com procura variavel para evitar picos e horas extra.',
+          what: 'Nivelamento do volume e mix de produção numa sequência diária estável.',
+          when: 'Em ambientes com procura variável para evitar picos e horas extra.',
           impact: 'Estabilizar a carga das equipas e fornecedores.',
         },
         fr: {
@@ -1430,10 +1458,10 @@
         },
       },
       'SOP': {
-        principleTag: { pt: 'Principio 6 • Padronização', fr: 'Principe 6 • Standardisation' },
+        principleTag: { pt: 'Princípio 6 • Padronização', fr: 'Principe 6 • Standardisation' },
         title: 'SOP — Procedimentos Padrão Visuais',
         pt: {
-          what: 'Folha visual de 1 pagina no posto com a melhor sequência, pontos críticos e tempo-referência.',
+          what: 'Folha visual de 1 página no posto com a melhor sequência, pontos críticos e tempo-referência.',
           when: 'Para eliminar variabilidade entre turnos e acelerar a formação.',
           impact: 'Reduzir o tempo de autonomia de novos operadores e estabilizar a qualidade.',
         },
@@ -1444,12 +1472,12 @@
         },
       },
       'Checklists': {
-        principleTag: { pt: 'Principio 6 • Estabilidade', fr: 'Principe 6 • Stabilité' },
+        principleTag: { pt: 'Princípio 6 • Estabilidade', fr: 'Principe 6 • Stabilité' },
         title: 'Checklists Operacionais',
         pt: {
           what: 'Verificação objetiva de 4 a 6 pontos críticos antes do arranque ou mudança de série.',
           when: 'Nos arranques de turno, setups e controlos de segurança.',
-          impact: 'Prevenir defeitos de arranque e paragens evitaveis.',
+          impact: 'Prevenir defeitos de arranque e paragens evitáveis.',
         },
         fr: {
           what: 'Vérification objective de 4 à 6 points critiques avant démarrage ou changement de série.',
@@ -1458,10 +1486,10 @@
         },
       },
       '5 Porquês': {
-        principleTag: { pt: 'Principio 7 • Causa Raiz', fr: 'Principe 7 • Cause Racine' },
-        title: 'Metodo dos 5 Porquês',
+        principleTag: { pt: 'Princípio 7 • Causa Raiz', fr: 'Principe 7 • Cause Racine' },
+        title: 'Método dos 5 Porquês',
         pt: {
-          what: 'Questionamento sucessivo no terreno até identificar a causa sistémica por tras do sintoma.',
+          what: 'Questionamento sucessivo no terreno até identificar a causa sistémica por trás do sintoma.',
           when: 'Perante qualquer desvio, avaria ou defeito recorrente.',
           impact: 'Erradicar problemas na origem em vez de aplicar remendos.',
         },
@@ -1472,11 +1500,11 @@
         },
       },
       'Ishikawa': {
-        principleTag: { pt: 'Principio 7 • Causa Raiz', fr: 'Principe 7 • Cause Racine' },
+        principleTag: { pt: 'Princípio 7 • Causa Raiz', fr: 'Principe 7 • Cause Racine' },
         title: 'Diagrama de Ishikawa (6M)',
         pt: {
-          what: 'Análise estruturada em equipa das causas potenciais (Metodo, Máquina, Mão de obra, Material, Medida, Meio).',
-          when: 'Em problemas multifatoriais onde a causa raiz não e imediata.',
+          what: 'Análise estruturada em equipa das causas potenciais (Método, Máquina, Mão de obra, Material, Medida, Meio).',
+          when: 'Em problemas multifatoriais onde a causa raiz não é imediata.',
           impact: 'Orientar ações corretivas eficazes baseadas em factos.',
         },
         fr: {
@@ -1486,12 +1514,12 @@
         },
       },
       'Gestão Visual': {
-        principleTag: { pt: 'Principio 8 • Transparência & Equipas', fr: 'Principe 8 • Transparence & Équipes' },
+        principleTag: { pt: 'Princípio 8 • Transparência & Equipas', fr: 'Principe 8 • Transparence & Équipes' },
         title: 'Gestão Visual & Rituais SQCDP',
         pt: {
           what: 'Quadros visuais no terreno permitindo ler em 5 segundos o estado Verde/Vermelho da operação.',
-          when: 'Nas reuniões diárias de 10 minutos em pe junto a linha.',
-          impact: 'Reação no proprio dia aos desvios e envolvimento direto dos operadores.',
+          when: 'Nas reuniões diárias de 10 minutos em pé junto à linha.',
+          impact: 'Reação no próprio dia aos desvios e envolvimento direto dos operadores.',
         },
         fr: {
           what: 'Tableaux visuels terrain permettant de lire en 5 secondes l’état Vert/Rouge de l’opération.',
@@ -1500,10 +1528,10 @@
         },
       },
       'PDCA': {
-        principleTag: { pt: 'Principio 9 • Kaizen Diário', fr: 'Principe 9 • Kaizen Quotidien' },
+        principleTag: { pt: 'Princípio 9 • Kaizen Diário', fr: 'Principe 9 • Kaizen Quotidien' },
         title: 'Ciclo PDCA (Plan · Do · Check · Act)',
         pt: {
-          what: 'Metodo científico de melhoria continua: planear, testar em pequena escala, medir e padronizar.',
+          what: 'Método científico de melhoria contínua: planear, testar em pequena escala, medir e padronizar.',
           when: 'Em todas as melhorias diárias e resolução de problemas.',
           impact: 'Consolidar pequenos ganhos diários sem retrocessos.',
         },
@@ -1544,37 +1572,39 @@
         navQuiz: '02. Questionário',
         navRadar: '03. Radar & Plano',
         backLink: 'Avaliações de Maturidade',
-        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
-        heroTitle: 'MATURIDADE LEAN: 9 PRINCIPIOS PARA VENCER',
-        heroDesc: 'Este questionário avalia o nível de maturidade operacional da sua organizacao em 6 eixos chave — da mentalidade e fluxo puxado a padronização e cultura Kaizen. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.',
+        heroKicker: 'FERRAMENTA DE DIAGNÓSTICO OPEX LEAN',
+        heroTitle: 'MATURIDADE LEAN: 9 PRINCÍPIOS PARA VENCER',
+        heroDesc: 'Este questionário avalia o nível de maturidade operacional da sua organização em 6 eixos chave — da mentalidade e fluxo puxado à padronização e cultura Kaizen. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.',
         stat1: 'EIXOS GEMBA',
         stat2: 'PERGUNTAS',
-        stat3: 'DURACAO',
-        stat4: 'NIVEIS MATURIDADE',
+        stat3: 'DURAÇÃO',
+        stat4: 'NÍVEIS MATURIDADE',
         btnStart: 'Iniciar Diagnóstico (30 Perguntas)',
         btnDemo: 'Ver Exemplo Radar',
-        scaleHeader: 'ESCALA DE MATURIDADE LEAN — NIVEIS 1 A 5',
+        scaleHeader: 'ESCALA DE MATURIDADE LEAN — NÍVEIS 1 A 5',
         card1Title: 'Questionário',
-        card1Desc: '30 situacoes observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual.',
+        card1Desc: '30 situações observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual.',
         card2Title: 'Pontuação',
-        card2Desc: 'Cada resposta vale de 1 a 5. A média aritmetica das 5 perguntas define o nível do eixo. O índice global corresponde a média dos 6 eixos.',
+        card2Desc: 'Cada resposta vale de 1 a 5. A média aritmética das 5 perguntas define o nível do eixo. O índice global corresponde à média dos 6 eixos.',
         card3Title: 'Radar & Plano',
-        card3Desc: 'O gráfico Radar exibe os 6 eixos em simultaneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.',
+        card3Desc: 'O gráfico Radar exibe os 6 eixos em simultâneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.',
         btnReset: 'Reiniciar',
         btnCompleteNow: 'Completar Questionário',
         repReadyTitle: 'Resultado do Diagnóstico de Maturidade Lean',
         btnEditAnswers: '✎ Rever Respostas',
         radarCopyBtn: '📋 Copiar Resumo',
         radarPrintBtn: '🖨 Exportar / PDF',
-        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        globalScoreLabel: 'ÍNDICE GLOBAL DE MATURIDADE',
         legendOrg: 'A Sua Operação',
         legendBench: 'Benchmark (3.50)',
         axesBreakdownTitle: 'Pontuação nos 6 Eixos',
         axesAvgHint: 'Média de 5 perguntas / eixo',
-        roadmapKicker: 'ROTEIRO PRATICO GEMBA',
+        roadmapKicker: 'ROTEIRO PRÁTICO GEMBA',
         roadmapTitle: 'Prioridades de Ação por Horizonte',
         toolHint: 'Clique nas ferramentas para ver a ficha prática',
-        drawerWhatLabel: 'O QUE E',
+        contactStripPrompt: 'Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:',
+        contactCalendarBtn: 'Calendário Direto',
+        drawerWhatLabel: 'O QUE É',
         drawerWhenLabel: 'QUANDO APLICAR',
         drawerImpactLabel: 'EXEMPLO NO GEMBA',
         drawerCloseBtn: 'Fechar',
@@ -1614,6 +1644,8 @@
         roadmapKicker: 'FEUILLE DE ROUTE TERRAIN',
         roadmapTitle: 'Priorités d’Action par Horizon',
         toolHint: 'Cliquez sur les outils pour voir la fiche pratique',
+        contactStripPrompt: 'Partagez ce diagnostic ou planifiez un échange directement avec Armandino Seixas :',
+        contactCalendarBtn: 'Agenda Direct',
         drawerWhatLabel: 'QU’EST-CE QUE C’EST',
         drawerWhenLabel: 'QUAND L’APPLIQUER',
         drawerImpactLabel: 'EXEMPLE SUR LE GEMBA',
@@ -1716,10 +1748,12 @@
 
       const btnPt = document.getElementById('btn-pt');
       const btnFr = document.getElementById('btn-fr');
-      btnPt.className = lang === 'pt'
+      btnPt.setAttribute('aria-pressed', currentLang === 'pt' ? 'true' : 'false');
+      btnFr.setAttribute('aria-pressed', currentLang === 'fr' ? 'true' : 'false');
+      btnPt.className = currentLang === 'pt'
         ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
         : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
-      btnFr.className = lang === 'fr'
+      btnFr.className = currentLang === 'fr'
         ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
         : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
 
@@ -2031,7 +2065,7 @@
           warningEl.classList.remove('hidden');
           if (warningText) {
             warningText.textContent = lang === 'pt'
-              ? `Respondeu a ${metrics.totalAnswered} de 30 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              ? `Respondeu a ${metrics.totalAnswered} de 30 perguntas. As perguntas pendentes assumem o valor mínimo (1.00).`
               : `Vous avez répondu à ${metrics.totalAnswered} sur 30 questions. Les questions en attente prennent la valeur minimale (1.00).`;
           }
         } else {
@@ -2040,7 +2074,7 @@
       }
 
       document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
-      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NÍVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
       document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
 
       drawRadarChart(metrics.axisResults);
@@ -2118,8 +2152,8 @@
                   <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
                   <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
                   <div class="pt-1">
-                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
-                      ⚙ ${item.tool}
+                    <button type="button" data-tool-key="${escapeHtml(item.tool)}" onclick="openToolDrawer(this.getAttribute('data-tool-key'))" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${escapeHtml(item.tool)}
                     </button>
                   </div>
                 </div>
@@ -2128,6 +2162,8 @@
           </div>
         `).join('');
       }
+
+      updateContactLinks(metrics);
     }
 
     function selectAxisAndGo(idx) {
@@ -2218,6 +2254,13 @@
     function openToolDrawer(toolKey) {
       const spec = TOOLS_TECHNICAL_SPECS[toolKey];
       if (!spec) return;
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'OPEX_OPEN_TOOL_MODAL', toolKey, spec }, '*');
+          return;
+        } catch (e) {}
+      }
       const content = spec[currentLang];
       document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
       document.getElementById('drawer-tool-title').textContent = spec.title;
@@ -2225,6 +2268,7 @@
       document.getElementById('drawer-when-text').textContent = content.when;
       document.getElementById('drawer-impact-text').textContent = content.impact;
       document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+      document.getElementById('drawer-close-x')?.focus();
     }
 
     function closeToolDrawer(event) {
@@ -2232,37 +2276,100 @@
       document.getElementById('tool-drawer-overlay').classList.add('hidden');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('tool-drawer-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          closeToolDrawer();
+        }
+      }
+    });
+
     // =========================================================================
-    // EXPORTATION (COPIER & PDF)
+    // EXPORTATION (COPIER, CONTACT & PDF)
     // =========================================================================
-    function copyReportSummary() {
+    function buildSummaryLines(metrics) {
       const lang = currentLang;
-      const metrics = computeMetrics();
-      const lines = [
-        `OPEX LEAN · MATURIDADE LEAN (opex-lean.eu)`,
-        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+      return [
+        `OPEX LEAN · ${lang === 'pt' ? 'MATURIDADE LEAN: 9 PRINCÍPIOS PARA VENCER' : 'MATURITÉ LEAN : 9 PRINCIPES POUR VAINCRE'} (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Indice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
         '',
-        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        ...metrics.axisResults.map((a) => `- ${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
         '',
         `${lang === 'pt' ? 'Top 3 Prioridades Gemba:' : 'Top 3 Priorités Gemba :'}`,
         ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
-      ];
+      ].join('\n');
+    }
 
+    function updateContactLinks(metrics) {
+      const lang = currentLang;
+      const summary = buildSummaryLines(metrics);
+      const subject = lang === 'pt'
+        ? `Diagnóstico Maturidade Lean OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`
+        : `Diagnostic Maturité Lean OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`;
+      const waEl = document.getElementById('contact-whatsapp-link');
+      const mailEl = document.getElementById('contact-email-link');
+      if (waEl) waEl.href = `https://wa.me/351912771681?text=${encodeURIComponent(summary)}`;
+      if (mailEl) mailEl.href = `mailto:geral@opex-lean.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+    }
+
+    function buildExportData(metrics) {
+      const lang = currentLang;
+      return {
+        title: lang === 'pt'
+          ? 'Maturidade Lean & Operacional'
+          : 'Maturité Lean & Opérationnelle',
+        subtitle: lang === 'pt'
+          ? 'Síntese Executiva & Plano de Ação Terreno'
+          : "Synthèse Exécutive & Plan d'Action Terrain",
+        globalScore: {
+          value: `${metrics.globalScore.toFixed(2)} / 5.00`,
+          label: lang === 'pt' ? 'ÍNDICE GLOBAL DE MATURIDADE' : 'INDICE GLOBAL DE MATURITÉ',
+          interpretation: `${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]}`,
+        },
+        summaryText: metrics.levelObj.description[lang],
+        metrics: metrics.axisResults.map((a) => ({
+          label: `${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]})`,
+          value: `${a.score.toFixed(2)} / 5.00`,
+          max: 5,
+          percentage: (a.score / 5) * 100,
+        })),
+        recommendations: metrics.priorities.slice(0, 6).map(
+          (p) => `[${p.axisShort} · ${p.id}] ${p.action[lang]}`
+        ),
+        lang: lang === 'fr' ? 'fr-FR' : 'pt-PT',
+        fileNamePrefix: 'Maturite-Lean-Operationnelle',
+      };
+    }
+
+    function copyReportSummary(btn) {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarCopyBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerCopy(targetBtn, buildExportData(metrics));
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
+        return;
+      }
       const ta = document.createElement('textarea');
-      ta.value = lines.join('\n');
+      ta.value = buildSummaryLines(metrics);
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
       } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function exportPrintableReport() {
-      window.print();
+    function exportPrintableReport(btn) {
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarPrintBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerPdf(targetBtn, buildExportData(metrics));
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {

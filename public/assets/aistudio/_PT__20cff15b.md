@@ -26,7 +26,7 @@ Contrairement aux approches académiques, son parcours combine **17 ans de direc
 
 * **Double légitimité DG & Terrain :** Ex-Directeur Général de filiale (P&L complet) et ex-Directeur Achats & RH (budget 8 M€), il parle le langage financier d’un dirigeant tout en pilotant les équipes en atelier.
 
-* **Impact prouvé multisectoriel :** +27 % d'EBITDA dans l'aéronautique, +30 % de productivité sur laminoirs, +300 % lors d'un redémarrage industriel en chimie, -20 % de coûts d'achats et +5 % de productivité magasin à l'échelle nationale.
+* **Impact prouvé multisectoriel :** +27 % d'EBITDA dans l'aéronautique, +30 % de productivité sur un atelier, +300 % lors d'un redémarrage industriel en chimie, -20 % de coûts d'achats et +5 % de productivité magasin à l'échelle nationale.
 
 * **Ancrage biculturel France – Portugal :** Parfaite maîtrise des environnements industriels et commerciaux français et portugais, facilitant les projets transfrontaliers et la conduite du changement auprès des équipes locales.
 
@@ -54,7 +54,7 @@ Ao contrário das abordagens académicas, o seu percurso combina **17 anos de di
 
 * **Dupla legitimidade Direção-Geral & Terreno:** Ex-Diretor-Geral de filial (P&L integral) e ex-Diretor de Compras & RH (orçamento de 8 M€), fala a linguagem financeira da administração enquanto lidera equipas no terreno.
 
-* **Impacto comprovado multissetorial:** +27 % de EBITDA na aeronáutica, +30 % de produtividade em laminadores, +300 % no rearranque de uma unidade química, -20 % nos custos de compras e +5 % de produtividade em loja à escala nacional.
+* **Impacto comprovado multissetorial:** +27 % de EBITDA na aeronáutica, +30 % de produtividade numa oficina, +300 % no rearranque de uma unidade química, -20 % nos custos de compras e +5 % de produtividade em loja à escala nacional.
 
 * **Atuação bicultural França – Portugal:** Domínio completo das culturas industriais e comerciais francesa e portuguesa, facilitando projetos transfronteiriços e a gestão da mudança junto das equipas locais.
 

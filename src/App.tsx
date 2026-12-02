@@ -205,22 +205,22 @@ export default function App() {
 
     let pageTitle =
       lang === 'fr'
-        ? 'OpEx Lean | Productivité & Marge d’EBITDA en 90 Jours'
-        : 'OpEx Lean | Produtividade & Margem EBITDA em 90 Dias';
+        ? 'Armandino Seixas | Consultant Lean Management, Excellence Opérationnelle & Transition — OPEX Lean'
+        : 'Armandino Seixas | Consultor Lean Management, Excelência Operacional & Transição — OPEX Lean';
     let pageDesc =
       lang === 'fr'
-        ? 'Conseil Lean terrain en France, au Portugal, en espace francophone & lusophone. Gains mesurables de productivité, flux et marge EBITDA en 90 jours.'
-        : 'Consultoria Lean no terreno em Portugal, França, espaço lusófono e francófono. Ganhos mensuráveis de produtividade, fluxos e margem EBITDA em 90 dias.';
+        ? 'Lean Management, excellence opérationnelle et management de transition en France et au Portugal. 0 slide, 100 % terrain au Gemba : diagnostic de 15 jours, supervision active et garantie de résultats.'
+        : 'Lean Management, excelência operacional e gestão de transição em Portugal e França. 0 slides, 100 % terreno no Gemba: diagnóstico de 15 dias, supervisão ativa e garantia de resultados.';
 
     if (activeView === 'founder') {
       pageTitle =
         lang === 'fr'
-          ? 'OpEx Lean | Armandino Seixas — 25 Ans d’Opérations'
-          : 'OpEx Lean | Armandino Seixas — 25 Anos no Terreno';
+          ? 'Armandino Seixas | Consultant Lean Management, Excellence Opérationnelle & Transition — OPEX Lean'
+          : 'Armandino Seixas | Consultor Lean Management, Excelência Operacional & Transição — OPEX Lean';
       pageDesc =
         lang === 'fr'
-          ? 'Parcours d’Armandino Seixas : +25 ans d’opérations et P&L, Lean Six Sigma Green Belt. Missions en France, au Portugal et à l’international.'
-          : 'Percurso de Armandino Seixas: +25 anos de experiência operacional e P&L, Lean Six Sigma Green Belt. Atuação em Portugal, França e espaço internacional.';
+          ? 'Lean Management, excellence opérationnelle et management de transition en France et au Portugal. 0 slide, 100 % terrain au Gemba : diagnostic de 15 jours, supervision active et garantie de résultats.'
+          : 'Lean Management, excelência operacional e gestão de transição em Portugal e França. 0 slides, 100 % terreno no Gemba: diagnóstico de 15 dias, supervisão ativa e garantia de resultados.';
     } else if (activeView === 'principles') {
       pageTitle =
         lang === 'fr'

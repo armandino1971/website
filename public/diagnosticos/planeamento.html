@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="/assets/diagnosticExportStandalone.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -275,22 +277,22 @@
         </a>
       </div>
 
-      <!-- Banner principal depurado (Hero Card) -->
-      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+      <!-- Bannière principale unifiée (Anthracite #1E2229 + Badge #D75700) -->
+      <div class="hero-waves bg-[#1E2229] rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-[#D75700]">
         <div class="max-w-3xl space-y-4">
-          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
-            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          <div class="inline-flex items-center px-3 py-1 rounded bg-[#D75700] text-white font-mono text-[11px] font-bold uppercase tracking-widest" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNÓSTICO OPEX LEAN
           </div>
 
-          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+          <h1 class="font-extrabold text-2xl sm:text-4xl text-white tracking-tight uppercase leading-tight" data-i18n="heroTitle">
             MATURIDADE EM PLANEAMENTO INTEGRADO
           </h1>
 
-          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="heroDesc">
             Avaliação estruturada da cadeia de planeamento ponta a ponta — do S&amp;OP ao MPS/APS, Programação Fina no Gemba, KPIs (OTIF e Stocks) e Dados Mestres ERP. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
           </p>
 
-          <!-- 4 Numeros Chave -->
+          <!-- 4 Números Chave -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
             <div>
               <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
@@ -302,15 +304,15 @@
             </div>
             <div>
               <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURAÇÃO</div>
             </div>
             <div>
-              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">1–5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NÍVEIS MATURIDADE</div>
             </div>
           </div>
 
-          <!-- Botoes de acao imediatos -->
+          <!-- Botões de ação imediatos -->
           <div class="flex flex-wrap items-center gap-3 pt-4">
             <button type="button" onclick="navigateTo('assessment')"
               class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
@@ -325,10 +327,10 @@
         </div>
       </div>
 
-      <!-- Escala de Maturidade Planeamento — Friso horizontal Niveis 1 a 5 -->
+      <!-- Escala de Maturidade Planeamento — Friso horizontal Níveis 1 a 5 -->
       <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
         <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
-          ESCALA DE MATURIDADE EM PLANEAMENTO — NIVEIS 1 A 5
+          ESCALA DE MATURIDADE EM PLANEAMENTO — NÍVEIS 1 A 5
         </div>
 
         <div class="relative pt-2">
@@ -443,11 +445,11 @@
             class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
             ✎ Rever Respostas
           </button>
-          <button type="button" onclick="copyReportSummary()"
+          <button type="button" onclick="copyReportSummary(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
             📋 Copiar Resumo
           </button>
-          <button type="button" onclick="exportPrintableReport()"
+          <button type="button" onclick="exportPrintableReport(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
             🖨 Exportar / PDF
           </button>
@@ -461,14 +463,14 @@
         <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
           <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
             <div>
-              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">ÍNDICE GLOBAL DE MATURIDADE</span>
               <div class="flex items-baseline gap-2 mt-1">
                 <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
                 <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
               </div>
               <div class="mt-2">
                 <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
-                  NIVEL 1
+                  NÍVEL 1
                 </span>
               </div>
             </div>
@@ -482,7 +484,7 @@
           <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
 
           <div class="relative flex flex-col items-center pt-1">
-            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Grafico Radar 5 Eixos Planeamento Integrado OpEx Lean"></svg>
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Gráfico Radar 5 Eixos Planeamento Integrado OpEx Lean"></svg>
             <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
 
             <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
@@ -516,7 +518,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
           <div>
             <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
-              ROTEIRO PRATICO GEMBA-FIRST
+              ROTEIRO PRÁTICO GEMBA-FIRST
             </span>
             <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
               Plano de Ação Prioritário por Horizonte
@@ -528,6 +530,32 @@
         <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
       </div>
 
+      <!-- Bandeau Contact Direct Fin de Diagnostic -->
+      <div class="bg-[#1E2229] text-white rounded-xl border border-gray-700 border-l-4 border-l-[#D75700] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <p class="text-xs sm:text-sm font-medium text-gray-200" data-i18n="contactStripPrompt">
+          Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="contact-calendar-link"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=geral@opex-lean.eu"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#D75700] hover:bg-[#B84800] text-white font-mono text-xs font-bold transition">
+            <span data-i18n="contactCalendarBtn">Calendário Direto</span>
+          </a>
+          <a id="contact-whatsapp-link"
+            href="https://wa.me/351912771681"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-[#1E2229] font-mono text-xs font-bold transition">
+            WhatsApp
+          </a>
+          <a id="contact-email-link"
+            href="mailto:geral@opex-lean.eu"
+            class="px-3.5 py-2 rounded-lg bg-[#424B5A] hover:bg-gray-600 text-white font-mono text-xs font-semibold transition">
+            geral@opex-lean.eu
+          </a>
+        </div>
+      </div>
+
     </section>
 
   </main>
@@ -535,9 +563,9 @@
   <!-- =====================================================================
        3. MODAL FICHA FERRAMENTA PLANEAMENTO INTEGRADO
   ====================================================================== -->
-  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
-    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
-      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/80 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade my-auto">
+      <div class="bg-[#1E2229] text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#D75700]">
         <div>
           <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Alavanca Planeamento</span>
           <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">Ciclo S&amp;OP / IBP</h3>
@@ -549,14 +577,14 @@
 
       <div class="p-5 space-y-3.5 text-sm text-brand-slate">
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
-          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE É</div>
           <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
           <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
           <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
-        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+        <div class="p-3.5 rounded-lg bg-[#1E2229] text-white border-l-4 border-l-[#D75700]">
           <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">IMPACTO NO TERRENO &amp; P&amp;L</div>
           <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
         </div>
@@ -571,7 +599,7 @@
   </div>
 
   <!-- =====================================================================
-       4. RODAPE SOBRIO
+       4. RODAPÉ SÓBRIO
   ====================================================================== -->
   <footer class="bg-brand-charcoal text-gray-400 border-t-2 border-brand-orange py-4 px-4 text-center text-xs font-mono no-print">
     OPEX LEAN · <a href="https://opex-lean.eu" target="_blank" rel="noopener noreferrer" class="text-brand-orangeBright hover:underline">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu" class="text-gray-300 hover:text-white">geral@opex-lean.eu</a>
@@ -610,7 +638,7 @@
         name: { pt: 'Estruturado', fr: 'Structuré' },
         subtitle: { pt: 'PIC (S&OP) Emergente', fr: 'PIC (S&OP) Émergent' },
         description: {
-          pt: 'Calendario mensal inicial e MPS básico, mas com alterações frequentes sem validação de capacidade finita nem dados mestres fiaveis.',
+          pt: 'Calendário mensal inicial e MPS básico, mas com alterações frequentes sem validação de capacidade finita nem dados mestres fiáveis.',
           fr: 'Calendrier mensuel initial et PDP basique, mais modifications fréquentes sans capacité finie ni données techniques fiables.',
         },
         cardStyle: 'bg-brand-slate text-white border-brand-slate',
@@ -632,9 +660,9 @@
         level: 4,
         range: '3.41 – 4.20',
         name: { pt: 'Otimizado', fr: 'Optimisé' },
-        subtitle: { pt: 'Capacidade Finita & Cenarios', fr: 'Capacité Finie & Scénarios' },
+        subtitle: { pt: 'Capacidade Finita & Cenários', fr: 'Capacité Finie & Scénarios' },
         description: {
-          pt: 'Integração fluida ERP/APS/MES, simulacoes «what-if» ageis, politicas dinâmicas ABC/XYZ e elevada adesão ao programa.',
+          pt: 'Integração fluida ERP/APS/MES, simulações «what-if» ágeis, políticas dinâmicas ABC/XYZ e elevada adesão ao programa.',
           fr: 'Intégration fluide ERP/APS/MES, simulations « what-if » rapides, politiques dynamiques ABC/XYZ et fort respect du planning.',
         },
         cardStyle: 'bg-brand-orange text-white border-brand-orange',
@@ -654,7 +682,7 @@
       },
     ];
 
-    // 5 Eixos x 5 Perguntas = 25 Situacoes Observaveis
+    // 5 Eixos x 5 Perguntas = 25 Situações Observáveis
     const AXES_DATA = [
       {
         id: '01',
@@ -665,7 +693,7 @@
             id: 'P01',
             principle: { pt: 'Eixo 1 • Previsão da Procura (Demand Planning)', fr: 'Axe 1 • Prévision de la Demande (Demand Planning)' },
             text: {
-              pt: 'Como e estruturado e atualizado o processo de previsão de vendas e procura da organizacao?',
+              pt: 'Como é estruturado e atualizado o processo de previsão de vendas e procura da organização?',
               fr: 'Comment le processus de prévision des ventes et de la demande est-il structuré et mis à jour ?',
             },
             action: {
@@ -674,10 +702,10 @@
             },
             tool: 'Rolling Forecast & ABC/XYZ',
             options: [
-              { pt: 'Não existe previsão formal; produz-se apenas com base em encomendas firmes ou intuicao comercial.', fr: 'Aucune prévision formelle ; production lancée uniquement sur commandes fermes ou intuition commerciale.' },
-              { pt: 'Previsão básica feita em Excel pela area comercial, baseada apenas no histórico recente.', fr: 'Prévision basique sous Excel par le commerce, fondée uniquement sur l’historique récent.' },
+              { pt: 'Não existe previsão formal; produz-se apenas com base em encomendas firmes ou intuição comercial.', fr: 'Aucune prévision formelle ; production lancée uniquement sur commandes fermes ou intuition commerciale.' },
+              { pt: 'Previsão básica feita em Excel pela área comercial, baseada apenas no histórico recente.', fr: 'Prévision basique sous Excel par le commerce, fondée uniquement sur l’historique récent.' },
               { pt: 'Processo mensal estruturado combinando histórico estatístico e inteligência de mercado dos clientes.', fr: 'Processus mensuel structuré combinant historique statistique et intelligence marché clients.' },
-              { pt: 'Modelos estatísticos avancados com segmentação ABC/XYZ e análise de sazonalidade.', fr: 'Modèles statistiques avancés avec segmentation ABC/XYZ et analyse des saisonnalités.' },
+              { pt: 'Modelos estatísticos avançados com segmentação ABC/XYZ e análise de sazonalidade.', fr: 'Modèles statistiques avancés avec segmentation ABC/XYZ et analyse des saisonnalités.' },
               { pt: 'Previsão colaborativa em tempo real (Demand Sensing) com algoritmos e sinais de consumo real.', fr: 'Prévision collaborative temps réel (Demand Sensing) intégrant algorithmes et signaux aval.' },
             ],
           },
@@ -689,23 +717,23 @@
               fr: 'Quel est le niveau de maturité des réunions et rituels du cycle mensuel PIC (S&OP) / PIC ?',
             },
             action: {
-              pt: 'Estabelecer calendario padrão de 4 etapas do PIC (S&OP) (Procura, Supply, Pre-PIC (S&OP), Executivo) com matriz RACI e pautas objetivas.',
+              pt: 'Estabelecer calendário padrão de 4 etapas do PIC (S&OP) (Procura, Supply, Pre-PIC (S&OP), Executivo) com matriz RACI e pautas objetivas.',
               fr: 'Établir un calendrier standard en 4 étapes PIC (S&OP) (Demande, Supply, Pré-PIC (S&OP), Exécutif) avec matrice RACI et ordres du jour fixes.',
             },
             tool: 'Ciclo PIC (S&OP) / IBP',
             options: [
               { pt: 'Não existem reuniões formais de PIC (S&OP); os problemas são tratados em reuniões de urgência.', fr: 'Aucune réunion formelle PIC (S&OP) ; les écarts sont traités en réunions d’urgence.' },
               { pt: 'Reuniões informais entre Produção e Vendas, mas sem agenda fixa nem atas de decisão.', fr: 'Réunions informelles entre Production et Ventes sans ordre du jour fixe ni relevé de décisions.' },
-              { pt: 'Calendario mensal fixo (Procura, Supply, Pre-PIC (S&OP) e Executivo) com participacao multifuncional.', fr: 'Calendrier mensuel fixe (Demande, Supply, Pré-PIC (S&OP), Exécutif) avec participation pluridisciplinaire.' },
+              { pt: 'Calendário mensal fixo (Procura, Supply, Pre-PIC (S&OP) e Executivo) com participação multifuncional.', fr: 'Calendrier mensuel fixe (Demande, Supply, Pré-PIC (S&OP), Exécutif) avec participation pluridisciplinaire.' },
               { pt: 'Ciclo PIC (S&OP) maduro com gatilhos semanais (S&OE) para tratar desvios relevantes de curto prazo.', fr: 'Cycle PIC (S&OP) mature couplé à un pilotage hebdomadaire (S&OE) pour traiter les écarts court terme.' },
-              { pt: 'Planeamento Integrado de Negócios (IBP) continuo, dinâmico e orientado por exceções.', fr: 'Planification Intégrée (IBP) continue, dynamique et entièrement pilotée par exception.' },
+              { pt: 'Planeamento Integrado de Negócios (IBP) contínuo, dinâmico e orientado por exceções.', fr: 'Planification Intégrée (IBP) continue, dynamique et entièrement pilotée par exception.' },
             ],
           },
           {
             id: 'P03',
             principle: { pt: 'Eixo 1 • Reconciliação Financeira', fr: 'Axe 1 • Réconciliation Financière' },
             text: {
-              pt: 'De que forma o plano operacional (volumes, stocks, capacidades) e ligado ao orçamento financeiro?',
+              pt: 'De que forma o plano operacional (volumes, stocks, capacidades) é ligado ao orçamento financeiro?',
               fr: 'Comment le plan opérationnel (volumes, stocks, capacités) est-il relié au budget financier ?',
             },
             action: {
@@ -714,10 +742,10 @@
             },
             tool: 'Ciclo PIC (S&OP) / IBP',
             options: [
-              { pt: 'O plano de produção e medido apenas em unidades físicas, sem visibilidade financeira.', fr: 'Le plan de production est suivi uniquement en unités physiques, sans valorisation financière.' },
-              { pt: 'A area financeira consolida os números apenas após o fecho do mês (visao retroativa).', fr: 'La finance consolide les chiffres uniquement après clôture mensuelle (vision rétroactive).' },
+              { pt: 'O plano de produção é medido apenas em unidades físicas, sem visibilidade financeira.', fr: 'Le plan de production est suivi uniquement en unités physiques, sans valorisation financière.' },
+              { pt: 'A área financeira consolida os números apenas após o fecho do mês (visão retroativa).', fr: 'La finance consolide les chiffres uniquement après clôture mensuelle (vision rétroactive).' },
               { pt: 'Os volumes do PIC (S&OP) são valorizados financeiramente para comparar com o Orçamento anual.', fr: 'Les volumes du PIC (S&OP) sont valorisés financièrement pour comparaison avec le budget annuel.' },
-              { pt: 'Cenarios de PIC (S&OP) incluem impacto direto na margem, fluxo de caixa e fundo de maneio.', fr: 'Les scénarios PIC (S&OP) intègrent l’impact direct sur la marge, la trésorerie et le BFR.' },
+              { pt: 'Cenários de PIC (S&OP) incluem impacto direto na margem, fluxo de caixa e fundo de maneio.', fr: 'Les scénarios PIC (S&OP) intègrent l’impact direct sur la marge, la trésorerie et le BFR.' },
               { pt: 'Integração financeira nativa (IBP): qualquer alteração recalcula o P&L instantaneamente.', fr: 'Intégration financière native (IBP) : tout changement recalcule le P&L instantanément.' },
             ],
           },
@@ -738,27 +766,27 @@
               { pt: 'Visibilidade de 1 a 3 meses, revista esporadicamente.', fr: 'Visibilité limitée à 1 à 3 mois, révisée de manière ponctuelle.' },
               { pt: 'Horizonte deslizante (Rolling Forecast) de 12 meses atualizado mensalmente.', fr: 'Horizon glissant (Rolling Forecast) de 12 mois mis à jour mensuellement.' },
               { pt: 'Horizonte de 18 a 24 meses ligando decisões táticas a investimentos de capacidade (CAPEX).', fr: 'Horizon de 18 à 24 mois reliant les arbitrages tactiques aux investissements capacitaires (CAPEX).' },
-              { pt: 'Horizonte dinâmico multinivel (curto, médio e longo prazo) sincronizado continuamente.', fr: 'Horizon dynamique multi-niveaux (court, moyen et long terme) synchronisé en continu.' },
+              { pt: 'Horizonte dinâmico multinível (curto, médio e longo prazo) sincronizado continuamente.', fr: 'Horizon dynamique multi-niveaux (court, moyen et long terme) synchronisé en continu.' },
             ],
           },
           {
             id: 'P05',
-            principle: { pt: 'Eixo 1 • Gestão de Cenarios & Plano Único', fr: 'Axe 1 • Gestion des Scénarios & Plan Unique' },
+            principle: { pt: 'Eixo 1 • Gestão de Cenários & Plano Único', fr: 'Axe 1 • Gestion des Scénarios & Plan Unique' },
             text: {
-              pt: 'Como a organizacao arbitra restricoes de capacidade e garante um plano único respeitado por todas as areas?',
+              pt: 'Como a organização arbitra restrições de capacidade e garante um plano único respeitado por todas as áreas?',
               fr: 'Comment l’organisation arbitre-t-elle les contraintes capacitaires et garantit-elle un plan unique respecté par tous ?',
             },
             action: {
-              pt: 'Criar matriz padronizada de trade-offs (custo vs. nível de servico) e formalizar ata executiva do PIC (S&OP) eliminando planos paralelos.',
+              pt: 'Criar matriz padronizada de trade-offs (custo vs. nível de serviço) e formalizar ata executiva do PIC (S&OP) eliminando planos paralelos.',
               fr: 'Créer une matrice standard d’arbitrage (coût vs service) et formaliser le relevé exécutif PIC (S&OP) supprimant les plans parallèles.',
             },
             tool: 'Ciclo PIC (S&OP) / IBP',
             options: [
-              { pt: 'Cada area trabalha com os seus proprios números; decisões tomadas por quem «fala mais alto».', fr: 'Chaque service travaille avec ses propres chiffres ; décisions dictées par celui qui « crie le plus fort ».' },
+              { pt: 'Cada área trabalha com os seus próprios números; decisões tomadas por quem «fala mais alto».', fr: 'Chaque service travaille avec ses propres chiffres ; décisions dictées par celui qui « crie le plus fort ».' },
               { pt: 'Ajustes manuais demorados em Excel e plano formal frequentemente ignorado na rotina.', fr: 'Ajustements manuels lents sous Excel et plan formel régulièrement ignoré dans l’exécution.' },
-              { pt: 'Apresentação de 2 ou 3 cenarios cifrados no Pre-PIC (S&OP) e plano único aprovado pela direção.', fr: 'Présentation de 2 ou 3 scénarios chiffrés en Pré-PIC (S&OP) et plan unique validé par la direction.' },
-              { pt: 'Simulacao rápida de cenarios com governação rigorosa para aprovar alterações excecionais.', fr: 'Simulation rapide de scénarios avec gouvernance stricte des dérogations exceptionnelles.' },
-              { pt: 'Otimização matematica automatizada com incentivos de todas as areas alinhados ao plano único.', fr: 'Optimisation mathématique automatisée avec objectifs de tous les services indexés sur le plan unique.' },
+              { pt: 'Apresentação de 2 ou 3 cenários cifrados no Pre-PIC (S&OP) e plano único aprovado pela direção.', fr: 'Présentation de 2 ou 3 scénarios chiffrés en Pré-PIC (S&OP) et plan unique validé par la direction.' },
+              { pt: 'Simulação rápida de cenários com governação rigorosa para aprovar alterações excecionais.', fr: 'Simulation rapide de scénarios avec gouvernance stricte des dérogations exceptionnelles.' },
+              { pt: 'Otimização matemática automatizada com incentivos de todas as áreas alinhados ao plano único.', fr: 'Optimisation mathématique automatisée avec objectifs de tous les services indexés sur le plan unique.' },
             ],
           },
         ],
@@ -772,19 +800,19 @@
             id: 'P06',
             principle: { pt: 'Eixo 2 • Estabilidade do Plano Mestre (Time Fences)', fr: 'Axe 2 • Stabilité du Plan Directeur (Zones Fermes)' },
             text: {
-              pt: 'Como e gerida a estabilidade do MPS (Master Production Schedule) no horizonte congelado?',
+              pt: 'Como é gerida a estabilidade do MPS (Master Production Schedule) no horizonte congelado?',
               fr: 'Comment est gérée la stabilité du PDP (MPS) sur l’horizon ferme ?',
             },
             action: {
-              pt: 'Definir politica clara de Time Fences (horizonte congelado de 1 a 2 semanas) com alcada formal e custo calculado para exceções.',
+              pt: 'Definir política clara de Time Fences (horizonte congelado de 1 a 2 semanas) com alçada formal e custo calculado para exceções.',
               fr: 'Instaurer une politique claire de zones fermes (1 à 2 semaines figées) avec validation formelle et chiffrage des urgences.',
             },
             tool: 'Time Fences & RCCP',
             options: [
               { pt: 'O programa mestre muda diariamente sem qualquer regra ou bloqueio.', fr: 'Le plan directeur change quotidiennement sans aucune règle ni verrouillage.' },
               { pt: 'Tentativas de congelar a semana atual, mas urgências comerciais quebram a regra constantemente.', fr: 'Tentatives de figer la semaine en cours mais urgences commerciales cassant régulièrement la règle.' },
-              { pt: 'Politica definida de barreiras de tempo (Congelada, Negociável, Livre) respeitada na maioria dos casos.', fr: 'Politique définie de zones temporelles (Ferme, Négociable, Libre) respectée dans la majorité des cas.' },
-              { pt: 'Governação rigorosa de Time Fences com alcadas de aprovacao e cálculo de custo de alteração.', fr: 'Gouvernance stricte des zones fermes avec délégations d’approbation et chiffrage du coût de changement.' },
+              { pt: 'Política definida de barreiras de tempo (Congelada, Negociável, Livre) respeitada na maioria dos casos.', fr: 'Politique définie de zones temporelles (Ferme, Négociable, Libre) respectée dans la majorité des cas.' },
+              { pt: 'Governação rigorosa de Time Fences com alçadas de aprovação e cálculo de custo de alteração.', fr: 'Gouvernance stricte des zones fermes avec délégations d’approbation et chiffrage du coût de changement.' },
               { pt: 'Estabilidade dinâmica otimizada: buffers absorvem variações sem perturbar a execução firme.', fr: 'Stabilité dynamique optimisée : les buffers absorbent les aléas sans perturber l’horizon ferme.' },
             ],
           },
@@ -792,20 +820,20 @@
             id: 'P07',
             principle: { pt: 'Eixo 2 • Planeamento de Capacidade (RCCP & Finita)', fr: 'Axe 2 • Planification de Capacité (RCCP & Finie)' },
             text: {
-              pt: 'Como a capacidade produtiva (máquinas, turnos, mão de obra) e validada face ao MPS?',
+              pt: 'Como a capacidade produtiva (máquinas, turnos, mão de obra) é validada face ao MPS?',
               fr: 'Comment la capacité industrielle (machines, équipes, main-d’œuvre) est-elle validée face au PDP ?',
             },
             action: {
-              pt: 'Implementar verificação sistemática de carga vs. capacidade (RCCP) nos recursos críticos antes da aprovacao do MPS.',
+              pt: 'Implementar verificação sistemática de carga vs. capacidade (RCCP) nos recursos críticos antes da aprovação do MPS.',
               fr: 'Mettre en œuvre un contrôle systématique charge/capacité (RCCP) sur les ressources clés avant validation du PDP.',
             },
             tool: 'Time Fences & RCCP',
             options: [
-              { pt: 'Não existe cálculo formal de capacidade; assume-se que a fábrica absorvera o que for programado.', fr: 'Aucun calcul formel de capacité ; on suppose que l’atelier absorbera tout ce qui est lancé.' },
+              { pt: 'Não existe cálculo formal de capacidade; assume-se que a fábrica absorverá o que for programado.', fr: 'Aucun calcul formel de capacité ; on suppose que l’atelier absorbera tout ce qui est lancé.' },
               { pt: 'Cálculo manual aproximado em Excel apenas para as linhas principais.', fr: 'Calcul manuel approximatif sous Excel limité aux lignes principales.' },
-              { pt: 'Análise estruturada de capacidade aproximada (RCCP) por familia de produtos antes de libertar o MPS.', fr: 'Vérification structurée charge/capacité (RCCP) par famille avant validation du PDP.' },
-              { pt: 'Planeamento de capacidade finita via sistema APS considerando turnos, calendarios e restricoes reais.', fr: 'Planification à capacité finie via outil APS intégrant équipes, calendriers et contraintes réelles.' },
-              { pt: 'Balanceamento dinâmico multifabrica com capacidade finita sincronizada em tempo real.', fr: 'Équilibrage dynamique multi-sites à capacité finie synchronisé en temps réel.' },
+              { pt: 'Análise estruturada de capacidade aproximada (RCCP) por família de produtos antes de libertar o MPS.', fr: 'Vérification structurée charge/capacité (RCCP) par famille avant validation du PDP.' },
+              { pt: 'Planeamento de capacidade finita via sistema APS considerando turnos, calendários e restrições reais.', fr: 'Planification à capacité finie via outil APS intégrant équipes, calendriers et contraintes réelles.' },
+              { pt: 'Balanceamento dinâmico multifábrica com capacidade finita sincronizada em tempo real.', fr: 'Équilibrage dynamique multi-sites à capacité finie synchronisé en temps réel.' },
             ],
           },
           {
@@ -816,16 +844,16 @@
               fr: 'Comment les goulots d’étranglement sont-ils identifiés et pilotés dans la planification ?',
             },
             action: {
-              pt: 'Mapear os gargalos primarios no Gemba e subordinar o lancamento de ordens do MPS a capacidade real desses recursos (DBR).',
+              pt: 'Mapear os gargalos primários no Gemba e subordinar o lançamento de ordens do MPS à capacidade real desses recursos (DBR).',
               fr: 'Cartographier les goulots primaires sur le terrain et subordonner les lancements PDP à leur capacité réelle (DBR).',
             },
             tool: 'Drum-Buffer-Rope & ATP',
             options: [
               { pt: 'Os gargalos só são percebidos quando o stock intermédio (WIP) acumula na fábrica.', fr: 'Les goulots ne sont détectés que lorsque les en-cours (WIP) s’accumulent dans l’atelier.' },
               { pt: 'Os gargalos são conhecidos informalmente pelos supervisores, mas não guiam o planeamento.', fr: 'Les goulots sont connus informellement par la maîtrise mais ne pilotent pas le planning.' },
-              { pt: 'Recursos gargalo são mapeados e possuem protecao de capacidade/buffer no plano mestre.', fr: 'Les ressources goulots sont cartographiées et protégées par un buffer de capacité au PDP.' },
-              { pt: 'O planeamento e subordinado ao ritmo do gargalo (Drum-Buffer-Rope) com monitorização continua.', fr: 'La planification est subordonnée au rythme du goulot (Drum-Buffer-Rope) avec suivi continu.' },
-              { pt: 'Gargalos dinamicos são previstos antecipadamente pelo APS conforme a alteração do mix.', fr: 'Les goulots flottants sont anticipés par l’APS selon l’évolution du mix produits.' },
+              { pt: 'Recursos gargalo são mapeados e possuem proteção de capacidade/buffer no plano mestre.', fr: 'Les ressources goulots sont cartographiées et protégées par un buffer de capacité au PDP.' },
+              { pt: 'O planeamento é subordinado ao ritmo do gargalo (Drum-Buffer-Rope) com monitorização contínua.', fr: 'La planification est subordonnée au rythme du goulot (Drum-Buffer-Rope) avec suivi continu.' },
+              { pt: 'Gargalos dinâmicos são previstos antecipadamente pelo APS conforme a alteração do mix.', fr: 'Les goulots flottants sont anticipés par l’APS selon l’évolution du mix produits.' },
             ],
           },
           {
@@ -836,36 +864,36 @@
               fr: 'Comment s’opère la synchronisation entre le Plan Directeur (PDP) et le Calcul des Besoins (CBN/MRP) ?',
             },
             action: {
-              pt: 'Sanear parametros de lote mínimo, stock de segurança e lead time de compras no MRP para eliminar ruturas de componentes.',
+              pt: 'Sanear parâmetros de lote mínimo, stock de segurança e lead time de compras no MRP para eliminar ruturas de componentes.',
               fr: 'Fiabiliser les tailles de lots, stocks de sécurité et délais d’approvisionnement dans le CBN/MRP.',
             },
             tool: 'Time Fences & RCCP',
             options: [
               { pt: 'Faltas frequentes de componentes param linhas por falta de sincronia entre compras e produção.', fr: 'Ruptures fréquentes de composants arrêtant les lignes faute de synchronisation achats/production.' },
-              { pt: 'MRP corre semanalmente, mas exige conferencia manual intensa devido a dados imprecisos.', fr: 'Calcul CBN hebdomadaire exigeant de lourdes reprises manuelles faute de données fiables.' },
+              { pt: 'MRP corre semanalmente, mas exige conferência manual intensa devido a dados imprecisos.', fr: 'Calcul CBN hebdomadaire exigeant de lourdes reprises manuelles faute de données fiables.' },
               { pt: 'MPS alimenta o MRP de forma estruturada, gerando ordens de compra e fabrico alinhadas.', fr: 'Le PDP alimente le CBN de façon structurée, générant ordres d’achat et de fabrication cohérents.' },
-              { pt: 'Sincronização diária com visibilidade de restricoes de fornecedores (Material-Constrained Planning).', fr: 'Synchronisation quotidienne intégrant les contraintes fournisseurs (planification sous contrainte matières).' },
+              { pt: 'Sincronização diária com visibilidade de restrições de fornecedores (Material-Constrained Planning).', fr: 'Synchronisation quotidienne intégrant les contraintes fournisseurs (planification sous contrainte matières).' },
               { pt: 'Cadeia integrada (DDMRP / Torre de Controlo) com reposição puxada pelo consumo real.', fr: 'Supply chain intégrée (DDMRP / Tour de contrôle) avec réapprovisionnement tiré par la consommation.' },
             ],
           },
           {
             id: 'P10',
-            principle: { pt: 'Eixo 2 • Promessa de Entrega (ATP) & Simulacoes What-If', fr: 'Axe 2 • Promesse Client (ATP) & Simulations What-If' },
+            principle: { pt: 'Eixo 2 • Promessa de Entrega (ATP) & Simulações What-If', fr: 'Axe 2 • Promesse Client (ATP) & Simulations What-If' },
             text: {
               pt: 'Como os prazos são prometidos aos clientes (ATP) e qual a agilidade para simular encomendas urgentes?',
               fr: 'Comment les délais sont-ils engagés aux clients (ATP) et quelle est l’agilité pour simuler une urgence ?',
             },
             action: {
-              pt: 'Estabelecer tabela dinâmica de lead times por familia e rotina de verificação ATP/What-If antes de confirmar encomendas.',
+              pt: 'Estabelecer tabela dinâmica de lead times por família e rotina de verificação ATP/What-If antes de confirmar encomendas.',
               fr: 'Définir une grille dynamique de délais par famille et systématiser le contrôle ATP/What-If avant confirmation client.',
             },
             tool: 'Drum-Buffer-Rope & ATP',
             options: [
-              { pt: 'Prazos padrão fixos prometidos sem consultar carga; impossivel simular impacto de urgências.', fr: 'Délais standards fixes annoncés sans vérifier la charge ; impossible de simuler l’impact d’une urgence.' },
+              { pt: 'Prazos padrão fixos prometidos sem consultar carga; impossível simular impacto de urgências.', fr: 'Délais standards fixes annoncés sans vérifier la charge ; impossible de simuler l’impact d’une urgence.' },
               { pt: 'Consulta manual demorada ao PCP levando dias em Excel para recalcular impacto na carteira.', fr: 'Consultation manuelle lente nécessitant des jours sous Excel pour recalculer l’impact carnet.' },
-              { pt: 'Cálculo estruturado de ATP baseado no stock/MPS e simulacoes em poucas horas.', fr: 'Calcul structuré de l’ATP basé sur le stock/PDP et simulations réalisables en quelques heures.' },
-              { pt: 'ATP/CTP automatizado e simulacoes «what-if» em minutos no APS comparando OTIF e setups.', fr: 'ATP/CTP automatisé et simulations « what-if » en quelques minutes dans l’APS comparant OTIF et setups.' },
-              { pt: 'Promessa instantanea com reserva automática de capacidade e cenarios de recuperação autónomos.', fr: 'Promesse instantanée avec réservation automatique de capacité et scénarios de rattrapage autonomes.' },
+              { pt: 'Cálculo estruturado de ATP baseado no stock/MPS e simulações em poucas horas.', fr: 'Calcul structuré de l’ATP basé sur le stock/PDP et simulations réalisables en quelques heures.' },
+              { pt: 'ATP/CTP automatizado e simulações «what-if» em minutos no APS comparando OTIF e setups.', fr: 'ATP/CTP automatisé et simulations « what-if » en quelques minutes dans l’APS comparant OTIF et setups.' },
+              { pt: 'Promessa instantânea com reserva automática de capacidade e cenários de recuperação autónomos.', fr: 'Promesse instantanée avec réservation automatique de capacité et scénarios de rattrapage autonomes.' },
             ],
           },
         ],
@@ -879,40 +907,40 @@
             id: 'P11',
             principle: { pt: 'Eixo 3 • Sequenciação Fina Diária e por Turno', fr: 'Axe 3 • Séquencement Fin Quotidien et par Équipe' },
             text: {
-              pt: 'Como e definida a sequência exata de ordens de produção em cada máquina ou celula?',
+              pt: 'Como é definida a sequência exata de ordens de produção em cada máquina ou célula?',
               fr: 'Comment l’ordre exact de passage des ordres de fabrication (OF) est-il défini sur chaque machine ?',
             },
             action: {
-              pt: 'Padronizar a emissao da sequência diária por recurso com regras claras de priorizacao (FIFO / Data de Entrega).',
+              pt: 'Padronizar a emissão da sequência diária por recurso com regras claras de priorização (FIFO / Data de Entrega).',
               fr: 'Standardiser la diffusion de la séquence quotidienne par poste avec règles claires de priorité (FIFO / Date due).',
             },
             tool: 'Sequenciação Fina & SMED',
             options: [
-              { pt: 'Os proprios operadores ou chefes de turno escolhem o que produzir com base na conveniência.', fr: 'Les opérateurs ou chefs d’équipe choisissent eux-mêmes l’ordre de fabrication selon leur convenance.' },
+              { pt: 'Os próprios operadores ou chefes de turno escolhem o que produzir com base na conveniência.', fr: 'Les opérateurs ou chefs d’équipe choisissent eux-mêmes l’ordre de fabrication selon leur convenance.' },
               { pt: 'Lista diária impressa ou em Excel entregue ao turno, frequentemente alterada verbalmente.', fr: 'Liste quotidienne papier ou Excel remise à l’équipe, fréquemment modifiée verbalement.' },
               { pt: 'Sequenciação formal gerada pelo PCP respeitando prioridades de entrega e disponibilidade de materiais.', fr: 'Séquencement formel émis par l’ordonnancement selon priorités clients et disponibilité matières.' },
-              { pt: 'Sequenciação fina otimizada via APS considerando matrizes de setup, ferramentas e restricoes técnicas.', fr: 'Ordonnancement fin optimisé par APS intégrant matrices de changement de série et outillages.' },
-              { pt: 'Programação Fina dinâmico em tempo real ajustado automaticamente conforme o ritmo das máquinas.', fr: 'Programação Fina dynamique temps réel ajusté automatiquement selon la cadence réelle des équipements.' },
+              { pt: 'Sequenciação fina otimizada via APS considerando matrizes de setup, ferramentas e restrições técnicas.', fr: 'Ordonnancement fin optimisé par APS intégrant matrices de changement de série et outillages.' },
+              { pt: 'Programação fina dinâmica em tempo real ajustada automaticamente conforme o ritmo das máquinas.', fr: 'Ordonnancement fin dynamique en temps réel ajusté automatiquement selon la cadence réelle des équipements.' },
             ],
           },
           {
             id: 'P12',
-            principle: { pt: 'Eixo 3 • Adesão a Programação (Schedule Adherence)', fr: 'Axe 3 • Respect du Planning (Schedule Adherence)' },
+            principle: { pt: 'Eixo 3 • Adesão à Programação (Schedule Adherence)', fr: 'Axe 3 • Respect du Planning (Schedule Adherence)' },
             text: {
-              pt: 'Em que medida o chao de fábrica executa exatamente o que foi sequenciado?',
+              pt: 'Em que medida o chão de fábrica executa exatamente o que foi sequenciado?',
               fr: 'Dans quelle mesure l’atelier exécute-t-il exactement la séquence planifiée ?',
             },
             action: {
-              pt: 'Medir diariamente a Adesão a Sequenciação no quadro de gestão visual (Gemba) e tratar os top 3 motivos de desvio.',
+              pt: 'Medir diariamente a Adesão à Sequenciação no quadro de gestão visual (Gemba) e tratar os top 3 motivos de desvio.',
               fr: 'Mesurer chaque jour le respect du séquencement sur le tableau terrain (Gemba) et traiter le top 3 des écarts.',
             },
             tool: 'Gestão Visual SQCDP & Kitting',
             options: [
-              { pt: 'Baixissima adesão (<50%); a sequência muda varias vezes durante o mesmo turno.', fr: 'Très faible respect (<50 %) ; la séquence est modifiée plusieurs fois au cours d’un même poste.' },
+              { pt: 'Baixíssima adesão (<50%); a sequência muda várias vezes durante o mesmo turno.', fr: 'Très faible respect (<50 %) ; la séquence est modifiée plusieurs fois au cours d’un même poste.' },
               { pt: 'Adesão moderada (50–70%), mas sem registo estruturado dos motivos de desvio.', fr: 'Respect modéré (50–70 %), sans enregistrement structuré des causes d’écart.' },
               { pt: 'Adesão monitorizada diariamente (>75%) com registo formal das causas de não cumprimento.', fr: 'Respect mesuré quotidiennement (>75 %) avec relevé formel des causes de non-réalisation.' },
               { pt: 'Elevada adesão (>88%) sustentada por preparação prévia de kits/ferramentas (Kitting) antes do turno.', fr: 'Fort respect (>88 %) soutenu par la préparation préalable des kits/outillages (Kitting) avant poste.' },
-              { pt: 'Adesão de classe mundial (>95%) com execução sincronizada e fluxo continuo puxado.', fr: 'Respect de référence (>95 %) avec exécution synchronisée en flux tiré.' },
+              { pt: 'Adesão de classe mundial (>95%) com execução sincronizada e fluxo contínuo puxado.', fr: 'Respect de référence (>95 %) avec exécution synchronisée en flux tiré.' },
             ],
           },
           {
@@ -923,23 +951,23 @@
               fr: 'Comment l’ordonnancement intègre-t-il les temps de changement de série et nettoyage ?',
             },
             action: {
-              pt: 'Construir matriz de tempos de setup entre familias e aplicar SMED nos dois equipamentos gargalo da fábrica.',
+              pt: 'Construir matriz de tempos de setup entre famílias e aplicar SMED nos dois equipamentos gargalo da fábrica.',
               fr: 'Construire une matrice des temps de changement de série et déployer le SMED sur les deux équipements goulots.',
             },
             tool: 'Sequenciação Fina & SMED',
             options: [
               { pt: 'Os setups não são considerados na sequenciação, gerando trocas excessivas e paragens constantes.', fr: 'Les temps de changement de série ne sont pas pris en compte, générant des réglages excessifs.' },
-              { pt: 'Agrupamento empírico por familia feito manualmente pelos chefes de turno.', fr: 'Regroupement empirique par famille réalisé manuellement par les chefs d’équipe.' },
+              { pt: 'Agrupamento empírico por família feito manualmente pelos chefes de turno.', fr: 'Regroupement empirique par famille réalisé manuellement par les chefs d’équipe.' },
               { pt: 'Sequenciação estruturada com matriz básica de setup e campanhas definidas pelo PCP.', fr: 'Séquencement structuré avec matrice de changement de série et campagnes définies par l’ordonnancement.' },
               { pt: 'Otimização dinâmica de campanhas via APS combinada com projetos SMED ativos no terreno.', fr: 'Optimisation dynamique des campagnes via APS couplée à des chantiers SMED actifs sur le terrain.' },
-              { pt: 'Setups de digito único (<10 min) permitindo lotes reduzidos sem perda de capacidade.', fr: 'Changements de série à un chiffre (<10 min) permettant des lots réduits sans perte de capacité.' },
+              { pt: 'Setups de dígito único (<10 min) permitindo lotes reduzidos sem perda de capacidade.', fr: 'Changements de série à un chiffre (<10 min) permettant des lots réduits sans perte de capacité.' },
             ],
           },
           {
             id: 'P14',
             principle: { pt: 'Eixo 3 • Gestão Visual & Rituais Diários (SQCDP)', fr: 'Axe 3 • Management Visuel & Rituels Quotidiens (SQCDP)' },
             text: {
-              pt: 'Como o avanço do programa de produção e acompanhado diariamente com as equipas operacionais?',
+              pt: 'Como o avanço do programa de produção é acompanhado diariamente com as equipas operacionais?',
               fr: 'Comment l’avancement du planning est-il piloté chaque jour avec les équipes terrain ?',
             },
             action: {
@@ -948,11 +976,11 @@
             },
             tool: 'Gestão Visual SQCDP & Kitting',
             options: [
-              { pt: 'Sem acompanhamento visual no posto; o atraso só e conhecido no final do dia ou da semana.', fr: 'Aucun suivi visuel au poste ; le retard n’est constaté qu’en fin de journée ou de semaine.' },
-              { pt: 'Anotacoes manuais em papel ou quadro branco sem ritual estruturado de revisao.', fr: 'Notes manuelles sur papier ou tableau blanc sans rituel d’animation structuré.' },
+              { pt: 'Sem acompanhamento visual no posto; o atraso só é conhecido no final do dia ou da semana.', fr: 'Aucun suivi visuel au poste ; le retard n’est constaté qu’en fin de journée ou de semaine.' },
+              { pt: 'Anotações manuais em papel ou quadro branco sem ritual estruturado de revisão.', fr: 'Notes manuelles sur papier ou tableau blanc sans rituel d’animation structuré.' },
               { pt: 'Ritual diário de 10 minutos (AIC/SQCDP) no quadro de equipa revendo avanço hora a hora.', fr: 'Rituel quotidien de 10 minutes (AIC/SQCDP) devant le tableau d’équipe suivant l’avancement heure par heure.' },
               { pt: 'Quadros visuais sincronizados com o ERP, acionando planos de recuperação imediatos.', fr: 'Tableaux visuels synchronisés avec l’ERP déclenchant immédiatement des plans de rattrapage.' },
-              { pt: 'Gestão visual em tempo real no posto com alertas automaticos de desvio de ritmo (Takt Time).', fr: 'Management visuel temps réel au poste avec alertes automatiques d’écart par rapport au Takt Time.' },
+              { pt: 'Gestão visual em tempo real no posto com alertas automáticos de desvio de ritmo (Takt Time).', fr: 'Management visuel temps réel au poste avec alertes automatiques d’écart par rapport au Takt Time.' },
             ],
           },
           {
@@ -969,10 +997,10 @@
             tool: 'Gestão Visual SQCDP & Kitting',
             options: [
               { pt: 'Operadores abandonam a máquina para procurar materiais; paragens sem visibilidade nem registo.', fr: 'Les opérateurs quittent leur poste pour chercher matières ; arrêts sans visibilité ni traçabilité.' },
-              { pt: 'Abastecimento reativo quando acaba o material; PCP só e avisado horas depois de uma avaria.', fr: 'Approvisionnement réactif en rupture ; ordonnancement informé plusieurs heures après une panne.' },
+              { pt: 'Abastecimento reativo quando acaba o material; PCP só é avisado horas depois de uma avaria.', fr: 'Approvisionnement réactif en rupture ; ordonnancement informé plusieurs heures après une panne.' },
               { pt: 'Preparação prévia de ordens (Kitting) e regra clara de escalada (Andon) para ressequenciar.', fr: 'Préparation préalable des ordres (Kitting) et règle claire d’escalade (Andon) pour ré-ordonnancer.' },
               { pt: 'Comboio logístico (Mizusumashi) sincronizado com o turno e protocolo rápido de recuperação.', fr: 'Petit train logistique (Mizusumashi) synchronisé au poste et protocole formalisé de rattrapage.' },
-              { pt: 'Reposição puxada (e-Kanban / AGV) e redistribuicao autónoma de carga perante desvios.', fr: 'Réapprovisionnement tiré (e-Kanban / AGV) et redistribution autonome de charge face aux aléas.' },
+              { pt: 'Reposição puxada (e-Kanban / AGV) e redistribuição autónoma de carga perante desvios.', fr: 'Réapprovisionnement tiré (e-Kanban / AGV) et redistribution autonome de charge face aux aléas.' },
             ],
           },
         ],
@@ -980,13 +1008,13 @@
       {
         id: '04',
         short: { pt: '04. Performance & KPIs', fr: '04. Performance & KPIs' },
-        title: { pt: 'Performance, KPIs & Melhoria Continua', fr: 'Performance, KPIs & Amélioration Continue' },
+        title: { pt: 'Performance, KPIs & Melhoria Contínua', fr: 'Performance, KPIs & Amélioration Continue' },
         questions: [
           {
             id: 'P16',
-            principle: { pt: 'Eixo 4 • Monitorização do Entregas no Prazo e Completas (OTIF)', fr: 'Axe 4 • Pilotage du Taux de Service Client (OTIF)' },
+            principle: { pt: 'Eixo 4 • Monitorização de Entregas no Prazo e Completas (OTIF)', fr: 'Axe 4 • Pilotage du Taux de Service Client (OTIF)' },
             text: {
-              pt: 'Como e medido e gerido o cumprimento de prazos e quantidades entregues aos clientes (OTIF)?',
+              pt: 'Como é medido e gerido o cumprimento de prazos e quantidades entregues aos clientes (OTIF)?',
               fr: 'Comment le respect des délais et quantités livrées aux clients (OTIF) est-il mesuré et piloté ?',
             },
             action: {
@@ -995,29 +1023,29 @@
             },
             tool: 'OTIF & PDCA / A3',
             options: [
-              { pt: 'Não existe medição rigorosa de OTIF; avalia-se o servico apenas pelas reclamações de clientes.', fr: 'Aucune mesure rigoureuse de l’OTIF ; le service n’est évalué qu’à travers les réclamations clients.' },
+              { pt: 'Não existe medição rigorosa de OTIF; avalia-se o serviço apenas pelas reclamações de clientes.', fr: 'Aucune mesure rigoureuse de l’OTIF ; le service n’est évalué qu’à travers les réclamations clients.' },
               { pt: 'Cálculo manual mensal em Excel baseado na data de expedição, sem validar a data prometida inicial.', fr: 'Calcul manuel mensuel sous Excel basé sur la date d’expédition sans référence à la date promise initiale.' },
-              { pt: 'OTIF medido semanalmente face a data prometida original, segmentado por familia ou cliente.', fr: 'OTIF mesuré chaque semaine par rapport à la date promise initiale, segmenté par famille ou client.' },
+              { pt: 'OTIF medido semanalmente face à data prometida original, segmentado por família ou cliente.', fr: 'OTIF mesuré chaque semaine par rapport à la date promise initiale, segmenté par famille ou client.' },
               { pt: 'Monitorização diária de OTIF com análise sistemática de causas raiz (produção, fornecedor, transporte).', fr: 'Suivi quotidien de l’OTIF avec analyse systématique des causes racines (atelier, fournisseur, transport).' },
               { pt: 'OTIF preditivo monitorizando encomendas em risco antes da data de entrega com ação preventiva.', fr: 'OTIF prédictif identifiant les commandes à risque avant l’échéance avec actions préventives.' },
             ],
           },
           {
             id: 'P17',
-            principle: { pt: 'Eixo 4 • Gestão de Stocks, Cobertura & Obsolescencia', fr: 'Axe 4 • Maîtrise des Stocks, Couverture & Obsolescence' },
+            principle: { pt: 'Eixo 4 • Gestão de Stocks, Cobertura & Obsolescência', fr: 'Axe 4 • Maîtrise des Stocks, Couverture & Obsolescence' },
             text: {
-              pt: 'Como são definidos e controlados os níveis de stock (materia-prima, WIP e produto acabado)?',
+              pt: 'Como são definidos e controlados os níveis de stock (matéria-prima, WIP e produto acabado)?',
               fr: 'Comment les niveaux de stocks (matières, en-cours WIP et produits finis) sont-ils dimensionnés et pilotés ?',
             },
             action: {
-              pt: 'Classificar referências em matriz ABC/XYZ e definir parametros diferenciados de cobertura (DIO) e stock de segurança.',
+              pt: 'Classificar referências em matriz ABC/XYZ e definir parâmetros diferenciados de cobertura (DIO) e stock de segurança.',
               fr: 'Classer les références selon une matrice ABC/XYZ et définir des règles différenciées de couverture (DIO) et stock de sécurité.',
             },
             tool: 'Rolling Forecast & ABC/XYZ',
             options: [
-              { pt: 'Sem politica de stock; coexistem ruturas críticas e excesso de artigos sem rotacao.', fr: 'Aucune politique de stock ; coexistence de ruptures critiques et de stocks dormants.' },
-              { pt: 'Níveis definidos empiricamente, revistos apenas quando falta espaco físico ou tesouraria.', fr: 'Niveaux fixés empiriquement, révisés uniquement en cas de saturation physique ou tension de trésorerie.' },
-              { pt: 'Politica segmentada (ABC/XYZ) com metas de dias de cobertura (DIO) revistas trimestralmente.', fr: 'Politique segmentée (ABC/XYZ) avec objectifs de couverture (DIO) révisés chaque trimestre.' },
+              { pt: 'Sem política de stock; coexistem ruturas críticas e excesso de artigos sem rotação.', fr: 'Aucune politique de stock ; coexistence de ruptures critiques et de stocks dormants.' },
+              { pt: 'Níveis definidos empiricamente, revistos apenas quando falta espaço físico ou tesouraria.', fr: 'Niveaux fixés empiriquement, révisés uniquement en cas de saturation physique ou tension de trésorerie.' },
+              { pt: 'Política segmentada (ABC/XYZ) com metas de dias de cobertura (DIO) revistas trimestralmente.', fr: 'Politique segmentée (ABC/XYZ) avec objectifs de couverture (DIO) révisés chaque trimestre.' },
               { pt: 'Otimização dinâmica de stocks de segurança conforme variabilidade da procura e lead times reais.', fr: 'Optimisation dynamique des stocks de sécurité selon la variabilité de la demande et les délais réels.' },
               { pt: 'Gestão Multi-Echelon (MEIO) otimizando o capital circulante em toda a cadeia de valor.', fr: 'Optimisation multi-échelons (MEIO) maximisant la rotation du BFR sur l’ensemble de la chaîne.' },
             ],
@@ -1026,20 +1054,20 @@
             id: 'P18',
             principle: { pt: 'Eixo 4 • Fiabilidade da Previsão (WMAPE & Bias)', fr: 'Axe 4 • Fiabilité des Prévisions (WMAPE & Biais)' },
             text: {
-              pt: 'A organizacao mede o erro (WMAPE) e o viés sistemático das previsões de vendas?',
+              pt: 'A organização mede o erro (WMAPE) e o viés sistemático das previsões de vendas?',
               fr: 'L’organisation mesure-t-elle l’erreur (WMAPE) et le biais systématique des prévisions de ventes ?',
             },
             action: {
-              pt: 'Introduzir indicadores WMAPE e Bias na reunião mensal de Demand Review para corrigir desvios sistematicos.',
+              pt: 'Introduzir indicadores WMAPE e Bias na reunião mensal de Demand Review para corrigir desvios sistemáticos.',
               fr: 'Intégrer les indicateurs WMAPE et Biais en revue mensuelle de demande pour corriger les écarts récurrents.',
             },
             tool: 'Rolling Forecast & ABC/XYZ',
             options: [
-              { pt: 'O erro de previsão nunca e medido nem comparado com as vendas reais.', fr: 'L’erreur de prévision n’est jamais mesurée ni confrontée aux ventes réelles.' },
-              { pt: 'Comparacao informal apenas quando há grande excesso ou falta de produto acabado.', fr: 'Comparaison informelle uniquement lors de surstocks majeurs ou de ruptures critiques.' },
-              { pt: 'Medição mensal de Forecast Accuracy (MAPE/WMAPE) e Bias ao nível de familia de produtos.', fr: 'Mesure mensuelle de la précision (WMAPE) et du biais par famille de produits.' },
+              { pt: 'O erro de previsão nunca é medido nem comparado com as vendas reais.', fr: 'L’erreur de prévision n’est jamais mesurée ni confrontée aux ventes réelles.' },
+              { pt: 'Comparação informal apenas quando há grande excesso ou falta de produto acabado.', fr: 'Comparaison informelle uniquement lors de surstocks majeurs ou de ruptures critiques.' },
+              { pt: 'Medição mensal de Forecast Accuracy (MAPE/WMAPE) e Bias ao nível de família de produtos.', fr: 'Mesure mensuelle de la précision (WMAPE) et du biais par famille de produits.' },
               { pt: 'Análise granular (Forecast Value Added - FVA) medindo o impacto real de cada ajuste manual.', fr: 'Analyse granulaire (Forecast Value Added - FVA) évaluant l’apport réel de chaque retouche manuelle.' },
-              { pt: 'Aprendizagem continua com algoritmos que corrigem automaticamente o viés por cliente.', fr: 'Apprentissage continu avec algorithmes corrigeant automatiquement le biais par client.' },
+              { pt: 'Aprendizagem contínua com algoritmos que corrigem automaticamente o viés por cliente.', fr: 'Apprentissage continu avec algorithmes corrigeant automatiquement le biais par client.' },
             ],
           },
           {
@@ -1050,21 +1078,21 @@
               fr: 'Comment les écarts récurrents de délais, capacité ou ruptures matières sont-ils traités ?',
             },
             action: {
-              pt: 'Aplicar análise de Pareto mensal as causas de falha de OTIF e lancar um A3 multifuncional sobre a causa principal.',
+              pt: 'Aplicar análise de Pareto mensal às causas de falha de OTIF e lançar um A3 multifuncional sobre a causa principal.',
               fr: 'Réaliser un Pareto mensuel des causes de non-OTIF et lancer un chantier A3 sur la cause principale.',
             },
             tool: 'OTIF & PDCA / A3',
             options: [
-              { pt: 'Apagam-se incendios diariamente sem atuar nas causas raiz; os mesmos problemas repetem-se.', fr: 'Gestion en mode pompier sans traitement des causes racines ; les mêmes problèmes se répètent.' },
+              { pt: 'Apagam-se incêndios diariamente sem atuar nas causas raiz; os mesmos problemas repetem-se.', fr: 'Gestion en mode pompier sans traitement des causes racines ; les mêmes problèmes se répètent.' },
               { pt: 'Ações corretivas pontuais tomadas individualmente sem validação de eficácia.', fr: 'Actions correctives ponctuelles menées isolément sans vérification d’efficacité.' },
               { pt: 'Análise estruturada (5 Porquês / Pareto) aplicada aos principais motivos de atraso ou rutura.', fr: 'Analyse structurée (5 Pourquoi / Pareto) appliquée aux principales causes de retard ou rupture.' },
-              { pt: 'Ciclos PDCA / A3 multifuncionais entre PCP, Compras, Produção e Comercial com revisao semanal.', fr: 'Cycles PDCA / A3 pluridisciplinaires (Planification, Achats, Production, Commerce) suivis chaque semaine.' },
-              { pt: 'Melhoria continua sistemática integrada na rotina de gestão com prevenção proativa de falhas.', fr: 'Amélioration continue systématique intégrée aux routines managériales avec prévention proactive.' },
+              { pt: 'Ciclos PDCA / A3 multifuncionais entre PCP, Compras, Produção e Comercial com revisão semanal.', fr: 'Cycles PDCA / A3 pluridisciplinaires (Planification, Achats, Production, Commerce) suivis chaque semaine.' },
+              { pt: 'Melhoria contínua sistemática integrada na rotina de gestão com prevenção proativa de falhas.', fr: 'Amélioration continue systématique intégrée aux routines managériales avec prévention proactive.' },
             ],
           },
           {
             id: 'P20',
-            principle: { pt: 'Eixo 4 • Alinhamento de KPIs entre Areas', fr: 'Axe 4 • Alignement des KPIs entre Fonctions' },
+            principle: { pt: 'Eixo 4 • Alinhamento de KPIs entre Áreas', fr: 'Axe 4 • Alignement des KPIs entre Fonctions' },
             text: {
               pt: 'Os indicadores de Comercial, Compras, PCP e Produção convergem ou geram conflitos internos?',
               fr: 'Les indicateurs du Commerce, des Achats, de la Planification et de la Production convergent-ils ?',
@@ -1075,9 +1103,9 @@
             },
             tool: 'OTIF & PDCA / A3',
             options: [
-              { pt: 'Objetivos contraditorios (ex: Compras premia lotes grandes enquanto Produção quer reduzir stock).', fr: 'Objectifs contradictoires (ex. : Achats récompensés sur les gros lots alors que l’atelier vise la baisse des stocks).' },
+              { pt: 'Objetivos contraditórios (ex: Compras premia lotes grandes enquanto Produção quer reduzir stock).', fr: 'Objectifs contradictoires (ex. : Achats récompensés sur les gros lots alors que l’atelier vise la baisse des stocks).' },
               { pt: 'Cada direção acompanha apenas os seus KPIs departamentais em silos.', fr: 'Chaque direction pilote uniquement ses propres indicateurs en silo.' },
-              { pt: 'Painel de bordo partilhado revisto no PIC (S&OP) combinando Servico (OTIF), Stock e Eficiência.', fr: 'Tableau de bord partagé revu en PIC (S&OP) combinant Service (OTIF), Stocks et Efficience.' },
+              { pt: 'Painel de bordo partilhado revisto no PIC (S&OP) combinando Serviço (OTIF), Stock e Eficiência.', fr: 'Tableau de bord partagé revu en PIC (S&OP) combinant Service (OTIF), Stocks et Efficience.' },
               { pt: 'KPIs em cascata alinhados do nível executivo ao Gemba com responsabilidade partilhada pelo OTIF.', fr: 'KPIs déclinés en cascade de la direction au Gemba avec responsabilité partagée sur l’OTIF.' },
               { pt: 'Governação orientada ao fluxo global de valor e retorno sobre o capital empregue (ROCE).', fr: 'Gouvernance pilotée par la performance globale du flux de valeur et la rentabilité des capitaux (ROCE).' },
             ],
@@ -1093,20 +1121,20 @@
             id: 'P21',
             principle: { pt: 'Eixo 5 • Fiabilidade de Listas de Materiais (BOM) & Roteiros', fr: 'Axe 5 • Fiabilité des Nomenclatures (BOM) & Gammes' },
             text: {
-              pt: 'Qual o nível de precisao das estruturas de produto (BOM) e roteiros de fabrico no sistema?',
+              pt: 'Qual o nível de precisão das estruturas de produto (BOM) e roteiros de fabrico no sistema?',
               fr: 'Quel est le degré de fiabilité des nomenclatures (BOM) et gammes opératoires dans le système ?',
             },
             action: {
-              pt: 'Auditar as BOMs e roteiros dos produtos classe A (80% do volume) corrigindo divergências face a realidade física.',
+              pt: 'Auditar as BOMs e roteiros dos produtos classe A (80% do volume) corrigindo divergências face à realidade física.',
               fr: 'Auditer les nomenclatures et gammes des produits classe A (80 % des volumes) pour corriger les écarts terrain.',
             },
             tool: 'Master Data & Inventário Cíclico',
             options: [
-              { pt: 'BOMs e roteiros desatualizados ou inexistentes; o planeamento depende do conhecimento tacito.', fr: 'Nomenclatures et gammes obsolètes ou inexistantes ; la planification repose sur la mémoire des équipes.' },
-              { pt: 'Muitos erros de consumo e operações exigindo correcoes manuais constantes.', fr: 'Nombreuses erreurs de consommation et d’opérations exigeant des retraitements manuels permanents.' },
-              { pt: 'BOMs e roteiros estruturados (>90% precisao) com processo formal de alteração (ECO).', fr: 'Nomenclatures et gammes structurées (>90 % fiables) avec processus formel de modification (ECO).' },
-              { pt: 'Elevada precisao (>97%) auditada periodicamente com tempos padrão validados no terreno.', fr: 'Haute fiabilité (>97 %) auditée régulièrement avec temps standards validés sur le terrain.' },
-              { pt: 'Gemeo digital e dados mestres sincronizados automaticamente entre Engenharia, ERP e fábrica.', fr: 'Jumeau numérique et données techniques synchronisés automatiquement entre Bureau d’Études, ERP et atelier.' },
+              { pt: 'BOMs e roteiros desatualizados ou inexistentes; o planeamento depende do conhecimento tácito.', fr: 'Nomenclatures et gammes obsolètes ou inexistantes ; la planification repose sur la mémoire des équipes.' },
+              { pt: 'Muitos erros de consumo e operações exigindo correções manuais constantes.', fr: 'Nombreuses erreurs de consommation et d’opérations exigeant des retraitements manuels permanents.' },
+              { pt: 'BOMs e roteiros estruturados (>90% precisão) com processo formal de alteração (ECO).', fr: 'Nomenclatures et gammes structurées (>90 % fiables) avec processus formel de modification (ECO).' },
+              { pt: 'Elevada precisão (>97%) auditada periodicamente com tempos padrão validados no terreno.', fr: 'Haute fiabilité (>97 %) auditée régulièrement avec temps standards validés sur le terrain.' },
+              { pt: 'Gémeo digital e dados mestres sincronizados automaticamente entre Engenharia, ERP e fábrica.', fr: 'Jumeau numérique et données techniques synchronisés automatiquement entre Bureau d’Études, ERP et atelier.' },
             ],
           },
           {
@@ -1133,27 +1161,27 @@
             id: 'P23',
             principle: { pt: 'Eixo 5 • Atualização de Tempos Ciclo & Lead Times', fr: 'Axe 5 • Mise à Jour des Temps de Cycle & Délais' },
             text: {
-              pt: 'Os parametros de cadência, tempos de setup e lead times no sistema refletem a realidade atual?',
+              pt: 'Os parâmetros de cadência, tempos de setup e lead times no sistema refletem a realidade atual?',
               fr: 'Les cadences, temps de réglage et délais paramétrés dans le système reflètent-ils la réalité actuelle ?',
             },
             action: {
-              pt: 'Recalibrar tempos ciclo e lead times reais das 20 principais referências no ERP com base nos registos dos ultimos 3 meses.',
+              pt: 'Recalibrar tempos ciclo e lead times reais das 20 principais referências no ERP com base nos registos dos últimos 3 meses.',
               fr: 'Recalibrer les temps de cycle et délais réels des 20 références majeures dans l’ERP sur la base des 3 derniers mois.',
             },
             tool: 'Master Data & Inventário Cíclico',
             options: [
-              { pt: 'Parametros estaticos definidos há anos e nunca revistos.', fr: 'Paramètres figés depuis des années et jamais actualisés.' },
-              { pt: 'Atualizações esporadicas apenas após grandes investimentos ou reclamações.', fr: 'Mises à jour ponctuelles uniquement après investissement majeur ou crise.' },
-              { pt: 'Revisao semestral dos tempos padrão, taxas de refugo e lead times de fornecedores.', fr: 'Révision semestrielle des temps standards, taux de rebut et délais fournisseurs.' },
-              { pt: 'Monitorização continua entre tempo teórico e tempo real alimentando a recalibracao.', fr: 'Comparaison continue temps théorique vs réel alimentant le recalibrage de la planification.' },
-              { pt: 'Calibração dinâmica automática dos parametros com base no desempenho histórico real.', fr: 'Recalibrage dynamique automatique des paramètres à partir des performances historiques réelles.' },
+              { pt: 'Parâmetros estáticos definidos há anos e nunca revistos.', fr: 'Paramètres figés depuis des années et jamais actualisés.' },
+              { pt: 'Atualizações esporádicas apenas após grandes investimentos ou reclamações.', fr: 'Mises à jour ponctuelles uniquement après investissement majeur ou crise.' },
+              { pt: 'Revisão semestral dos tempos padrão, taxas de refugo e lead times de fornecedores.', fr: 'Révision semestrielle des temps standards, taux de rebut et délais fournisseurs.' },
+              { pt: 'Monitorização contínua entre tempo teórico e tempo real alimentando a recalibração.', fr: 'Comparaison continue temps théorique vs réel alimentant le recalibrage de la planification.' },
+              { pt: 'Calibração dinâmica automática dos parâmetros com base no desempenho histórico real.', fr: 'Recalibrage dynamique automatique des paramètres à partir des performances historiques réelles.' },
             ],
           },
           {
             id: 'P24',
             principle: { pt: 'Eixo 5 • Integração ERP / APS / MES (Zero Excel Paralelo)', fr: 'Axe 5 • Intégration ERP / APS / MES (Zéro Excel Parallèle)' },
             text: {
-              pt: 'Qual o grau de integração dos sistemas que suportam o planeamento (eliminacao de folhas Excel paralelas)?',
+              pt: 'Qual o grau de integração dos sistemas que suportam o planeamento (eliminação de folhas Excel paralelas)?',
               fr: 'Quel est le niveau d’intégration des systèmes supportant la planification (suppression des Excel parallèles) ?',
             },
             action: {
@@ -1162,7 +1190,7 @@
             },
             tool: 'Master Data & Inventário Cíclico',
             options: [
-              { pt: 'Planeamento gerido quase integralmente em multiplas folhas de Excel desligadas do ERP.', fr: 'Planification gérée quasi intégralement sur de multiples fichiers Excel déconnectés de l’ERP.' },
+              { pt: 'Planeamento gerido quase integralmente em múltiplas folhas de Excel desligadas do ERP.', fr: 'Planification gérée quasi intégralement sur de multiples fichiers Excel déconnectés de l’ERP.' },
               { pt: 'ERP usado apenas para faturação e contabilidade; exportações manuais para planear.', fr: 'ERP utilisé uniquement pour la facturation et la comptabilité ; exports manuels pour planifier.' },
               { pt: 'ERP central estruturado com fluxos de dados definidos entre Comercial, Compras e Produção.', fr: 'ERP central structuré avec flux de données définis entre Commerce, Achats et Production.' },
               { pt: 'Integração fluida entre ERP, ferramenta especializada APS e recolha fabril (MES).', fr: 'Intégration fluide entre ERP, outil spécialisé APS et suivi d’atelier (MES).' },
@@ -1173,16 +1201,16 @@
             id: 'P25',
             principle: { pt: 'Eixo 5 • Apontamento de Produção & Governação Master Data', fr: 'Axe 5 • Déclaration de Production & Gouvernance Master Data' },
             text: {
-              pt: 'Com que rigor o avanço das ordens e apontado e como e governada a criação de dados mestres?',
+              pt: 'Com que rigor o avanço das ordens é apontado e como é governada a criação de dados mestres?',
               fr: 'Avec quelle rigueur l’avancement des OF est-il déclaré et comment la création des données techniques est-elle gouvernée ?',
             },
             action: {
-              pt: 'Garantir apontamento de ordens no proprio turno e definir matriz RACI bloqueando ativação de artigos incompletos.',
+              pt: 'Garantir apontamento de ordens no próprio turno e definir matriz RACI bloqueando ativação de artigos incompletos.',
               fr: 'Garantir la déclaration à chaque fin de poste et définir un RACI bloquant tout article incomplet.',
             },
             tool: 'Master Data & Inventário Cíclico',
             options: [
-              { pt: 'Registos em papel lancados dias depois; qualquer utilizador altera parametros sem controlo.', fr: 'Relevés papier saisis plusieurs jours après ; tout utilisateur modifie des paramètres sans contrôle.' },
+              { pt: 'Registos em papel lançados dias depois; qualquer utilizador altera parâmetros sem controlo.', fr: 'Relevés papier saisis plusieurs jours après ; tout utilisateur modifie des paramètres sans contrôle.' },
               { pt: 'Apontamento manual no fim do turno com erros; artigos criados com campos incompletos.', fr: 'Déclaration manuelle en fin de poste avec erreurs ; articles créés avec champs incomplets.' },
               { pt: 'Apontamento sistemático por ordem no turno e workflow formal para criação de dados mestres.', fr: 'Déclaration systématique par OF dans le poste et workflow formel pour les données techniques.' },
               { pt: 'Captura no posto (terminais MES / leitores) em tempo real e indicadores de qualidade de dados.', fr: 'Saisie au poste (terminaux MES / douchettes) en temps réel et indicateurs de qualité Master Data.' },
@@ -1193,14 +1221,14 @@
       },
     ];
 
-    // Fichas tecnicas ferramentas Planeamento Integrado
+    // Fichas técnicas ferramentas Planeamento Integrado
     const TOOLS_TECHNICAL_SPECS = {
       'Ciclo PIC (S&OP) / IBP': {
         principleTag: { pt: 'Eixo 1 • Governação Tática', fr: 'Axe 1 • Gouvernance Tactique' },
         title: 'Ciclo Mensal PIC (S&OP) (4 Etapas) & Plano Único',
         pt: {
-          what: 'Processo mensal estruturado em 4 rituais (Revisao da Procura, Revisao de Capacidade/Supply, Pre-PIC (S&OP) e Reunião Executiva) que reconcilia volumes e financas.',
-          when: 'Todos os meses com calendario fixo (semanas 1 a 4) cobrindo um horizonte deslizante de 12 a 18 meses.',
+          what: 'Processo mensal estruturado em 4 rituais (Revisão da Procura, Revisão de Capacidade/Supply, Pre-PIC (S&OP) e Reunião Executiva) que reconcilia volumes e finanças.',
+          when: 'Todos os meses com calendário fixo (semanas 1 a 4) cobrindo um horizonte deslizante de 12 a 18 meses.',
           impact: 'Eliminar planos paralelos entre Comercial e Produção, antecipar gargalos e alinhar o plano operacional ao orçamento.',
         },
         fr: {
@@ -1213,9 +1241,9 @@
         principleTag: { pt: 'Eixo 1 & 4 • Procura & Stocks', fr: 'Axe 1 & 4 • Demande & Stocks' },
         title: 'Rolling Forecast 12 Meses & Segmentação ABC/XYZ',
         pt: {
-          what: 'Combinacao de previsão deslizante a 12 meses com classificacao cruzada dos artigos por valor/volume (ABC) e volatilidade da procura (XYZ).',
-          when: 'Atualizado mensalmente no Demand Review e revisto trimestralmente para recalibrar politicas de stock.',
-          impact: 'Focar o esforco analitico nos artigos A/X críticos, reduzir obsolescencia e dimensionar stocks de segurança com rigor.',
+          what: 'Combinação de previsão deslizante a 12 meses com classificação cruzada dos artigos por valor/volume (ABC) e volatilidade da procura (XYZ).',
+          when: 'Atualizado mensalmente no Demand Review e revisto trimestralmente para recalibrar políticas de stock.',
+          impact: 'Focar o esforço analítico nos artigos A/X críticos, reduzir obsolescência e dimensionar stocks de segurança com rigor.',
         },
         fr: {
           what: 'Combinaison d’une prévision glissante à 12 mois avec une segmentation croisée valeur/volume (ABC) et volatilité de la demande (XYZ).',
@@ -1227,9 +1255,9 @@
         principleTag: { pt: 'Eixo 2 • Estabilidade MPS', fr: 'Axe 2 • Stabilité PDP' },
         title: 'Barreiras de Tempo (Time Fences) & RCCP',
         pt: {
-          what: 'Regras de congelamento do Plano Mestre (zona firme vs. negociável) associadas a verificação de carga vs. capacidade crítica (Rough-Cut Capacity Planning).',
-          when: 'Semanalmente antes de libertar o MPS firme para o MRP e para o chao de fábrica.',
-          impact: 'Proteger a fábrica contra alterações de ultima hora, evitar sobrecargas ocultas e estabilizar o abastecimento.',
+          what: 'Regras de congelamento do Plano Mestre (zona firme vs. negociável) associadas à verificação de carga vs. capacidade crítica (Rough-Cut Capacity Planning).',
+          when: 'Semanalmente antes de libertar o MPS firme para o MRP e para o chão de fábrica.',
+          impact: 'Proteger a fábrica contra alterações de última hora, evitar sobrecargas ocultas e estabilizar o abastecimento.',
         },
         fr: {
           what: 'Règles de gel du Plan Directeur (zone ferme vs négociable) couplées au contrôle charge/capacité critique (RCCP).',
@@ -1239,11 +1267,11 @@
       },
       'Drum-Buffer-Rope & ATP': {
         principleTag: { pt: 'Eixo 2 • Gargalos & Promessa', fr: 'Axe 2 • Goulots & Promesse' },
-        title: 'Subordinacao ao Gargalo (DBR) & Cálculo ATP',
+        title: 'Subordinação ao Gargalo (DBR) & Cálculo ATP',
         pt: {
           what: 'Cadenciamento do plano mestre pelo ritmo do recurso gargalo (Drum), protegido por um buffer temporal (Buffer), aliado ao cálculo objetivo de disponibilidade (ATP).',
           when: 'Na programação semanal do MPS e no momento de confirmar prazos de entrega de novas encomendas.',
-          impact: 'Maximizar o throughput global da fábrica e garantir promessas de prazo fiaveis aos clientes.',
+          impact: 'Maximizar o throughput global da fábrica e garantir promessas de prazo fiáveis aos clientes.',
         },
         fr: {
           what: 'Cadencement du plan directeur sur le rythme du goulot (Drum), protégé par un tampon temps (Buffer), couplé au calcul objectif de disponibilité (ATP).',
@@ -1255,8 +1283,8 @@
         principleTag: { pt: 'Eixo 3 • Programação Fina', fr: 'Axe 3 • Ordonnancement Fin' },
         title: 'Sequenciação Fina por Recurso & Redução de Setup (SMED)',
         pt: {
-          what: 'Ordenacao detalhada das ordens de fabrico por máquina/turno segundo matrizes de troca, apoiada por projetos SMED para converter operações internas em externas.',
-          when: 'Diariamente no horizonte firme de 24–72h e em chantiers SMED nos equipamentos gargalo.',
+          what: 'Ordenação detalhada das ordens de fabrico por máquina/turno segundo matrizes de troca, apoiada por projetos SMED para converter operações internas em externas.',
+          when: 'Diariamente no horizonte firme de 24–72h e em projetos SMED nos equipamentos gargalo.',
           impact: 'Libertar capacidade produtiva oculta, reduzir lotes mínimos e aumentar a adesão ao programa.',
         },
         fr: {
@@ -1269,9 +1297,9 @@
         principleTag: { pt: 'Eixo 3 • Execução Gemba', fr: 'Axe 3 • Exécution Gemba' },
         title: 'Quadro SQCDP Hora a Hora & Preparação Kitting',
         pt: {
-          what: 'Acompanhamento visual de pe (10 min/dia) da adesão a sequência no Gemba, combinado com preparação prévia de materiais e ferramentas (Kitting) antes do turno.',
-          when: 'Diariamente no arranque de cada turno e 1 turno antes do inicio de cada ordem.',
-          impact: 'Eliminar paragens por procura de materiais/ferramentas e acelerar a reação a desvios no proprio turno.',
+          what: 'Acompanhamento visual de pé (10 min/dia) da adesão à sequência no Gemba, combinado com preparação prévia de materiais e ferramentas (Kitting) antes do turno.',
+          when: 'Diariamente no arranque de cada turno e 1 turno antes do início de cada ordem.',
+          impact: 'Eliminar paragens por procura de materiais/ferramentas e acelerar a reação a desvios no próprio turno.',
         },
         fr: {
           what: 'Suivi visuel debout (10 min/jour) du respect de séquence au Gemba, combiné à la préparation préalable des kits matières/outillages (Kitting).',
@@ -1280,12 +1308,12 @@
         },
       },
       'OTIF & PDCA / A3': {
-        principleTag: { pt: 'Eixo 4 • Servico & Causa Raiz', fr: 'Axe 4 • Service & Cause Racine' },
+        principleTag: { pt: 'Eixo 4 • Serviço & Causa Raiz', fr: 'Axe 4 • Service & Cause Racine' },
         title: 'Monitorização OTIF Real & Resolução Estruturada A3',
         pt: {
-          what: 'Medição rigorosa das entregas no prazo e completas (OTIF) face a data prometida inicial, associada a análise Pareto e ciclos PDCA/A3 multifuncionais.',
+          what: 'Medição rigorosa das entregas no prazo e completas (OTIF) face à data prometida inicial, associada a análise Pareto e ciclos PDCA/A3 multifuncionais.',
           when: 'Medição semanal do OTIF e abertura imediata de A3 sobre os top 3 motivos de falha.',
-          impact: 'Elevar a satisfacao e fidelização dos clientes atacando causas sistémicas entre PCP, Compras e Produção.',
+          impact: 'Elevar a satisfação e fidelização dos clientes atacando causas sistémicas entre PCP, Compras e Produção.',
         },
         fr: {
           what: 'Mesure rigoureuse des livraisons à l’heure et complètes (OTIF) vs date promise initiale, couplée à un Pareto et des cycles PDCA/A3 transverses.',
@@ -1297,8 +1325,8 @@
         principleTag: { pt: 'Eixo 5 • Dados Mestres & ERP', fr: 'Axe 5 • Données Techniques & ERP' },
         title: 'Saneamento Master Data & Inventário Cíclico ABC',
         pt: {
-          what: 'Governação formal de BOMs, roteiros, tempos ciclo e lead times no ERP, apoiada por contagens cíclicas semanais e eliminacao de Excel paralelo.',
-          when: 'Contagem cíclica semanal nos artigos classe A e revisao trimestral de parametros técnicos.',
+          what: 'Governação formal de BOMs, roteiros, tempos ciclo e lead times no ERP, apoiada por contagens cíclicas semanais e eliminação de Excel paralelo.',
+          when: 'Contagem cíclica semanal nos artigos classe A e revisão trimestral de parâmetros técnicos.',
           impact: 'Garantir que o MRP/APS calcula necessidades reais, eliminando compras erradas e ruturas por stock fantasma.',
         },
         fr: {
@@ -1338,16 +1366,16 @@
         navQuiz: '02. Questionário',
         navRadar: '03. Radar & Plano',
         backLink: 'Avaliações de Maturidade',
-        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
+        heroKicker: 'FERRAMENTA DE DIAGNÓSTICO OPEX LEAN',
         heroTitle: 'MATURIDADE EM PLANEAMENTO INTEGRADO',
         heroDesc: 'Avaliação estruturada da cadeia de planeamento ponta a ponta — do PIC (S&OP) ao MPS/APS, Programação Fina no Gemba, KPIs (OTIF e Stocks) e Dados Mestres ERP. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
         stat1: 'PILARES FLUXO',
         stat2: 'PERGUNTAS',
-        stat3: 'DURACAO',
-        stat4: 'NIVEIS MATURIDADE',
+        stat3: 'DURAÇÃO',
+        stat4: 'NÍVEIS MATURIDADE',
         btnStart: 'Iniciar Diagnóstico (25 Perguntas)',
         btnDemo: 'Ver Exemplo Radar',
-        scaleHeader: 'ESCALA DE MATURIDADE EM PLANEAMENTO — NIVEIS 1 A 5',
+        scaleHeader: 'ESCALA DE MATURIDADE EM PLANEAMENTO — NÍVEIS 1 A 5',
         card1Title: 'Questionário',
         card1Desc: '25 práticas observáveis (5 perguntas por cada um dos 5 pilares de Planeamento Integrado). Para cada questão, selecione a afirmação de 1 a 5 que reflete a realidade operacional.',
         card2Title: 'Pontuação',
@@ -1360,18 +1388,20 @@
         btnEditAnswers: '✎ Rever Respostas',
         radarCopyBtn: '📋 Copiar Resumo',
         radarPrintBtn: '🖨 Exportar / PDF',
-        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        globalScoreLabel: 'ÍNDICE GLOBAL DE MATURIDADE',
         legendOrg: 'O Seu Planeamento',
         legendBench: 'Benchmark (3.50)',
         axesBreakdownTitle: 'Análise de Gaps nos 5 Eixos',
         axesAvgHint: 'Média de 5 perguntas / eixo',
-        roadmapKicker: 'ROTEIRO PRATICO GEMBA-FIRST',
+        roadmapKicker: 'ROTEIRO PRÁTICO GEMBA-FIRST',
         roadmapTitle: 'Plano de Ação Prioritário por Horizonte',
         toolHint: 'Clique nas ferramentas para ver a ficha prática',
-        drawerWhatLabel: 'O QUE E',
+        drawerWhatLabel: 'O QUE É',
         drawerWhenLabel: 'QUANDO APLICAR',
         drawerImpactLabel: 'IMPACTO NO TERRENO & P&L',
         drawerCloseBtn: 'Fechar',
+        contactStripPrompt: 'Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:',
+        contactCalendarBtn: 'Calendário Direto',
       },
       fr: {
         navIntro: '01. Présentation',
@@ -1412,6 +1442,8 @@
         drawerWhenLabel: 'QUAND L’APPLIQUER',
         drawerImpactLabel: 'IMPACT TERRAIN & P&L',
         drawerCloseBtn: 'Fermer',
+        contactStripPrompt: 'Partagez ce diagnostic ou planifiez un créneau direct avec Armandino Seixas :',
+        contactCalendarBtn: 'Agenda Direct',
       },
     };
 
@@ -1510,6 +1542,8 @@
 
       const btnPt = document.getElementById('btn-pt');
       const btnFr = document.getElementById('btn-fr');
+      if (btnPt) btnPt.setAttribute('aria-pressed', currentLang === 'pt' ? 'true' : 'false');
+      if (btnFr) btnFr.setAttribute('aria-pressed', currentLang === 'fr' ? 'true' : 'false');
       btnPt.className = lang === 'pt'
         ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
         : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
@@ -1818,7 +1852,7 @@
           warningEl.classList.remove('hidden');
           if (warningText) {
             warningText.textContent = lang === 'pt'
-              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor mínimo (1.00).`
               : `Vous avez répondu à ${metrics.totalAnswered} sur 25 questions. Les questions en attente prennent la valeur minimale (1.00).`;
           }
         } else {
@@ -1827,7 +1861,7 @@
       }
 
       document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
-      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NÍVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
       document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
 
       drawRadarChart(metrics.axisResults);
@@ -1908,8 +1942,8 @@
                   <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
                   <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
                   <div class="pt-1">
-                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
-                      ⚙ ${item.tool}
+                    <button type="button" data-tool-key="${escapeHtml(item.tool)}" onclick="openToolDrawer(this.getAttribute('data-tool-key'))" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${escapeHtml(item.tool)}
                     </button>
                   </div>
                 </div>
@@ -1918,6 +1952,8 @@
           </div>
         `).join('');
       }
+
+      updateContactLinks(metrics);
     }
 
     function selectAxisAndGo(idx) {
@@ -2009,6 +2045,13 @@
     function openToolDrawer(toolKey) {
       const spec = TOOLS_TECHNICAL_SPECS[toolKey];
       if (!spec) return;
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'OPEX_OPEN_TOOL_MODAL', toolKey, spec }, '*');
+          return;
+        } catch (e) {}
+      }
       const content = spec[currentLang];
       document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
       document.getElementById('drawer-tool-title').textContent = spec.title;
@@ -2016,6 +2059,7 @@
       document.getElementById('drawer-when-text').textContent = content.when;
       document.getElementById('drawer-impact-text').textContent = content.impact;
       document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+      document.getElementById('drawer-close-x')?.focus();
     }
 
     function closeToolDrawer(event) {
@@ -2023,37 +2067,100 @@
       document.getElementById('tool-drawer-overlay').classList.add('hidden');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('tool-drawer-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          closeToolDrawer();
+        }
+      }
+    });
+
     // =========================================================================
-    // EXPORTACAO (COPIAR & PDF)
+    // EXPORTAÇÃO (COPIAR, CONTACTO & PDF)
     // =========================================================================
-    function copyReportSummary() {
+    function buildSummaryLines(metrics) {
       const lang = currentLang;
-      const metrics = computeMetrics();
-      const lines = [
-        `OPEX LEAN · MATURIDADE EM PLANEAMENTO INTEGRADO (opex-lean.eu)`,
-        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+      return [
+        `OPEX LEAN · ${lang === 'pt' ? 'MATURIDADE EM PLANEAMENTO INTEGRADO' : 'MATURITÉ EN PLANIFICATION INTÉGRÉE'} (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Indice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
         '',
-        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        ...metrics.axisResults.map((a) => `- ${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
         '',
         `${lang === 'pt' ? 'Top 3 Prioridades Gemba-First:' : 'Top 3 Priorités Gemba-First :'}`,
         ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
-      ];
+      ].join('\n');
+    }
 
+    function updateContactLinks(metrics) {
+      const lang = currentLang;
+      const summary = buildSummaryLines(metrics);
+      const subject = lang === 'pt'
+        ? `Diagnóstico Planeamento Integrado OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`
+        : `Diagnostic Planification Intégrée OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`;
+      const waEl = document.getElementById('contact-whatsapp-link');
+      const mailEl = document.getElementById('contact-email-link');
+      if (waEl) waEl.href = `https://wa.me/351912771681?text=${encodeURIComponent(summary)}`;
+      if (mailEl) mailEl.href = `mailto:geral@opex-lean.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+    }
+
+    function buildExportData(metrics) {
+      const lang = currentLang;
+      return {
+        title: lang === 'pt'
+          ? 'Maturidade em Planeamento Integrado'
+          : 'Maturité en Planification Intégrée',
+        subtitle: lang === 'pt'
+          ? 'Síntese Executiva & Plano de Ação Terreno'
+          : "Synthèse Exécutive & Plan d'Action Terrain",
+        globalScore: {
+          value: `${metrics.globalScore.toFixed(2)} / 5.00`,
+          label: lang === 'pt' ? 'ÍNDICE GLOBAL DE MATURIDADE' : 'INDICE GLOBAL DE MATURITÉ',
+          interpretation: `${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]}`,
+        },
+        summaryText: metrics.levelObj.description[lang],
+        metrics: metrics.axisResults.map((a) => ({
+          label: `${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]})`,
+          value: `${a.score.toFixed(2)} / 5.00`,
+          max: 5,
+          percentage: (a.score / 5) * 100,
+        })),
+        recommendations: metrics.priorities.slice(0, 6).map(
+          (p) => `[${p.axisShort} · ${p.id}] ${p.action[lang]}`
+        ),
+        lang: lang === 'fr' ? 'fr-FR' : 'pt-PT',
+        fileNamePrefix: 'Planification-Supply-Chain',
+      };
+    }
+
+    function copyReportSummary(btn) {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarCopyBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerCopy(targetBtn, buildExportData(metrics));
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
+        return;
+      }
       const ta = document.createElement('textarea');
-      ta.value = lines.join('\n');
+      ta.value = buildSummaryLines(metrics);
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
       } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function exportPrintableReport() {
-      window.print();
+    function exportPrintableReport(btn) {
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarPrintBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerPdf(targetBtn, buildExportData(metrics));
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {

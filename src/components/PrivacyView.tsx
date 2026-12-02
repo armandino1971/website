@@ -167,7 +167,7 @@ export function PrivacyView({ lang, onNavigate }: PrivacyViewProps) {
               <div>
                 <h3 className="font-bold text-opex-dark text-lg mb-2">2. Activité professionnelle</h3>
                 <p>
-                  Conseil opérationnel en amélioration de la performance, Lean Management, Supply Chain, Lean Services, direction de transition et formation terrain pour les entreprises industrielles, logistiques et de services dans l’espace francophone et lusophone (France, Portugal, Belgique, Maroc, Tunisie, Brésil, Angola, Mozambique) ainsi qu’à l’international sur demande.
+                  Conseil opérationnel en amélioration de la performance, Lean Management, Supply Chain, direction de transition et formation terrain pour les entreprises industrielles, logistiques et de services en France, au Portugal, en Belgique et partout en Europe sur demande.
                 </p>
               </div>
 
@@ -325,7 +325,7 @@ export function PrivacyView({ lang, onNavigate }: PrivacyViewProps) {
               <div>
                 <h3 className="font-bold text-opex-dark text-lg mb-2">2. Atividade profissional</h3>
                 <p>
-                  Prestação de serviços de consultoria em melhoria da performance operacional, gestão Lean, redução de custos operacionais (OPEX), formação em metodologias de melhoria contínua e acompanhamento à transformação operacional, dirigidos a empresas industriais, logísticas e de serviços nos países de língua portuguesa e francesa (Portugal, França, Bélgica, Marrocos, Tunísia, Brasil, Angola, Moçambique) e internacionalmente sob consulta.
+                  Prestação de serviços de consultoria em melhoria da performance operacional, gestão Lean, Supply Chain, gestão de transição e formação no terreno dirigidos a empresas industriais, logísticas e de serviços em Portugal, França, Bélgica e Europa sob consulta.
                 </p>
               </div>
 

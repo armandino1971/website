@@ -23,6 +23,12 @@ import {
 } from 'lucide-react';
 import { AppView, Language, TechnicalToolSpec } from '../types';
 import { useModalA11y } from '../utils/useModalA11y';
+import { ToolHeroBanner } from './ToolHeroBanner';
+import {
+  DiagnosticExportData,
+  copyDiagnosticSummary,
+  exportDiagnosticPdf,
+} from '../utils/diagnosticExport';
 
 const ToolsCatalogModal = lazy(() =>
   import('./ToolsCatalogModal').then((m) => ({ default: m.ToolsCatalogModal }))
@@ -152,10 +158,13 @@ export function PrinciplesView({ lang, onChangeLang, onNavigate }: PrinciplesVie
   const [drawerTool, setDrawerTool] = useState<TechnicalToolSpec | null>(null);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [isCopied, setIsCopied] = useState(false);
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
 
   const drawerModalRef = useRef<HTMLDivElement>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   useModalA11y(drawerTool !== null, drawerModalRef, () => setDrawerTool(null));
 
@@ -178,6 +187,7 @@ export function PrinciplesView({ lang, onChangeLang, onNavigate }: PrinciplesVie
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     };
   }, []);
 
@@ -353,44 +363,66 @@ export function PrinciplesView({ lang, onChangeLang, onNavigate }: PrinciplesVie
     }
   };
 
-  const copyExecutiveReport = async () => {
-    const scoreStr = effectiveGlobalScore.toFixed(2);
-    const header = isFr
-      ? `OPEX LEAN — DIAGNOSTIC MATURITÉ 6 AXES (30 QUESTIONS) : ${scoreStr} / 5.00 (${currentMaturity.title.fr})\n`
-      : `OPEX LEAN — DIAGNÓSTICO MATURIDADE 6 EIXOS (30 PERGUNTAS): ${scoreStr} / 5.00 (${currentMaturity.title.pt})\n`;
-    const axisLines = axisStats
-      .map(
-        (s) =>
-          `- ${s.axis.title[lang]}: ${s.score.toFixed(2)}/5.00 (Benchmark ${INDUSTRY_BENCHMARK.toFixed(2)} | ${s.answeredCount}/5)`
-      )
-      .join('\n');
-    const topIssues = [
+  const getDiagnosticExportData = (): DiagnosticExportData => {
+    const levelLabel = currentMaturity.title[lang];
+    const topRecs = [
       ...prioritizedActionsByHorizon['0-30'],
       ...prioritizedActionsByHorizon['30-90'],
+      ...prioritizedActionsByHorizon['90+'],
     ]
-      .slice(0, 4)
+      .slice(0, 8)
       .map(
-        (item, i) =>
-          `  #${i + 1} [${item.question.horizon}d] ${item.question.title[lang]} — ${item.question.actionHint[lang]}`
-      )
-      .join('\n');
-    const fullText = `${header}${'='.repeat(58)}\n${axisLines}\n\n${
-      isFr ? 'Priorités Gemba-First :' : 'Prioridades Gemba-First:'
-    }\n${topIssues}\n\nhttps://opex-lean.eu/?view=principles${isFr ? '&lang=fr' : ''}`;
+        (item) =>
+          `[${item.question.horizon}${isFr ? 'j' : 'd'}] ${item.question.title[lang]} — ${item.question.actionHint[lang]}`
+      );
 
-    try {
-      await navigator.clipboard.writeText(fullText);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = fullText;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
+    return {
+      title: isFr
+        ? 'Diagnostic Maturite Lean 6 Axes (30 Questions)'
+        : 'Diagnostico Maturidade Lean 6 Eixos (30 Perguntas)',
+      subtitle: isFr
+        ? "Synthese Executive & Plan d'Action Terrain"
+        : 'Sintese Executiva & Plano de Acao Terreno',
+      globalScore: {
+        value: `${effectiveGlobalScore.toFixed(2)} / 5.00`,
+        label: isFr ? 'INDICE GLOBAL DE MATURITÉ' : 'ÍNDICE GLOBAL DE MATURIDADE',
+        interpretation: `${levelLabel} (Benchmark ${INDUSTRY_BENCHMARK.toFixed(2)})`,
+      },
+      summaryText: currentMaturity.summary[lang],
+      metrics: axisStats.map((s) => ({
+        label: s.axis.title[lang],
+        value: `${s.score.toFixed(2)} / 5.00`,
+        max: 5,
+        percentage: (s.score / 5) * 100,
+      })),
+      recommendations: topRecs,
+      lang: isFr ? 'fr-FR' : 'pt-PT',
+      fileNamePrefix: 'Maturite-Lean-6-Axes',
+    };
+  };
+
+  const copyExecutiveReport = async () => {
+    const ok = await copyDiagnosticSummary(getDiagnosticExportData());
+    if (ok) {
+      setIsCopied(true);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setIsCopied(false), 2500);
+      showToast(isFr ? '✓ Résumé copié !' : '✓ Resumo copiado!');
+    } else {
+      showToast(isFr ? 'Impossible de copier automatiquement.' : 'Não foi possível copiar automaticamente.');
     }
-    showToast(isFr ? 'Rapport exécutif copié !' : 'Relatório executivo copiado!');
+  };
+
+  const handleExportPdf = () => {
+    if (isExportingPdf) return;
+    setIsExportingPdf(true);
+    const exportData = getDiagnosticExportData();
+    window.setTimeout(() => {
+      exportDiagnosticPdf(exportData);
+      window.setTimeout(() => {
+        setIsExportingPdf(false);
+      }, 600);
+    }, 60);
   };
 
   const exportJson = () => {
@@ -742,30 +774,36 @@ export function PrinciplesView({ lang, onChangeLang, onNavigate }: PrinciplesVie
         ------------------------------------------------------------------ */}
         {activeTab === 'overview' && (
           <div className="space-y-8">
-            {/* Simple Diagnostic Explanation & Direct Start CTA */}
-            <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div className="space-y-2 max-w-3xl">
-                  <p className="text-xs font-mono font-bold uppercase tracking-widest text-opex-orange">
-                    {isFr ? 'DIAGNOSTIC DE MATURITÉ OPEX LEAN' : 'DIAGNÓSTICO DE MATURIDADE OPEX LEAN'}
-                  </p>
-                  <h2 className="font-display text-xl sm:text-2xl font-extrabold text-opex-dark">
-                    {isFr
-                      ? 'Évaluez votre maturité Lean en 30 questions de terrain'
-                      : 'Avalie a sua maturidade Lean em 30 perguntas de terreno'}
-                  </h2>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {isFr
-                      ? 'Répondez à 30 questions simples réparties sur 6 dimensions clés (5 questions par dimension). Pour chaque question, sélectionnez le niveau de 1 à 5 qui reflète le mieux votre réalité actuelle afin d’obtenir votre score global, votre radar et vos priorités d’action.'
-                      : 'Responda a 30 perguntas simples distribuídas por 6 dimensões-chave (5 perguntas por dimensão). Para cada pergunta, selecione o nível de 1 a 5 que melhor reflete a sua realidade atual para obter a pontuação global, o radar e as prioridades de ação.'}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {/* Unified Tech-Industrial Hero Banner */}
+            <ToolHeroBanner
+              asHeading="h2"
+              badge={
+                isFr
+                  ? 'OUTIL DE DIAGNOSTIC OPEX LEAN · 9 PRINCIPES'
+                  : 'FERRAMENTA DE DIAGNÓSTICO OPEX LEAN · 9 PRINCÍPIOS'
+              }
+              title={
+                isFr
+                  ? 'MATURITÉ LEAN : 9 PRINCIPES & 6 AXES TERRAIN'
+                  : 'MATURIDADE LEAN: 9 PRINCÍPIOS & 6 EIXOS DE TERRENO'
+              }
+              description={
+                isFr
+                  ? 'Évaluez votre maturité opérationnelle sur 6 dimensions clés et 30 situations observables sur le terrain. Obtenez immédiatement votre score global, votre graphique Radar face au benchmark (3.50) et un plan d’action à 90 jours relié aux fiches techniques.'
+                  : 'Avalie a sua maturidade operacional em 6 dimensões-chave e 30 situações observáveis no terreno. Obtenha de imediato a sua pontuação global, gráfico Radar face ao benchmark (3.50) e plano de ação a 90 dias ligado às fichas técnicas.'
+              }
+              stats={[
+                { value: '6', label: isFr ? 'AXES GEMBA' : 'EIXOS GEMBA' },
+                { value: '30', label: isFr ? 'QUESTIONS' : 'PERGUNTAS' },
+                { value: '~10 min', label: isFr ? 'DURÉE' : 'DURAÇÃO' },
+                { value: '1–5', label: isFr ? 'NIVEAUX MATURITÉ' : 'NÍVEIS MATURIDADE' },
+              ]}
+              actions={
+                <>
                   <button
                     type="button"
                     onClick={() => setActiveTab('assessment')}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#D75700] hover:bg-[#B84800] text-white font-bold text-sm tracking-wide transition shadow-md cursor-pointer"
                   >
                     <span>
                       {isFr ? 'Démarrer le Test (30 Questions)' : 'Iniciar Teste (30 Perguntas)'}
@@ -774,15 +812,15 @@ export function PrinciplesView({ lang, onChangeLang, onNavigate }: PrinciplesVie
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveTab('results')}
-                    className="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
+                    onClick={() => loadSampleDiagnostic('results')}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#424B5A]/80 hover:bg-[#424B5A] text-white border border-gray-500 font-semibold text-sm transition cursor-pointer"
                   >
-                    <BarChart3 className="w-4 h-4 text-opex-orange" />
-                    <span>{isFr ? 'Voir Radar & Résultats' : 'Ver Radar & Resultados'}</span>
+                    <BarChart3 className="w-4 h-4 text-opex-orange-bright" />
+                    <span>{isFr ? 'Voir Exemple Radar' : 'Ver Exemplo Radar'}</span>
                   </button>
-                </div>
-              </div>
-            </section>
+                </>
+              }
+            />
 
             {/* Compact 5-Level Maturity Scale Reference */}
             <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
@@ -1118,18 +1156,39 @@ export function PrinciplesView({ lang, onChangeLang, onNavigate }: PrinciplesVie
                   <button
                     type="button"
                     onClick={copyExecutiveReport}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-bold cursor-pointer"
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border font-mono text-xs font-bold cursor-pointer transition-colors ${
+                      isCopied
+                        ? 'bg-emerald-700 text-white border-emerald-700'
+                        : 'bg-opex-bg hover:bg-slate-200 text-opex-dark border-slate-200'
+                    }`}
                   >
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>{isFr ? 'Copier Synthèse' : 'Copiar Relatório'}</span>
+                    {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>
+                      {isCopied
+                        ? isFr
+                          ? '✓ Résumé copié !'
+                          : '✓ Resumo copiado!'
+                        : isFr
+                          ? 'Copier Synthèse'
+                          : 'Copiar Relatório'}
+                    </span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-mono text-xs font-bold cursor-pointer"
+                    onClick={handleExportPdf}
+                    disabled={isExportingPdf}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-opex-dark hover:bg-slate-800 disabled:opacity-75 text-white font-mono text-xs font-bold cursor-pointer transition-colors"
                   >
                     <Printer className="w-3.5 h-3.5" />
-                    <span>{isFr ? 'Imprimer / PDF' : 'Imprimir / PDF'}</span>
+                    <span>
+                      {isExportingPdf
+                        ? isFr
+                          ? 'Génération PDF...'
+                          : 'A gerar PDF...'
+                        : isFr
+                          ? 'Imprimer / PDF'
+                          : 'Imprimir / PDF'}
+                    </span>
                   </button>
                   <button
                     type="button"

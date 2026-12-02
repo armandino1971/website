@@ -1,11 +1,12 @@
+// OPEX Lean data copy — v2026.12.02 (FR / PT-PT)
 import { CaseStudyItem, Language, TestimonialItem } from '../types';
 
-export const CONTACT_EMAIL = 'contact@opex-lean.eu';
+export const CONTACT_EMAIL = 'geral@opex-lean.eu';
 export const WHATSAPP_NUMBER = '351912771681';
 export const LINKEDIN_URL =
   'https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/';
 export const CALENDAR_CONTACT_URL =
-  'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=contact@opex-lean.eu';
+  'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=geral@opex-lean.eu';
 
 export interface HomeCopyLocale {
   nav: {
@@ -65,19 +66,26 @@ export interface HomeCopyLocale {
     role: string;
     location: string;
     bioParagraphs: string[];
+    deviseTitle: string;
+    deviseDesc: string;
     linkedinBtn: string;
     pageCta: string;
     stats: { value: string; label: string }[];
+    expKicker: string;
     expTitle: string;
     expDesc: string;
     manifeste: string;
     quote: string;
+    bannerTag: string;
+    bannerText: string;
+    bannerMeta: string;
     pillarsTitle: string;
     pillars: { num: string; title: string; desc: string }[];
     credentialsTitle: string;
     credentials: { code: string; title: string; detail: string }[];
     trackTitle: string;
     trackItems: { metric: string; label: string; detail: string }[];
+    sectorsTitle: string;
     sectors: string[];
   };
   cases: {
@@ -205,10 +213,10 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       title1: 'Produtividade e Margem EBITDA em',
       title2: '90 Dias no Terreno.',
       subtitle:
-        'Transformamos operações industriais e logísticas em Portugal, França e espaços lusófono e francófono sem teoria de gabinete nem CAPEX pesado. Compromisso contratual sobre 3 KPIs quantificados.',
+        'Transformamos operações industriais e logísticas em Portugal e França sem teoria nem CAPEX pesado. Compromisso contratual sobre 3 KPIs quantificados.',
       anchors: [
         {
-          lead: '0 Slide, 100% Terreno',
+          lead: '0 Slides, 100 % Terreno',
           text: 'Intervenção direta no Gemba junto às linhas, chefias e equipas desde o Dia 1.',
         },
         {
@@ -234,8 +242,8 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
         },
         {
           value: '-35%',
-          label: 'Capital Imobilizado (BFR)',
-          desc: 'Redução de stocks e en-cours mantendo o OTIF acima de 97%.',
+          label: 'Capital Imobilizado',
+          desc: 'Redução de stocks e en-cours mantendo a fiabilidade de entrega.',
         },
         {
           value: '50%',
@@ -304,7 +312,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
             },
             {
               lead: 'Ponte Financeira P&L:',
-              text: 'Tradução das perdas físicas em impacto anual de EBITDA e tesouraria (BFR).',
+              text: 'Tradução das perdas físicas em impacto anual de EBITDA e tesouraria.',
             },
             {
               lead: 'Quick Wins D15:',
@@ -338,7 +346,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
           phase: 'Semanas 7 – 10 · Aceleração',
           title: 'Otimização OEE, Compras & Stocks',
           objective:
-            'Converter os ganhos locais em capacidade vendável, redução de stock e poupança de compras (TCO).',
+            'Converter os ganhos locais em capacidade vendável, redução de stock e poupança de compras.',
           actions: [
             {
               lead: 'TPM & Fiabilidade:',
@@ -346,7 +354,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
             },
             {
               lead: 'Supply & Stocks:',
-              text: 'Segmentação ABC-XYZ, cálculo estatístico de stock de segurança e fluxo puxado.',
+              text: 'Segmentação de stocks, cálculo estatístico de stock de segurança e fluxo puxado.',
             },
             {
               lead: 'A3 & 8D:',
@@ -393,102 +401,121 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       cta: 'Pedir Diagnóstico Operacional',
     },
     founder: {
-      kicker: 'Direção Executiva · OpEx Lean',
-      headline: 'Armandino Seixas — Diretor Industrial, Supply Chain & Transformação Lean',
-      role: 'Fundador da OpEx Lean · Intervenção Executiva em França, Portugal e Internacional',
-      location: 'Oeiras / Lisboa · Atuação presencial PT, FR, Europa & África',
+      kicker: 'LEAN MANAGEMENT & GESTÃO DE TRANSIÇÃO · OPEX LEAN',
+      headline:
+        'Armandino Seixas — Consultor Sénior em Excelência Operacional, Lean Management & Transição',
+      role: 'Fundador da OPEX Lean · Intervenções no terreno em Portugal e França',
+      location: 'Oeiras / Lisboa · Mobilidade 100 % Portugal, França e Europa',
       bioParagraphs: [
-        'Com mais de 25 anos em funções executivas de Direção de Operações, Direção de Unidade Industrial, Compras e Supply Chain na Europa, vivi no terreno os desafios reais de rentabilidade, greves de ritmo, ruturas de fornecedores e pressão de acionistas.',
-        'Atuei em ambientes de altíssima exigência — Aeronáutica, Metalurgia, Química Seveso, Luxo, Agroalimentar, Retalho e Serviços — onde a diferença entre um plano bonito e um balanço saudável se joga todos os dias no chão de fábrica.',
+        'Mais de 25 anos de experiência operacional em Portugal e em França como Diretor-Geral, Diretor de Compras, Diretor de Recursos Humanos e membro de CODIR, antes de fundar a OPEX Lean. Conheço a pressão do P&L, a realidade do chão de fábrica e os limites das abordagens teóricas que perdem fôlego em seis meses.',
+        'Intervenho diretamente em produção, manutenção, logística, compras e gestão de proximidade para aplicar o Lean no Gemba, consolidar a supervisão ativa e gerar resultados mensuráveis.',
         'Transformo as empresas melhorando os seus comportamentos, as suas rotinas e os seus resultados. Não acrescentando slides.',
       ],
+      deviseTitle: '0 Slides · 100 % Terreno',
+      deviseDesc:
+        'Diagnóstico no terreno de 15 dias úteis, implementação no Gemba e garantia de reembolso de 50 % dos honorários caso as metas acordadas não sejam atingidas.',
       linkedinBtn: 'Perfil LinkedIn',
       pageCta: 'Ver Percurso & Postura Executiva',
       stats: [
-        { value: '+25 anos', label: 'Direção Industrial & Supply Chain' },
-        { value: '15–30%', label: 'Ganhos médios de produtividade' },
-        { value: '50% D90', label: 'Garantia contratual sobre 3 KPIs' },
+        { value: '+25 anos', label: 'Experiência Direção & Terreno' },
+        { value: '+50', label: 'Empresas acompanhadas' },
+        { value: '50 %', label: 'Garantia sobre objetivos' },
       ],
-      expTitle: 'Experiência operacional transversal antes do aconselhamento',
+      expKicker: 'POSTURA EXECUTIVA & LEGITIMIDADE NO TERRENO',
+      expTitle: 'Estive do outro lado da mesa antes de fazer consultoria',
       expDesc:
-        'Antes de fundar a OpEx Lean, dirigi equipas operacionais de centenas de colaboradores, negociei contratos estratégicos multi-milhão, reestruturei centros logísticos e liderei recuperações industriais em contexto de crise ou forte crescimento.',
+        'Criar uma filial de raiz, gerir uma carteira de compras de 8 M€, reestruturar uma organização de 150 para 100 pessoas ou inverter um resultado de -3,5 M€ para +3 M€: liderei estas decisões por dentro antes de apoiar os clientes.',
       manifeste:
-        'Nem super-herói nem prestidigitador: dirigi, reestruturei, recuperei, negociei, comprei, geri, recrutei, formei e transformei. Integro as suas equipas no terreno para criar uma dinâmica autónoma que perdura após a minha saída.',
+        'Sem teoria desligada da realidade nem relatórios sem seguimento: integro as equipas no Gemba, instalo a supervisão ativa e clarifico responsabilidades para que a autonomia e os ganhos perdurem após a minha saída.',
       quote:
-        '«Não me pagam para produzir gráficos bonitos. Pagam-me para libertar tesouraria, recuperar capacidade nas máquinas e construir equipas autónomas em 90 dias.»',
+        '« Transformo as empresas melhorando os seus comportamentos, as suas rotinas e os seus resultados. Não acrescentando slides. »',
+      bannerTag: '0 SLIDES · 100 % TERRENO',
+      bannerText:
+        'Do CODIR ao chão de fábrica: supervisão ativa, rotinas simples e resultados duradouros.',
+      bannerMeta: '+25 anos · PT / FR / Europa',
       pillarsTitle: 'Os 3 Pilares de Intervenção Direta',
       pillars: [
         {
           num: '01',
           title: 'Excelência Operacional & Lean',
-          desc: 'Diagnóstico no terreno, fluxos tensos, SMED, TPM, quadros SQCDP e redução estrutural de desperdícios sem CAPEX pesado.',
+          desc: 'Diagnóstico Gemba, fluxos tensos, projetos Kaizen, rituais curtos, supervisão ativa e coaching de proximidade.',
         },
         {
           num: '02',
-          title: 'Gap Management & Recuperação',
-          desc: 'Assunção interina de Direção Industrial ou Logística, continuidade operacional imediata, recuperação de unidades em derrapagem e estruturação de equipas.',
+          title: 'Gap Management & Gestão de Transição',
+          desc: 'Continuidade de direção, arranque de unidade, recuperação industrial, reestruturação e gestão de transição.',
         },
         {
           num: '03',
-          title: 'Compras, Supply Chain & S&OP',
-          desc: 'Redução de TCO em compras diretas e indiretas, controlo de stocks (ABC-XYZ), renegociação logística e alinhamento S&OP com o P&L.',
+          title: 'Compras, Supply Chain & Lean RH',
+          desc: 'Estruturação de compras, externalização logística, grelha salarial, avaliação objetiva e gestão da mudança.',
         },
       ],
-      credentialsTitle: 'Credenciais Executivas Comprovadas',
+      credentialsTitle: 'Referências Executivas Comprovadas',
       credentials: [
         {
-          code: 'INDÚSTRIA & SEVESO',
-          title: 'Direção Multi-Unidades',
-          detail: 'Gestão completa de P&L, segurança Seveso, auditorias aeronáuticas e investimento fabril.',
+          code: 'DIREÇÃO & TRANSIÇÃO',
+          title: 'Direção-Geral & Recuperação',
+          detail:
+            'Criação de filial, gestão CODIR, arranque de unidade e inversão de P&L (-3,5 M€ → +3 M€, 150 → 100 pessoas).',
         },
         {
-          code: 'COMPRAS & TCO',
-          title: 'Negociação Estratégica',
-          detail: 'Estruturação de departamentos de compras e reduções recorrentes de -8% a -19% em TCO.',
+          code: 'COMPRAS & SUPPLY CHAIN',
+          title: 'Compras & Externalização Logística',
+          detail:
+            'Estruturação de equipa de compras, -20 % de custos numa carteira de 8 M€ e externalização logística chave na mão.',
         },
         {
-          code: 'SUPPLY & STOCKS',
-          title: 'Fluxos & Externalização',
-          detail: 'Desenho de redes logísticas, cross-docking, S&OP e libertação de tesouraria bloqueada.',
+          code: 'PRODUÇÃO & MANUTENÇÃO',
+          title: 'Fluxos Tensos & Performance Industrial',
+          detail:
+            'Desbloqueio de gargalos, projetos Kaizen, fiabilização da manutenção e ganhos medidos de +27 % a +30 % em produtividade e EBITDA.',
         },
         {
-          code: 'PESSOAS & GEMBA',
-          title: 'Supervisão Ativa',
-          detail: 'Formação e coaching direto de chefias intermédias, diálogo social e gestão da mudança.',
+          code: 'HUMANO & GEMBA',
+          title: 'Supervisão Ativa & Lean RH',
+          detail:
+            'Rituais no Gemba, coaching no terreno, revisão de grelha salarial, avaliação de desempenho e diálogo social consolidado.',
         },
       ],
-      trackTitle: 'Resultados Comprovados em Missões Anteriores',
+      trackTitle: 'Resultados Medidos em Missões & Experiências',
       trackItems: [
         {
-          metric: '+30%',
-          label: 'Produtividade em Laminagem (Aeronáutica)',
-          detail: 'Clarificação de funções, supervisão ativa junto às linhas e grupos de trabalho sobre perdas de cadência.',
+          metric: '+300 %',
+          label: 'Produção após arranque de unidade',
+          detail:
+            'Redefinição de funções, planeamento no terreno, roteiro Lean e estruturação OpEx em unidade química e metalúrgica.',
         },
         {
-          metric: '-18 M€ → Cash',
-          label: 'Reestruturação de Compras & TCO',
-          detail: 'Separação entre compras estratégicas e aprovisionamento operacional, renegociação de contratos e normalização de especificações.',
+          metric: '+30 %',
+          label: 'Produtividade em laminagens',
+          detail:
+            'Clarificação de responsabilidades, rituais curtos, supervisão ativa e grupos de trabalho de performance.',
         },
         {
-          metric: '+15 pts OEE',
-          label: 'Recuperação de Unidade Agroalimentar',
-          detail: 'SMED em trocas de formato, manutenção autónoma TPM e rituais diários SQCDP em 3 turnos.',
+          metric: '+27 %',
+          label: 'Produção & EBITDA',
+          detail:
+            'Desbloqueio do laboratório em fluxo contínuo, sincronização de planeamento, rondas no terreno e projetos Kaizen.',
         },
         {
-          metric: '98,2% OTIF',
-          label: 'Transformação Logística & Armazém',
-          detail: 'Re-slotting ABC, leitura por código de barras e nivelamento de expedições reduzindo fretes urgentes em 80%.',
+          metric: '-20 % & -3,5 M€ → +3 M€',
+          label: 'Compras (8 M€) & Recuperação (150 → 100)',
+          detail:
+            '-20 % de custos de compras em 8 M€, externalização logística e inversão de resultados (-3,5 M€ para +3 M€, >30 % de custos, 150 para 100 pessoas).',
         },
       ],
+      sectorsTitle: 'Os 9 Setores de Intervenção Direta',
       sectors: [
         'Aeronáutica & Espacial',
+        'Metalurgia & Fundições',
         'Química & Unidades Seveso',
-        'Luxo & Mobiliário',
+        'Luxo & Mobiliário de gama alta',
         'Retalho & Grande Distribuição',
-        'Agroalimentar & Bio',
-        'Logística & Plataformas 3PL',
-        'Serviços, Banca & Lean Office',
-        'Nutracêutica & Cosmética',
+        'FMCG & Bio / Suplementos alimentares',
+        'Cimenteiras & Indústria pesada',
+        'Banca & Seguros',
+        'Serviços hospitalares & IT',
       ],
     },
     cases: {
@@ -512,247 +539,322 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       modalCta: 'Aplicar abordagem à minha unidade',
       items: [
         {
-          id: 'cas-01-aero-lab',
+          id: 'cas-01-fmcg-turnaround',
+          sector: 'FMCG & Bens de Grande Consumo',
+          meta: 'Turnaround & Recuperação',
+          title: 'Salvação & Recuperação: +6,5 M€ de Resultado Líquido em 24 Meses',
+          desc: 'Medição das cargas reais no terreno, redimensionamento da organização e eliminação de custos sem valor acrescentado.',
+          metric: '+6,5 M€',
+          metricLabel: 'Recuperação do resultado líquido',
+          method: 'Lean Organization • Mapeamento de Processos • Pilotagem Económica',
+          context:
+            'Empresa FMCG com défice de 3,5 M€ cuja sobrevivência estava ameaçada por custos fixos descontrolados e uma estrutura sobredimensionada.',
+          duration: '24 meses',
+          teamScope: 'Direção de Organização & Efetivos (150 → 100 pess.)',
+          objective:
+            'Travar as perdas e reconstruir uma organização rentável alinhada com o volume real de atividade.',
+          kpis: [
+            { value: '+6,5 M€', label: 'Recuperação de resultado', delta: 'De -3,5 M€ de prejuízo para +3 M€ de lucro' },
+            { value: '-30%', label: 'Redução de custos', delta: 'Custos fixos e de estrutura' },
+            { value: '-33%', label: 'Redimensionamento', delta: '150 → 100 colaboradores' },
+          ],
+          beforeItems: [
+            'Défice de 3,5 M€ a colocar em risco a continuidade da empresa',
+            'Organização de 150 pessoas sobrecarregada por redundâncias',
+            'Ausência de visibilidade sobre a rentabilidade real por serviço',
+          ],
+          interventionItems: [
+            'Medição no terreno das cargas reais e mapeamento de processos',
+            'Execução do plano de reestruturação ao lado da direção-geral',
+            'Clarificação de responsabilidades e eliminação de tarefas sem valor',
+          ],
+          sustain: 'Estrutura simplificada e responsabilizada a gerar +3 M€ de lucro líquido recorrente.',
+          cta: 'A sua rentabilidade está a degradar-se ou a sua estrutura pesa demasiado nas suas margens? Analisemos a sua situação →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_12_org_turnaround_1795798891261.jpg',
+        },
+        {
+          id: 'cas-02-aero-capacity',
           sector: 'Aeronáutica & Metalurgia',
-          meta: 'Logística & Fluxos Clientes',
-          title: 'Reestruturação em Polos de Fluxo de Clientes',
-          desc: 'Substituição de uma logística compartimentada por polos orientados ao cliente e animação diária nas oficinas.',
-          metric: 'Fluxo Puxado',
-          metricLabel: 'Polos dedicados + rituais 100%',
-          method: 'VSM · AIC · Gestão Interina',
-          context:
-            'Unidade aeronáutica com entregas fragmentadas, responsabilidades difusas e sistemas IT desalinhados da realidade das oficinas.',
-          duration: '6 meses',
-          teamScope: 'Logística & Oficinas Motores',
-          objective:
-            'Orientar a logística para o cliente, clarificar papéis, especificar melhorias IT e acompanhar transformação física de novas instalações.',
-          sustain:
-            'Polos autónomos integrados no organograma e rituais diários assegurados pelas chefias internas.',
-          beforeItems: [
-            'Logística compartimentada sem visibilidade do cliente final',
-            'Ausência de rituais diários de seguimento de desvios',
-            'Especificações IT desajustadas do fluxo real de oficina',
-          ],
-          interventionItems: [
-            'Criação de polos de fluxo de clientes com donos nominais',
-            'Instalação de animação diária SQCDP e indicadores visuais',
-            'Coordenação de equipas externas na entrega de novos espaços',
-          ],
-          kpis: [
-            { value: '100%', label: 'Perímetro em polos fluxo', delta: 'Responsabilidade clara' },
-            { value: 'IT + Layout', label: 'Especificações & espaços', delta: 'Entregues no prazo' },
-            { value: 'Diário', label: 'Rituais de oficina ativos', delta: 'Gestão visual contínua' },
-          ],
-        },
-        {
-          id: 'cas-02-rolling-mill',
-          sector: 'Metalurgia & Laminagem',
-          meta: 'Produção de Precisão',
-          title: '+30% de Produtividade em Linhas de Laminagem',
-          desc: 'Clarificação de funções, supervisão ativa junto às máquinas e grupos de trabalho focados em perdas de cadência.',
+          meta: 'Capacidade Oculta & Zero CAPEX',
+          title: '+30% de Capacidade de Produção Libertada sem Um Euro de Investimento',
+          desc: 'Coaching dos chefes de equipa em oficina, caça às micro-paragens e implementação de supervisão ativa no terreno.',
           metric: '+30%',
-          metricLabel: 'Produtividade em laminagem',
-          method: 'Supervisão Ativa · Gemba',
+          metricLabel: 'Ganho de produtividade sem CAPEX',
+          method: 'Supervisão Ativa • Semana Ideal • Gestão Visual',
           context:
-            'Linhas técnicas com elevada variabilidade entre turnos, funções sobrepostas e chefias de proximidade presas a tarefas reativas.',
-          duration: '90 dias',
-          teamScope: 'Oficinas de Laminagem (3 turnos)',
+            'Oficinas aeronáuticas sob pressão: a administração precisava de aumentar rapidamente os volumes entregues sem adquirir novas máquinas.',
+          duration: '6 meses',
+          teamScope: 'Oficinas de Produção Industrial',
           objective:
-            'Aumentar a produtividade em 30% sem investimento de capital, equipando os supervisores com rituais e controlo horário.',
-          sustain:
-            'Supervisores formados em terreno e manutenção de ganhos auditada 6 meses após fecho.',
+            'Revelar a capacidade oculta das linhas existentes através do domínio dos tempos padrão e da presença no terreno da hierarquia de proximidade.',
+          kpis: [
+            { value: '+30%', label: 'Produtividade conquistada', delta: 'A parque de máquinas constante' },
+            { value: '0 €', label: 'Investimento CAPEX', delta: '100% ganhos organizacionais' },
+          ],
           beforeItems: [
-            'Chefias reativas perante quebras de cadência',
-            'Papéis pouco claros entre regulação, operador e manutenção',
-            'Ausência de seguimento horário das perdas de produção',
+            'Capacidade das máquinas diminuída por micro-paragens não tratadas',
+            'Chefes de equipa absorvidos pela burocracia e ausentes do terreno',
+            'Variações de desempenho significativas entre turnos desfasados',
           ],
           interventionItems: [
-            'Definição rigorosa de responsabilidades por função e turno',
-            'Coaching individual dos supervisores em supervisão ativa no posto',
-            'Grupos de trabalho focados nas 3 principais causas de micro-paragens',
+            'Observação direta no posto e eliminação de tempos mortos',
+            'Implementação de reuniões flash horárias para corrigir desvios no momento',
+            'Estruturação da Semana Ideal para chefias de proximidade',
           ],
-          kpis: [
-            { value: '+30%', label: 'Produtividade medida', delta: 'Sem CAPEX adicional' },
-            { value: '100%', label: 'Supervisores certificados', delta: 'Coaching no terreno' },
-            { value: '3 Turnos', label: 'Rituais uniformizados', delta: 'Fim das variações' },
-          ],
+          sustain: 'Rituais de supervisão ativa e acompanhamentos horários enraizados nas rotinas dos chefes de equipa.',
+          cta: 'As suas linhas não têm capacidade suficiente mas quer evitar fortes investimentos? Falemos do seu diagnóstico no terreno (15 dias) →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_aerospace_ops_1795511927919.jpg',
         },
         {
-          id: 'cas-03-org-turnaround',
-          sector: 'Indústria & Serviços',
-          meta: 'Recuperação & Gap Management',
-          title: 'Estabilização Operacional & Recuperação de Margem',
-          desc: 'Assunção rápida de direção interina, controlo de tesouraria e alinhamento das chefias intermédias.',
-          metric: '+4,5 pts',
-          metricLabel: 'Margem EBITDA recuperada',
-          method: 'Gap Management · P&L · ILUO',
+          id: 'cas-03-retail-network',
+          sector: 'Retail & Distribuição',
+          meta: 'Performance de Rede & Autonomia',
+          title: '+5% de Produtividade em Lojas & Equipas Autónomas em 6 Países',
+          desc: 'Implementação de ferramentas de planeamento simples, normalização de rotinas de loja e responsabilização das equipas de terreno.',
+          metric: '+5%',
+          metricLabel: 'Subida de produtividade nas lojas',
+          method: 'Ferramentas de Planeamento • Normalização • Autonomia das Equipas',
           context:
-            'Unidade em derrapagem operacional com atrasos acumulados de entrega, elevada rotação de chefias e falta de visibilidade financeira semanal.',
-          duration: '4 meses',
-          teamScope: 'Direção de Unidade (180 pessoas)',
+            'Rede de distribuição em forte expansão limitada por lojas sobrecarregadas, métodos díspares e equipas excessivamente dependentes da sede.',
+          duration: '13 meses',
+          teamScope: 'Rede de Lojas (6 países europeus)',
           objective:
-            'Recuperar controlo operacional em 30 dias, restaurar OTIF e devolver rentabilidade positiva à exploração.',
-          sustain:
-            'Recrutamento e integração do diretor permanente com transmissão completa dos padrões.',
+            'Libertar produtividade em loja enquanto se melhora simultaneamente o atendimento ao cliente e o compromisso das equipas.',
+          kpis: [
+            { value: '+5%', label: 'Produtividade conquistada', delta: 'Na rede de lojas' },
+            { value: '+2,5%', label: 'Experiência do cliente', delta: 'Satisfação medida no ponto de venda' },
+            { value: '+3%', label: 'Experiência do colaborador', delta: 'Autonomia e compromisso' },
+          ],
           beforeItems: [
-            'Atrasos crónicos e penalizações comerciais crescentes',
-            'Dependência crítica de poucos especialistas sem polivalência',
-            'Falta de ponte semanal entre chão de fábrica e P&L',
+            'Equipas a sofrer com picos de atividade por falta de ferramentas de planeamento',
+            'Práticas heterogéneas a degradar o desempenho de loja para loja',
+            'Chefias esgotadas com a microgestão das tarefas operacionais correntes',
           ],
           interventionItems: [
-            'Plano de choque 0-30 dias sobre gargalos e carteira crítica',
-            'Matriz ILUO e plano de polivalência nos 12 postos críticos',
-            'Comité semanal Operações-Finanças orientado a caixa e margem',
+            'Implementação de ferramentas visuais de planeamento alinhadas com o fluxo de clientes',
+            'Normalização dos gestos-chave (receção, reposição, linha de caixas)',
+            'Acompanhamento no terreno para dotar as equipas de autonomia no dia a dia',
           ],
-          kpis: [
-            { value: '+4,5 pts', label: 'Impacto EBITDA', delta: 'Em 120 dias' },
-            { value: '97,5%', label: 'OTIF estabilizado', delta: '+14 pts vs início' },
-            { value: '-40%', label: 'Horas extras não planeadas', delta: 'Poupança imediata' },
-          ],
+          sustain: 'Padrões operacionais e ferramentas de planeamento integrados na gestão corrente dos 6 países.',
+          cta: 'A sua rede está a crescer mais depressa do que a sua organização no terreno? Analisemos o alinhamento dos seus pontos de venda →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_05_retail_clean_1795798913802.jpg',
         },
         {
-          id: 'cas-04-procurement',
-          sector: 'Indústria Transformadora',
-          meta: 'Compras & Aprovisionamento',
-          title: 'Redução de TCO & Estruturação de Compras',
-          desc: 'Auditoria de gastos, separação entre compras estratégicas e aprovisionamento diário, e revisão de especificações.',
-          metric: '-16%',
-          metricLabel: 'Poupança TCO em famílias-chave',
-          method: 'TCO · Sourcing · Kraljic',
+          id: 'cas-04-chemical-restart',
+          sector: 'Química & Metalurgia',
+          meta: 'Ramp-Up de Produção & Segurança',
+          title: '+300% de Produção em 6 Meses: Pilotar um Arranque Crítico',
+          desc: 'Pilotagem no terreno do arranque da unidade, implementação dos rituais SQCDP e coaching próximo dos gestores.',
+          metric: '+300%',
+          metricLabel: 'Volume de produção em 6 meses',
+          method: 'Roteiro Lean • Rituais SQCDP • Coaching no Terreno',
           context:
-            'Compras geridas de forma reativa por preço unitário aparente, com fornecedores únicos antigos e ruturas frequentes na linha.',
-          duration: '16 semanas',
-          teamScope: '14 M€ de gastos anuais',
+            'Unidade química em arranque crítico: a direção necessitava de garantir um aumento maciço de cadência sem perda de controlo operacional.',
+          duration: '6 meses',
+          teamScope: 'Unidade de Produção Química',
           objective:
-            'Captar poupanças recorrentes em matérias-primas, embalagens e indiretos mantendo segurança total de abastecimento.',
-          sustain:
-            'Contratos-quadro com SLA, métricas TCO e processos RFI/RFP/RFQ institucionalizados.',
+            'Atingir a plena capacidade industrial instalando disciplina operacional e rotinas de gestão robustas.',
+          kpis: [
+            { value: '+300%', label: 'Volume de produção', delta: 'Em apenas 6 meses' },
+            { value: '100%', label: 'Rituais SQCDP ativos', delta: 'Em todas as equipas' },
+          ],
           beforeItems: [
-            'Compradores absorvidos por urgências diárias de entrega',
-            'Fornecedores em monopólio sem consulta competitiva há 5 anos',
-            'Sobre-especificações técnicas invisíveis encarecendo peças',
+            'Instalação a reativar com normas operacionais frágeis',
+            'Hierarquia de proximidade desprovida de ferramentas perante a subida dos volumes',
+            'Desvios detetados tardiamente por ausência de controlo visual no posto',
           ],
           interventionItems: [
-            'Separação funcional entre Compras Estratégicas e Aprovisionamento',
-            'Análise de valor e normalização de embalagens e componentes',
-            'Consultas estruturadas em TCO com qualificação de dupla fonte',
+            'Pilotagem diária do arranque e execução do roteiro Lean',
+            'Instalação de quadros SQCDP e rituais curtos em cada início de turno',
+            'Coaching individual dos gestores no terreno para consolidar reflexos',
           ],
-          kpis: [
-            { value: '-16%', label: 'Redução TCO líquido', delta: 'Em famílias prioritárias' },
-            { value: '2 Fontes', label: 'Segurança de fornecimento', delta: 'Itens críticos' },
-            { value: '-65%', label: 'Ressaídas e urgências', delta: 'Fornecedores alinhados' },
-          ],
+          sustain: 'Chefias de proximidade autónomas na dinamização SQCDP e resolução imediata de desvios.',
+          cta: 'Está a preparar o arranque de uma unidade ou uma forte subida de cadência? Asseguremos o seu roteiro no terreno →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_07_seveso_chemical_1795798893245.jpg',
         },
         {
-          id: 'cas-05-seveso-chem',
-          sector: 'Química & Unidades Seveso',
-          meta: 'Segurança, TPM & OEE',
-          title: 'Fiabilização de Linhas Contínuas & Zero Acidentes',
-          desc: 'Implantação de manutenção autónoma TPM, SMED em trocas de lote e gestão rigorosa de desvios de segurança.',
-          metric: '+14 pts',
-          metricLabel: 'Ganho de OEE em contínuo',
-          method: 'TPM · SMED · Árvore Causas',
+          id: 'cas-05-metallurgy-lab-bottleneck',
+          sector: 'Metalurgia & Trefilagem',
+          meta: 'Desbloqueio de Gargalo & EBITDA',
+          title: '+25% de EBITDA em 6 Meses Desbloqueando a Capacidade da Fábrica',
+          desc: 'Sincronização entre produção, laboratório e manutenção com rituais SQCDP partilhados para eliminar tempos de espera.',
+          metric: '+25%',
+          metricLabel: 'Aumento do EBITDA em 6 meses',
+          method: 'Sincronização de Fluxos • Rituais SQCDP • Eliminação de Mudas',
           context:
-            'Site Seveso com paragens não programadas frequentes, limpezas longas entre lotes e incidência elevada de quase-acidentes.',
-          duration: '5 meses',
-          teamScope: 'Produção & Manutenção (24/7)',
+            'Fábrica rentável sob forte pressão: o laboratório acumulava 30% de atraso, bloqueando as expedições a clientes e degradando a margem.',
+          duration: '6 meses',
+          teamScope: 'Produção, Laboratório & Manutenção',
           objective:
-            'Elevar a disponibilidade dos reatores e linhas de enchimento reforçando em paralelo a cultura preventiva de segurança.',
-          sustain:
-            'Sistema de etiquetas de anomalia e revisões RCM integradas no GMAO interno.',
+            'Quebrar os silos entre departamentos para eliminar o estrangulamento do laboratório, acelerar os fluxos e recuperar o EBITDA.',
+          kpis: [
+            { value: '+25%', label: 'Aumento do EBITDA', delta: 'Impacto direto na rentabilidade' },
+            { value: '0 atraso', label: 'Laboratório em sobrecapacidade', delta: 'Contra 30% de atraso inicial' },
+          ],
           beforeItems: [
-            'Manutenção essencialmente reativa a avarias críticas',
-            'Trocas de campanha e lavagens acima de 4 horas',
-            'Falta de diálogo operacional entre operadores e técnicos',
+            'Encomendas bloqueadas por um laboratório saturado (30% de atraso)',
+            'Paragens imprevistas de equipamentos a penalizar as cadências produtivas',
+            'Cada serviço geria as suas prioridades isoladamente, em prejuízo do cliente',
           ],
           interventionItems: [
-            'Lançamento do Pilar 1 TPM (limpeza-inspeção autónoma no turno)',
-            'Projeto SMED reduzindo lavagens e trocas de formato em 52%',
-            'Análise sistemática de desvios por Árvore das Causas e AMDEC',
+            'Sincronização diária de prioridades entre produção, laboratório e manutenção',
+            'Implementação de indicadores partilhados SQCDP e supervisão ativa no terreno',
+            'Eliminação de desperdícios e resolução na origem das avarias recorrentes',
           ],
-          kpis: [
-            { value: '+14 pts', label: 'Subida de OEE líquido', delta: 'Sem novas linhas' },
-            { value: '-52%', label: 'Tempo de troca de lote', delta: 'SMED + kitting' },
-            { value: '0', label: 'Acidentes com baixa', delta: 'Durante todo o ano' },
-          ],
+          sustain: 'Governação unificada através de reuniões flash interdepartamentais que mantêm o laboratório em sobrecapacidade permanente.',
+          cta: 'Tem um departamento estrangulado a travar entregas e a penalizar o seu EBITDA? Identifiquemos as suas alavancas em 15 dias no terreno →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_03_aero_lab_1795798890628.jpg',
         },
         {
-          id: 'cas-06-retail-clean',
-          sector: 'Retalho & Distribuição',
-          meta: 'Armazém, Stocks & OTIF',
-          title: 'Otimização de Plataforma Logística & Stocks',
-          desc: 'Re-slotting ABC, inventários rotativos sem paragem e dimensionamento estatístico de stock de segurança.',
-          metric: '-32%',
-          metricLabel: 'Capital libertado em stock',
-          method: 'ABC-XYZ · Slotting · OTIF',
+          id: 'cas-06-bank-commercial-time',
+          sector: 'Banca & Serviços Financeiros',
+          meta: 'Performance Comercial & Serviços',
+          title: '+36% de Vendas com o Mesmo Efetivo Libertando Tempo Comercial',
+          desc: 'Eliminação de tarefas burocráticas inúteis, Semana Ideal para gestores de conta e coaching no terreno aos diretores de agência.',
+          metric: '+36%',
+          metricLabel: 'Subida das vendas',
+          method: 'Semana Ideal • Pilotagem Comercial • Coaching no Terreno',
           context:
-            'Plataforma saturada a 94% de ocupação física, erros recorrentes de picking e simultaneamente excesso de stock em artigos lentos.',
-          duration: '12 semanas',
-          teamScope: 'Armazém 8.500 m² · 4.200 SKUs',
+            'Rede de agências sufocada por burocracia: os gestores de conta não tinham tempo para clientes e as direções apenas geriam olhando para o retrovisor.',
+          duration: '9 meses',
+          teamScope: 'Rede de Agências Bancárias',
           objective:
-            'Libertar capacidade física e tesouraria reduzindo erros de expedição e custos com fretes de urgência.',
-          sustain:
-            'Regras ABC-XYZ parametrizadas no WMS e rotina diária de contagem rotativa.',
+            'Gerar crescimento comercial imediato sem contratações, reafetando o tempo para prospeção e reuniões com clientes.',
+          kpis: [
+            { value: '+36%', label: 'Subida das vendas', delta: 'Com efetivo constante' },
+            { value: '+30%', label: 'Reuniões com clientes', delta: 'Tempo libertado da burocracia' },
+          ],
           beforeItems: [
-            'Saturação física obrigando a aluguer de armazém externo caro',
-            'Fiabilidade de inventário abaixo de 88% provocando ruturas',
-            'Preparadores a percorrer longas distâncias para referências Classe A',
+            'Gestores de conta absorvidos pelo trabalho administrativo em prejuízo do contacto comercial',
+            'Diretores de agência limitados à verificação mensal dos resultados de vendas',
+            'Discrepâncias de desempenho comercial muito elevadas entre agências',
           ],
           interventionItems: [
-            'Re-slotting completo colocando Top 20% na zona dourada junto aos cais',
-            'Recálculo estatístico de stock de segurança e passagem de CZ a MTO',
-            'Implementação de inventários rotativos diários de 15 minutos',
+            'Reorganização de tarefas e implementação da Semana Ideal comercial',
+            'Criação de rituais semanais curtos dedicados à prospeção ativa',
+            'Coaching no terreno a diretores de balcão em situações reais de gestão',
           ],
+          sustain: 'Rotinas de gestão comercial e ferramentas de planeamento integradas no funcionamento permanente da rede.',
+          cta: 'As suas equipas comerciais ou de serviços estão submersas em tarefas burocráticas? Libertemos o seu tempo de elevado valor acrescentado →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_lean_office_1795728324657.jpg',
+        },
+        {
+          id: 'cas-07-fmcg-procurement',
+          sector: 'FMCG & Supply Chain',
+          meta: 'Cash & Redução de Custos',
+          title: '1,6 M€ de Poupanças Anuais: -20% no Orçamento de Compras',
+          desc: 'Mapeamento exaustivo de 8 M€ de despesas, concentração de volumes num painel racionalizado e renegociação direta.',
+          metric: '1,6 M€',
+          metricLabel: 'Poupanças anuais diretas',
+          method: 'Lean Compras • Racionalização de Fornecedores • Análise TCO',
+          context:
+            'Orçamento de compras de 8 M€ disperso por demasiados fornecedores sem visão estratégica, com impacto negativo na tesouraria e na margem.',
+          duration: '12 meses',
+          teamScope: 'Direção de Compras (Orçamento 8 M€)',
+          objective:
+            'Libertar liquidez rapidamente estruturando a política de compras e agregando volumes sem comprometer a qualidade.',
           kpis: [
-            { value: '-32%', label: 'Redução de valor de stock', delta: 'Cash libertado' },
-            { value: '99,6%', label: 'Fiabilidade inventário', delta: '+11,6 pts' },
-            { value: '+28%', label: 'Linhas preparadas / hora', delta: 'Picking otimizado' },
+            { value: '1,6 M€', label: 'Poupanças anuais', delta: 'Impacto direto nos resultados' },
+            { value: '-20%', label: 'Orçamento de compras reduzido', delta: 'Sobre base de 8 M€' },
+            { value: '-20%', label: 'Painel de fornecedores', delta: 'Volumes concentrados' },
           ],
+          beforeItems: [
+            'Compras pulverizadas impedindo a empresa de ter poder negocial',
+            'Preços e prazos de pagamento aceites passivamente sem concorrência efetiva',
+            'Especificações técnicas sobredimensionadas a gerar custos ocultos',
+          ],
+          interventionItems: [
+            'Mapeamento detalhado dos 8 M€ de compras por categoria e fornecedor',
+            'Racionalização de 20% do painel e renegociação presencial de contratos',
+            'Trabalho conjunto com as operações para cortar a sobre-especificação',
+          ],
+          sustain: 'Contratos-quadro plurianuais, acompanhamento mensal de poupanças e circuito formal de validação de despesas.',
+          cta: 'As suas compras ou custos fixos estão a pesar na sua tesouraria? Avaliemos o seu potencial de poupança rápida →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_10_procurement_1795798891947.jpg',
+        },
+        {
+          id: 'cas-08-cosmetics-subsidiary',
+          sector: 'Cosmética & FMCG',
+          meta: 'Direção-Geral & Crescimento',
+          title: 'De Zero a 1,5 M€ de Faturação: Criar e Gerir uma Filial Internacional',
+          desc: 'Criação ex nihilo da filial: recrutamento de equipas, logística local, referenciação na grande distribuição e gestão de P&L.',
+          metric: '1,5 M€',
+          metricLabel: 'Faturação criada a partir do zero',
+          method: 'Direção-Geral • Supply Chain Local • Negociação com a Grande Distribuição',
+          context:
+            'Grupo internacional com o objetivo de conquistar um novo mercado europeu partindo do zero absoluto (zero clientes, zero equipa, zero logística).',
+          duration: '7 anos',
+          teamScope: 'Direção-Geral (Comercial, Supply Chain, Finanças, RH)',
+          objective:
+            'Construir de raiz uma filial rentável, estruturar a sua cadeia logística e posicionar as suas marcas na grande distribuição.',
+          kpis: [
+            { value: '1,5 M€', label: 'Faturação gerada', delta: 'Partindo do zero' },
+            { value: '100%', label: 'Operações estruturadas', delta: 'Equipas, logística, finanças, RH' },
+          ],
+          beforeItems: [
+            'Ausência total de presença jurídica, logística ou comercial no país',
+            'Centrais de compras por conquistar e força de vendas inteiramente por recrutar',
+            'Modelo operacional do grupo a necessitar de adaptação às especificidades locais',
+          ],
+          interventionItems: [
+            'Constituição societária, recrutamento e formação de todas as equipas',
+            'Desenho da supply chain local, do controlo financeiro e dos processos de RH',
+            'Negociação direta com as centrais de compras e pilotagem comercial no terreno',
+          ],
+          sustain: 'Filial totalmente estruturada, com rede de distribuição ativa e processos comerciais autónomos.',
+          cta: 'Está a estruturar um novo negócio ou a liderar uma transformação global? Analisemos os seus desafios de direção →',
+          legal: '*Resultados de projetos selecionados. Os ganhos variam consoante o contexto, a maturidade e o perímetro.',
+          image: '/src/assets/images/case_nutra_line_1795728320764.jpg',
         },
       ],
     },
     testimonials: {
-      kicker: 'Testemunhos Executivos',
-      title: 'O que dizem as Direções que trabalharam connosco',
+      kicker: 'Testemunhos Anonimizados',
+      title: 'Avaliações de Direções-Gerais & Industriais',
       subtitle:
-        'Testemunhos de administradores e diretores industriais após intervenções diretas no terreno.',
-      playLabel: 'Retomar reprodução',
-      pauseLabel: 'Pausar carrossel',
+        'Testemunhos anonimizados de dirigentes após acompanhamento no terreno com a equipa OPEX Lean.',
+      playLabel: 'Retomar deslocação',
+      pauseLabel: 'Colocar em pausa',
       prevLabel: 'Testemunho anterior',
       nextLabel: 'Testemunho seguinte',
-      verifiedLabel: 'Missão concluída & auditada',
+      verifiedLabel: 'Testemunho verificado',
       items: [
         {
-          initials: 'DG',
+          role: 'Diretor de Operações Industriais & Transformação',
+          sector: 'Aeronáutica',
           quote:
-            '«Armandino transformou em 12 semanas uma oficina onde tínhamos perdido o controlo dos prazos. Sem slides nem rodeios: esteve todos os dias às 07h00 no terreno com os nossos chefes de equipa até recuperarmos +26% de cadência.»',
-          role: 'Diretor-Geral',
-          sector: 'Metalomecânica de Precisão',
-          focus: 'OEE & Supervisão Ativa',
+            '« Autonomia, pragmatismo, elevada capacidade de compromisso, colaboração e orientação para a ação e os resultados. Eis as principais qualidades que a equipa OPEX Lean soube implementar com sucesso nas nossas organizações. Obrigado mais uma vez pelo gosto pelos desafios e pela capacidade de entregar apesar da complexidade do momento! »',
         },
         {
-          initials: 'DO',
+          role: 'Diretor-Geral / VP Compras & P&L Industrial',
+          sector: 'Metalurgia & Química',
           quote:
-            '«A diferença sentiu-se na primeira quinzena. Os quadros SQCDP ganharam vida porque os operadores perceberam que cada bloqueio registado era resolvido no próprio dia. O nosso OTIF subiu de 84% para 97,6%.»',
-          role: 'Diretor de Operações',
-          sector: 'Agroalimentar & Embalamento',
-          focus: 'SQCDP, SMED & OTIF',
+            '« Tive a oportunidade de trabalhar com a equipa OPEX Lean num projeto de gestão da mudança que eu liderava. A equipa OPEX Lean ajudou-nos muito a iniciar a recuperação gerencial de que precisávamos na produção e na manutenção, sobretudo graças à sua abordagem de terreno (hands-on), ao seu empenho e à sua energia para ter sucesso. Não hesitarei em voltar a recorrer à equipa OPEX Lean no futuro para liderar uma transformação operacional. »',
         },
         {
-          initials: 'CFO',
+          role: 'Diretor Regional / Diretor-Geral',
+          sector: 'Grande Distribuição',
           quote:
-            '«Pela primeira vez tivemos um projeto Lean que falava a língua da Direção Financeira. Libertámos mais de 580 mil euros de stock sem perder vendas e evitámos um investimento de máquina previsto para o orçamento.»',
-          role: 'Diretor Financeiro (CFO)',
-          sector: 'Química Industrial',
-          focus: 'Cash, BFR & Capacidade Oculta',
+            '« A equipa OPEX Lean ajudou-nos fortemente a implementar o nosso programa Satisfação 2.0; uma reestruturação das bases de trabalho nas nossas lojas assente numa organização ótima. Great job! »',
         },
         {
-          initials: 'SC',
+          role: 'Diretor de Rede Retail',
+          sector: 'Distribuição multi-lojas',
           quote:
-            '«Em Compras e Logística, a separação entre negociação TCO e seguimento operacional diário desbloqueou poupanças imediatas de 14% mantendo os nossos fornecedores alinhados em prazos curtos.»',
-          role: 'Diretor Supply Chain',
-          sector: 'Distribuição Especializada',
-          focus: 'Compras TCO & Armazém ABC-XYZ',
+            '« Foi um prazer trabalhar com a equipa OPEX Lean. O seu entusiasmo, a sua experiência e o seu profissionalismo tiveram um impacto decisivo no nosso projeto operacional. A sua forte capacidade de escuta e a aptidão para desafiar a minha equipa de diretores regionais foram também determinantes para o nosso sucesso. »',
+        },
+        {
+          role: 'Managing Director',
+          sector: 'Indústria & Distribuição',
+          quote:
+            '« Muito direto e objetivo. Excelente gestão de recursos humanos e do trabalho em equipa. Excelente conhecimento dos fornecedores! »',
         },
       ],
     },
@@ -778,15 +880,15 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       phoneLabel: 'Telefone / WhatsApp *',
       phonePh: '+351 912 000 000',
       regionLabel: 'País / Região *',
-      regions: ['Portugal', 'França', 'Espanha / Europa', 'África / Lusofonia & Francofonia', 'Outro'],
+      regions: ['Portugal', 'França', 'Espanha / Europa', 'Outro'],
       sizeLabel: 'Dimensão da Operação',
       sizes: ['< 50 colaboradores', '50 – 150 colaboradores', '150 – 500 colaboradores', '> 500 colaboradores'],
       priorityLabel: 'Prioridade Principal',
       priorities: [
         'Aumentar produtividade & OEE sem CAPEX',
-        'Reduzir stocks & libertar tesouraria (BFR)',
-        'Melhorar fiabilidade de entrega (OTIF)',
-        'Reduzir custos de Compras (TCO) & Supply Chain',
+        'Reduzir stocks & libertar tesouraria',
+        'Melhorar fiabilidade de entrega',
+        'Reduzir custos de Compras & Supply Chain',
         'Direção Interina / Gap Management / Recuperação',
         'Estruturar rituais Lean & Supervisão Ativa',
       ],
@@ -860,19 +962,19 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       ],
     },
     footer: {
-      desc: 'Excelência Operacional, Lean Terreno, Supply Chain & Gap Management em Portugal, França e Internacional. 0 Slide · 100% Terreno · Garantia contratual D90.',
+      desc: 'Excelência Operacional, Lean Terreno, Supply Chain & Gap Management em Portugal, França e Europa. 0 Slides · 100 % Terreno · Garantia contratual D90.',
       navTitle: 'Navegação',
-      testimonialsLink: 'Testemunhos Executivos',
+      testimonialsLink: 'Testemunhos',
       zonesTitle: 'Zonas de Intervenção',
       zones: [
         'Portugal (Lisboa, Porto, Centro)',
         'França (Todo o território)',
         'Europa Ocidental & Espanha',
-        'Espaços Lusófono & Francófono',
+        'Mobilidade 100 % Terreno',
       ],
       contactTitle: 'Contacto Direto',
       seoLine:
-        'OpEx Lean · Consultoria Executiva em Excelência Operacional, Melhoria Contínua Gemba, Redução de Custos, Compras TCO, OEE/TRS, Supply Chain e Direção Industrial Interina (PT-PT / FR-FR).',
+        'OPEX Lean · Consultoria Executiva em Excelência Operacional, Lean Management Gemba, Redução de Custos, Compras & Supply Chain e Gestão de Transição (PT-PT / FR-FR).',
       rights: 'Todos os direitos reservados.',
       privacy: 'Política de Privacidade & RGPD',
       cookies: 'Preferências de Cookies',
@@ -901,7 +1003,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       title1: 'Productivité et Marge EBITDA en',
       title2: '90 Jours sur le Terrain.',
       subtitle:
-        'Nous transformons les opérations industrielles et logistiques en France, au Portugal et dans les espaces francophone et lusophone sans théorie de bureau ni CAPEX lourd. Engagement contractuel sur 3 KPI chiffrés.',
+        'Nous transformons les opérations industrielles et logistiques en France et au Portugal sans théorie ni CAPEX lourd. Engagement contractuel sur 3 KPI chiffrés.',
       anchors: [
         {
           lead: '0 Slide, 100 % Terrain',
@@ -930,8 +1032,8 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
         },
         {
           value: '-35 %',
-          label: 'Cash Immobilisé (BFR)',
-          desc: 'Réduction des stocks et en-cours tout en maintenant l’OTIF au-dessus de 97 %.',
+          label: 'Cash Immobilisé',
+          desc: 'Réduction des stocks et en-cours tout en fiabilisant les délais.',
         },
         {
           value: '50 %',
@@ -1000,7 +1102,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
             },
             {
               lead: 'Pont Financier P&L :',
-              text: 'Traduction de chaque perte physique en impact annuel EBITDA et cash (BFR).',
+              text: 'Traduction de chaque perte physique en impact annuel EBITDA et trésorerie.',
             },
             {
               lead: 'Quick Wins J15 :',
@@ -1034,7 +1136,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
           phase: 'Semaines 7 – 10 · Accélération',
           title: 'Performance TRS, Achats & Stocks',
           objective:
-            'Convertir les gains techniques en marge vendable, baisse de stock et économies achats (TCO).',
+            'Convertir les gains techniques en marge vendable, baisse de stock et économies achats.',
           actions: [
             {
               lead: 'TPM & Fiabilité :',
@@ -1042,7 +1144,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
             },
             {
               lead: 'Supply & Stocks :',
-              text: 'Segmentation ABC-XYZ, recalcul statistique des stocks de sécurité et flux tiré.',
+              text: 'Segmentation des stocks, recalcul statistique des stocks de sécurité et flux tiré.',
             },
             {
               lead: 'A3 & 8D :',
@@ -1079,7 +1181,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
         },
         {
           lead: 'Langage P&L :',
-          text: 'Chaque action atelier est pilotée pour son impact chiffré sur l’EBITDA et le BFR.',
+          text: 'Chaque action atelier est pilotée pour son impact chiffré sur l’EBITDA et la trésorerie.',
         },
         {
           lead: 'Risque partagé :',
@@ -1089,102 +1191,121 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       cta: 'Demander un Diagnostic Opérationnel',
     },
     founder: {
-      kicker: 'Direction Exécutive · OpEx Lean',
-      headline: 'Armandino Seixas — Directeur Industriel, Supply Chain & Transformation Lean',
-      role: 'Fondateur d’OpEx Lean · Intervention Exécutive en France, au Portugal & International',
-      location: 'Oeiras / Lisbonne · Interventions sur site FR, PT, Europe & Afrique',
+      kicker: 'LEAN MANAGEMENT & MANAGEMENT DE TRANSITION · OPEX LEAN',
+      headline:
+        'Armandino Seixas — Consultant Senior en Excellence Opérationnelle, Lean Management & Transition',
+      role: "Fondateur d'OPEX Lean · Interventions terrain en France & au Portugal",
+      location: 'Oeiras / Lisbonne · Mobilité 100 % France, Portugal & Europe',
       bioParagraphs: [
-        'Fort de plus de 25 ans à des fonctions exécutives de Direction des Opérations, Direction de Site Industriel, Achats et Supply Chain en Europe, j’ai vécu concrètement sur le terrain les défis de rentabilité, tensions sociales, ruptures fournisseurs et exigences actionnariales.',
-        'J’ai opéré dans des environnements à haute exigence — Aéronautique, Métallurgie, Chimie Seveso, Luxe, Agroalimentaire, Retail et Services — là où la différence entre un beau discours et un P&L sain se joue chaque matin à l’atelier.',
+        "Plus de 25 ans d'expérience opérationnelle en France et au Portugal comme Directeur Général, Directeur des Achats, Directeur des Ressources Humaines et membre de CODIR, avant de fonder OPEX Lean. Je connais la pression du P&L, la réalité de l'atelier et les limites des méthodes théoriques qui s'essoufflent en six mois.",
+        "J'interviens directement en production, maintenance, logistique, achats et management de proximité pour déployer le Lean au Gemba, ancrer la supervision active et obtenir des résultats mesurables.",
         'Je transforme les entreprises en améliorant leurs comportements, leurs routines et leurs résultats. Pas en ajoutant des slides.',
       ],
+      deviseTitle: '0 Slide · 100 % Terrain',
+      deviseDesc:
+        'Diagnostic terrain de 15 jours ouvrés, déploiement au Gemba et garantie de remboursement de 50 % des honoraires si les objectifs convenus ne sont pas atteints.',
       linkedinBtn: 'Profil LinkedIn',
       pageCta: 'Découvrir Parcours & Posture Exécutive',
       stats: [
-        { value: '+25 ans', label: 'Direction Usine & Supply Chain' },
-        { value: '15–30 %', label: 'Gains moyens de productivité' },
-        { value: '50 % J90', label: 'Garantie contractuelle sur 3 KPI' },
+        { value: '+25 ans', label: 'Expérience Direction & Terrain' },
+        { value: '+50', label: 'Entreprises accompagnées' },
+        { value: '50 %', label: 'Garantie sur objectifs' },
       ],
-      expTitle: 'Une légitimité forgée à la tête d’opérations réelles avant le conseil',
+      expKicker: 'POSTURE EXÉCUTIVE & LÉGITIMITÉ TERRAIN',
+      expTitle: "J'ai été de l'autre côté de la table avant de faire du conseil",
       expDesc:
-        'Avant de fonder OpEx Lean, j’ai dirigé des sites de plusieurs centaines de collaborateurs, négocié des contrats stratégiques majeurs, redressé des plateformes logistiques et piloté des retournements opérationnels complexes.',
+        "Créer une filiale de zéro, piloter un portefeuille d'achats de 8 M€, restructurer une organisation de 150 à 100 personnes ou redresser un résultat de -3,5 M€ à +3 M€ : j'ai mené ces décisions de l'intérieur avant d'accompagner mes clients.",
       manifeste:
-        'Ni un super-héros ni un prestidigitateur : j’ai dirigé, restructuré, redressé, négocié, acheté, encadré, recruté, formé et transformé. J’intègre vos équipes sur le terrain pour créer une dynamique autonome qui perdure après mon départ.',
+        "Ni théorie hors-sol ni rapports sans suite : j'intègre vos équipes au Gemba, j'installe la supervision active et je clarifie les rôles pour que l'autonomie et les gains tiennent après mon départ.",
       quote:
-        '« On ne me paie pas pour produire de beaux graphiques. On me paie pour libérer du cash, récupérer de la capacité machine et bâtir des équipes autonomes en 90 jours. »',
-      pillarsTitle: 'Les 3 Piliers d’Intervention Directe',
+        '« Je transforme les entreprises en améliorant leurs comportements, leurs routines et leurs résultats. Pas en ajoutant des slides. »',
+      bannerTag: '0 SLIDE · 100 % TERRAIN',
+      bannerText:
+        "Du CODIR à l'atelier : supervision active, routines simples et résultats durables.",
+      bannerMeta: '+25 ans · FR / PT / Europe',
+      pillarsTitle: "Les 3 Piliers d'Intervention Directe",
       pillars: [
         {
           num: '01',
           title: 'Excellence Opérationnelle & Lean',
-          desc: 'Diagnostic terrain, flux tirés, SMED, TPM, pilotage SQCDP et réduction structurelle des gaspillages sans Capex lourd.',
+          desc: 'Diagnostic Gemba, flux tirés, chantiers Kaizen, rituels courts, supervision active et coaching de proximité.',
         },
         {
           num: '02',
-          title: 'Gap Management & Redressement',
-          desc: 'Prise en main intérimaire de Direction Usine ou Logistique, continuité opérationnelle immédiate, redressement de site et structuration d’équipes.',
+          title: 'Gap Management & Management de Transition',
+          desc: "Continuité de direction, redémarrage d'unité, redressement de site, restructuration et pilotage de transition.",
         },
         {
           num: '03',
-          title: 'Achats, Supply Chain & S&OP',
-          desc: 'Réduction TCO en achats directs et indirects, maîtrise des stocks (ABC-XYZ), externalisation logistique et alignement S&OP / P&L.',
+          title: 'Achats, Supply Chain & Lean RH',
+          desc: 'Structuration achats, externalisation logistique, grille salariale, évaluation objective et conduite du changement.',
         },
       ],
       credentialsTitle: 'Références Exécutives Éprouvées',
       credentials: [
         {
-          code: 'INDUSTRIE & SEVESO',
-          title: 'Direction Multi-Sites',
-          detail: 'Pilotage complet P&L, sûreté Seveso, référentiels aéronautiques et investissements industriels.',
+          code: 'DIRECTION & TRANSITION',
+          title: 'Direction Générale & Redressement',
+          detail:
+            "Création de filiale, pilotage CODIR, redémarrage d'unité et retournement P&L (-3,5 M€ → +3 M€, 150 → 100 personnes).",
         },
         {
-          code: 'ACHATS & TCO',
-          title: 'Négociation Stratégique',
-          detail: 'Structuration de directions achats et économies récurrentes de -8 % à -19 % en TCO.',
+          code: 'ACHATS & SUPPLY CHAIN',
+          title: 'Achats & Externalisation Logistique',
+          detail:
+            "Structuration d'équipe achats, -20 % de coûts sur un portefeuille de 8 M€ et externalisation logistique clé en main.",
         },
         {
-          code: 'SUPPLY & STOCKS',
-          title: 'Flux & Externalisation',
-          detail: 'Schémas logistiques, cross-docking, S&OP et libération rapide de BFR immobilisé.',
+          code: 'PRODUCTION & MAINTENANCE',
+          title: 'Flux Tirés & Performance Atelier',
+          detail:
+            'Dégoulottage, chantiers Kaizen, fiabilisation maintenance et gains mesurés de +27 % à +30 % en productivité et EBITDA.',
         },
         {
           code: 'HUMAIN & GEMBA',
-          title: 'Supervision Active',
-          detail: 'Coaching terrain des agents de maîtrise, dialogue social apaisé et conduite du changement.',
+          title: 'Supervision Active & Lean RH',
+          detail:
+            'Rituels au Gemba, coaching terrain, refonte grille salariale, évaluation du personnel et dialogue social apaisé.',
         },
       ],
-      trackTitle: 'Résultats Mesurés sur Missions Précédentes',
+      trackTitle: 'Résultats Mesurés sur Missions & Expériences',
       trackItems: [
         {
+          metric: '+300 %',
+          label: "Production après redémarrage d'unité",
+          detail:
+            'Redéfinition des rôles, planification terrain, feuille de route Lean et structuration OpEx sur site chimique et métallurgique.',
+        },
+        {
           metric: '+30 %',
-          label: 'Productivité Laminoirs (Aéronautique)',
-          detail: 'Clarification des responsabilités, supervision active au pied des lignes et groupes de travail cadence.',
+          label: 'Productivité sur laminoirs',
+          detail:
+            'Clarification des responsabilités, rituels courts, supervision active et groupes de travail de performance.',
         },
         {
-          metric: '-16 % TCO',
-          label: 'Restructuration Achats & Approvisionnements',
-          detail: 'Séparation achats stratégiques / appros quotidiens, renégociations et standardisation de cahiers des charges.',
+          metric: '+27 %',
+          label: 'Production & EBITDA',
+          detail:
+            'Dégoulottage du laboratoire en flux tiré, synchronisation planning, tours de terrain et chantiers Kaizen.',
         },
         {
-          metric: '+14 pts TRS',
-          label: 'Redressement Unité Chimique & Conditionnement',
-          detail: 'SMED sur changements de format, maintenance autonome TPM et rituels quotidiens SQCDP en 3×8.',
-        },
-        {
-          metric: '-32 % Stock',
-          label: 'Transformation Plateforme Logistique',
-          detail: 'Re-slotting ABC, scan généralisé et lissage expéditions tout en remontant l’OTIF au-delà de 97,5 %.',
+          metric: '-20 % & -3,5 M€ → +3 M€',
+          label: 'Achats (8 M€) & Redressement (150 → 100)',
+          detail:
+            "-20 % de coûts d'achats sur 8 M€, externalisation logistique et retournement de résultat (-3,5 M€ à +3 M€, >30 % de coûts, 150 à 100 personnes).",
         },
       ],
+      sectorsTitle: "Les 9 Secteurs d'Intervention Directe",
       sectors: [
         'Aéronautique & Spatial',
+        'Métallurgie & Fonderies',
         'Chimie & Sites Seveso',
         'Luxe & Agencement',
         'Grande Distribution & Retail',
-        'Agroalimentaire & Bio',
-        'Logistique & Plateformes 3PL',
-        'Services, Banque & Lean Office',
-        'Nutraceutique & Cosmétique',
+        'FMCG & Bio / Compléments alimentaires',
+        'Cimenteries & Industrie lourde',
+        'Banque & Assurances',
+        'Services hospitaliers & IT',
       ],
     },
     cases: {
@@ -1208,247 +1329,322 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       modalCta: 'Appliquer cette approche à mon site',
       items: [
         {
-          id: 'cas-01-aero-lab',
+          id: 'cas-01-fmcg-turnaround',
+          sector: 'FMCG & Produits de Grande Consommation',
+          meta: 'Turnaround & Redressement',
+          title: 'Sauvetage & Retournement : +6,5 M€ de Résultat Net en 24 Mois',
+          desc: "Mesure des charges réelles sur le terrain, redimensionnement de l'organisation et suppression des coûts sans valeur ajoutée.",
+          metric: '+6,5 M€',
+          metricLabel: 'Retournement du résultat net',
+          method: 'Lean Organisation • Cartographie Processus • Pilotage Économique',
+          context:
+            "Entreprise FMCG en déficit de 3,5 M€ dont la survie était menacée par des coûts fixes hors de contrôle et une structure surdimensionnée.",
+          duration: '24 mois',
+          teamScope: 'Direction Organisation & Effectifs (150 → 100 pers.)',
+          objective:
+            "Stopper les pertes et rebâtir une organisation rentable alignée sur le volume réel d'activité.",
+          kpis: [
+            { value: '+6,5 M€', label: 'Retournement résultat', delta: 'De -3,5 M€ de perte à +3 M€ de bénéfice' },
+            { value: '-30 %', label: 'Réduction des coûts', delta: 'Frais fixes et structure' },
+            { value: '-33 %', label: 'Redimensionnement', delta: '150 → 100 collaborateurs' },
+          ],
+          beforeItems: [
+            "Déficit de 3,5 M€ mettant en péril la pérennité de l'entreprise",
+            'Organisation de 150 personnes alourdie par des doublons',
+            'Aucune visibilité sur la rentabilité réelle par service',
+          ],
+          interventionItems: [
+            'Mesure terrain des charges réelles et cartographie des processus',
+            'Exécution du plan de restructuration au côté de la direction générale',
+            'Clarification des responsabilités et suppression des tâches inutiles',
+          ],
+          sustain: 'Structure allégée et responsabilisée générant +3 M€ de bénéfice net récurrent.',
+          cta: "Votre rentabilité s'érode ou votre structure pèse trop lourd sur vos marges ? Échangeons sur votre situation →",
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_12_org_turnaround_1795798891261.jpg',
+        },
+        {
+          id: 'cas-02-aero-capacity',
           sector: 'Aéronautique & Métallurgie',
-          meta: 'Logistique & Flux Clients',
-          title: 'Structuration en Pôles Flux Clients',
-          desc: 'Bascule d’une logistique cloisonnée vers une organisation orientée client avec rituels quotidiens en atelier.',
-          metric: 'Flux Tirés',
-          metricLabel: 'Pôles clients + rituels 100 %',
-          method: 'VSM · AIC · Management de Transition',
-          context:
-            'Site aéronautique freiné par des responsabilités floues, une logistique cloisonnée et des outils informatiques mal adaptés aux flux atelier.',
-          duration: '6 mois',
-          teamScope: 'Logistique & Ateliers Moteurs',
-          objective:
-            'Organiser les flux par pôles clients, formaliser les besoins fonctionnels IT et piloter l’aménagement des nouveaux locaux.',
-          sustain:
-            'Pôles clients intégrés durablement à l’organisation et rituels quotidiens tenus en autonomie.',
-          beforeItems: [
-            'Logistique silotée sans visibilité sur l’urgence client',
-            'Absence de rituels quotidiens de suivi des écarts',
-            'Outils IT en décalage avec la réalité physique des ateliers',
-          ],
-          interventionItems: [
-            'Déploiement de pôles flux clients avec pilotes responsables',
-            'Mise en place d’animations visuelles quotidiennes SQCDP',
-            'Coordination des équipes externes pour livrer les nouveaux espaces',
-          ],
-          kpis: [
-            { value: '100 %', label: 'Périmètre en pôles flux', delta: 'Pilotage unifié' },
-            { value: 'IT + Locaux', label: 'Spécifications & espaces', delta: 'Livrés alignés flux' },
-            { value: 'Quotidien', label: 'Rituels ateliers actifs', delta: 'Visibilité immédiate' },
-          ],
-        },
-        {
-          id: 'cas-02-rolling-mill',
-          sector: 'Métallurgie & Laminage',
-          meta: 'Production de Précision',
-          title: '+30 % de Productivité sur Lignes Laminoirs',
-          desc: 'Clarification des rôles, coaching terrain à la supervision active et éradication ciblée des pertes de cadence.',
+          meta: 'Capacité Cachée & Zéro CAPEX',
+          title: "+30 % de Capacité de Production Libérée sans Un Euro d'Investissement",
+          desc: "Coaching des chefs d'équipe en atelier, chasse aux micro-arrêts et mise en place de la supervision active terrain.",
           metric: '+30 %',
-          metricLabel: 'Productivité laminoirs',
-          method: 'Supervision Active · Gemba',
+          metricLabel: 'Gain de productivité sans CAPEX',
+          method: 'Supervision Active • Semaine Idéale • Management Visuel',
           context:
-            'Lignes à haute exigence technique pénalisées par des écarts entre équipes, des rôles ambigus et un encadrement réactif.',
-          duration: '90 jours',
-          teamScope: 'Ateliers Laminoirs (3×8)',
+            'Ateliers aéronautiques sous tension : la direction devait augmenter ses volumes livrables rapidement sans acheter de nouvelles machines.',
+          duration: '6 mois',
+          teamScope: 'Ateliers de Production Industrielle',
           objective:
-            'Gagner 30 % de productivité sans Capex en armant les chefs d’équipe par des rituels courts et du contrôle horaire.',
-          sustain:
-            'Encadrement de proximité certifié sur le poste et performance maintenue à J+180.',
+            "Révéler la capacité cachée des lignes existantes par la maîtrise des temps standards et la présence terrain de l'encadrement.",
+          kpis: [
+            { value: '+30 %', label: 'Productivité gagnée', delta: 'À parc machines constant' },
+            { value: '0 €', label: 'Investissement CAPEX', delta: '100 % gains organisationnels' },
+          ],
           beforeItems: [
-            'Superviseurs absorbés par le traitement réactif des pannes',
-            'Frontières floues entre conduite, réglage et maintenance',
-            'Aucun suivi horaire des pertes de cadence machine',
+            'Capacité machine grignotée par des micro-arrêts non traités',
+            "Chefs d'équipe noyés dans l'administratif et absents du terrain",
+            "Écarts de performance majeurs d'une équipe postée à l'autre",
           ],
           interventionItems: [
-            'Clarification stricte des rôles et responsabilités par poste',
-            'Coaching individuel et collectif à la supervision active au pied des lignes',
-            'Groupes de travail ciblés supprimant les micro-arrêts chroniques',
+            'Observation directe au poste et élimination des temps morts',
+            'Mise en place de points flash horaires pour corriger les dérives à chaud',
+            'Structuration de la Semaine Idéale des managers de proximité',
           ],
-          kpis: [
-            { value: '+30 %', label: 'Productivité mesurée', delta: 'Zéro Capex engagé' },
-            { value: '100 %', label: 'Superviseurs coachés', delta: 'Posture terrain' },
-            { value: '3×8', label: 'Rituels homogénéisés', delta: 'Stabilité inter-équipes' },
-          ],
+          sustain: "Rituels de supervision active et suivis horaires ancrés dans les habitudes des chefs d'équipe.",
+          cta: 'Vos lignes manquent de capacité mais vous voulez éviter de lourds investissements ? Parlons de votre diagnostic terrain (15 jours) →',
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_aerospace_ops_1795511927919.jpg',
         },
         {
-          id: 'cas-03-org-turnaround',
-          sector: 'Industrie & Services',
-          meta: 'Redressement & Gap Management',
-          title: 'Stabilisation de Site & Redressement de Marge',
-          desc: 'Prise de direction intérimaire immédiate, pilotage cash hebdomadaire et sécurisation des compétences critiques.',
-          metric: '+4,5 pts',
-          metricLabel: 'Marge EBITDA redressée',
-          method: 'Gap Management · P&L · ILUO',
-          context:
-            'Site en dérive opérationnelle : retards de livraison répétés, vacance managériale et manque de pilotage financier hebdomadaire.',
-          duration: '4 mois',
-          teamScope: 'Direction de Site (180 pers.)',
-          objective:
-            'Reprendre le contrôle opérationnel sous 30 jours, restaurer l’OTIF et ramener l’exploitation en territoire bénéficiaire.',
-          sustain:
-            'Recrutement et intégration complète du directeur permanent avec passation structurée.',
-          beforeItems: [
-            'Retards clients chroniques et pénalités commerciales',
-            'Dépendance critique à quelques spécialistes sans polyvalence',
-            'Déconnexion entre indicateurs d’atelier et résultat financier',
-          ],
-          interventionItems: [
-            'Plan commando 0–30 jours sur le carnet de retards et goulots',
-            'Matrice ILUO et formation croisée sur les 12 postes critiques',
-            'Comité hebdomadaire Usine–Finance orienté cash et heures directes',
-          ],
-          kpis: [
-            { value: '+4,5 pts', label: 'Impact EBITDA net', delta: 'En 120 jours' },
-            { value: '97,5 %', label: 'OTIF restauré', delta: '+14 pts vs départ' },
-            { value: '-40 %', label: 'Heures sup. subies', delta: 'Économie immédiate' },
-          ],
-        },
-        {
-          id: 'cas-04-procurement',
-          sector: 'Industrie Manufacturière',
-          meta: 'Achats & Approvisionnements',
-          title: 'Baisse du TCO & Structuration des Achats',
-          desc: 'Séparation entre achats stratégiques et approvisionnements, remise en concurrence et analyse de la valeur.',
-          metric: '-16 %',
-          metricLabel: 'Gain TCO sur familles clés',
-          method: 'TCO · Sourcing · Kraljic',
-          context:
-            'Achats pilotés au prix facial unitaire dans l’urgence, avec des fournisseurs historiques non challengés et des ruptures récurrentes.',
-          duration: '16 semaines',
-          teamScope: '14 M€ de dépenses annuelles',
-          objective:
-            'Dégager des économies pérennes sur matières, emballages et achats indirects tout en sécurisant les approvisionnements.',
-          sustain:
-            'Accords-cadres dotés de SLA mesurés et processus RFI/RFP/RFQ standardisé.',
-          beforeItems: [
-            'Acheteurs noyés sous les relances quotidiennes de commandes',
-            'Monopoles fournisseurs non consultés depuis plus de 5 ans',
-            'Sur-spécifications techniques invisibles alourdissant les coûts',
-          ],
-          interventionItems: [
-            'Dissociation claire Achats Stratégiques vs Approvisionnements',
-            'Analyse de la valeur et standardisation des formats d’emballage',
-            'Appels d’offres comparés en TCO avec sécurisation double source',
-          ],
-          kpis: [
-            { value: '-16 %', label: 'Baisse TCO réelle', delta: 'Familles prioritaires' },
-            { value: '2 Sources', label: 'Panel sécurisé', delta: 'Références critiques' },
-            { value: '-65 %', label: 'Ruptures & urgences', delta: 'Fournisseurs pilotés' },
-          ],
-        },
-        {
-          id: 'cas-05-seveso-chem',
-          sector: 'Chimie & Sites Seveso',
-          meta: 'Sûreté, TPM & TRS',
-          title: 'Fiabilisation de Lignes Continues & Zéro Accident',
-          desc: 'Déploiement de la maintenance autonome TPM, SMED sur nettoyages inter-lots et arbre des causes terrain.',
-          metric: '+14 pts',
-          metricLabel: 'Gain de TRS en continu',
-          method: 'TPM · SMED · Arbre des Causes',
-          context:
-            'Site classé Seveso pénalisé par des arrêts pannes imprévus, des lavages longs entre campagnes et des presqu’accidents récurrents.',
-          duration: '5 mois',
-          teamScope: 'Production & Maintenance (24/7)',
-          objective:
-            'Accroître la disponibilité des réacteurs et lignes de conditionnement tout en hissant les standards HSE.',
-          sustain:
-            'Boucle d’étiquettes anomalies et gammes RCM intégrées dans la GMAO.',
-          beforeItems: [
-            'Maintenance majoritairement curative subissant les pannes',
-            'Changements de campagne et nettoyages dépassant 4 heures',
-            'Cloisonnement fort entre opérateurs postés et techniciens',
-          ],
-          interventionItems: [
-            'Lancement de la maintenance autonome (nettoyage-inspection niveau 1)',
-            'Chantier SMED réduisant de 52 % les temps de changement de lot',
-            'Analyse systématique des écarts par Arbre des Causes et AMDEC',
-          ],
-          kpis: [
-            { value: '+14 pts', label: 'Hausse du TRS net', delta: 'À parc constant' },
-            { value: '-52 %', label: 'Temps changement lot', delta: 'SMED + kitting' },
-            { value: '0', label: 'Accident avec arrêt', delta: 'Sur l’exercice complet' },
-          ],
-        },
-        {
-          id: 'cas-06-retail-clean',
+          id: 'cas-03-retail-network',
           sector: 'Retail & Distribution',
-          meta: 'Entrepôt, Stocks & OTIF',
-          title: 'Réorganisation Entrepôt & Compression des Stocks',
-          desc: 'Re-slotting ABC, inventaires tournants sans arrêt et calcul statistique des stocks de sécurité.',
-          metric: '-32 %',
-          metricLabel: 'Cash libéré sur stocks',
-          method: 'ABC-XYZ · Slotting · OTIF',
+          meta: 'Performance Réseau & Autonomie',
+          title: '+5 % de Productivité Magasins & Équipes Autonomes sur 6 Pays',
+          desc: "Déploiement d'outils de planification simples, standardisation des routines magasin et responsabilisation des équipes terrain.",
+          metric: '+5 %',
+          metricLabel: 'Hausse de productivité magasins',
+          method: 'Outils Planification • Standardisation • Autonomie Équipes',
           context:
-            'Entrepôt saturé à 94 %, erreurs de préparation fréquentes et accumulation simultanée de stocks dormants sur références lentes.',
-          duration: '12 semaines',
-          teamScope: 'Plateforme 8 500 m² · 4 200 SKU',
+            'Réseau de distribution en forte expansion freiné par des magasins débordés, des méthodes disparates et des équipes trop dépendantes du siège.',
+          duration: '13 mois',
+          teamScope: 'Réseau de Magasins (6 pays européens)',
           objective:
-            'Dégager de la surface et de la trésorerie tout en fiabilisant les livraisons vers les magasins et clients B2B.',
-          sustain:
-            'Paramétrage ABC-XYZ dans le WMS et routine quotidienne de comptage tournant.',
+            "Libérer de la productivité en magasin tout en améliorant simultanément l'accueil client et l'engagement des équipes.",
+          kpis: [
+            { value: '+5 %', label: 'Productivité gagnée', delta: 'Sur le réseau magasins' },
+            { value: '+2,5 %', label: 'Expérience client', delta: 'Satisfaction mesurée en point de vente' },
+            { value: '+3 %', label: 'Expérience collaborateur', delta: 'Autonomie et engagement' },
+          ],
           beforeItems: [
-            'Saturation imposant le recours coûteux à du stockage externe',
-            'Fiabilité de stock < 88 % générant des ruptures fictives',
-            'Parcours de picking trop longs sur les articles Classe A',
+            "Équipes subissant les pics d'activité faute d'outils de planification",
+            "Pratiques hétérogènes dégradant la performance d'un site à l'autre",
+            'Encadrement saturé par le micro-management des tâches courantes',
           ],
           interventionItems: [
-            'Re-slotting plaçant les 20 % moteurs en zone dorée près des quais',
-            'Recalcul statistique des stocks de sécurité et bascule CZ en MTO',
-            'Déploiement d’inventaires tournants quotidiens de 15 minutes',
+            'Mise en place d\'outils de planification visuels calés sur les flux clients',
+            'Standardisation des gestes clés (réception, mise en rayon, caisse)',
+            'Accompagnement terrain pour rendre les équipes autonomes au quotidien',
           ],
+          sustain: 'Standards opérationnels et outils de planification intégrés au pilotage courant sur les 6 pays.',
+          cta: 'Votre réseau grandit plus vite que votre organisation terrain ? Échangeons sur l\'alignement de vos points de vente →',
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_05_retail_clean_1795798913802.jpg',
+        },
+        {
+          id: 'cas-04-chemical-restart',
+          sector: 'Chimie & Métallurgie',
+          meta: 'Montée en Cadence & Sécurité',
+          title: '+300 % de Production en 6 Mois : Piloter un Redémarrage Critique',
+          desc: "Pilotage terrain du redémarrage de l'unité, déploiement des rituels SQCDP et coaching rapproché des managers.",
+          metric: '+300 %',
+          metricLabel: 'Volume de production en 6 mois',
+          method: 'Feuille de Route Lean • Rituels SQCDP • Coaching Terrain',
+          context:
+            "Unité chimique en redémarrage critique : la direction devait sécuriser une montée en cadence massive sans perte de maîtrise opérationnelle.",
+          duration: '6 mois',
+          teamScope: 'Unité de Production Chimique',
+          objective:
+            'Atteindre la pleine capacité industrielle en installant une discipline opérationnelle et des routines managériales solides.',
           kpis: [
-            { value: '-32 %', label: 'Baisse valeur stock', delta: 'Trésorerie libérée' },
-            { value: '99,6 %', label: 'Fiabilité inventaire', delta: '+11,6 pts' },
-            { value: '+28 %', label: 'Lignes préparées / h', delta: 'Productivité picking' },
+            { value: '+300 %', label: 'Volume de production', delta: 'En seulement 6 mois' },
+            { value: '100 %', label: 'Rituels SQCDP actifs', delta: "Sur l'ensemble des équipes" },
           ],
+          beforeItems: [
+            'Installation à relancer avec des standards de conduite fragiles',
+            "Encadrement de proximité démuni face à l'accélération des volumes",
+            'Dérives détectées trop tardivement faute de suivi visuel au poste',
+          ],
+          interventionItems: [
+            'Pilotage quotidien du redémarrage et exécution de la feuille de route Lean',
+            'Installation des tableaux SQCDP et rituels courts à chaque prise de poste',
+            'Coaching individuel des managers sur le terrain pour ancrer les réflexes',
+          ],
+          sustain: "Managers de proximité autonomes sur l'animation SQCDP et le traitement immédiat des écarts.",
+          cta: 'Vous préparez un redémarrage d\'unité ou une forte montée en cadence ? Sécurisons votre feuille de route terrain →',
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_07_seveso_chemical_1795798893245.jpg',
+        },
+        {
+          id: 'cas-05-metallurgy-lab-bottleneck',
+          sector: 'Métallurgie & Tréfilerie',
+          meta: 'Déblocage Goulot & EBITDA',
+          title: "+25 % d'EBITDA en 6 Mois en Débloquant la Capacité de l'Usine",
+          desc: "Synchronisation entre production, laboratoire et maintenance avec rituels SQCDP partagés pour éliminer les temps d'attente.",
+          metric: '+25 %',
+          metricLabel: "Hausse de l'EBITDA en 6 mois",
+          method: 'Synchronisation Flux • Rituels SQCDP • Élimination Muda',
+          context:
+            'Usine rentable sous pression : le laboratoire saturait à 30 % de retard, bloquant les expéditions clients et érodant la marge.',
+          duration: '6 mois',
+          teamScope: 'Production, Laboratoire & Maintenance',
+          objective:
+            'Casser les silos entre services pour résorber le goulot laboratoire, accélérer les flux et redresser l\'EBITDA.',
+          kpis: [
+            { value: '+25 %', label: "Hausse de l'EBITDA", delta: 'Impact direct sur la rentabilité' },
+            { value: '0 retard', label: 'Labo en surcapacité', delta: 'Contre 30 % de retard au départ' },
+          ],
+          beforeItems: [
+            'Commandes bloquées par un laboratoire engorgé (30 % de retard)',
+            'Arrêts équipements subis freinant les cadences de production',
+            'Chaque service pilotait ses priorités au détriment du flux client',
+          ],
+          interventionItems: [
+            'Synchronisation quotidienne des priorités entre production, labo et maintenance',
+            "Déploiement d'indicateurs partagés SQCDP et supervision active sur le terrain",
+            'Élimination des gaspillages et résolution à la source des pannes récurrentes',
+          ],
+          sustain: 'Gouvernance unifiée par des points flash inter-services maintenant durablement le laboratoire en surcapacité.',
+          cta: 'Un service goulot freine vos livraisons et pèse sur votre EBITDA ? Identifions vos leviers en 15 jours sur le terrain →',
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_03_aero_lab_1795798890628.jpg',
+        },
+        {
+          id: 'cas-06-bank-commercial-time',
+          sector: 'Banque & Services Financiers',
+          meta: 'Performance Commerciale & Tertiaire',
+          title: '+36 % de Ventes à Effectif Constant en Libérant le Temps Commercial',
+          desc: "Suppression des tâches administratives inutiles, Semaine Idéale des conseillers et coaching terrain des directeurs d'agence.",
+          metric: '+36 %',
+          metricLabel: 'Hausse des ventes',
+          method: 'Semaine Idéale • Pilotage Commercial • Coaching Terrain',
+          context:
+            "Réseau d'agences bridé par la paperasse : les conseillers manquaient de temps face client et les directeurs pilotaient uniquement au rétroviseur.",
+          duration: '9 mois',
+          teamScope: "Réseau d'Agences Bancaires",
+          objective:
+            'Générer une croissance commerciale immédiate sans recruter, en réallouant le temps vers la prospection et les entretiens.',
+          kpis: [
+            { value: '+36 %', label: 'Hausse des ventes', delta: 'À effectif constant' },
+            { value: '+30 %', label: 'Rendez-vous clients', delta: "Temps libéré de l'administratif" },
+          ],
+          beforeItems: [
+            "Conseillers absorbés par l'administratif au détriment de la conquête client",
+            "Directeurs d'agence limités au constat mensuel des chiffres de vente",
+            "Écarts de performance commerciale majeurs d'une agence à l'autre",
+          ],
+          interventionItems: [
+            'Réorganisation des tâches et installation de la Semaine Idéale commerciale',
+            'Mise en place de rituels courts hebdomadaires sur l\'activité de prospection',
+            "Coaching terrain des directeurs d'agence en situation réelle de management",
+          ],
+          sustain: 'Routines de pilotage commercial et outils de planification ancrés dans le fonctionnement du réseau.',
+          cta: 'Vos équipes commerciales ou tertiaires sont noyées sous l\'administratif ? Libérons leur temps à forte valeur ajoutée →',
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_lean_office_1795728324657.jpg',
+        },
+        {
+          id: 'cas-07-fmcg-procurement',
+          sector: 'FMCG & Supply Chain',
+          meta: 'Cash & Réduction de Coûts',
+          title: "1,6 M€ d'Économies Annuelles : -20 % sur le Budget Achats",
+          desc: 'Cartographie complète de 8 M€ de dépenses, concentration des volumes sur un panel rationalisé et renégociation directe.',
+          metric: '1,6 M€',
+          metricLabel: 'Économies annuelles directes',
+          method: 'Lean Achats • Rationalisation Panel • Analyse TCO',
+          context:
+            'Budget achats de 8 M€ éclaté entre trop de fournisseurs sans stratégie globale, pesant directement sur la trésorerie et la marge.',
+          duration: '12 mois',
+          teamScope: 'Direction des Achats (Budget 8 M€)',
+          objective:
+            'Générer du cash rapidement en structurant la politique achats et en massifiant les volumes sans dégrader la qualité.',
+          kpis: [
+            { value: '1,6 M€', label: 'Économies annuelles', delta: 'Impact direct sur le résultat' },
+            { value: '-20 %', label: 'Budget achats réduit', delta: 'Sur une base de 8 M€' },
+            { value: '-20 %', label: 'Panel fournisseurs', delta: 'Volumes concentrés' },
+          ],
+          beforeItems: [
+            "Achats dispersés privant l'entreprise de tout levier de négociation",
+            'Tarifs et conditions de paiement subis faute de mise en concurrence',
+            'Spécifications techniques surdimensionnées générant des surcoûts cachés',
+          ],
+          interventionItems: [
+            'Cartographie exhaustive des 8 M€ de dépenses par famille d\'achats',
+            'Rationalisation de 20 % du panel et renégociation face-à-face des contrats',
+            'Travail conjoint avec les opérations pour éliminer la sur-qualité inutile',
+          ],
+          sustain: 'Contrats-cadres pluriannuels, suivi mensuel des gains achats et circuit strict de validation des dépenses.',
+          cta: 'Vos achats ou vos coûts fixes pèsent sur votre trésorerie ? Évaluons vos gisements d\'économies rapides →',
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_10_procurement_1795798891947.jpg',
+        },
+        {
+          id: 'cas-08-cosmetics-subsidiary',
+          sector: 'Cosmétique & FMCG',
+          meta: 'Direction Générale & Croissance',
+          title: 'De Zéro à 1,5 M€ de CA : Bâtir et Piloter une Filiale Internationale',
+          desc: 'Création ex nihilo de la filiale : recrutement des équipes, logistique locale, référencement grande distribution et pilotage P&L.',
+          metric: '1,5 M€',
+          metricLabel: "Chiffre d'affaires créé de zéro",
+          method: 'Direction Générale • Supply Chain Locale • Négociation GMS',
+          context:
+            "Groupe international souhaitant conquérir un nouveau marché européen en partant d'une feuille blanche totale (zéro client, zéro équipe, zéro logistique).",
+          duration: '7 ans',
+          teamScope: 'Direction Générale (Commerce, Supply Chain, Finance, RH)',
+          objective:
+            'Construire de A à Z une filiale rentable, structurer sa chaîne logistique et imposer ses marques en grande distribution.',
+          kpis: [
+            { value: '1,5 M€', label: "Chiffre d'affaires créé", delta: 'En partant de zéro' },
+            { value: '100 %', label: 'Opérations bâties', delta: 'Équipes, logistique, finance, RH' },
+          ],
+          beforeItems: [
+            'Aucune présence juridique, logistique ou commerciale sur le territoire',
+            "Centrales d'achats à convaincre et force de vente à recruter intégralement",
+            'Modèle opérationnel du groupe à adapter aux contraintes du marché local',
+          ],
+          interventionItems: [
+            "Création juridique, recrutement et formation de l'ensemble des équipes",
+            'Conception de la supply chain locale, du contrôle financier et des RH',
+            "Négociation directe avec les centrales d'achats (GMS) et pilotage commercial terrain",
+          ],
+          sustain: 'Filiale pleinement structurée, dotée d\'un réseau de distribution et de processus commerciaux autonomes.',
+          cta: 'Vous structurez une nouvelle activité ou pilotez une transformation globale ? Échangeons sur vos enjeux de direction →',
+          legal: '*Résultats de projets sélectionnés. Les gains varient selon le contexte, la maturité et le périmètre.',
+          image: '/src/assets/images/case_nutra_line_1795728320764.jpg',
         },
       ],
     },
     testimonials: {
-      kicker: 'Témoignages de Dirigeants',
-      title: 'Ce que retiennent les Directions après notre passage',
+      kicker: 'Témoignages Anonymisés',
+      title: 'Retours de Directions Générales & Industrielles',
       subtitle:
-        'Retours d’expérience de dirigeants généraux, directeurs industriels et DAF après intervention sur le terrain.',
+        "Retours d'expérience anonymisés de dirigeants après intervention terrain avec l'équipe OPEX Lean.",
       playLabel: 'Reprendre le défilement',
       pauseLabel: 'Mettre en pause',
       prevLabel: 'Témoignage précédent',
       nextLabel: 'Témoignage suivant',
-      verifiedLabel: 'Mission vérifiée & auditée',
+      verifiedLabel: 'Témoignage vérifié',
       items: [
         {
-          initials: 'DG',
+          role: 'Directeur des Opérations Industrielles & Transformation',
+          sector: 'Aéronautique',
           quote:
-            '« Armandino a redressé en 12 semaines un atelier où nous avions perdu la maîtrise des délais. Zéro PowerPoint : il était présent dès 7 h au pied des machines avec nos chefs d’équipe jusqu’à obtenir +26 % de cadence. »',
-          role: 'Directeur Général',
-          sector: 'Mécanique de Précision',
-          focus: 'TRS & Supervision Active',
+            "« Autonomie, pragmatisme, bonne capacité d'engagement, collaboration et orientations actions & résultats. Voilà les qualités principales que l'équipe OPEX Lean a su déployer avec bonheur au sein de nos organisations. Merci encore pour votre goût des défis et pour votre capacité à livrer malgré la complexité du moment ! »",
         },
         {
-          initials: 'DO',
+          role: 'Directeur Général / VP Achats & P&L Industriel',
+          sector: 'Métallurgie & Chimie',
           quote:
-            '« La différence s’est vue dès la deuxième semaine. Les rituels SQCDP ont immédiatement pris parce que chaque blocage remonté trouvait une réponse dans la journée. Notre OTIF est passé de 84 % à 97,6 %. »',
-          role: 'Directeur des Opérations',
-          sector: 'Agroalimentaire & Conditionnement',
-          focus: 'SQCDP, SMED & OTIF',
+            "« J'ai eu l'opportunité de travailler avec l'équipe OPEX Lean sur un projet de conduite du changement que je dirigeais. L'équipe OPEX Lean nous a beaucoup aidés à initier le redressement managérial dont nous avions besoin en production et en maintenance, principalement grâce à son approche terrain (hands-on), son engagement et son énergie pour réussir. Je n'hésiterai pas à faire de nouveau appel à l'équipe OPEX Lean à l'avenir pour piloter une transformation opérationnelle. »",
         },
         {
-          initials: 'DAF',
+          role: 'Directeur Régional / Directeur Général',
+          sector: 'Grande Distribution',
           quote:
-            '« Pour la première fois, un chantier Lean parlait exactement la langue de la finance. Nous avons libéré plus de 580 k€ de BFR stock sans perte de chiffre d’affaires et évité un achat machine budgété. »',
-          role: 'Directeur Administratif et Financier',
-          sector: 'Chimie Industrielle',
-          focus: 'Cash, BFR & Capacité Cachée',
+            "« L'équipe OPEX Lean nous a fortement aidés à implémenter notre programme Satisfaction 2.0 ; remise à plat des bases de travail dans nos magasins fondée sur une organisation optimale. Great job ! »",
         },
         {
-          initials: 'SC',
+          role: 'Directeur Réseau Retail',
+          sector: 'Distribution multi-sites',
           quote:
-            '« Côté Achats et Entrepôt, la séparation entre négociation TCO et suivi opérationnel quotidien a débloqué 14 % d’économies nettes tout en fiabilisant nos fournisseurs stratégiques. »',
-          role: 'Directeur Supply Chain',
-          sector: 'Distribution Spécialisée',
-          focus: 'Achats TCO & Entrepôt ABC-XYZ',
+            "« Ce fut un plaisir de travailler avec l'équipe OPEX Lean. Son enthousiasme, son expertise et son professionnalisme ont eu un impact majeur sur notre projet opérationnel. Sa solide capacité d'écoute et sa faculté à challenger mon équipe de directeurs régionaux ont également été déterminantes pour notre réussite. »",
+        },
+        {
+          role: 'Managing Director',
+          sector: 'Industrie & Distribution',
+          quote:
+            '« Très direct et objectif. Très bonne gestion des ressources humaines et du travail en équipe. Excellente connaissance des fournisseurs ! »',
         },
       ],
     },
@@ -1474,15 +1670,15 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       phoneLabel: 'Téléphone / WhatsApp *',
       phonePh: '+33 6 00 00 00 00',
       regionLabel: 'Pays / Zone *',
-      regions: ['France', 'Portugal', 'Espagne / Europe', 'Afrique / Francophonie & Lusophonie', 'Autre'],
+      regions: ['France', 'Portugal', 'Espagne / Europe', 'Autre'],
       sizeLabel: 'Taille du Site',
       sizes: ['< 50 collaborateurs', '50 – 150 collaborateurs', '150 – 500 collaborateurs', '> 500 collaborateurs'],
       priorityLabel: 'Priorité Principale',
       priorities: [
         'Augmenter productivité & TRS sans CAPEX',
-        'Réduire les stocks & libérer du cash (BFR)',
-        'Fiabiliser les délais de livraison (OTIF)',
-        'Réduire les coûts Achats (TCO) & Supply Chain',
+        'Réduire les stocks & libérer de la trésorerie',
+        'Fiabiliser les délais de livraison',
+        'Réduire les coûts Achats & Supply Chain',
         'Management de Transition / Redressement de site',
         'Ancrer rituels Lean & Supervision Active',
       ],
@@ -1541,7 +1737,7 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
         {
           category: 'terreno',
           q: 'Sous quel délai voit-on les premiers résultats ?',
-          a: 'Les premiers Quick Wins (réorganisation de flux, rituels AIC, suppression de blocages immédiats) sont visibles sous 15 jours. Les gains consolidés sur le TRS, l’OTIF et le BFR se matérialisent entre J45 et J90.',
+          a: 'Les premiers Quick Wins (réorganisation de flux, rituels AIC, suppression de blocages immédiats) sont visibles sous 15 jours. Les gains consolidés sur le TRS, les délais et les stocks se matérialisent entre J45 et J90.',
         },
         {
           category: 'equipas',
@@ -1556,19 +1752,19 @@ export const homeCopy: Record<Language, HomeCopyLocale> = {
       ],
     },
     footer: {
-      desc: 'Excellence Opérationnelle, Lean Terrain, Supply Chain & Management de Transition en France, au Portugal et à l’International. 0 Slide · 100 % Terrain · Garantie J90.',
+      desc: 'Excellence Opérationnelle, Lean Terrain, Supply Chain & Management de Transition en France, au Portugal et en Europe. 0 Slide · 100 % Terrain · Garantie J90.',
       navTitle: 'Navigation',
-      testimonialsLink: 'Témoignages Dirigeants',
+      testimonialsLink: 'Témoignages',
       zonesTitle: 'Zones d’Intervention',
       zones: [
         'France (National)',
         'Portugal (Lisbonne, Porto, Centre)',
         'Europe & Espagne',
-        'Espaces Francophone & Lusophone',
+        'Mobilité 100 % Terrain',
       ],
       contactTitle: 'Contact Direct',
       seoLine:
-        'OpEx Lean · Conseil Exécutif en Excellence Opérationnelle, Lean Manufacturing Gemba, Réduction des Coûts, Achats TCO, TRS/OEE, Supply Chain et Direction Industrielle de Transition (FR / PT-PT).',
+        'OPEX Lean · Conseil Exécutif en Excellence Opérationnelle, Lean Management Gemba, Réduction des Coûts, Achats & Supply Chain et Management de Transition (FR / PT-PT).',
       rights: 'Tous droits réservés.',
       privacy: 'Confidentialité & RGPD',
       cookies: 'Gestion des Cookies',

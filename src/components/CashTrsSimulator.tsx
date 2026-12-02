@@ -11,8 +11,14 @@ import {
   X,
 } from 'lucide-react';
 import { Language } from '../types';
-import { CALENDAR_CONTACT_URL, CONTACT_EMAIL } from '../data/homeData';
+import { CALENDAR_CONTACT_URL, CONTACT_EMAIL, WHATSAPP_NUMBER } from '../data/homeData';
 import { useModalA11y } from '../utils/useModalA11y';
+import { ToolHeroBanner } from './ToolHeroBanner';
+import {
+  DiagnosticExportData,
+  copyDiagnosticSummary,
+  exportDiagnosticPdf,
+} from '../utils/diagnosticExport';
 
 type PresetKey = 'pme' | 'metal' | 'agro';
 type DemandMode = 'sold' | 'cost';
@@ -161,9 +167,12 @@ export function CashTrsSimulator({
   const [debriefOpen, setDebriefOpen] = useState(false);
   const [modalCompany, setModalCompany] = useState('');
   const [modalContact, setModalContact] = useState('');
+  const [isCopied, setIsCopied] = useState(false);
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
 
   const modalRef = useRef<HTMLDivElement>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   useModalA11y(debriefOpen, modalRef, () => setDebriefOpen(false));
 
@@ -179,6 +188,9 @@ export function CashTrsSimulator({
     return () => {
       if (toastTimerRef.current) {
         window.clearTimeout(toastTimerRef.current);
+      }
+      if (copyTimerRef.current) {
+        window.clearTimeout(copyTimerRef.current);
       }
     };
   }, []);
@@ -366,27 +378,91 @@ ${headerInfo ? `${headerInfo}\n` : ''}
 - Poupança Anual Custos de Posse (${metrics.carryingPct}%): ${formatEuro(metrics.carryingSavedAnnual)}/ano`;
   };
 
+  const getSimulatorExportData = (): DiagnosticExportData => {
+    const company = modalCompany.trim();
+    const contact = modalContact.trim();
+    const prefixInfo = [company, contact].filter(Boolean).join(' · ');
+
+    return {
+      title: isFr
+        ? 'Simulateur Impact Financier : Cash & TRS (OEE)'
+        : 'Simulador Impacto Financeiro: Cash & TRS (OEE)',
+      subtitle:
+        (prefixInfo ? `${prefixInfo} — ` : '') +
+        (isFr
+          ? "Synthese Executive & Plan d'Action Terrain"
+          : 'Sintese Executiva & Plano de Acao Terreno'),
+      globalScore: {
+        value: `+${formatEuro(metrics.totalYear1Impact)}`,
+        label: isFr
+          ? 'IMPACT FINANCIER TOTAL (ANNÉE 1 : CASH + EBITDA)'
+          : 'IMPACTO FINANCEIRO TOTAL (ANO 1: CASH + EBITDA)',
+        interpretation: isFr
+          ? `EBITDA +${formatEuro(metrics.totalRecurringEbitda)}/an | Cash BFR +${formatEuro(metrics.cashFreed)}`
+          : `EBITDA +${formatEuro(metrics.totalRecurringEbitda)}/ano | Cash BFR +${formatEuro(metrics.cashFreed)}`,
+      },
+      summaryText: isFr
+        ? `Simulation sur ${metrics.lines} lignes (${formatInt(metrics.totalOpeningHours)} h/an) avec progression TRS de ${metrics.trsCurrent}% à ${metrics.trsTarget}% (+${formatInt(metrics.hoursGained)} h productives) et réduction des stocks de ${metrics.stockRedPct}% (${Math.round(metrics.dioCurrent)}j → ${Math.round(metrics.dioTarget)}j DIO).`
+        : `Simulação em ${metrics.lines} linhas (${formatInt(metrics.totalOpeningHours)} h/ano) com evolução TRS de ${metrics.trsCurrent}% para ${metrics.trsTarget}% (+${formatInt(metrics.hoursGained)} h produtivas) e redução de stock de ${metrics.stockRedPct}% (${Math.round(metrics.dioCurrent)}d → ${Math.round(metrics.dioTarget)}d DIO).`,
+      metrics: [
+        {
+          label: isFr ? 'Impact EBITDA Récurrent (/an)' : 'Impacto EBITDA Recorrente (/ano)',
+          value: `+${formatEuro(metrics.totalRecurringEbitda)}`,
+          percentage: Math.min(
+            100,
+            Math.max(15, (metrics.totalRecurringEbitda / Math.max(1, metrics.totalYear1Impact)) * 100)
+          ),
+        },
+        {
+          label: isFr ? 'Cash Libéré BFR (One-Shot)' : 'Cash Libertado BFR (One-Shot)',
+          value: `+${formatEuro(metrics.cashFreed)}`,
+          percentage: Math.min(
+            100,
+            Math.max(15, (metrics.cashFreed / Math.max(1, metrics.totalYear1Impact)) * 100)
+          ),
+        },
+        {
+          label: isFr
+            ? `Progression TRS (${metrics.trsCurrent}% → ${metrics.trsTarget}%)`
+            : `Evolução TRS (${metrics.trsCurrent}% → ${metrics.trsTarget}%)`,
+          value: `+${metrics.trsGainPts} pts (${metrics.trsTarget}%)`,
+          percentage: metrics.trsTarget,
+        },
+        {
+          label: isFr ? 'Heures Productives Libérées' : 'Horas Produtivas Libertadas',
+          value: `+${formatInt(metrics.hoursGained)} ${isFr ? 'h/an' : 'h/ano'}`,
+          percentage: Math.min(100, Math.max(15, metrics.relativeCapIncreasePct * 2)),
+        },
+        {
+          label: isFr ? `Réduction Stock (-${metrics.stockRedPct}%)` : `Redução de Stock (-${metrics.stockRedPct}%)`,
+          value: `${Math.round(metrics.dioCurrent)} → ${Math.round(metrics.dioTarget)} ${isFr ? 'j DIO' : 'd DIO'}`,
+          percentage: Math.min(100, Math.max(10, metrics.stockRedPct * 1.5)),
+        },
+        {
+          label: isFr ? 'Économie Possession Stock (/an)' : 'Poupança Posse Stock (/ano)',
+          value: `+${formatEuro(metrics.carryingSavedAnnual)}`,
+          percentage: Math.min(
+            100,
+            Math.max(10, (metrics.carryingSavedAnnual / Math.max(1, metrics.totalRecurringEbitda)) * 100)
+          ),
+        },
+      ],
+      recommendations: roadmapCards.flatMap((c) =>
+        c.bullets.map((b) => `[${c.horizon}] ${c.title} — ${b}`)
+      ),
+      lang: isFr ? 'fr-FR' : 'pt-PT',
+      fileNamePrefix: 'Simulateur-Cash-TRS',
+    };
+  };
+
   const handleCopySummary = async () => {
-    const text = buildExecutiveText(modalCompany.trim(), modalContact.trim());
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-      showToast(
-        isFr
-          ? 'Résumé exécutif copié dans le presse-papiers.'
-          : 'Resumo executivo copiado para a área de transferência.'
-      );
-    } catch {
+    const ok = await copyDiagnosticSummary(getSimulatorExportData());
+    if (ok) {
+      setIsCopied(true);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setIsCopied(false), 2500);
+      showToast(isFr ? '✓ Résumé copié !' : '✓ Resumo copiado!');
+    } else {
       showToast(
         isFr
           ? 'Impossible de copier automatiquement. Utilisez le bouton Débriefing.'
@@ -396,14 +472,15 @@ ${headerInfo ? `${headerInfo}\n` : ''}
   };
 
   const handlePrint = () => {
-    document.body.classList.add('roi-print-mode');
-    const cleanup = () => {
-      document.body.classList.remove('roi-print-mode');
-      window.removeEventListener('afterprint', cleanup);
-    };
-    window.addEventListener('afterprint', cleanup);
-    window.print();
-    window.setTimeout(cleanup, 1200);
+    if (isExportingPdf) return;
+    setIsExportingPdf(true);
+    const data = getSimulatorExportData();
+    window.setTimeout(() => {
+      exportDiagnosticPdf(data);
+      window.setTimeout(() => {
+        setIsExportingPdf(false);
+      }, 600);
+    }, 60);
   };
 
   const handleTransferToSiteForm = () => {
@@ -557,6 +634,8 @@ ${headerInfo ? `${headerInfo}\n` : ''}
   );
   const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${mailtoSubject}&body=${encodeURIComponent(summaryText)}`;
 
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summaryText)}`;
+
   return (
     <section
       id="simulador"
@@ -582,125 +661,113 @@ ${headerInfo ? `${headerInfo}\n` : ''}
         </div>
 
         {/* 1. EXECUTIVE HERO BANNER + PRESET BAR */}
-        <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs">
-          <div
-            className="bg-opex-dark text-white p-6 sm:p-8 lg:p-10 border-b-2 border-opex-orange"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
-              backgroundSize: '32px 32px',
-            }}
-          >
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
-              <div className="space-y-3 max-w-2xl">
-                <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange-glow">
+        <ToolHeroBanner
+          asHeading="h2"
+          badge={
+            isFr
+              ? 'FINANCE OPÉRATIONNELLE · ROI GEMBA-FIRST'
+              : 'FINANÇAS OPERACIONAIS · ROI GEMBA-FIRST'
+          }
+          title={
+            isFr
+              ? 'SIMULATEUR D’IMPACT FINANCIER : CASH & TRS (OEE)'
+              : 'SIMULADOR DE IMPACTO FINANCEIRO: CASH & TRS (OEE)'
+          }
+          description={
+            isFr
+              ? 'Chiffrez en temps réel le potentiel financier caché dans vos opérations : marge et capacité libérées par le gain de TRS (OEE) et trésorerie immédiate débloquée par la baisse des stocks (DIO / BFR).'
+              : 'Quantifique em tempo real o potencial financeiro escondido na sua operação: margem e capacidade libertadas pelo ganho de TRS (OEE) e tesouraria imediata desbloqueada pela redução de stocks (DIO / BFR).'
+          }
+          rightSlot={
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:min-w-[460px]">
+              <div className="p-4 sm:p-5 rounded-xl bg-opex-dark-elevated border border-slate-700">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
                   {isFr
-                    ? 'FINANCE OPÉRATIONNELLE · ROI GEMBA-FIRST'
-                    : 'FINANÇAS OPERACIONAIS · ROI GEMBA-FIRST'}
+                    ? '1. COMPTE DE RÉSULTAT (EBITDA / AN)'
+                    : '1. CONTA DE EXPLORAÇÃO (EBITDA / ANO)'}
                 </p>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white text-balance leading-tight">
-                  {isFr
-                    ? 'Simulateur d’Impact Financier : Cash & TRS (OEE)'
-                    : 'Simulador de Impacto Financeiro: Cash & TRS (OEE)'}
-                </h2>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  {isFr
-                    ? 'Chiffrez en temps réel le potentiel financier caché dans vos opérations : marge et capacité libérées par le gain de TRS (OEE) et trésorerie immédiate débloquée par la baisse des stocks (DIO / BFR).'
-                    : 'Quantifique em tempo real o potencial financeiro escondido na sua operação: margem e capacidade libertadas pelo ganho de TRS (OEE) e tesouraria imediata desbloqueada pela redução de stocks (DIO / BFR).'}
+                <p className="font-mono font-bold text-2xl sm:text-3xl text-white mt-1.5 tabular-nums">
+                  {formatEuro(metrics.totalRecurringEbitda)}/{yearUnit}
+                </p>
+                <p className="text-[11px] font-mono text-opex-orange-glow mt-1">
+                  {simState.demandMode === 'sold'
+                    ? isFr
+                      ? 'Gain TRS + Possession Stock'
+                      : 'Ganho TRS + Poupança Posse Stock'
+                    : isFr
+                      ? 'Coûts Évités + Possession Stock'
+                      : 'Custos Evitados + Poupança Stock'}
                 </p>
               </div>
 
-              {/* Strict Financial Separation Strip: EBITDA vs. Cash BFR */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 shrink-0 lg:min-w-[460px]">
-                <div className="p-4 sm:p-5 rounded-xl bg-opex-dark-elevated border border-slate-700">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
-                    {isFr
-                      ? '1. COMPTE DE RÉSULTAT (EBITDA / AN)'
-                      : '1. CONTA DE EXPLORAÇÃO (EBITDA / ANO)'}
-                  </p>
-                  <p className="font-mono font-bold text-2xl sm:text-3xl text-white mt-1.5 tabular-nums">
-                    {formatEuro(metrics.totalRecurringEbitda)}/{yearUnit}
-                  </p>
-                  <p className="text-[11px] font-mono text-opex-orange-glow mt-1">
-                    {simState.demandMode === 'sold'
-                      ? isFr
-                        ? 'Gain TRS + Possession Stock'
-                        : 'Ganho TRS + Poupança Posse Stock'
-                      : isFr
-                        ? 'Coûts Évités + Possession Stock'
-                        : 'Custos Evitados + Poupança Stock'}
-                  </p>
-                </div>
-
-                <div className="p-4 sm:p-5 rounded-xl bg-opex-dark-elevated border border-opex-orange/70">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
-                    {isFr
-                      ? '2. TRÉSORERIE (CASH BFR ONE-SHOT)'
-                      : '2. TESOURARIA (CASH BFR ONE-SHOT)'}
-                  </p>
-                  <p className="font-mono font-bold text-2xl sm:text-3xl text-opex-orange-glow mt-1.5 tabular-nums">
-                    {formatEuro(metrics.cashFreed)}
-                  </p>
-                  <p className="text-[11px] font-mono text-slate-300 mt-1">
-                    {isFr
-                      ? 'Cash libéré des stocks (90–180j)'
-                      : 'Caixa libertada dos stocks (90–180d)'}
-                  </p>
-                </div>
+              <div className="p-4 sm:p-5 rounded-xl bg-opex-dark-elevated border border-opex-orange/70">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
+                  {isFr
+                    ? '2. TRÉSORERIE (CASH BFR ONE-SHOT)'
+                    : '2. TESOURARIA (CASH BFR ONE-SHOT)'}
+                </p>
+                <p className="font-mono font-bold text-2xl sm:text-3xl text-opex-orange-glow mt-1.5 tabular-nums">
+                  {formatEuro(metrics.cashFreed)}
+                </p>
+                <p className="text-[11px] font-mono text-slate-300 mt-1">
+                  {isFr
+                    ? 'Cash libéré des stocks (90–180j)'
+                    : 'Caixa libertada dos stocks (90–180d)'}
+                </p>
               </div>
             </div>
-          </div>
+          }
+          bottomSlot={
+            <div className="px-5 py-3.5 bg-white flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 no-print">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-opex-dark mr-1">
+                  {isFr ? 'Scénario sectoriel :' : 'Cenário setorial:'}
+                </span>
+                {(
+                  [
+                    {
+                      key: 'pme',
+                      label: isFr ? 'PME Industrielle Type' : 'PME Industrial Típica',
+                    },
+                    {
+                      key: 'metal',
+                      label: isFr ? 'Métallurgie / Lourde' : 'Metalomecânica / Pesada',
+                    },
+                    {
+                      key: 'agro',
+                      label: isFr ? 'Agroalimentaire / FMCG' : 'Agroalimentar / FMCG',
+                    },
+                  ] as const
+                ).map((preset) => {
+                  const isActive = activePreset === preset.key;
+                  return (
+                    <button
+                      key={preset.key}
+                      type="button"
+                      onClick={() => handleApplyPreset(preset.key)}
+                      className={`px-3 py-1.5 rounded-lg font-mono text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? 'bg-opex-orange text-white'
+                          : 'bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200'
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
 
-          {/* Preset Toolbar */}
-          <div className="px-5 py-3.5 bg-white flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 no-print">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-opex-dark mr-1">
-                {isFr ? 'Scénario sectoriel :' : 'Cenário setorial:'}
-              </span>
-              {(
-                [
-                  {
-                    key: 'pme',
-                    label: isFr ? 'PME Industrielle Type' : 'PME Industrial Típica',
-                  },
-                  {
-                    key: 'metal',
-                    label: isFr ? 'Métallurgie / Lourde' : 'Metalomecânica / Pesada',
-                  },
-                  {
-                    key: 'agro',
-                    label: isFr ? 'Agroalimentaire / FMCG' : 'Agroalimentar / FMCG',
-                  },
-                ] as const
-              ).map((preset) => {
-                const isActive = activePreset === preset.key;
-                return (
-                  <button
-                    key={preset.key}
-                    type="button"
-                    onClick={() => handleApplyPreset(preset.key)}
-                    className={`px-3 py-1.5 rounded-lg font-mono text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                      isActive
-                        ? 'bg-opex-orange text-white'
-                        : 'bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
+              <button
+                type="button"
+                onClick={() => handleApplyPreset('pme')}
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-600 hover:text-opex-orange transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>{isFr ? 'Réinitialiser valeurs' : 'Repor valores padrão'}</span>
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => handleApplyPreset('pme')}
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-600 hover:text-opex-orange transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>{isFr ? 'Réinitialiser valeurs' : 'Repor valores padrão'}</span>
-            </button>
-          </div>
-        </div>
+          }
+        />
 
         {/* 2. TWO SYNCHRONIZED MODULES (MODULE A + MODULE B) */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
@@ -1769,18 +1836,39 @@ ${headerInfo ? `${headerInfo}\n` : ''}
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border font-mono text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  isCopied
+                    ? 'bg-emerald-700 text-white border-emerald-700'
+                    : 'bg-opex-bg hover:bg-slate-200 text-opex-dark border-slate-200'
+                }`}
               >
-                <Copy className="w-3.5 h-3.5" />
-                <span>{isFr ? 'Copier le Résumé' : 'Copiar Resumo'}</span>
+                {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>
+                  {isCopied
+                    ? isFr
+                      ? '✓ Résumé copié !'
+                      : '✓ Resumo copiado!'
+                    : isFr
+                      ? 'Copier le Résumé'
+                      : 'Copiar Resumo'}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-opex-dark hover:bg-slate-800 text-white font-mono text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                disabled={isExportingPdf}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-opex-dark hover:bg-slate-800 disabled:opacity-75 text-white font-mono text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Printer className="w-3.5 h-3.5" />
-                <span>{isFr ? 'Imprimer / PDF' : 'Imprimir / PDF'}</span>
+                <span>
+                  {isExportingPdf
+                    ? isFr
+                      ? 'Génération PDF...'
+                      : 'A gerar PDF...'
+                    : isFr
+                      ? 'Imprimer / PDF'
+                      : 'Imprimir / PDF'}
+                </span>
               </button>
               <button
                 type="button"
@@ -1933,6 +2021,40 @@ ${headerInfo ? `${headerInfo}\n` : ''}
               ))}
             </div>
           </div>
+
+          {/* Unified Contact Strip */}
+          <div className="rounded-xl bg-[#1E2229] text-white border border-slate-700 border-l-4 border-l-[#D75700] p-5 flex flex-wrap items-center justify-between gap-4 no-print">
+            <p className="text-xs sm:text-sm font-medium text-gray-200">
+              {isFr
+                ? 'Validez ces chiffrages sur le Gemba ou planifiez un créneau direct avec Armandino Seixas :'
+                : 'Valide estes números no Gemba ou agende diretamente com Armandino Seixas:'}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={CALENDAR_CONTACT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D75700] hover:bg-[#B84800] text-white font-mono text-xs font-bold transition-colors"
+              >
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
+                <span>{isFr ? 'Agenda Direct' : 'Calendário'}</span>
+              </a>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded-lg bg-opex-whatsapp hover:bg-opex-whatsapp-hover text-opex-dark font-mono text-xs font-bold transition-colors"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={mailtoHref}
+                className="px-3.5 py-2 rounded-lg bg-[#424B5A] hover:bg-slate-600 text-white font-mono text-xs font-semibold transition-colors"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2043,10 +2165,22 @@ ${headerInfo ? `${headerInfo}\n` : ''}
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-opex-bg hover:bg-slate-200 text-opex-dark border border-slate-200 font-mono text-xs font-bold cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border font-mono text-xs font-bold cursor-pointer transition-colors ${
+                    isCopied
+                      ? 'bg-emerald-700 text-white border-emerald-700'
+                      : 'bg-opex-bg hover:bg-slate-200 text-opex-dark border-slate-200'
+                  }`}
                 >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{isFr ? 'Copier le Texte' : 'Copiar Texto'}</span>
+                  {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>
+                    {isCopied
+                      ? isFr
+                        ? '✓ Résumé copié !'
+                        : '✓ Resumo copiado!'
+                      : isFr
+                        ? 'Copier le Texte'
+                        : 'Copiar Texto'}
+                  </span>
                 </button>
                 <a
                   href={mailtoHref}

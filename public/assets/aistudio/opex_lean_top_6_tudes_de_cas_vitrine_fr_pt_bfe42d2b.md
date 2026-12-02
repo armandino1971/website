@@ -9,7 +9,7 @@
 | N° | Pilier / Pilar | Typologie & Secteur (FR / PT) | Impact Clé (KPI) |
 | :--- | :--- | :--- | :--- |
 | **Cas 03** | **Excellence Opérationnelle & Lean**<br>*(Excelência Operacional & Lean)* | **Industrie aéronautique & métallurgie · Fabrication, Labo & Maintenance**<br>*Indústria aeronáutica e metalurgia · Fabrico, Laboratório e Manutenção* | **+27 %** — Production & EBITDA |
-| **Cas 02** | **Excellence Opérationnelle & Lean**<br>*(Excelência Operacional & Lean)* | **Industrie aérospatiale & métallurgie de pointe · Production**<br>*Indústria aeroespacial e metalurgia de ponta · Produção* | **+30 %** — Productivité atelier (laminoirs) |
+| **Cas 02** | **Excellence Opérationnelle & Lean**<br>*(Excelência Operacional & Lean)* | **Industrie aérospatiale & métallurgie de pointe · Production**<br>*Indústria aeroespacial e metalurgia de ponta · Produção* | **+30 %** — Productivité sur un atelier |
 | **Cas 12** | **Optimisation Organisationnelle**<br>*(Otimização Organizacional)* | **FMCG & Industrie · Redressement, Downsizing & Time-to-Market**<br>*FMCG e Indústria · Recuperação, Downsizing e Time-to-Market* | **+6,5 M€** — Redressement (-3,5 M€ → +3 M€) & -30 % coûts |
 | **Cas 10** | **Achats**<br>*(Compras)* | **FMCG & Distribution · Direction & Transformation Achats**<br>*FMCG e Distribuição · Direção e Transformação de Compras* | **-20 %** — Réduction des coûts d'achats (portefeuille 8 M€) |
 | **Cas 07** | **Excellence Opérationnelle & Lean**<br>*(Excelência Operacional & Lean)* | **Chimie fine · Site industriel classé Seveso (130 personnes)**<br>*Química fina · Unidade industrial Seveso (130 pessoas)* | **+25 %** — Capacité de production |
@@ -79,26 +79,26 @@ Ganhos de +27 % em produção e EBITDA consolidados, laboratório fluidificado e
 
 ---
 
-## CAS 02 · EXCELLENCE OPÉRATIONNELLE & LEAN · PRODUCTIVITÉ ATELIER (LAMINOIR)
+### CAS 02 · EXCELLENCE OPÉRATIONNELLE & LEAN · PRODUCTIVITÉ ATELIER
 
-* **Secteur (FR) :** Industrie aérospatiale & métallurgie de pointe · Production (Laminoir)
-* **Setor (PT) :** Indústria aeroespacial e metalurgia de ponta · Produção (Laminagem)
-* **Impact Clé (KPI) :** **+30 %** de productivité sur le périmètre des laminoirs *(de produtividade no perímetro das laminagens)*
+* **Secteur (FR) :** Industrie aérospatiale & métallurgie de pointe · Production (Atelier)
+* **Setor (PT) :** Indústria aeroespacial e metalurgia de ponta · Produção (Oficina)
+* **Impact Clé (KPI) :** **+30 %** de productivité sur un atelier de production *(de produtividade numa oficina de produção)*
 
 ### VERSION FRANÇAISE (fr-FR)
-* **AVANT :** Rôles flous sur lignes de laminage et encadrement de proximité réactif face aux pertes de cadence.
-* **APRÈS :** +30 % de productivité laminoirs et supervision active autonome au quotidien.
-* **Focus :** Productivité laminoirs · Supervision active · Groupes de travail performance
+* **AVANT :** Rôles flous sur lignes de production et encadrement de proximité réactif face aux pertes de cadence.
+* **APRÈS :** +30 % de productivité atelier et supervision active autonome au quotidien.
+* **Focus :** Productivité atelier · Supervision active · Groupes de travail performance
 * **Format :** Diagnostic terrain · Coaching superviseurs · Pérennisation
-* **Objectif du projet :** Augmenter de 30 % la productivité des laminoirs en clarifiant les responsabilités, en installant des rituels et en formant les superviseurs à la supervision active.
+* **Objectif du projet :** Augmenter de 30 % la productivité d'un atelier en clarifiant les responsabilités, en installant des rituels et en formant les superviseurs à la supervision active.
 
 #### Triptyque Résultats (KPI)
-* **[Opérationnel] +30 %** — Productivité mesurée sur le périmètre des laminoirs
+* **[Opérationnel] +30 %** — Productivité mesurée sur le périmètre de l'atelier
 * **[Humain] 100 %** — Superviseurs formés et coachés à la supervision active terrain
 * **[Pilotage] Rituels courts** — Animation quotidienne des écarts et groupes de travail performance
 
 #### Contexte et défi
-Sur des lignes de laminage à haute exigence technique, la performance était freinée par un manque de clarté dans les rôles opérationnels, l'absence de rituels de suivi réguliers et un encadrement de proximité insuffisamment outillé pour piloter les écarts au quotidien.
+Sur des lignes de production à haute exigence technique, la performance était freinée par un manque de clarté dans les rôles opérationnels, l'absence de rituels de suivi réguliers et un encadrement de proximité insuffisamment outillé pour piloter les écarts au quotidien.
 
 #### Approche et impacts (Leviers)
 * **Rituels opérationnels & clarté des responsabilités :** Clarification des rôles et responsabilités de chaque fonction et installation de rituels courts d'animation de la performance.
@@ -106,26 +106,26 @@ Sur des lignes de laminage à haute exigence technique, la performance était fr
 * **Animation des groupes de travail performance :** Conduite de groupes de travail ciblés permettant d'éliminer les pertes de cadence et d'atteindre +30 % de productivité.
 
 #### Pérennisation & CTA
-Gain durable de +30 % de productivité sur les laminoirs, superviseurs autonomes et rituels terrain ancrés.  
+Gain durable de +30 % de productivité sur l'atelier, superviseurs autonomes et rituels terrain ancrés.  
 → **Diagnostic terrain 15 jours :** `opex-lean.eu`  
 *Résultats de projets sélectionnés (gains variables selon contexte et périmètre)*
 
 ---
 
 ### VERSÃO PORTUGUESA (pt-PT)
-* **ANTES:** Funções pouco claras em linhas de laminagem e supervisão reativa perante perdas de cadência.
-* **DEPOIS:** +30 % de produtividade nas laminagens e supervisão ativa autónoma no dia a dia.
-* **Foco:** Produtividade de laminagens · Supervisão ativa · Grupos de trabalho de performance
+* **ANTES:** Funções pouco claras em linhas de produção e supervisão reativa perante perdas de cadência.
+* **DEPOIS:** +30 % de produtividade na oficina e supervisão ativa autónoma no dia a dia.
+* **Foco:** Produtividade de oficina · Supervisão ativa · Grupos de trabalho de performance
 * **Formato:** Diagnóstico no terreno · Coaching de supervisores · Perenização
-* **Objetivo do projeto:** Aumentar em 30 % a produtividade das laminagens através da clarificação de responsabilidades, instalação de rituais e formação em supervisão ativa.
+* **Objetivo do projeto:** Aumentar em 30 % a produtividade da oficina através da clarificação de responsabilidades, instalação de rituais e formação em supervisão ativa.
 
 #### Tríptico de Resultados (KPI)
-* **[Operacional] +30 %** — Produtividade medida no perímetro das laminagens
+* **[Operacional] +30 %** — Produtividade medida no perímetro da oficina
 * **[Humano] 100 %** — Supervisores formados e acompanhados em supervisão ativa no terreno
 * **[Pilotagem] Rituais courts** — Gestão diária de desvios e grupos de trabalho de performance
 
 #### Contexto e desafio
-Em linhas de laminagem de elevada exigência técnica, o desempenho era limitado pela falta de clareza nas funções operacionais, ausência de rituais regulares e supervisão de proximidade pouco estruturada para gerir desvios diários.
+Em linhas de produção de elevada exigência técnica, o desempenho era limitado pela falta de clareza nas funções operacionais, ausência de rituais regulares e supervisão de proximidade pouco estruturada para gerir desvios diários.
 
 #### Abordagem e impactos (Alavancas)
 * **Rituais operacionais e clareza de responsabilidades:** Clarificação de funções e responsabilidades e instalação de rituais curtos de acompanhamento da performance.
@@ -133,7 +133,7 @@ Em linhas de laminagem de elevada exigência técnica, o desempenho era limitado
 * **Dinamização de grupos de trabalho de performance:** Condução de grupos de trabalho focados na eliminação de perdas de cadência para alcançar +30 % de produtividade.
 
 #### Perenização & CTA
-Ganho sustentado de +30 % de produtividade nas laminagens, supervisores autónomos e rituais consolidados.  
+Ganho sustentado de +30 % de produtividade na oficina, supervisores autónomos e rituais consolidados.  
 → **Diagnóstico no terreno 15 dias :** `opex-lean.eu`  
 *Resultados de projetos selecionados (ganhos variáveis consoante contexto e perímetro)*
 

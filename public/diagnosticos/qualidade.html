@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="/assets/diagnosticExportStandalone.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -275,19 +277,19 @@
         </a>
       </div>
 
-      <!-- Banner principal depurado (Hero Card) -->
-      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+      <!-- Banner principal unificado (Anthracite #1E2229 + Badge #D75700) -->
+      <div class="hero-waves bg-[#1E2229] rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-[#D75700]">
         <div class="max-w-3xl space-y-4">
-          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
-            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          <div class="inline-flex items-center px-3 py-1 rounded bg-[#D75700] text-white font-mono text-[11px] font-bold uppercase tracking-widest" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNÓSTICO OPEX LEAN
           </div>
 
-          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+          <h1 class="font-extrabold text-2xl sm:text-4xl text-white tracking-tight uppercase leading-tight" data-i18n="heroTitle">
             MATURIDADE EM QUALIDADE TERRENO &amp; CNQ
           </h1>
 
-          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
-            Avaliação estruturada da maturidade da qualidade operacional — da prevenção no Gemba (Autocontrolo, Andon e Poka-Yoke) e auditorias LPA, até a resolução 8D / 5 Porquês, capabilidade SPC e gestão financeira dos Custos de Não-Qualidade (CNQ). Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="heroDesc">
+            Avaliação estruturada da maturidade da qualidade operacional — da prevenção no Gemba (Autocontrolo, Andon e Poka-Yoke) e auditorias LPA, até à resolução 8D / 5 Porquês, capabilidade SPC e gestão financeira dos Custos de Não-Qualidade (CNQ). Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
           </p>
 
           <!-- 4 Numeros Chave -->
@@ -302,11 +304,11 @@
             </div>
             <div>
               <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURAÇÃO</div>
             </div>
             <div>
-              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">1–5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NÍVEIS MATURIDADE</div>
             </div>
           </div>
 
@@ -325,10 +327,10 @@
         </div>
       </div>
 
-      <!-- Escala de Maturidade Qualidade & CNQ — Friso horizontal Niveis 1 a 5 -->
+      <!-- Escala de Maturidade Qualidade & CNQ — Friso horizontal Níveis 1 a 5 -->
       <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
         <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
-          ESCALA DE MATURIDADE QUALIDADE &amp; CNQ — NIVEIS 1 A 5
+          ESCALA DE MATURIDADE QUALIDADE &amp; CNQ — NÍVEIS 1 A 5
         </div>
 
         <div class="relative pt-2">
@@ -443,11 +445,11 @@
             class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
             ✎ Rever Respostas
           </button>
-          <button type="button" onclick="copyReportSummary()"
+          <button type="button" onclick="copyReportSummary(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
             📋 Copiar Resumo
           </button>
-          <button type="button" onclick="exportPrintableReport()"
+          <button type="button" onclick="exportPrintableReport(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
             🖨 Exportar / PDF
           </button>
@@ -461,14 +463,14 @@
         <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
           <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
             <div>
-              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">ÍNDICE GLOBAL DE MATURIDADE</span>
               <div class="flex items-baseline gap-2 mt-1">
                 <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
                 <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
               </div>
               <div class="mt-2">
                 <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
-                  NIVEL 1
+                  NÍVEL 1
                 </span>
               </div>
             </div>
@@ -482,7 +484,7 @@
           <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
 
           <div class="relative flex flex-col items-center pt-1">
-            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Grafico Radar 5 Eixos Qualidade Terreno e CNQ OpEx Lean"></svg>
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Gráfico Radar 5 Eixos Qualidade Terreno & CNQ OpEx Lean"></svg>
             <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
 
             <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
@@ -516,7 +518,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
           <div>
             <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
-              ROTEIRO PRATICO GEMBA-FIRST
+              ROTEIRO PRÁTICO GEMBA-FIRST
             </span>
             <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
               Plano de Ação Prioritário por Horizonte
@@ -528,6 +530,32 @@
         <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
       </div>
 
+      <!-- Bandeau Contact Direct Fin de Diagnostic -->
+      <div class="bg-[#1E2229] text-white rounded-xl border border-gray-700 border-l-4 border-l-[#D75700] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <p class="text-xs sm:text-sm font-medium text-gray-200" data-i18n="contactStripPrompt">
+          Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="contact-calendar-link"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=geral@opex-lean.eu"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#D75700] hover:bg-[#B84800] text-white font-mono text-xs font-bold transition">
+            <span data-i18n="contactCalendarBtn">Calendário Direto</span>
+          </a>
+          <a id="contact-whatsapp-link"
+            href="https://wa.me/351912771681"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-[#1E2229] font-mono text-xs font-bold transition">
+            WhatsApp
+          </a>
+          <a id="contact-email-link"
+            href="mailto:geral@opex-lean.eu"
+            class="px-3.5 py-2 rounded-lg bg-[#424B5A] hover:bg-gray-600 text-white font-mono text-xs font-semibold transition">
+            geral@opex-lean.eu
+          </a>
+        </div>
+      </div>
+
     </section>
 
   </main>
@@ -535,9 +563,9 @@
   <!-- =====================================================================
        3. MODAL FICHA FERRAMENTA QUALIDADE & CNQ
   ====================================================================== -->
-  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
-    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
-      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/80 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade my-auto">
+      <div class="bg-[#1E2229] text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#D75700]">
         <div>
           <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Alavanca Qualidade</span>
           <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">Poka-Yoke &amp; 1ª Peça Boa</h3>
@@ -549,14 +577,14 @@
 
       <div class="p-5 space-y-3.5 text-sm text-brand-slate">
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
-          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE É</div>
           <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
           <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
           <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
-        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+        <div class="p-3.5 rounded-lg bg-[#1E2229] text-white border-l-4 border-l-[#D75700]">
           <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">IMPACTO NO TERRENO &amp; P&amp;L</div>
           <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
         </div>
@@ -610,7 +638,7 @@
         name: { pt: 'Estruturado', fr: 'Structuré' },
         subtitle: { pt: 'Controlos & Registo Básico', fr: 'Contrôles & Relevés Basiques' },
         description: {
-          pt: 'Existem planos de controlo básicos e registo de refugo, mas a reação aos desvios ainda e lenta e os mesmos defeitos repetem-se.',
+          pt: 'Existem planos de controlo básicos e registo de refugo, mas a reação aos desvios ainda é lenta e os mesmos defeitos repetem-se.',
           fr: 'Des plans de contrôle basiques et relevés de rebuts existent, mais la réaction reste lente et les mêmes défauts reviennent.',
         },
         cardStyle: 'bg-brand-slate text-white border-brand-slate',
@@ -665,7 +693,7 @@
             id: 'Q01',
             principle: { pt: 'Eixo 1 • Autocontrolo no Posto de Trabalho', fr: 'Axe 1 • Autocontrôle au Poste de Travail' },
             text: {
-              pt: 'Como e praticado o autocontrolo da qualidade pelos operadores diretamente em cada posto?',
+              pt: 'Como é praticado o autocontrolo da qualidade pelos operadores diretamente em cada posto?',
               fr: 'Comment l’autocontrôle qualité est-il pratiqué par les opérateurs directement à chaque poste ?',
             },
             action: {
@@ -675,8 +703,8 @@
             tool: 'Autocontrolo & Andon',
             options: [
               { pt: 'Não existe autocontrolo no posto; a verificação depende apenas de um inspetor final ou do cliente.', fr: 'Aucun autocontrôle au poste ; la vérification dépend uniquement d’un contrôleur final ou du client.' },
-              { pt: 'Verificação visual informal sem criterios claros de aceitacao/rejeicao nem instrumentos no posto.', fr: 'Vérification visuelle informelle sans critères clairs d’acceptation/rejet ni instruments au poste.' },
-              { pt: 'Autocontrolo definido para postos críticos, mas executado irregularmente sob pressao de cadência.', fr: 'Autocontrôle défini sur les postes critiques, mais exécuté irrégulièrement sous pression de cadence.' },
+              { pt: 'Verificação visual informal sem critérios claros de aceitação/rejeição nem instrumentos no posto.', fr: 'Vérification visuelle informelle sans critères clairs d’acceptation/rejet ni instruments au poste.' },
+              { pt: 'Autocontrolo definido para postos críticos, mas executado irregularmente sob pressão de cadência.', fr: 'Autocontrôle défini sur les postes critiques, mais exécuté irrégulièrement sous pression de cadence.' },
               { pt: 'Autocontrolo padronizado no ciclo de trabalho de todos os postos com meios de controlo dedicados.', fr: 'Autocontrôle standardisé dans le cycle de travail de tous les postes avec moyens dédiés.' },
               { pt: 'Regra «Não receber, não produzir, não passar defeito» 100% enraizada em cada operação.', fr: 'Règle « Ne pas recevoir, ne pas produire, ne pas transmettre de défaut » 100 % ancrée à chaque poste.' },
             ],
@@ -685,18 +713,18 @@
             id: 'Q02',
             principle: { pt: 'Eixo 1 • Sistema Andon & Direito de Parar a Linha', fr: 'Axe 1 • Système Andon & Droit d’Arrêter la Ligne' },
             text: {
-              pt: 'Os operadores tem autoridade real e meios (Andon) para parar a produção ao detetar uma anomalia?',
+              pt: 'Os operadores têm autoridade real e meios (Andon) para parar a produção ao detetar uma anomalia?',
               fr: 'Les opérateurs ont-ils l’autorité réelle et les moyens (Andon) d’arrêter la production face à une anomalie ?',
             },
             action: {
-              pt: 'Instalar sinalização Andon (visual/sonora) e validar publicamente o dever de parar a linha perante qualquer duvida de qualidade.',
+              pt: 'Instalar sinalização Andon (visual/sonora) e validar publicamente o dever de parar a linha perante qualquer dúvida de qualidade.',
               fr: 'Installer une signalisation Andon et valider publiquement le devoir d’arrêter la ligne au moindre doute qualité.',
             },
             tool: 'Autocontrolo & Andon',
             options: [
-              { pt: 'Parar a linha por qualidade e mal visto ou punido; continua-se a produzir mesmo peças mas.', fr: 'Arrêter la ligne pour qualité est mal vu ou sanctionné ; on continue à produire même des pièces mauvaises.' },
+              { pt: 'Parar a linha por qualidade é mal visto ou punido; continua-se a produzir mesmo peças más.', fr: 'Arrêter la ligne pour qualité est mal vu ou sanctionné ; on continue à produire même des pièces mauvaises.' },
               { pt: 'O operador avisa apenas quando o supervisor passa, acumulando dezenas de peças não conformes.', fr: 'L’opérateur prévient uniquement au passage du superviseur, accumulant des dizaines de pièces non conformes.' },
-              { pt: 'Direito teórico de parar existe, mas sem botao/sinal Andon rápido nem tempo definido de resposta.', fr: 'Droit théorique d’arrêt existant, mais sans signal Andon rapide ni délai de réponse défini.' },
+              { pt: 'Direito teórico de parar existe, mas sem botão/sinal Andon rápido nem tempo definido de resposta.', fr: 'Droit théorique d’arrêt existant, mais sans signal Andon rapide ni délai de réponse défini.' },
               { pt: 'Sistema Andon ativo alerta imediatamente o Team Leader, que intervém em menos de 3 minutos.', fr: 'Système Andon actif alertant immédiatement le Team Leader, qui intervient en moins de 3 minutes.' },
               { pt: 'Paragem imediata valorizada pela chefia como ato de rigor; zero produção de lotes defeituosos.', fr: 'Arrêt immédiat valorisé par l’encadrement comme acte de rigueur ; zéro production de lots défectueux.' },
             ],
@@ -705,7 +733,7 @@
             id: 'Q03',
             principle: { pt: 'Eixo 1 • Dispositivos Anti-Erro (Poka-Yoke)', fr: 'Axe 1 • Dispositifs Anti-Erreur (Poka-Yoke)' },
             text: {
-              pt: 'Qual o nível de implementacao de dispositivos físicos ou sensoriais (Poka-Yoke) contra erros humanos?',
+              pt: 'Qual o nível de implementação de dispositivos físicos ou sensoriais (Poka-Yoke) contra erros humanos?',
               fr: 'Quel est le niveau de déploiement de détrompeurs physiques ou capteurs (Poka-Yoke) contre les erreurs humaines ?',
             },
             action: {
@@ -714,18 +742,18 @@
             },
             tool: 'Poka-Yoke & 1ª Peça Boa',
             options: [
-              { pt: 'Zero Poka-Yoke; tudo depende exclusivamente da atenção e memoria do operador.', fr: 'Zéro Poka-Yoke ; tout repose exclusivement sur la vigilance et la mémoire de l’opérateur.' },
+              { pt: 'Zero Poka-Yoke; tudo depende exclusivamente da atenção e memória do operador.', fr: 'Zéro Poka-Yoke ; tout repose exclusivement sur la vigilance et la mémoire de l’opérateur.' },
               { pt: 'Apenas avisos escritos («Atenção ao lado certo») colados nas máquinas sem bloqueio físico.', fr: 'Uniquement des affichettes (« Attention au sens ») collées sur les machines sans blocage physique.' },
               { pt: 'Alguns Poka-Yoke instalados após reclamações graves, mas sem verificação diária de funcionamento.', fr: 'Quelques Poka-Yoke installés après réclamations graves, mais sans vérification quotidienne.' },
               { pt: 'Poka-Yoke ativos nos modos de falha críticos com verificação funcional obrigatória no arranque.', fr: 'Poka-Yoke actifs sur les modes critiques avec vérification fonctionnelle obligatoire au démarrage.' },
-              { pt: 'Engenharia orientada para Poka-Yoke desde a conceção do posto; erro inadvertido impossivel.', fr: 'Ingénierie orientée Poka-Yoke dès la conception du poste ; erreur involontaire rendue impossible.' },
+              { pt: 'Engenharia orientada para Poka-Yoke desde a conceção do posto; erro inadvertido impossível.', fr: 'Ingénierie orientée Poka-Yoke dès la conception du poste ; erreur involontaire rendue impossible.' },
             ],
           },
           {
             id: 'Q04',
             principle: { pt: 'Eixo 1 • Validação de Primeira Peça Boa (Setup)', fr: 'Axe 1 • Validation de Première Pièce Bonne (Réglage)' },
             text: {
-              pt: 'Como e validado o arranque de produção após cada mudança de série (SMED) ou inicio de turno?',
+              pt: 'Como é validado o arranque de produção após cada mudança de série (SMED) ou início de turno?',
               fr: 'Comment le démarrage de production est-il validé après chaque changement de série (SMED) ou début de poste ?',
             },
             action: {
@@ -735,26 +763,26 @@
             tool: 'Poka-Yoke & 1ª Peça Boa',
             options: [
               { pt: 'Arranque direto em velocidade máxima sem verificar a primeira peça; desvios descobertos tarde.', fr: 'Démarrage direct à pleine cadence sans vérifier la première pièce ; dérives découvertes trop tard.' },
-              { pt: 'Verificação rápida feita pelo afinador sem registo nem validação formal dos parametros.', fr: 'Vérification rapide par le régleur sans enregistrement ni validation formelle des paramètres.' },
+              { pt: 'Verificação rápida feita pelo afinador sem registo nem validação formal dos parâmetros.', fr: 'Vérification rapide par le régleur sans enregistrement ni validation formelle des paramètres.' },
               { pt: 'Validação de primeira peça exigida apenas em referências novas ou clientes exigentes.', fr: 'Validation première pièce exigée uniquement sur nouvelles références ou clients exigeants.' },
-              { pt: 'Procedimento obrigatório de 1.ª Peça Boa com checklist de parametros antes de iniciar o lote.', fr: 'Procédure obligatoire de 1re Pièce Bonne avec checklist paramètres avant de lancer le lot.' },
-              { pt: 'Liberacao bloqueada até aprovacao integral da 1.ª Peça Boa e dos dispositivos Poka-Yoke.', fr: 'Libération verrouillée jusqu’à validation intégrale de la 1re Pièce Bonne et des Poka-Yoke.' },
+              { pt: 'Procedimento obrigatório de 1.ª Peça Boa com checklist de parâmetros antes de iniciar o lote.', fr: 'Procédure obligatoire de 1re Pièce Bonne avec checklist paramètres avant de lancer le lot.' },
+              { pt: 'Libertação bloqueada até aprovação integral da 1.ª Peça Boa e dos dispositivos Poka-Yoke.', fr: 'Libération verrouillée jusqu’à validation intégrale de la 1re Pièce Bonne et des Poka-Yoke.' },
             ],
           },
           {
             id: 'Q05',
             principle: { pt: 'Eixo 1 • Segregação & Contenção de Não-Conformes', fr: 'Axe 1 • Ségrégation & Confinement des Non-Conformes' },
             text: {
-              pt: 'Como são identificadas, isoladas e geridas as peças suspeitas ou não conformes no chao de fábrica?',
+              pt: 'Como são identificadas, isoladas e geridas as peças suspeitas ou não conformes no chão de fábrica?',
               fr: 'Comment les pièces suspectes ou non conformes sont-elles identifiées, isolées et gérées sur le terrain ?',
             },
             action: {
-              pt: 'Instalar contentores vermelhos identificados (Red Bins) em cada celula com etiqueta de anomalia obrigatória e revisao diária.',
+              pt: 'Instalar contentores vermelhos identificados (Red Bins) em cada célula com etiqueta de anomalia obrigatória e revisão diária.',
               fr: 'Installer des bacs rouges identifiés dans chaque cellule avec étiquette d’anomalie obligatoire et revue quotidienne.',
             },
             tool: 'Autocontrolo & Andon',
             options: [
-              { pt: 'Peças mas ficam misturadas junto as boas em paletes ou bancadas, gerando risco de envio ao cliente.', fr: 'Les pièces mauvaises restent mélangées près des bonnes, créant un risque majeur d’envoi client.' },
+              { pt: 'Peças más ficam misturadas junto às boas em paletes ou bancadas, gerando risco de envio ao cliente.', fr: 'Les pièces mauvaises restent mélangées près des bonnes, créant un risque majeur d’envoi client.' },
               { pt: 'Caixas de refugo existem mas sem identificação da causa, turno ou quantidade.', fr: 'Bacs à rebuts existants mais sans identification de la cause, de l’équipe ni de la quantité.' },
               { pt: 'Zonas de quarentena definidas na fábrica, mas frequentemente cheias de material antigo sem decisão.', fr: 'Zones de quarantaine définies dans l’usine, mais souvent encombrées de lots anciens sans décision.' },
               { pt: 'Contenção imediata em contentores vermelhos com etiqueta de rastreabilidade e decisão em 24h.', fr: 'Confinement immédiat en bacs rouges avec étiquette de traçabilité et décision sous 24h.' },
@@ -772,79 +800,79 @@
             id: 'Q06',
             principle: { pt: 'Eixo 2 • SOPs Visuais & Amostras Limite OK/NOK', fr: 'Axe 2 • SOP Visuels & Échantillons Limites OK/NOK' },
             text: {
-              pt: 'Os padrões de operação (SOP) e limites de aceitacao (OK / NOK) estão visiveis e claros no posto?',
+              pt: 'Os padrões de operação (SOP) e limites de aceitação (OK / NOK) estão visíveis e claros no posto?',
               fr: 'Les standards opératoires (SOP) et limites d’acceptation (OK / NOK) sont-ils visibles et clairs au poste ?',
             },
             action: {
-              pt: 'Substituir textos longos por fichas visuais de 1 pagina no posto com fotos reais e amostras físicas OK vs. NOK.',
+              pt: 'Substituir textos longos por fichas visuais de 1 página no posto com fotos reais e amostras físicas OK vs. NOK.',
               fr: 'Remplacer les textes longs par des fiches visuelles d’1 page au poste avec photos réelles et panoplie OK vs NOK.',
             },
             tool: 'SOP Visual & Auditorias LPA',
             options: [
               { pt: 'Não há SOPs no posto ou existem apenas documentos antigos e sujos que ninguém consulta.', fr: 'Aucun SOP au poste ou uniquement des documents anciens et illisibles que personne ne consulte.' },
-              { pt: 'Textos extensos em linguagem técnica dificil, sem fotos nem amostras limite OK/NOK.', fr: 'Textes longs en jargon technique complexe, sans photos ni échantillons limites OK/NOK.' },
+              { pt: 'Textos extensos em linguagem técnica difícil, sem fotos nem amostras limite OK/NOK.', fr: 'Textes longs en jargon technique complexe, sans photos ni échantillons limites OK/NOK.' },
               { pt: 'SOPs atualizados nos postos principais, mas falta padronização visual em operações auxiliares.', fr: 'SOP à jour sur les postes principaux, mais manque de standardisation sur les opérations annexes.' },
               { pt: 'SOPs visuais claros no posto com fotos OK/NOK e amostras físicas de referência.', fr: 'SOP visuels clairs au poste avec photos OK/NOK et panoplie de défauts de référence.' },
-              { pt: 'Padrões vivos co-construidos com os operadores, legiveis em segundos e rigorosamente seguidos.', fr: 'Standards vivants co-construits avec les opérateurs, lisibles en secondes et rigoureusement suivis.' },
+              { pt: 'Padrões vivos co-construídos com os operadores, legíveis em segundos e rigorosamente seguidos.', fr: 'Standards vivants co-construits avec les opérateurs, lisibles en secondes et rigoureusement suivis.' },
             ],
           },
           {
             id: 'Q07',
             principle: { pt: 'Eixo 2 • Identificação de Pontos Críticos (CTQ)', fr: 'Axe 2 • Identification des Points Critiques (CTQ)' },
             text: {
-              pt: 'As caracteristicas críticas (CTQ) e parametros de máquina críticos estão sinalizados visualmente no terreno?',
+              pt: 'As características críticas (CTQ) e parâmetros de máquina críticos estão sinalizados visualmente no terreno?',
               fr: 'Les caractéristiques critiques (CTQ) et paramètres machines clés sont-ils signalés visuellement sur le terrain ?',
             },
             action: {
-              pt: 'Marcar visualmente nos equipamentos e planos os parametros CTQ com faixas verde/vermelho nos manometros e visores.',
+              pt: 'Marcar visualmente nos equipamentos e planos os parâmetros CTQ com faixas verde/vermelho nos manómetros e visores.',
               fr: 'Repérer visuellement sur équipements et plans les paramètres CTQ avec zones vert/rouge sur les afficheurs.',
             },
             tool: 'SOP Visual & Auditorias LPA',
             options: [
-              { pt: 'Todas as cotas e parametros são tratados igual; operadores não sabem o que e crítico para o cliente.', fr: 'Toutes les cotes et paramètres sont traités à l’identique ; les opérateurs ignorent ce qui est critique.' },
-              { pt: 'Pontos críticos definidos apenas nos planos da engenharia sem traducao visual na máquina.', fr: 'Points critiques définis uniquement sur les plans bureau d’études sans repérage sur machine.' },
-              { pt: 'Parametros críticos listados na ficha de regulação, mas sem controlo visual rápido de desvio.', fr: 'Paramètres critiques listés sur fiche de réglage, mais sans contrôle visuel rapide de dérive.' },
+              { pt: 'Todas as cotas e parâmetros são tratados igual; operadores não sabem o que é crítico para o cliente.', fr: 'Toutes les cotes et paramètres sont traités à l’identique ; les opérateurs ignorent ce qui est critique.' },
+              { pt: 'Pontos críticos definidos apenas nos planos da engenharia sem tradução visual na máquina.', fr: 'Points critiques définis uniquement sur les plans bureau d’études sans repérage sur machine.' },
+              { pt: 'Parâmetros críticos listados na ficha de regulação, mas sem controlo visual rápido de desvio.', fr: 'Paramètres critiques listés sur fiche de réglage, mais sans contrôle visuel rapide de dérive.' },
               { pt: 'Pontos CTQ sinalizados visualmente no posto e nas máquinas com limites claros de alarme.', fr: 'Points CTQ signalés visuellement au poste et sur machines avec seuils d’alarme clairs.' },
-              { pt: 'Controlo rigoroso e bloqueio automático caso qualquer parametro CTQ saia da janela nominal.', fr: 'Surveillance rigoureuse et verrouillage automatique si un paramètre CTQ sort de sa fenêtre nominale.' },
+              { pt: 'Controlo rigoroso e bloqueio automático caso qualquer parâmetro CTQ saia da janela nominal.', fr: 'Surveillance rigoureuse et verrouillage automatique si un paramètre CTQ sort de sa fenêtre nominale.' },
             ],
           },
           {
             id: 'Q08',
             principle: { pt: 'Eixo 2 • Auditorias Curtas Escalonadas no Terreno (LPA)', fr: 'Axe 2 • Audits Courts Échelonnés sur le Terrain (LPA)' },
             text: {
-              pt: 'A linha hierarquica realiza auditorias curtas e frequentes ao cumprimento dos padrões no terreno (LPA)?',
+              pt: 'A linha hierárquica realiza auditorias curtas e frequentes ao cumprimento dos padrões no terreno (LPA)?',
               fr: 'La ligne hiérarchique réalise-t-elle des audits courts et fréquents du respect des standards terrain (LPA) ?',
             },
             action: {
-              pt: 'Lancar auditorias LPA de 10 minutos (checklist de 8 perguntas críticas) realizadas semanalmente por supervisores e direção.',
+              pt: 'Lançar auditorias LPA de 10 minutos (checklist de 8 perguntas críticas) realizadas semanalmente por supervisores e direção.',
               fr: 'Lancer des audits LPA de 10 minutes (checklist de 8 questions critiques) menés chaque semaine par supervisores et direction.',
             },
             tool: 'SOP Visual & Auditorias LPA',
             options: [
-              { pt: 'Só existem auditorias anuais ISO/cliente preparadas a pressa na vespera.', fr: 'Seuls existent des audits annuels ISO/client préparés dans l’urgence la veille.' },
-              { pt: 'Auditorias internas feitas apenas pelo departamento da Qualidade com relatorios burocráticos.', fr: 'Audits internes menés uniquement par le service Qualité avec des rapports bureaucratiques.' },
-              { pt: 'Verificações pontuais de 5S, mas sem auditar o cumprimento real do metodo e dos Poka-Yoke.', fr: 'Vérifications ponctuelles 5S, mais sans auditer le respect réel du mode opératoire et Poka-Yoke.' },
-              { pt: 'Calendario LPA ativo envolve Team Leaders, Supervisores e Direção com correcao imediata.', fr: 'Calendrier LPA actif impliquant Team Leaders, Superviseurs et Direction avec correction immédiate.' },
-              { pt: 'Disciplina LPA exemplar previne erosao de padrões e reforca o dialogo técnico diário.', fr: 'Discipline LPA exemplaire empêchant toute dérive des standards et nourrissant le dialogue technique.' },
+              { pt: 'Só existem auditorias anuais ISO/cliente preparadas à pressa na véspera.', fr: 'Seuls existent des audits annuels ISO/client préparés dans l’urgence la veille.' },
+              { pt: 'Auditorias internas feitas apenas pelo departamento da Qualidade com relatórios burocráticos.', fr: 'Audits internes menés uniquement par le service Qualité avec des rapports bureaucratiques.' },
+              { pt: 'Verificações pontuais de 5S, mas sem auditar o cumprimento real do método e dos Poka-Yoke.', fr: 'Vérifications ponctuelles 5S, mais sans auditer le respect réel du mode opératoire et Poka-Yoke.' },
+              { pt: 'Calendário LPA ativo envolve Team Leaders, Supervisores e Direção com correção imediata.', fr: 'Calendrier LPA actif impliquant Team Leaders, Superviseurs et Direction avec correction immédiate.' },
+              { pt: 'Disciplina LPA exemplar previne erosão de padrões e reforça o diálogo técnico diário.', fr: 'Discipline LPA exemplaire empêchant toute dérive des standards et nourrissant le dialogue technique.' },
             ],
           },
           {
             id: 'Q09',
             principle: { pt: 'Eixo 2 • Gestão de Alterações Imprevistas (Regra 4M)', fr: 'Axe 2 • Gestion des Changements Imprévus (Règle 4M)' },
             text: {
-              pt: 'Como são controladas as mudanças imprevistas de 4M (Mão de obra, Máquina, Material, Metodo) no turno?',
+              pt: 'Como são controladas as mudanças imprevistas de 4M (Mão de obra, Máquina, Material, Método) no turno?',
               fr: 'Comment les changements imprévus de 4M (Main-d’œuvre, Machine, Matière, Méthode) sont-ils maîtrisés ?',
             },
             action: {
-              pt: 'Implementar etiqueta «Alerta 4M» no posto para sinalizar qualquer substituição de operador, lote de materia ou ajuste.',
+              pt: 'Implementar etiqueta «Alerta 4M» no posto para sinalizar qualquer substituição de operador, lote de matéria ou ajuste.',
               fr: 'Mettre en place un repère « Alerte 4M » au poste pour signaler tout remplacement opérateur, lot matière ou réglage.',
             },
             tool: 'Gestão 4M & Rastreabilidade',
             options: [
-              { pt: 'Mudanças de materia, ferramentas ou operadores ocorrem sem aviso nem reforco de controlo.', fr: 'Changements de matière, d’outils ou d’opérateurs faits sans alerte ni renforcement de contrôle.' },
+              { pt: 'Mudanças de matéria, ferramentas ou operadores ocorrem sem aviso nem reforço de controlo.', fr: 'Changements de matière, d’outils ou d’opérateurs faits sans alerte ni renforcement de contrôle.' },
               { pt: 'Alterações descobertas apenas depois de aparecerem defeitos no lote produzido.', fr: 'Modifications découvertes uniquement après l’apparition de défauts sur le lot produit.' },
               { pt: 'Gestão de mudanças formalizada apenas para alterações de engenharia planeadas.', fr: 'Gestion des modifications formalisée uniquement pour les évolutions ingénierie planifiées.' },
-              { pt: 'Qualquer alteração 4M no turno dispara verificação reforcada nas primeiras peças produzidas.', fr: 'Tout changement 4M dans l’équipe déclenche un contrôle renforcé sur les premières pièces.' },
+              { pt: 'Qualquer alteração 4M no turno dispara verificação reforçada nas primeiras peças produzidas.', fr: 'Tout changement 4M dans l’équipe déclenche un contrôle renforcé sur les premières pièces.' },
               { pt: 'Matriz 4M rigorosa bloqueia variações não autorizadas e garante estabilidade total do processo.', fr: 'Matrice 4M rigoureuse bloquant les variations non autorisées et garantissant la stabilité du procédé.' },
             ],
           },
@@ -856,7 +884,7 @@
               fr: 'Les opérateurs sont-ils qualifiés (ILUO) et la traçabilité des lots permet-elle d’isoler rapidement un écart ?',
             },
             action: {
-              pt: 'Vincular a Matriz ILUO a libertacao de qualidade no posto e padronizar identificação de lote/turno em cada contentor.',
+              pt: 'Vincular a Matriz ILUO à libertação de qualidade no posto e padronizar identificação de lote/turno em cada contentor.',
               fr: 'Lier la Matrice ILUO à l’habilitation qualité au poste et standardiser l’identification lot/équipe par contenant.',
             },
             tool: 'Gestão 4M & Rastreabilidade',
@@ -865,7 +893,7 @@
               { pt: 'Formação informal «por imitação» e registos em papel dispersos que demoram dias a cruzar.', fr: 'Formation informelle « sur le tas » et relevés papier dispersés prenant des jours à croiser.' },
               { pt: 'Matriz ILUO e rastreabilidade diária existem, mas falham sob substituições de urgência.', fr: 'Matrice ILUO et traçabilité journalière existantes, mais fragilisées lors des remplacements d’urgence.' },
               { pt: 'Apenas colaboradores nível «U» operam postos críticos e lotes são isolados em menos de 30 minutos.', fr: 'Seuls des opérateurs niveau « U » tiennent les postes clés et tout lot est isolé en moins de 30 min.' },
-              { pt: 'Treino TWI rigoroso e rastreabilidade unitaria em tempo real (MES) garantem contenção cirurgica.', fr: 'Formation TWI rigoureuse et traçabilité unitaire temps réel (MES) garantissant un confinement chirurgical.' },
+              { pt: 'Treino TWI rigoroso e rastreabilidade unitária em tempo real (MES) garantem contenção cirúrgica.', fr: 'Formation TWI rigoureuse et traçabilité unitaire temps réel (MES) garantissant un confinement chirurgical.' },
             ],
           },
         ],
@@ -879,17 +907,17 @@
             id: 'Q11',
             principle: { pt: 'Eixo 3 • Reação Rápida no Gemba (QRQC Sem Culpa)', fr: 'Axe 3 • Réaction Rapide au Gemba (QRQC Sans Blâme)' },
             text: {
-              pt: 'Quando surge um defeito relevante, a investigação comeca imediatamente no posto com a peça real ou em sala?',
+              pt: 'Quando surge um defeito relevante, a investigação começa imediatamente no posto com a peça real ou em sala?',
               fr: 'Lorsqu’un défaut majeur survient, l’enquête démarre-t-elle immédiatement au poste avec la pièce réelle ou en salle ?',
             },
             action: {
-              pt: 'Tornar obrigatória a abertura de qualquer QRQC / 8D junto ao posto comparando lado a lado peça BOA vs. peça MA.',
+              pt: 'Tornar obrigatória a abertura de qualquer QRQC / 8D junto ao posto comparando lado a lado peça BOA vs. peça MÁ.',
               fr: 'Rendre obligatoire l’ouverture de tout QRQC / 8D au pied du poste en comparant pièce BONNE vs pièce MAUVAISE.',
             },
             tool: 'QRQC & 8D / 5 Porquês',
             options: [
               { pt: 'Reuniões em sala dias depois sem a peça defeituosa, focadas em encontrar um culpado.', fr: 'Réunions en salle des jours plus tard sans la pièce défectueuse, centrées sur la recherche d’un coupable.' },
-              { pt: 'Análise feita isoladamente pelo técnico de qualidade no laboratorio longe do operador.', fr: 'Analyse menée isolément par le technicien qualité au labo loin de l’opérateur.' },
+              { pt: 'Análise feita isoladamente pelo técnico de qualidade no laboratório longe do operador.', fr: 'Analyse menée isolément par le technicien qualité au labo loin de l’opérateur.' },
               { pt: 'Ida ao terreno acontece apenas em reclamações graves de clientes externos.', fr: 'Déplacement sur le terrain uniquement lors de réclamations graves de clients externes.' },
               { pt: 'Análise imediata no Gemba (QRQC) comparando peça boa vs. defeituosa no posto com a equipa.', fr: 'Analyse immédiate au Gemba (QRQC) comparant pièce bonne vs défectueuse au poste avec l’équipe.' },
               { pt: 'Cultura exemplar de abertura de problemas no posto com segurança psicológica e rigor factual.', fr: 'Culture exemplaire d’ouverture des problèmes au poste avec sécurité psychologique et rigueur factuelle.' },
@@ -899,7 +927,7 @@
             id: 'Q12',
             principle: { pt: 'Eixo 3 • Profundidade dos 5 Porquês & Ishikawa', fr: 'Axe 3 • Profondeur des 5 Pourquoi & Ishikawa' },
             text: {
-              pt: 'As analises de causa raiz (5 Porquês / Ishikawa) chegam a verdadeira causa sistémica do processo?',
+              pt: 'As análises de causa raiz (5 Porquês / Ishikawa) chegam à verdadeira causa sistémica do processo?',
               fr: 'Les analyses de cause racine (5 Pourquoi / Ishikawa) remontent-elles jusqu’à la vraie cause systémique ?',
             },
             action: {
@@ -908,31 +936,31 @@
             },
             tool: 'QRQC & 8D / 5 Porquês',
             options: [
-              { pt: 'Não se usa qualquer metodologia; aplicam-se apenas remendos imediatos sem investigar porque.', fr: 'Aucune méthodologie utilisée ; uniquement des rustines immédiates sans chercher le pourquoi.' },
+              { pt: 'Não se usa qualquer metodologia; aplicam-se apenas remendos imediatos sem investigar porquê.', fr: 'Aucune méthodologie utilisée ; uniquement des rustines immédiates sans chercher le pourquoi.' },
               { pt: '5 Porquês preenchidos formalmente mas param sempre em «desatenção do operador — sensibilizar».', fr: '5 Pourquoi remplis pour la forme mais s’arrêtant toujours à « inattention opérateur — sensibiliser ».' },
               { pt: 'Identifica-se a causa técnica imediata, mas sem analisar a falha do sistema de deteção/controlo.', fr: 'Identification de la cause technique immédiate, sans analyser la faille du système de détection.' },
-              { pt: '5 Porquês aplicados em dois eixos (Ocorrência + Não-Deteção) até a causa sistémica.', fr: '5 Pourquoi menés sur deux axes (Occurrence + Non-Détection) jusqu’à la cause systémique.' },
-              { pt: 'Dominio científico de 8D / A3 / Ishikawa erradica tanto a causa técnica como a falha de gestão.', fr: 'Maîtrise scientifique 8D / A3 / Ishikawa éradiquant tant la cause technique que la faille managériale.' },
+              { pt: '5 Porquês aplicados em dois eixos (Ocorrência + Não-Deteção) até à causa sistémica.', fr: '5 Pourquoi menés sur deux axes (Occurrence + Non-Détection) jusqu’à la cause systémique.' },
+              { pt: 'Domínio científico de 8D / A3 / Ishikawa erradica tanto a causa técnica como a falha de gestão.', fr: 'Maîtrise scientifique 8D / A3 / Ishikawa éradiquant tant la cause technique que la faille managériale.' },
             ],
           },
           {
             id: 'Q13',
-            principle: { pt: 'Eixo 3 • Taxa de Reincidencia & Validação de Eficácia', fr: 'Axe 3 • Taux de Récurrence & Validation d’Efficacité' },
+            principle: { pt: 'Eixo 3 • Taxa de Reincidência & Validação de Eficácia', fr: 'Axe 3 • Taux de Récurrence & Validation d’Efficacité' },
             text: {
-              pt: 'Qual a taxa de reincidencia dos problemas dados como «resolvidos» e como e validada a eficácia antes do fecho?',
+              pt: 'Qual a taxa de reincidência dos problemas dados como «resolvidos» e como é validada a eficácia antes do fecho?',
               fr: 'Quel est le taux de récurrence des problèmes déclarés « résolus » et comment l’efficacité est-elle validée ?',
             },
             action: {
-              pt: 'Exigir validação de eficácia durante 30 dias / 3 lotes consecutivos antes de encerrar qualquer relatorio 8D.',
+              pt: 'Exigir validação de eficácia durante 30 dias / 3 lotes consecutivos antes de encerrar qualquer relatório 8D.',
               fr: 'Exiger une validation d’efficacité sur 30 jours / 3 lots consécutifs avant de clôturer tout rapport 8D.',
             },
             tool: 'QRQC & 8D / 5 Porquês',
             options: [
               { pt: 'Os mesmos defeitos repetem-se todos os meses; planos de ação são apenas papel para o cliente.', fr: 'Les mêmes défauts reviennent chaque mois ; les plans d’action ne sont que du papier pour le client.' },
-              { pt: 'Ações fechadas assim que o documento 8D e enviado, sem confirmar resultados na linha.', fr: 'Actions closes dès l’envoi du document 8D, sans vérifier les résultats sur ligne.' },
-              { pt: 'Reincidencia controlada em defeitos maiores, mas problemas internos cronicos persistem.', fr: 'Récurrence maîtrisée sur les défauts majeurs, mais les irritants internes chroniques persistent.' },
-              { pt: 'Verificação de eficácia durante 30 dias / 3 lotes antes do fecho garante baixa reincidencia (< 10%).', fr: 'Vérification d’efficacité sur 30 jours / 3 lots avant clôture garantissant une faible récurrence (< 10 %).' },
-              { pt: 'Taxa de reincidencia próxima de zero; cada problema fechado fortalece definitivamente o processo.', fr: 'Taux de récurrence proche de zéro ; chaque problème clos renforce définitivement le processus.' },
+              { pt: 'Ações fechadas assim que o documento 8D é enviado, sem confirmar resultados na linha.', fr: 'Actions closes dès l’envoi du document 8D, sans vérifier les résultats sur ligne.' },
+              { pt: 'Reincidência controlada em defeitos maiores, mas problemas internos crónicos persistem.', fr: 'Récurrence maîtrisée sur les défauts majeurs, mais les irritants internes chroniques persistent.' },
+              { pt: 'Verificação de eficácia durante 30 dias / 3 lotes antes do fecho garante baixa reincidência (< 10%).', fr: 'Vérification d’efficacité sur 30 jours / 3 lots avant clôture garantissant une faible récurrence (< 10 %).' },
+              { pt: 'Taxa de reincidência próxima de zero; cada problema fechado fortalece definitivamente o processo.', fr: 'Taux de récurrence proche de zéro ; chaque problème clos renforce définitivement le processus.' },
             ],
           },
           {
@@ -948,29 +976,29 @@
             },
             tool: 'FMEA Viva & Yokoten',
             options: [
-              { pt: 'FMEA e Planos de Controlo são documentos estaticos criados no arranque e nunca revistos.', fr: 'AMDEC et Plans de Contrôle sont des documents figés créés au démarrage et jamais mis à jour.' },
+              { pt: 'FMEA e Planos de Controlo são documentos estáticos criados no arranque e nunca revistos.', fr: 'AMDEC et Plans de Contrôle sont des documents figés créés au démarrage et jamais mis à jour.' },
               { pt: 'Atualização feita apenas quando exigida explicitamente por um auditor externo.', fr: 'Mise à jour faite uniquement lorsqu’exigée explicitement par un auditeur externe.' },
               { pt: 'SOPs atualizados pontualmente, mas sem refletir a lição na FMEA nem nos planos de controlo.', fr: 'SOP mis à jour ponctuellement, sans répercuter la leçon dans l’AMDEC ni les plans de contrôle.' },
               { pt: 'Todo 8D concluído atualiza sistematicamente SOPs, Planos de Controlo e matriz FMEA.', fr: 'Tout 8D clôturé met à jour systématiquement SOP, Plans de Contrôle et matrice AMDEC.' },
-              { pt: 'FMEA viva funciona como memoria técnica ativa de toda a fábrica, prevenindo falhas futuras.', fr: 'L’AMDEC vivante sert de mémoire technique active à toute l’usine, prévenant les défaillances futures.' },
+              { pt: 'FMEA viva funciona como memória técnica ativa de toda a fábrica, prevenindo falhas futuras.', fr: 'L’AMDEC vivante sert de mémoire technique active à toute l’usine, prévenant les défaillances futures.' },
             ],
           },
           {
             id: 'Q15',
             principle: { pt: 'Eixo 3 • Partilha Transversal (Yokoten) & Equipas Gemba', fr: 'Axe 3 • Déploiement Transverse (Yokoten) & Équipes Gemba' },
             text: {
-              pt: 'Os operadores participam na resolução e as solucoes são replicadas transversalmente (Yokoten) noutras linhas?',
+              pt: 'Os operadores participam na resolução e as soluções são replicadas transversalmente (Yokoten) noutras linhas?',
               fr: 'Les opérateurs participent-ils à la résolution et les solutions sont-elles déployées transversalement (Yokoten) ?',
             },
             action: {
-              pt: 'Incluir operador e afinador em cada 8D e adicionar passo obrigatório de «Yokoten» nas linhas irmas via Lições de Um Ponto (OPL).',
+              pt: 'Incluir operador e afinador em cada 8D e adicionar passo obrigatório de «Yokoten» nas linhas irmãs via Lições de Um Ponto (OPL).',
               fr: 'Inclure opérateur et régleur dans chaque 8D et systématiser le « Yokoten » sur les lignes sœurs via OPL.',
             },
             tool: 'FMEA Viva & Yokoten',
             options: [
-              { pt: 'Operadores excluidos e zero partilha entre linhas; o mesmo defeito ocorre meses depois na Linha B.', fr: 'Opérateurs exclus et zéro partage entre lignes ; le même défaut survient des mois plus tard en Ligne B.' },
+              { pt: 'Operadores excluídos e zero partilha entre linhas; o mesmo defeito ocorre meses depois na Linha B.', fr: 'Opérateurs exclus et zéro partage entre lignes ; le même défaut survient des mois plus tard en Ligne B.' },
               { pt: 'Operadores apenas interrogados e alertas afixados temporariamente sem mudança técnica.', fr: 'Opérateurs uniquement interrogés et alertes temporaires sans modification technique sur autres lignes.' },
-              { pt: 'Participacao ocasional das equipas e partilha informal entre técnicos sem plano estruturado.', fr: 'Participation occasionnelle des équipes et partage informel sans plan structuré de déploiement.' },
+              { pt: 'Participação ocasional das equipas e partilha informal entre técnicos sem plano estruturado.', fr: 'Participation occasionnelle des équipes et partage informel sans plan structuré de déploiement.' },
               { pt: 'Equipas multidisciplinares resolvem juntas e OPL / checklist Yokoten replicam nas linhas similares.', fr: 'Équipes pluridisciplinaires résolvant ensemble et OPL / Yokoten répliquant sur lignes similaires.' },
               { pt: 'Operadores lideram pequenos ciclos PDCA e Yokoten sistemático multiplica ganhos por toda a fábrica.', fr: 'Opérateurs pilotant de petits PDCA et Yokoten systématique multipliant les gains sur tout le site.' },
             ],
@@ -986,7 +1014,7 @@
             id: 'Q16',
             principle: { pt: 'Eixo 4 • Controlo Estatístico do Processo (Cartas SPC)', fr: 'Axe 4 • Maîtrise Statistique des Procédés (Cartes SPC)' },
             text: {
-              pt: 'As caracteristicas críticas são monitorizadas por cartas SPC para agir antes de produzir peças fora de cota?',
+              pt: 'As características críticas são monitorizadas por cartas SPC para agir antes de produzir peças fora de cota?',
               fr: 'Les caractéristiques critiques sont-elles suivies par cartes SPC pour agir avant de produire hors tolérance ?',
             },
             action: {
@@ -999,26 +1027,26 @@
               { pt: 'Medições registadas em folhas ou Excel apenas para arquivo, sem cálculo de limites de controlo.', fr: 'Mesures notées sur feuilles ou Excel pour archivage, sans calcul de limites de contrôle.' },
               { pt: 'Cartas SPC instaladas em algumas máquinas, mas operadores não sabem interpretar tendências.', fr: 'Cartes SPC installées sur quelques machines, mais opérateurs non formés aux règles de dérive.' },
               { pt: 'Cartas SPC vivas no posto com regras claras de reação imediata perante tendências ou pontos fora.', fr: 'Cartes SPC vivantes au poste avec règles claires de réaction face aux tendances ou points hors limites.' },
-              { pt: 'Monitorização SPC em tempo real com ajuste preventivo impede qualquer saida de especificação.', fr: 'Surveillance SPC temps réel avec ajustement préventif empêchant toute sortie de spécification.' },
+              { pt: 'Monitorização SPC em tempo real com ajuste preventivo impede qualquer saída de especificação.', fr: 'Surveillance SPC temps réel avec ajustement préventif empêchant toute sortie de spécification.' },
             ],
           },
           {
             id: 'Q17',
             principle: { pt: 'Eixo 4 • Capabilidade de Processo (Cp / Cpk >= 1.33)', fr: 'Axe 4 • Capabilité des Processus (Cp / Cpk >= 1.33)' },
             text: {
-              pt: 'A capabilidade (Cp / Cpk) dos processos críticos e conhecida, monitorizada e mantida acima de 1.33?',
+              pt: 'A capabilidade (Cp / Cpk) dos processos críticos é conhecida, monitorizada e mantida acima de 1.33?',
               fr: 'La capabilité (Cp / Cpk) des processus critiques est-elle connue, suivie et maintenue au-dessus de 1.33 ?',
             },
             action: {
-              pt: 'Calcular o Cpk real dos processos críticos e lancar planos de redução de dispersao em qualquer operação com Cpk < 1.33.',
+              pt: 'Calcular o Cpk real dos processos críticos e lançar planos de redução de dispersão em qualquer operação com Cpk < 1.33.',
               fr: 'Calculer le Cpk réel des processus critiques et lancer des plans de réduction de dispersion sur tout poste < 1.33.',
             },
             tool: 'Cartas SPC & Capabilidade Cpk',
             options: [
-              { pt: 'Índices Cp/Cpk desconhecidos; processos operam no limite das tolerâncias com ajustes constantes.', fr: 'Índices Cp/Cpk inconnus ; les procédés tournent en limite de tolérance avec réglages permanents.' },
+              { pt: 'Índices Cp/Cpk desconhecidos; processos operam no limite das tolerâncias com ajustes constantes.', fr: 'Indices Cp/Cpk inconnus ; les procédés tournent en limite de tolérance avec réglages permanents.' },
               { pt: 'Capabilidade calculada apenas na qualificação inicial da máquina, nunca reavaliada.', fr: 'Capabilité calculée uniquement lors de la qualification machine initiale, jamais réévaluée.' },
-              { pt: 'Cpk monitorizado em caracteristicas exigidas pelo cliente, mas varios processos internos < 1.00.', fr: 'Cpk suivi sur cotes exigées par le client, mais plusieurs processus internes < 1.00.' },
-              { pt: 'Painel de capabilidade revisto regularmente mantém Cpk >= 1.33 nas caracteristicas críticas.', fr: 'Tableau de bord capabilité revu régulièrement maintenant Cpk >= 1.33 sur les caractéristiques clés.' },
+              { pt: 'Cpk monitorizado em características exigidas pelo cliente, mas vários processos internos < 1.00.', fr: 'Cpk suivi sur cotes exigées par le client, mais plusieurs processus internes < 1.00.' },
+              { pt: 'Painel de capabilidade revisto regularmente mantém Cpk >= 1.33 nas características críticas.', fr: 'Tableau de bord capabilité revu régulièrement maintenant Cpk >= 1.33 sur les caractéristiques clés.' },
               { pt: 'Processos altamente capazes (Cpk >= 1.67) garantem robustez natural e estabilidade exemplar.', fr: 'Processus hautement capables (Cpk >= 1.67) garantissant robustesse naturelle et stabilité exemplaire.' },
             ],
           },
@@ -1026,7 +1054,7 @@
             id: 'Q18',
             principle: { pt: 'Eixo 4 • Calibração & Fiabilidade de Medição (MSA / R&R)', fr: 'Axe 4 • Étalonnage & Fiabilité de Mesure (MSA / R&R)' },
             text: {
-              pt: 'Os instrumentos de medição estão calibrados e a sua fiabilidade (estudos R&R / MSA) e validada?',
+              pt: 'Os instrumentos de medição estão calibrados e a sua fiabilidade (estudos R&R / MSA) é validada?',
               fr: 'Les instruments de mesure sont-ils étalonnés et leur fiabilité (études R&R / MSA) est-elle validée ?',
             },
             action: {
@@ -1035,18 +1063,18 @@
             },
             tool: 'Cartas SPC & Capabilidade Cpk',
             options: [
-              { pt: 'Instrumentos danificados ou com calibração expirada em uso no terreno; medições pouco fiaveis.', fr: 'Instruments endommagés ou hors étalonnage utilisés sur le terrain ; mesures peu fiables.' },
+              { pt: 'Instrumentos danificados ou com calibração expirada em uso no terreno; medições pouco fiáveis.', fr: 'Instruments endommagés ou hors étalonnage utilisés sur le terrain ; mesures peu fiables.' },
               { pt: 'Calibração feita apenas uma vez por ano sem verificação intermédia nem estudos R&R.', fr: 'Étalonnage réalisé une fois par an sans contrôle intermédiaire ni études R&R.' },
               { pt: 'Parque metrológico controlado, mas falta formação sobre repetibilidade e reprodutibilidade.', fr: 'Parc métrologique suivi, mais manque de maîtrise de la répétabilité et reproductibilité.' },
               { pt: 'Gestão metrológica rigorosa com estudos MSA (R&R < 10%) validados nos meios críticos.', fr: 'Gestion métrologique rigoureuse avec études MSA (R&R < 10 %) validées sur les moyens critiques.' },
-              { pt: 'Excelencia metrológica e meios automatizados garantem fiabilidade total de decisão.', fr: 'Excellence métrologique et moyens automatisés garantissant une fiabilité totale de décision.' },
+              { pt: 'Excelência metrológica e meios automatizados garantem fiabilidade total de decisão.', fr: 'Excellence métrologique et moyens automatisés garantissant une fiabilité totale de décision.' },
             ],
           },
           {
             id: 'Q19',
             principle: { pt: 'Eixo 4 • Qualidade Fornecedores & Controlo de Receção', fr: 'Axe 4 • Qualité Fournisseurs & Contrôle Réception' },
             text: {
-              pt: 'Como e gerida a qualidade das materias-primas e componentes recebidos dos fornecedores?',
+              pt: 'Como é gerida a qualidade das matérias-primas e componentes recebidos dos fornecedores?',
               fr: 'Comment la qualité des matières premières et composants reçus des fournisseurs est-elle maîtrisée ?',
             },
             action: {
@@ -1066,7 +1094,7 @@
             id: 'Q20',
             principle: { pt: 'Eixo 4 • Manutenção Qualidade (QM) & Rigor nas Derrogações', fr: 'Axe 4 • Maintenance Qualité (QM) & Rigueur Dérogations' },
             text: {
-              pt: 'O desgaste de equipamentos/moldes e gerido preventivamente (QM) e as derrogações são estritamente controladas?',
+              pt: 'O desgaste de equipamentos/moldes é gerido preventivamente (QM) e as derrogações são estritamente controladas?',
               fr: 'L’usure des équipements/moules est-elle pilotée préventivement (QM) et les dérogations strictement maîtrisées ?',
             },
             action: {
@@ -1077,9 +1105,9 @@
             options: [
               { pt: 'Máquinas trabalham até degradar a qualidade e derrogações verbais («manda seguir assim») são frequentes.', fr: 'Machines tournant jusqu’à dégradation qualité et dérogations verbales (« laisse passer ») fréquentes.' },
               { pt: 'Manutenção chamada só na avaria e derrogações renovadas sem plano para corrigir o processo.', fr: 'Maintenance appelée uniquement en panne et dérogations reconduites sans plan correctif.' },
-              { pt: 'Preventiva básica sem foco na precisao e formulario de derrogação usado para evitar parar a linha.', fr: 'Préventive basique sans focus précision et formulaire de dérogation utilisé par facilité.' },
+              { pt: 'Preventiva básica sem foco na precisão e formulário de derrogação usado para evitar parar a linha.', fr: 'Préventive basique sans focus précision et formulaire de dérogation utilisé par facilité.' },
               { pt: 'Matriz Qualidade-Máquina (QM) ativa e derrogações raras, limitadas no tempo e validadas pelo cliente.', fr: 'Matrice Qualité-Machine (QM) active et dérogations rares, bornées et validées par le client.' },
-              { pt: 'Manutenção preditiva mantém condicoes base perfeitas e zero envio fora de especificação.', fr: 'Maintenance prédictive maintenant les conditions de base parfaites et zéro livraison hors spécification.' },
+              { pt: 'Manutenção preditiva mantém condições base perfeitas e zero envio fora de especificação.', fr: 'Maintenance prédictive maintenant les conditions de base parfaites et zéro livraison hors spécification.' },
             ],
           },
         ],
@@ -1102,8 +1130,8 @@
             },
             tool: 'Matriz CNQ & FPY Diário',
             options: [
-              { pt: 'Não existe medição financeira dos CNQ; os custos da ma qualidade estão escondidos nas contas gerais.', fr: 'Aucune mesure financière des CNQ ; les coûts de non-qualité sont noyés dans les comptes généraux.' },
-              { pt: 'Mede-se apenas o valor da materia refugada, ignorando horas de retrabalho, triagem e fretes urgentes.', fr: 'Seule la matière rebutée est valorisée, ignorant heures de retouche, tri et transports urgents.' },
+              { pt: 'Não existe medição financeira dos CNQ; os custos da má qualidade estão escondidos nas contas gerais.', fr: 'Aucune mesure financière des CNQ ; les coûts de non-qualité sont noyés dans les comptes généraux.' },
+              { pt: 'Mede-se apenas o valor da matéria refugada, ignorando horas de retrabalho, triagem e fretes urgentes.', fr: 'Seule la matière rebutée est valorisée, ignorant heures de retouche, tri et transports urgents.' },
               { pt: 'Cálculo anual ou pontual feito pela contabilidade sem visibilidade operacional para as equipas.', fr: 'Calcul annuel ou ponctuel par la comptabilité sans visibilité opérationnelle pour les équipes.' },
               { pt: 'Painel mensal de CNQ internos e externos (% do volume de negócios) revisto pela direção.', fr: 'Tableau de bord mensuel des CNQ internes et externes (% du CA) revu par la direction.' },
               { pt: 'Gestão financeira granular dos CNQ por linha e defeito orienta investimentos de melhoria com ROI claro.', fr: 'Pilotage financier granulaire des CNQ par ligne et défaut guidant les investissements à fort ROI.' },
@@ -1113,7 +1141,7 @@
             id: 'Q22',
             principle: { pt: 'Eixo 5 • Indicador First Pass Yield (FPY) por Linha', fr: 'Axe 5 • Indicateur First Pass Yield (FPY) par Ligne' },
             text: {
-              pt: 'O indicador First Pass Yield (FPY — % de peças boas a primeira sem retrabalho) e medido e visivel no terreno?',
+              pt: 'O indicador First Pass Yield (FPY — % de peças boas à primeira sem retrabalho) é medido e visível no terreno?',
               fr: 'L’indicateur Taux de Pièces Bonnes du Premier Coup (FPY — % sans retouche) est-il affiché au terrain ?',
             },
             action: {
@@ -1123,9 +1151,9 @@
             tool: 'Matriz CNQ & FPY Diário',
             options: [
               { pt: 'FPY desconhecido; peças retrabalhadas são contadas como produção normal, mascarando perdas.', fr: 'FPY inconnu ; les pièces retouchées sont comptées comme production normale, masquant les pertes.' },
-              { pt: 'Apenas a taxa de refugo final e seguida, sem medir quantas peças precisaram de retoque.', fr: 'Seul le taux de rebut final est suivi, sans mesurer combien de pièces ont nécessité une reprise.' },
+              { pt: 'Apenas a taxa de refugo final é seguida, sem medir quantas peças precisaram de retoque.', fr: 'Seul le taux de rebut final est suivi, sans mesurer combien de pièces ont nécessité une reprise.' },
               { pt: 'FPY calculado mensalmente em Excel para algumas linhas, mas ausente nos quadros do Gemba.', fr: 'FPY calculé mensuellement sous Excel pour quelques lignes, mais absent des tableaux Gemba.' },
-              { pt: 'FPY diário visivel nos quadros SQCDP de cada linha com análise Pareto das causas de perda.', fr: 'FPY quotidien affiché sur les tableaux SQCDP de chaque ligne avec analyse Pareto des pertes.' },
+              { pt: 'FPY diário visível nos quadros SQCDP de cada linha com análise Pareto das causas de perda.', fr: 'FPY quotidien affiché sur les tableaux SQCDP de chaque ligne avec analyse Pareto des pertes.' },
               { pt: 'FPY > 98% sustentado em todas as linhas, eliminando a «fábrica oculta» do retrabalho.', fr: 'FPY > 98 % maintenu sur toutes les lignes, éliminant l’« usine cachée » de la retouche.' },
             ],
           },
@@ -1143,63 +1171,63 @@
             tool: 'QRQC & 8D / 5 Porquês',
             options: [
               { pt: 'Respostas lentas e defensivas aos clientes; reclamações repetidas geram perda de contratos.', fr: 'Réponses lentes et défensives aux clients ; les réclamations répétées entraînent des pertes de marchés.' },
-              { pt: 'Contenção demora varios dias e frequentemente falham lotes em transito ou armazém.', fr: 'La sécurisation prend plusieurs jours et oublie souvent les lots en transit ou en stock.' },
+              { pt: 'Contenção demora vários dias e frequentemente falham lotes em trânsito ou armazém.', fr: 'La sécurisation prend plusieurs jours et oublie souvent les lots en transit ou en stock.' },
               { pt: 'Resposta inicial rápida (< 24h), mas encerramento dos 8D arrasta-se durante meses.', fr: 'Réponse initiale rapide (< 24h), mais la clôture des 8D traîne pendant des mois.' },
               { pt: 'Processo 8D rigoroso (< 24h contenção, < 15 dias causa raiz) mantém confiança elevada dos clientes.', fr: 'Processus 8D rigoureux (< 24h sécurisation, < 15 jours cause racine) maintenant une forte confiance client.' },
-              { pt: 'Zero reclamações recorrentes e reconhecimento formal dos clientes pela excelencia de qualidade.', fr: 'Zéro réclamation récurrente et reconnaissance formelle des clients pour l’excellence qualité.' },
+              { pt: 'Zero reclamações recorrentes e reconhecimento formal dos clientes pela excelência de qualidade.', fr: 'Zéro réclamation récurrente et reconnaissance formelle des clients pour l’excellence qualité.' },
             ],
           },
           {
             id: 'Q24',
-            principle: { pt: 'Eixo 5 • Erradicacao da «Fábrica Oculta» (Retrabalho)', fr: 'Axe 5 • Éradication de l’« Usine Cachée » (Retouche)' },
+            principle: { pt: 'Eixo 5 • Erradicação da «Fábrica Oculta» (Retrabalho)', fr: 'Axe 5 • Éradication de l’« Usine Cachée » (Retouche)' },
             text: {
               pt: 'Como a gestão controla zonas e horas dedicadas a retrabalho, triagens e recuperação de peças?',
               fr: 'Comment le management maîtrise-t-il les zones et heures dédiées aux retouches, tris et reprises ?',
             },
             action: {
-              pt: 'Exigir ordem formal para qualquer hora de retrabalho/triagem, contabiliza-las nos CNQ e atacar as 3 maiores fontes.',
+              pt: 'Exigir ordem formal para qualquer hora de retrabalho/triagem, contabilizá-las nos CNQ e atacar as 3 maiores fontes.',
               fr: 'Soumettre à autorisation toute heure de retouche/tri, la chiffrer dans les CNQ et éliminer les 3 sources majeures.',
             },
             tool: 'Matriz CNQ & FPY Diário',
             options: [
               { pt: 'Postos permanentes de retrabalho estão integrados como algo normal no fluxo da fábrica.', fr: 'Des postes permanents de retouche sont intégrés comme normaux dans le flux de l’usine.' },
               { pt: 'Operadores fazem pequenos retoques informais no posto sem registo, ocultando falhas do processo.', fr: 'Les opérateurs font de petites retouches informelles au poste sans enregistrement, masquant les dérives.' },
-              { pt: 'Horas de triagem são registadas quando há reclamação, mas retrabalho interno não e medido.', fr: 'Les heures de tri sont notées sur réclamation, mais la retouche interne n’est pas mesurée.' },
-              { pt: 'Todo retrabalho exige ordem específica, e contabilizado nos CNQ e tem plano de redução ativo.', fr: 'Toute retouche exige un ordre dédié, est comptabilisée dans les CNQ et fait l’objet d’un plan de baisse.' },
-              { pt: 'Zero postos permanentes de retrabalho; fluxo direto limpo sem desperdicio de correcao.', fr: 'Zéro poste permanent de retouche ; flux direct propre sans gaspillage de correction.' },
+              { pt: 'Horas de triagem são registadas quando há reclamação, mas retrabalho interno não é medido.', fr: 'Les heures de tri sont notées sur réclamation, mais la retouche interne n’est pas mesurée.' },
+              { pt: 'Todo retrabalho exige ordem específica, é contabilizado nos CNQ e tem plano de redução ativo.', fr: 'Toute retouche exige un ordre dédié, est comptabilisée dans les CNQ et fait l’objet d’un plan de baisse.' },
+              { pt: 'Zero postos permanentes de retrabalho; fluxo direto limpo sem desperdício de correção.', fr: 'Zéro poste permanent de retouche ; flux direct propre sans gaspillage de correction.' },
             ],
           },
           {
             id: 'Q25',
-            principle: { pt: 'Eixo 5 • Voz do Cliente (VoC) & Rituais de Revisao CNQ', fr: 'Axe 5 • Voix du Client (VoC) & Rituels de Revue CNQ' },
+            principle: { pt: 'Eixo 5 • Voz do Cliente (VoC) & Rituais de Revisão CNQ', fr: 'Axe 5 • Voix du Client (VoC) & Rituels de Revue CNQ' },
             text: {
-              pt: 'As equipas conhecem a Voz do Cliente (VoC) e a liderança reve os CNQ e Pareto de defeitos com regularidade?',
+              pt: 'As equipas conhecem a Voz do Cliente (VoC) e a liderança revê os CNQ e Pareto de defeitos com regularidade?',
               fr: 'Les équipes connaissent-elles la Voix du Client (VoC) et le leadership revoit-il régulièrement les CNQ ?',
             },
             action: {
-              pt: 'Expor a VoC nos quadros SQCDP e instituir revisao mensal executiva de CNQ combinada com Pareto semanal de defeitos.',
+              pt: 'Expor a VoC nos quadros SQCDP e instituir revisão mensal executiva de CNQ combinada com Pareto semanal de defeitos.',
               fr: 'Afficher la VoC sur les tableaux SQCDP et instaurer une revue mensuelle exécutive CNQ couplée au Pareto hebdomadaire.',
             },
             tool: 'Matriz CNQ & FPY Diário',
             options: [
-              { pt: 'Operadores desconhecem o cliente final e a qualidade só e discutida em crises graves ou auditorias.', fr: 'Les opérateurs ignorent le client final et la qualité n’est discutée qu’en crise grave ou audit.' },
-              { pt: 'Cliente mencionado apenas para repreender e revisao mensal burocrática sem ações concluídas.', fr: 'Client cité uniquement pour réprimander et revue mensuelle bureaucratique sans actions closes.' },
+              { pt: 'Operadores desconhecem o cliente final e a qualidade só é discutida em crises graves ou auditorias.', fr: 'Les opérateurs ignorent le client final et la qualité n’est discutée qu’en crise grave ou audit.' },
+              { pt: 'Cliente mencionado apenas para repreender e revisão mensal burocrática sem ações concluídas.', fr: 'Client cité uniquement pour réprimander et revue mensuelle bureaucratique sans actions closes.' },
               { pt: 'Acompanhamento diário de reclamações, mas falta foco preventivo nos CNQ internos e VoC no posto.', fr: 'Suivi quotidien des réclamations, mais manque de pilotage préventif des CNQ internes et VoC au poste.' },
-              { pt: 'VoC visivel nos quadros e cadência estruturada (AIC diário + Pareto semanal + revisao mensal CNQ).', fr: 'VoC affichée et cadence structurée (AIC quotidien + Pareto hebdo + revue mensuelle CNQ).' },
-              { pt: 'Cultura centrada no cliente e governanca exemplar alinham direção e terreno rumo ao Zero Defeitos.', fr: 'Culture centrée client et gouvernance exemplaire alignant direction et terrain vers le Zéro Défaut.' },
+              { pt: 'VoC visível nos quadros e cadência estruturada (AIC diário + Pareto semanal + revisão mensal CNQ).', fr: 'VoC affichée et cadence structurée (AIC quotidien + Pareto hebdo + revue mensuelle CNQ).' },
+              { pt: 'Cultura centrada no cliente e governança exemplar alinham direção e terreno rumo ao Zero Defeitos.', fr: 'Culture centrée client et gouvernance exemplaire alignant direction et terrain vers le Zéro Défaut.' },
             ],
           },
         ],
       },
     ];
 
-    // Fichas tecnicas ferramentas Qualidade & CNQ
+    // Fichas técnicas ferramentas Qualidade & CNQ
     const TOOLS_TECHNICAL_SPECS = {
       'Autocontrolo & Andon': {
         principleTag: { pt: 'Eixo 1 • Qualidade na Fonte', fr: 'Axe 1 • Qualité à la Source' },
         title: 'Autocontrolo no Posto, Sistema Andon & Red Bins',
         pt: {
-          what: 'Integração dos criterios críticos de inspeção no ciclo de trabalho do operador, apoiada pelo direito imediato de parar a linha (Andon) e contentores vermelhos de segregação.',
+          what: 'Integração dos critérios críticos de inspeção no ciclo de trabalho do operador, apoiada pelo direito imediato de parar a linha (Andon) e contentores vermelhos de segregação.',
           when: 'Em todas as operações de produção, a cada ciclo e imediatamente perante qualquer anomalia.',
           impact: 'Impede que defeitos avancem para o posto seguinte, reduzindo drasticamente lotes refugados e triagens finais.',
         },
@@ -1213,9 +1241,9 @@
         principleTag: { pt: 'Eixo 1 • Prevenção de Erros', fr: 'Axe 1 • Prévention des Erreurs' },
         title: 'Dispositivos Poka-Yoke & Validação 1ª Peça Boa',
         pt: {
-          what: 'Dispositivos físicos ou sensoriais que tornam impossivel o erro inadvertido (posicionamento, contagem, presença), combinados com validação obrigatória da primeira peça após setup.',
+          what: 'Dispositivos físicos ou sensoriais que tornam impossível o erro inadvertido (posicionamento, contagem, presença), combinados com validação obrigatória da primeira peça após setup.',
           when: 'No arranque de cada lote/turno e nos postos identificados no Top 5 de defeitos por erro humano.',
-          impact: 'Elimina defeitos de arranque e erros repetitivos sem depender apenas da vigilancia humana.',
+          impact: 'Elimina defeitos de arranque e erros repetitivos sem depender apenas da vigilância humana.',
         },
         fr: {
           what: 'Détrompeurs physiques ou capteurs rendant l’erreur involontaire impossible, combinés à la validation obligatoire de la 1re pièce bonne après réglage.',
@@ -1227,9 +1255,9 @@
         principleTag: { pt: 'Eixo 2 • Padrões & Disciplina', fr: 'Axe 2 • Standards & Discipline' },
         title: 'SOP Visual (OK/NOK) & Auditorias Escalonadas (LPA)',
         pt: {
-          what: 'Fichas visuais de 1 pagina no posto com fotos/amostras OK vs. NOK e pontos CTQ, verificadas semanalmente por toda a hierarquia através de auditorias curtas LPA (10 min).',
+          what: 'Fichas visuais de 1 página no posto com fotos/amostras OK vs. NOK e pontos CTQ, verificadas semanalmente por toda a hierarquia através de auditorias curtas LPA (10 min).',
           when: 'SOPs permanentes no posto; auditorias LPA semanais por Team Leaders, Supervisores e Direção.',
-          impact: 'Estabiliza o metodo entre turnos, previne a erosao dos padrões e reforca o coaching técnico no Gemba.',
+          impact: 'Estabiliza o método entre turnos, previne a erosão dos padrões e reforça o coaching técnico no Gemba.',
         },
         fr: {
           what: 'Fiches visuelles d’1 page au poste avec photos/panoplies OK vs NOK et points CTQ, vérifiées chaque semaine par la hiérarchie via audits courts LPA (10 min).',
@@ -1241,8 +1269,8 @@
         principleTag: { pt: 'Eixo 2 • Controlo de Variação', fr: 'Axe 2 • Maîtrise des Variations' },
         title: 'Alerta 4M, Matriz ILUO & Rastreabilidade de Lotes',
         pt: {
-          what: 'Controlo sistemático de qualquer alteração imprevista de Mão de obra, Máquina, Material ou Metodo (4M), aliado a habilitacao ILUO no posto e identificação rigorosa de lotes.',
-          when: 'Sempre que ocorre substituição de operador, mudança de lote de materia ou intervencao de manutenção.',
+          what: 'Controlo sistemático de qualquer alteração imprevista de Mão de obra, Máquina, Material ou Método (4M), aliado à habilitação ILUO no posto e identificação rigorosa de lotes.',
+          when: 'Sempre que ocorre substituição de operador, mudança de lote de matéria ou intervenção de manutenção.',
           impact: 'Bloqueia defeitos causados por mudanças não controladas e reduz o tempo de contenção de lotes suspeitos para < 30 min.',
         },
         fr: {
@@ -1257,7 +1285,7 @@
         pt: {
           what: 'Análise imediata no posto comparando peça boa vs. defeituosa (QRQC), seguida de investigação 8D com 5 Porquês duplos (Ocorrência + Não-Deteção) e validação em 3 lotes.',
           when: 'Imediatamente perante qualquer reclamação cliente, falha de fornecedor ou desvio interno recorrente.',
-          impact: 'Erradica definitivamente as causas sistémicas e reduz a reincidencia de defeitos para menos de 10%.',
+          impact: 'Erradica definitivamente as causas sistémicas e reduz a reincidência de defeitos para menos de 10%.',
         },
         fr: {
           what: 'Analyse immédiate au poste comparant pièce bonne vs défectueuse (QRQC), suivie d’un 8D avec double 5 Pourquoi (Occurrence + Non-Détection) validé sur 3 lots.',
@@ -1266,11 +1294,11 @@
         },
       },
       'FMEA Viva & Yokoten': {
-        principleTag: { pt: 'Eixo 3 • Capitalizacao', fr: 'Axe 3 • Capitalisation' },
+        principleTag: { pt: 'Eixo 3 • Capitalização', fr: 'Axe 3 • Capitalisation' },
         title: 'FMEA Viva & Replicação Transversal (Yokoten)',
         pt: {
-          what: 'Atualização obrigatória dos SOPs, Planos de Controlo e AMDEC/FMEA após cada 8D, acompanhada da replicação horizontal (Yokoten) da solucao nas linhas similares.',
-          when: 'Na etapa D7/D8 de encerramento de cada 8D e na revisao semanal de engenharia/qualidade.',
+          what: 'Atualização obrigatória dos SOPs, Planos de Controlo e AMDEC/FMEA após cada 8D, acompanhada da replicação horizontal (Yokoten) da solução nas linhas similares.',
+          when: 'Na etapa D7/D8 de encerramento de cada 8D e na revisão semanal de engenharia/qualidade.',
           impact: 'Multiplica cada ganho de qualidade por toda a fábrica e impede que o mesmo problema ocorra noutra linha.',
         },
         fr: {
@@ -1283,12 +1311,12 @@
         principleTag: { pt: 'Eixo 4 • Controlo Estatístico', fr: 'Axe 4 • Maîtrise Statistique' },
         title: 'Cartas de Controlo SPC, Capabilidade Cpk & MSA',
         pt: {
-          what: 'Monitorização estatistica das cotas críticas no posto com limites de controlo (LSC/LIC), garantia de meios de medição fiaveis (R&R < 10%) e índice Cpk >= 1.33.',
-          when: 'Em continuo nos processos críticos com tolerâncias apertadas ou elevada dispersao.',
+          what: 'Monitorização estatística das cotas críticas no posto com limites de controlo (LSC/LIC), garantia de meios de medição fiáveis (R&R < 10%) e índice Cpk >= 1.33.',
+          when: 'Em contínuo nos processos críticos com tolerâncias apertadas ou elevada dispersão.',
           impact: 'Permite ajustar o processo antes de sair da tolerância, eliminando refugo por deriva gradual.',
         },
         fr: {
-          what: 'Surveillance statistique des cotes critiques au poste avec limites de contrôle (LSC/LIC), moyens de mesure fiables (R&R < 10 %) et índice Cpk >= 1.33.',
+          what: 'Surveillance statistique des cotes critiques au poste avec limites de contrôle (LSC/LIC), moyens de mesure fiables (R&R < 10 %) et indice Cpk >= 1.33.',
           when: 'En continu sur les processus critiques à tolérances serrées ou forte dispersion.',
           impact: 'Permet de corriger le procédé avant toute sortie de tolérance, supprimant les rebuts par dérive lente.',
         },
@@ -1297,9 +1325,9 @@
         principleTag: { pt: 'Eixo 5 • Impacto Financeiro', fr: 'Axe 5 • Impact Financier' },
         title: 'Matriz Mensal de CNQ (EUR) & First Pass Yield (FPY)',
         pt: {
-          what: 'Contabilização mensal em euros de todos os custos de não-qualidade (refugo, horas de retrabalho, triagens, garantias) e acompanhamento diário da % de peças boas a primeira (FPY).',
+          what: 'Contabilização mensal em euros de todos os custos de não-qualidade (refugo, horas de retrabalho, triagens, garantias) e acompanhamento diário da % de peças boas à primeira (FPY).',
           when: 'FPY medido diariamente nos quadros SQCDP; matriz financeira CNQ revista mensalmente pela direção.',
-          impact: 'Torna visivel a «fábrica oculta» do retrabalho e orienta os projetos Kaizen para o maior retorno financeiro.',
+          impact: 'Torna visível a «fábrica oculta» do retrabalho e orienta os projetos Kaizen para o maior retorno financeiro.',
         },
         fr: {
           what: 'Chiffrage mensuel en euros de tous les coûts de non-qualité (rebuts, heures retouche, tris, garanties) et suivi quotidien du taux de pièces bonnes du premier coup (FPY).',
@@ -1338,16 +1366,16 @@
         navQuiz: '02. Questionário',
         navRadar: '03. Radar & Plano',
         backLink: 'Avaliações de Maturidade',
-        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
+        heroKicker: 'FERRAMENTA DE DIAGNÓSTICO OPEX LEAN',
         heroTitle: 'MATURIDADE EM QUALIDADE TERRENO & CNQ',
-        heroDesc: 'Avaliação estruturada da maturidade da qualidade operacional — da prevenção no Gemba (Autocontrolo, Andon e Poka-Yoke) e auditorias LPA, até a resolução 8D / 5 Porquês, capabilidade SPC e gestão financeira dos Custos de Não-Qualidade (CNQ). Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
+        heroDesc: 'Avaliação estruturada da maturidade da qualidade operacional — da prevenção no Gemba (Autocontrolo, Andon e Poka-Yoke) e auditorias LPA, até à resolução 8D / 5 Porquês, capabilidade SPC e gestão financeira dos Custos de Não-Qualidade (CNQ). Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
         stat1: 'PILARES QUALIDADE',
         stat2: 'PERGUNTAS',
-        stat3: 'DURACAO',
-        stat4: 'NIVEIS MATURIDADE',
+        stat3: 'DURAÇÃO',
+        stat4: 'NÍVEIS MATURIDADE',
         btnStart: 'Iniciar Diagnóstico (25 Perguntas)',
         btnDemo: 'Ver Exemplo Radar',
-        scaleHeader: 'ESCALA DE MATURIDADE QUALIDADE & CNQ — NIVEIS 1 A 5',
+        scaleHeader: 'ESCALA DE MATURIDADE QUALIDADE & CNQ — NÍVEIS 1 A 5',
         card1Title: 'Questionário',
         card1Desc: '25 práticas observáveis (5 perguntas por cada um dos 5 pilares de Qualidade Terreno & CNQ). Para cada questão, selecione a afirmação de 1 a 5 que reflete a realidade operacional.',
         card2Title: 'Pontuação',
@@ -1360,18 +1388,20 @@
         btnEditAnswers: '✎ Rever Respostas',
         radarCopyBtn: '📋 Copiar Resumo',
         radarPrintBtn: '🖨 Exportar / PDF',
-        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        globalScoreLabel: 'ÍNDICE GLOBAL DE MATURIDADE',
         legendOrg: 'A Sua Operação',
         legendBench: 'Benchmark (3.50)',
         axesBreakdownTitle: 'Análise de Gaps nos 5 Eixos',
         axesAvgHint: 'Média de 5 perguntas / eixo',
-        roadmapKicker: 'ROTEIRO PRATICO GEMBA-FIRST',
+        roadmapKicker: 'ROTEIRO PRÁTICO GEMBA-FIRST',
         roadmapTitle: 'Plano de Ação Prioritário por Horizonte',
         toolHint: 'Clique nas ferramentas para ver a ficha prática',
-        drawerWhatLabel: 'O QUE E',
+        drawerWhatLabel: 'O QUE É',
         drawerWhenLabel: 'QUANDO APLICAR',
         drawerImpactLabel: 'IMPACTO NO TERRENO & P&L',
         drawerCloseBtn: 'Fechar',
+        contactStripPrompt: 'Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:',
+        contactCalendarBtn: 'Calendário Direto',
       },
       fr: {
         navIntro: '01. Présentation',
@@ -1412,6 +1442,8 @@
         drawerWhenLabel: 'QUAND L’APPLIQUER',
         drawerImpactLabel: 'IMPACT TERRAIN & P&L',
         drawerCloseBtn: 'Fermer',
+        contactStripPrompt: 'Partagez ce diagnostic ou planifiez un créneau direct avec Armandino Seixas :',
+        contactCalendarBtn: 'Agenda Direct',
       },
     };
 
@@ -1510,6 +1542,8 @@
 
       const btnPt = document.getElementById('btn-pt');
       const btnFr = document.getElementById('btn-fr');
+      if (btnPt) btnPt.setAttribute('aria-pressed', currentLang === 'pt' ? 'true' : 'false');
+      if (btnFr) btnFr.setAttribute('aria-pressed', currentLang === 'fr' ? 'true' : 'false');
       btnPt.className = lang === 'pt'
         ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
         : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
@@ -1818,7 +1852,7 @@
           warningEl.classList.remove('hidden');
           if (warningText) {
             warningText.textContent = lang === 'pt'
-              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor mínimo (1.00).`
               : `Vous avez répondu à ${metrics.totalAnswered} sur 25 questions. Les questions en attente prennent la valeur minimale (1.00).`;
           }
         } else {
@@ -1827,7 +1861,7 @@
       }
 
       document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
-      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NÍVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
       document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
 
       drawRadarChart(metrics.axisResults);
@@ -1908,8 +1942,8 @@
                   <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
                   <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
                   <div class="pt-1">
-                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
-                      ⚙ ${item.tool}
+                    <button type="button" data-tool-key="${escapeHtml(item.tool)}" onclick="openToolDrawer(this.getAttribute('data-tool-key'))" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${escapeHtml(item.tool)}
                     </button>
                   </div>
                 </div>
@@ -1918,6 +1952,8 @@
           </div>
         `).join('');
       }
+
+      updateContactLinks(metrics);
     }
 
     function selectAxisAndGo(idx) {
@@ -2009,6 +2045,13 @@
     function openToolDrawer(toolKey) {
       const spec = TOOLS_TECHNICAL_SPECS[toolKey];
       if (!spec) return;
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'OPEX_OPEN_TOOL_MODAL', toolKey, spec }, '*');
+          return;
+        } catch (e) {}
+      }
       const content = spec[currentLang];
       document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
       document.getElementById('drawer-tool-title').textContent = spec.title;
@@ -2016,6 +2059,7 @@
       document.getElementById('drawer-when-text').textContent = content.when;
       document.getElementById('drawer-impact-text').textContent = content.impact;
       document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+      document.getElementById('drawer-close-x')?.focus();
     }
 
     function closeToolDrawer(event) {
@@ -2023,37 +2067,100 @@
       document.getElementById('tool-drawer-overlay').classList.add('hidden');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('tool-drawer-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          closeToolDrawer();
+        }
+      }
+    });
+
     // =========================================================================
-    // EXPORTACAO (COPIAR & PDF)
+    // EXPORTAÇÃO (COPIAR, CONTACTO & PDF)
     // =========================================================================
-    function copyReportSummary() {
+    function buildSummaryLines(metrics) {
       const lang = currentLang;
-      const metrics = computeMetrics();
-      const lines = [
-        `OPEX LEAN · MATURIDADE EM QUALIDADE TERRENO & CNQ (opex-lean.eu)`,
-        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+      return [
+        `OPEX LEAN · ${lang === 'pt' ? 'MATURIDADE EM QUALIDADE TERRENO & CNQ' : 'MATURITÉ QUALITÉ TERRAIN & CNQ'} (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Indice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
         '',
-        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        ...metrics.axisResults.map((a) => `- ${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
         '',
         `${lang === 'pt' ? 'Top 3 Prioridades Gemba-First:' : 'Top 3 Priorités Gemba-First :'}`,
         ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
-      ];
+      ].join('\n');
+    }
 
+    function updateContactLinks(metrics) {
+      const lang = currentLang;
+      const summary = buildSummaryLines(metrics);
+      const subject = lang === 'pt'
+        ? `Diagnóstico Qualidade Terreno & CNQ OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`
+        : `Diagnostic Qualité Terrain & CNQ OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`;
+      const waEl = document.getElementById('contact-whatsapp-link');
+      const mailEl = document.getElementById('contact-email-link');
+      if (waEl) waEl.href = `https://wa.me/351912771681?text=${encodeURIComponent(summary)}`;
+      if (mailEl) mailEl.href = `mailto:geral@opex-lean.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+    }
+
+    function buildExportData(metrics) {
+      const lang = currentLang;
+      return {
+        title: lang === 'pt'
+          ? 'Maturidade em Qualidade Terreno & CNQ'
+          : 'Maturité Qualité Terrain & CNQ',
+        subtitle: lang === 'pt'
+          ? 'Síntese Executiva & Plano de Ação Terreno'
+          : "Synthèse Exécutive & Plan d'Action Terrain",
+        globalScore: {
+          value: `${metrics.globalScore.toFixed(2)} / 5.00`,
+          label: lang === 'pt' ? 'ÍNDICE GLOBAL DE MATURIDADE' : 'INDICE GLOBAL DE MATURITÉ',
+          interpretation: `${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]}`,
+        },
+        summaryText: metrics.levelObj.description[lang],
+        metrics: metrics.axisResults.map((a) => ({
+          label: `${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]})`,
+          value: `${a.score.toFixed(2)} / 5.00`,
+          max: 5,
+          percentage: (a.score / 5) * 100,
+        })),
+        recommendations: metrics.priorities.slice(0, 6).map(
+          (p) => `[${p.axisShort} · ${p.id}] ${p.action[lang]}`
+        ),
+        lang: lang === 'fr' ? 'fr-FR' : 'pt-PT',
+        fileNamePrefix: 'Qualite-Terrain-CNQ',
+      };
+    }
+
+    function copyReportSummary(btn) {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarCopyBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerCopy(targetBtn, buildExportData(metrics));
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
+        return;
+      }
       const ta = document.createElement('textarea');
-      ta.value = lines.join('\n');
+      ta.value = buildSummaryLines(metrics);
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
       } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function exportPrintableReport() {
-      window.print();
+    function exportPrintableReport(btn) {
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarPrintBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerPdf(targetBtn, buildExportData(metrics));
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {

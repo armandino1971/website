@@ -39,12 +39,14 @@ const APPROACH_GEMBA_IMAGE = '/src/assets/images/approach_gemba_coaching_1796113
 const DIAG_BRIEFING_IMAGE = '/src/assets/images/diag_gemba_briefing_1796113017013.jpg';
 const GEMBA_BOARD_IMAGE = '/src/assets/images/gemba_visual_board_1795511926674.jpg';
 const CASE_IMAGES = [
-  '/src/assets/images/case_03_aero_lab_1795798890628.jpg',
-  '/src/assets/images/case_02_rolling_mill_1795798891030.jpg',
   '/src/assets/images/case_12_org_turnaround_1795798891261.jpg',
-  '/src/assets/images/case_10_procurement_1795798891947.jpg',
-  '/src/assets/images/case_07_seveso_chemical_1795798893245.jpg',
+  '/src/assets/images/case_aerospace_ops_1795511927919.jpg',
   '/src/assets/images/case_05_retail_clean_1795798913802.jpg',
+  '/src/assets/images/case_07_seveso_chemical_1795798893245.jpg',
+  '/src/assets/images/case_03_aero_lab_1795798890628.jpg',
+  '/src/assets/images/case_lean_office_1795728324657.jpg',
+  '/src/assets/images/case_10_procurement_1795798891947.jpg',
+  '/src/assets/images/case_nutra_line_1795728320764.jpg',
 ];
 
 function ResilientImage({
@@ -139,7 +141,7 @@ export function HomeView({
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
   const [activeFaqCategory, setActiveFaqCategory] = useState<string>('all');
 
-  // Client Testimonials Carousel state
+  // Anonymized Client Testimonials Carousel state
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState<number>(0);
   const [carouselPaused, setCarouselPaused] = useState<boolean>(false);
   const [carouselHovered, setCarouselHovered] = useState<boolean>(false);
@@ -751,9 +753,15 @@ export function HomeView({
                   <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight text-balance">
                     {t.founder.headline}
                   </h2>
+                  <p className="text-sm font-medium text-opex-orange-glow">
+                    {t.founder.role}
+                  </p>
+                  <p className="text-xs font-mono text-slate-400">
+                    {t.founder.location}
+                  </p>
                   <div className="space-y-2.5 text-sm text-slate-300 leading-relaxed pt-1">
                     {t.founder.bioParagraphs.map((para, i) => (
-                      <p key={i} className={i === 2 ? 'text-white font-medium' : ''}>
+                      <p key={i} className={i === 2 ? 'text-white font-bold' : ''}>
                         {para}
                       </p>
                     ))}
@@ -761,12 +769,12 @@ export function HomeView({
                 </div>
               </div>
 
-              <div className="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-800 lg:pl-8 shrink-0">
-                <div className="flex items-center gap-6">
-                  {t.founder.stats.slice(0, 2).map((st) => (
+              <div className="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-5 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-800 lg:pl-8 shrink-0">
+                <div className="grid grid-cols-3 gap-4 sm:gap-5">
+                  {t.founder.stats.map((st) => (
                     <div key={st.label}>
                       <p className="font-mono font-bold text-lg text-opex-orange-bright tabular-nums">{st.value}</p>
-                      <p className="text-[11px] text-slate-400 leading-snug max-w-[130px]">{st.label}</p>
+                      <p className="text-[11px] text-slate-400 leading-snug max-w-[110px]">{st.label}</p>
                     </div>
                   ))}
                 </div>
@@ -821,7 +829,7 @@ export function HomeView({
                   <div>
                     <div className="aspect-[4/3] w-full overflow-hidden bg-slate-900">
                       <ResilientImage
-                        src={CASE_IMAGES[idx % CASE_IMAGES.length]}
+                        src={c.image || CASE_IMAGES[idx % CASE_IMAGES.length]}
                         alt={`${c.sector} — ${c.title}`}
                         fallbackLabel={c.sector}
                         width={800}
@@ -863,7 +871,7 @@ export function HomeView({
             )}
           </div>
 
-          {/* Client Testimonials Carousel (Attributable Executive Proof) */}
+          {/* Anonymized Client Testimonials Carousel (Role & Sector Only) */}
           <div
             id="depoimentos"
             className="scroll-mt-20 space-y-8"
@@ -947,11 +955,9 @@ export function HomeView({
                     className="bg-opex-dark text-white rounded-2xl border border-slate-800 p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                        <span className="text-opex-orange-bright font-semibold">{activeRec.sector}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeRec.focus}</span>
-                      </div>
+                      <span className="text-xs font-mono font-semibold text-opex-orange-bright uppercase tracking-wider">
+                        {activeRec.sector}
+                      </span>
                       <span className="text-xs font-mono text-opex-orange-glow">
                         {t.testimonials.verifiedLabel}
                       </span>
@@ -976,9 +982,8 @@ export function HomeView({
                           <p className="font-display font-bold text-base sm:text-lg text-white">
                             {activeRec.role}
                           </p>
-                          <p className="text-xs sm:text-sm text-slate-300">
-                            <span className="font-semibold text-white">{activeRec.sector}</span>
-                            <span className="text-slate-400"> · {activeRec.focus}</span>
+                          <p className="text-xs sm:text-sm text-slate-300 font-medium">
+                            {activeRec.sector}
                           </p>
                         </div>
                       </div>
@@ -1022,8 +1027,8 @@ export function HomeView({
                     </div>
                   </div>
 
-                  {/* Quick Executive Selector Strip */}
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {/* Quick Executive Selector Strip (5 Anonymized Items) */}
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
                     {t.testimonials.items.map((rec, idx) => {
                       const isActive = activeTestimonialIdx === idx;
                       return (
@@ -1032,14 +1037,14 @@ export function HomeView({
                           type="button"
                           aria-current={isActive ? 'true' : undefined}
                           onClick={() => setActiveTestimonialIdx(idx)}
-                          className={`text-left rounded-xl p-5 border transition-colors flex items-center gap-3.5 cursor-pointer ${
+                          className={`text-left rounded-xl p-4 border transition-colors flex items-center gap-3 cursor-pointer ${
                             isActive
                               ? 'bg-white border-opex-orange'
                               : 'bg-opex-bg border-slate-200 hover:border-slate-300'
                           }`}
                         >
                           <div
-                            className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                               isActive
                                 ? 'bg-opex-orange text-white'
                                 : 'bg-opex-dark text-white'
@@ -1048,8 +1053,8 @@ export function HomeView({
                             <Building2 className="w-4 h-4 text-white" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-semibold text-sm text-opex-dark truncate">{rec.role}</p>
-                            <p className="text-xs text-slate-500 truncate">
+                            <p className="font-semibold text-xs sm:text-sm text-opex-dark truncate">{rec.role}</p>
+                            <p className="text-[11px] sm:text-xs text-slate-500 truncate">
                               {rec.sector}
                             </p>
                           </div>
@@ -1157,7 +1162,7 @@ export function HomeView({
                   id: 'manutencao',
                   num: '05',
                   label: lang === 'fr' ? 'Maintenance TPM' : 'Manutenção TPM',
-                  meta: lang === 'fr' ? '5 piliers · 30 q.' : '5 pilares · 30 p.',
+                  meta: lang === 'fr' ? '6 axes · 30 q.' : '6 eixos · 30 p.',
                 },
                 {
                   id: 'qualidade',
@@ -1255,7 +1260,7 @@ export function HomeView({
               {/* Banner Photo with Measured Scrim */}
               <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-slate-900">
                 <ResilientImage
-                  src={CASE_IMAGES[selectedCaseIdx % CASE_IMAGES.length]}
+                  src={activeCase.image || CASE_IMAGES[selectedCaseIdx % CASE_IMAGES.length]}
                   alt={`${activeCase.sector} — ${activeCase.title}`}
                   fallbackLabel={activeCase.sector}
                   useWebp={false}
@@ -1320,7 +1325,13 @@ export function HomeView({
                   <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange mb-3">
                     {t.cases.modalResultsTitle}
                   </p>
-                  <div className="grid sm:grid-cols-3 gap-4">
+                  <div
+                    className={`grid gap-4 ${
+                      activeCase.kpis.length === 2
+                        ? 'grid-cols-1 sm:grid-cols-2'
+                        : 'grid-cols-1 sm:grid-cols-3'
+                    }`}
+                  >
                     {activeCase.kpis.map((k) => (
                       <div key={k.label} className="bg-opex-dark text-white rounded-xl p-4 border border-slate-800">
                         <p className="font-mono font-bold text-xl sm:text-2xl text-opex-orange-glow tabular-nums">{k.value}</p>
@@ -1370,9 +1381,9 @@ export function HomeView({
                       </p>
                       <p className="text-sm text-slate-700 mt-0.5 leading-relaxed">{activeCase.sustain}</p>
                     </div>
-                    {t.cases.disclaimer && (
+                    {(activeCase.legal || t.cases.disclaimer) && (
                       <p className="text-[11px] text-slate-500 sm:text-right shrink-0 max-w-xs">
-                        {t.cases.disclaimer}
+                        {activeCase.legal || t.cases.disclaimer}
                       </p>
                     )}
                   </div>
@@ -1402,10 +1413,10 @@ export function HomeView({
                   <button
                     type="button"
                     onClick={() => handleTransferCaseToForm(activeCase.sector, activeCase.title)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white text-sm font-semibold transition-colors cursor-pointer sm:whitespace-nowrap text-center"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-opex-orange hover:bg-opex-orange-hover text-white text-sm font-semibold transition-colors cursor-pointer sm:whitespace-nowrap text-center leading-snug"
                   >
-                    <span>{t.cases.modalCta}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
+                    <span>{activeCase.cta || t.cases.modalCta}</span>
+                    {!activeCase.cta?.includes('→') && <ArrowRight className="w-4 h-4 shrink-0" />}
                   </button>
                 </div>
               </div>

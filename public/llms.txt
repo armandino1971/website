@@ -1,13 +1,13 @@
 # OpEx Lean (opex-lean.eu)
 
-> Field-first Operational Excellence, Lean Manufacturing, Supply Chain, Lean Services, and Interim Management consultancy serving primarily Francophone and Lusophone markets (France, Portugal, Belgium, Morocco, Tunisia, Brazil, Angola, Mozambique) as well as international mandates. Founded by Armandino Seixas, Senior Business Transformation Advisor with 25+ years of operational and executive leadership ("0 slide, 100% terrain").
+> Field-first Operational Excellence, Lean Manufacturing, Supply Chain, and Interim Management consultancy serving France, Portugal, and Europe. Founded by Armandino Seixas, Senior Business Transformation Advisor with 25+ years of operational and executive leadership ("0 slide, 100% terrain").
 
 OpEx Lean helps industrial SMEs, mid-caps, and service organizations unlock productivity and EBITDA margin in 90 days without theory or heavy CAPEX. Engagements start with a free 20-minute executive call (or 2-hour Gemba visit), followed by a structured 15-day on-site Field Flash Diagnostic establishing a contractual 3-KPI target backed by a 50% fee refund guarantee at Day 90.
 
 ## Core Services & Offerings
 
 - [Operational Excellence & Lean Transformation (90 Days)](https://opex-lean.eu/): 4-step field cadence (J1–J15 Flash Diagnostic & 3 KPIs, J16–J45 5S & SQCDP visual rituals, J46–J75 Kaizen/SMED/Kanban pull flow, J76–J90 A3/Poka-Yoke autonomy & EBITDA validation).
-- [Interim Management & Turnaround (Gap Management)](https://opex-lean.eu/?view=founder): Hands-on interim Site Director, Operations Director, or Purchasing/HR Director across Francophone, Lusophone, and international sites to stabilize operations and turn around P&L performance.
+- [Interim Management & Turnaround (Gap Management)](https://opex-lean.eu/?view=founder): Hands-on interim Site Director, Operations Director, or Purchasing/HR Director across Portugal, France, and Europe to stabilize operations and turn around P&L performance.
 - [Active Supervision & Gemba Coaching](https://opex-lean.eu/): Coaching plant managers and supervisors in short interval control (AIC 15 min/day), daily SQCDP boards, and ILUO skills matrices.
 
 ## Interactive Tools & Knowledge Base
@@ -36,8 +36,8 @@ OpEx Lean helps industrial SMEs, mid-caps, and service organizations unlock prod
 
 ## Languages & Geographic Coverage
 
-- **Languages**: French (`fr-FR`), Portuguese (`pt-PT` / Lusophone world), English (`en`).
-- **Markets**: Primarily Francophone and Lusophone countries — France, Portugal, Belgium, Morocco, Tunisia, Brazil, Angola, Mozambique, and CPLP — plus other international locations on request.
+- **Languages**: French (`fr-FR`), Portuguese (`pt-PT`).
+- **Markets**: Portugal, France, and Europe.
 
 ## Contact & Official Profiles
 

@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Calendar } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, X } from 'lucide-react';
 import { AppView, Language } from '../types';
 import { CALENDAR_CONTACT_URL } from '../data/homeData';
+import { useModalA11y } from '../utils/useModalA11y';
+import {
+  DiagnosticExportData,
+  copyDiagnosticSummary,
+  exportDiagnosticPdf,
+} from '../utils/diagnosticExport';
 
 interface DiagnosticHubViewProps {
   lang: Language;
@@ -124,8 +130,8 @@ const HUB_AUDITS: HubAuditItem[] = [
     id: 'manutencao',
     num: '05',
     file: 'manutencao.html',
-    scope: { pt: '5 Pilares', fr: '5 Piliers' },
-    duration: '~5–10 min',
+    scope: { pt: '6 Eixos', fr: '6 Axes' },
+    duration: '~8 min',
     questions: '30',
     domain: {
       pt: 'FIABILIDADE & ATIVOS',
@@ -182,15 +188,26 @@ export function DiagnosticHubView({
   const [iframeHeight, setIframeHeight] = useState<number>(920);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [failedCardImgs, setFailedCardImgs] = useState<Record<string, boolean>>({});
+  const [toolModal, setToolModal] = useState<{
+    title: string;
+    principleTag: Record<Language, string>;
+    pt: { what: string; when: string; impact: string };
+    fr: { what: string; when: string; impact: string };
+  } | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
+  const toolModalRef = useRef<HTMLDivElement | null>(null);
+
+  useModalA11y(Boolean(toolModal), toolModalRef, () => setToolModal(null));
 
   useEffect(() => {
     setActiveToolId(initialToolId ?? null);
+    setToolModal(null);
     if (initialToolId) setIframeLoading(true);
   }, [initialToolId]);
 
   const selectTool = (toolId: string | null) => {
+    setToolModal(null);
     if (toolId) setIframeLoading(true);
     setActiveToolId(toolId);
     onSelectTool?.(toolId);
@@ -211,12 +228,20 @@ export function DiagnosticHubView({
     };
   }, []);
 
-  // Scroll host window cleanly to the start of the selected axis when iframe notifies parent
+  // Scroll host window cleanly, handle PDF/copy exports, or open parent-level tool modal
   useEffect(() => {
+    (window as any).opexExportDiagnosticPdf = exportDiagnosticPdf;
+    (window as any).opexCopyDiagnosticSummary = copyDiagnosticSummary;
+
     const handleMessage = (event: MessageEvent) => {
       const iframe = iframeRef.current;
       if (!iframe || event.source !== iframe.contentWindow) return;
-      if (event.data?.type === 'OPEX_IFRAME_SCROLL') {
+
+      if (event.data?.type === 'OPEX_EXPORT_DIAGNOSTIC_PDF' && event.data?.payload) {
+        exportDiagnosticPdf(event.data.payload as DiagnosticExportData);
+      } else if (event.data?.type === 'OPEX_COPY_DIAGNOSTIC_SUMMARY' && event.data?.payload) {
+        copyDiagnosticSummary(event.data.payload as DiagnosticExportData);
+      } else if (event.data?.type === 'OPEX_IFRAME_SCROLL') {
         const doc = iframe.contentDocument || iframe.contentWindow?.document;
         if (doc?.body) {
           const nextHeight = Math.max(doc.body.offsetHeight || 0, 780);
@@ -226,11 +251,36 @@ export function DiagnosticHubView({
         const offsetTop = Number(event.data.offsetTop) || 0;
         const targetY = window.scrollY + rect.top + offsetTop - 80;
         window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      } else if (event.data?.type === 'OPEX_OPEN_TOOL_MODAL' && event.data?.spec) {
+        const spec = event.data.spec;
+        if (spec?.title && spec?.pt && spec?.fr) {
+          setToolModal({
+            title: String(spec.title),
+            principleTag: {
+              pt: String(spec.principleTag?.pt || ''),
+              fr: String(spec.principleTag?.fr || ''),
+            },
+            pt: {
+              what: String(spec.pt.what || ''),
+              when: String(spec.pt.when || ''),
+              impact: String(spec.pt.impact || ''),
+            },
+            fr: {
+              what: String(spec.fr.what || ''),
+              when: String(spec.fr.when || ''),
+              impact: String(spec.fr.impact || ''),
+            },
+          });
+        }
       }
     };
 
     window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
+    return () => {
+      window.removeEventListener('message', handleMessage);
+      delete (window as any).opexExportDiagnosticPdf;
+      delete (window as any).opexCopyDiagnosticSummary;
+    };
   }, []);
 
   // Sync navbar language changes into the loaded same-origin diagnostic iframe
@@ -258,13 +308,21 @@ export function DiagnosticHubView({
 
     try {
       const win = iframe.contentWindow as
-        | (Window & { setLanguage?: (l: 'pt' | 'fr') => void })
+        | (Window & {
+            setLanguage?: (l: 'pt' | 'fr') => void;
+            opexExportDiagnosticPdf?: (d: DiagnosticExportData) => boolean;
+            opexCopyDiagnosticSummary?: (d: DiagnosticExportData) => Promise<boolean>;
+          })
         | null;
       const doc = iframe.contentDocument || win?.document;
       if (!doc) return;
 
-      if (win && typeof win.setLanguage === 'function') {
-        win.setLanguage(lang);
+      if (win) {
+        if (typeof win.setLanguage === 'function') {
+          win.setLanguage(lang);
+        }
+        win.opexExportDiagnosticPdf = exportDiagnosticPdf;
+        win.opexCopyDiagnosticSummary = copyDiagnosticSummary;
       }
 
       // Hide standalone topbar and standalone index.html back-links inside embedded iframe
@@ -398,6 +456,74 @@ export function DiagnosticHubView({
             style={{ height: `${iframeHeight}px`, minHeight: '85vh' }}
           />
         </div>
+
+        {/* Viewport-centered Tool Drawer Modal triggered from embedded diagnostic */}
+        {toolModal && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="hub-tool-modal-title"
+            onClick={() => setToolModal(null)}
+            className="fixed inset-0 z-50 bg-opex-dark/80 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto no-print"
+          >
+            <div
+              ref={toolModalRef}
+              tabIndex={-1}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white w-full max-w-lg rounded-xl border-2 border-opex-dark shadow-2xl overflow-hidden focus:outline-none my-auto"
+            >
+              <div className="bg-[#1E2229] text-white px-5 py-4 flex items-center justify-between gap-4 border-b-2 border-[#D75700]">
+                <div>
+                  <span className="font-mono text-[11px] text-opex-orange-bright font-bold uppercase tracking-wider">
+                    {toolModal.principleTag[lang]}
+                  </span>
+                  <h3 id="hub-tool-modal-title" className="font-display font-extrabold text-lg text-white mt-0.5">
+                    {toolModal.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setToolModal(null)}
+                  aria-label={isFr ? 'Fermer' : 'Fechar'}
+                  className="w-8 h-8 rounded bg-opex-slate hover:bg-[#D75700] text-white font-mono font-bold flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-5 space-y-3.5 text-sm text-opex-slate">
+                <div className="p-3.5 rounded-lg bg-opex-bg/70 border border-opex-border">
+                  <div className="font-mono text-[11px] font-bold text-opex-dark uppercase mb-1">
+                    {isFr ? 'QU’EST-CE QUE C’EST' : 'O QUE É'}
+                  </div>
+                  <p className="text-xs sm:text-sm leading-relaxed">{toolModal[lang].what}</p>
+                </div>
+                <div className="p-3.5 rounded-lg bg-opex-bg/70 border border-opex-border">
+                  <div className="font-mono text-[11px] font-bold text-opex-dark uppercase mb-1">
+                    {isFr ? 'QUAND L’APPLIQUER' : 'QUANDO APLICAR'}
+                  </div>
+                  <p className="text-xs sm:text-sm leading-relaxed">{toolModal[lang].when}</p>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#1E2229] text-white border-l-4 border-l-[#D75700]">
+                  <div className="font-mono text-[11px] font-bold text-opex-orange-bright uppercase mb-1">
+                    {isFr ? 'EXEMPLE & IMPACT SUR LE GEMBA' : 'EXEMPLO & IMPACTO NO GEMBA'}
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">{toolModal[lang].impact}</p>
+                </div>
+              </div>
+
+              <div className="bg-opex-bg px-5 py-3 border-t border-opex-border flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setToolModal(null)}
+                  className="px-4 py-1.5 rounded bg-[#1E2229] hover:bg-[#D75700] text-white font-mono text-xs font-bold transition-colors cursor-pointer"
+                >
+                  {isFr ? 'Fermer' : 'Fechar'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -405,7 +531,7 @@ export function DiagnosticHubView({
   return (
     <div className="bg-opex-bg min-h-screen text-opex-dark">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-opex-dark to-opex-dark-gradient-end text-white pt-8 pb-12 sm:pt-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b border-opex-slate">
+      <section className="bg-[#1E2229] text-white pt-8 pb-12 sm:pt-10 sm:pb-14 px-4 sm:px-6 lg:px-8 border-b-4 border-[#D75700]">
         <div className="max-w-7xl mx-auto">
           <button
             type="button"
@@ -417,6 +543,9 @@ export function DiagnosticHubView({
           </button>
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
+              <div className="inline-flex items-center px-3 py-1 rounded bg-[#D75700] text-white font-mono text-[11px] font-bold uppercase tracking-widest mb-4">
+                {isFr ? 'HUB DIAGNOSTICS OPEX LEAN · 6 OUTILS' : 'HUB DIAGNÓSTICOS OPEX LEAN · 6 FERRAMENTAS'}
+              </div>
               <h1 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-4xl mb-3">
                 {isFr
                   ? 'Diagnostic Rapide de Maturité OpEx'

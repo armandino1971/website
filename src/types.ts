@@ -64,14 +64,13 @@ export interface CaseStudyItem {
   beforeItems: string[];
   interventionItems: string[];
   kpis: { value: string; label: string; delta: string }[];
+  image?: string;
+  cta?: string;
+  legal?: string;
 }
 
 export interface TestimonialItem {
-  initials: string;
-  quote: string;
-  author?: string;
   role: string;
-  org?: string;
   sector: string;
-  focus: string;
+  quote: string;
 }

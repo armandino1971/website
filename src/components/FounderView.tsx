@@ -16,13 +16,14 @@ interface FounderViewProps {
 
 const SECTOR_IMAGES = [
   '/src/assets/images/case_aerospace_ops_1795511927919.jpg',
+  '/src/assets/images/case_02_rolling_mill_1795798891030.jpg',
   '/src/assets/images/case_chemical_plant_1795511928045.jpg',
   '/src/assets/images/case_luxury_atelier_1795728321959.jpg',
   '/src/assets/images/case_retail_ops_1795728323199.jpg',
-  '/src/assets/images/case_agrifood_ops_1795728323597.jpg',
-  '/src/assets/images/case_logistics_hub_1795728321325.jpg',
-  '/src/assets/images/case_lean_office_1795728324657.jpg',
   '/src/assets/images/case_nutra_line_1795728320764.jpg',
+  '/src/assets/images/case_kaizen_assembly_1795511928523.jpg',
+  '/src/assets/images/case_lean_office_1795728324657.jpg',
+  '/src/assets/images/case_hr_training_1795728324674.jpg',
 ];
 
 export function FounderView({ lang, onNavigate }: FounderViewProps) {
@@ -84,7 +85,7 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
 
                 <div className="space-y-3 text-base text-slate-300 leading-relaxed max-w-2xl">
                   {f.bioParagraphs.map((para, idx) => (
-                    <p key={idx} className={idx === 2 ? 'text-white font-medium' : ''}>
+                    <p key={idx} className={idx === 2 ? 'text-white font-bold' : ''}>
                       {para}
                     </p>
                   ))}
@@ -155,12 +156,10 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
                     {isFr ? 'Devise de Terrain' : 'Princípio de Terreno'}
                   </p>
                   <p className="font-display font-bold text-base sm:text-lg md:text-xl text-white leading-snug">
-                    {isFr ? '0 Slide · 100 % Gemba' : '0 Slide · 100% Terreno'}
+                    {f.deviseTitle}
                   </p>
                   <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
-                    {isFr
-                      ? 'Engagement contractuel sur 3 KPI chiffrés à 90 jours.'
-                      : 'Compromisso contratual sobre 3 KPIs quantificados a 90 dias.'}
+                    {f.deviseDesc}
                   </p>
                 </div>
               </div>
@@ -184,7 +183,7 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
               <p className="text-xs font-mono font-semibold uppercase tracking-wider text-opex-orange">
-                {isFr ? 'Posture Exécutive & Légitimité Terrain' : 'Postura Executiva & Legitimidade no Terreno'}
+                {f.expKicker}
               </p>
               <h2 className="font-display font-extrabold text-3xl text-opex-dark text-balance">
                 {f.expTitle}
@@ -199,7 +198,7 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
                   {f.quote}
                 </p>
                 <footer className="text-xs font-mono font-bold text-opex-orange">
-                  — Armandino Seixas · OpEx Lean
+                  — Armandino Seixas · OPEX Lean
                 </footer>
               </blockquote>
             </div>
@@ -227,16 +226,14 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
               <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-white">
                 <div>
                   <p className="font-mono text-xs font-bold uppercase tracking-wider text-opex-orange-bright">
-                    {isFr ? '0 Slide · 100 % Gemba' : '0 Slide · 100% Terreno'}
+                    {f.bannerTag}
                   </p>
                   <p className="font-display font-bold text-lg sm:text-xl text-white mt-0.5">
-                    {isFr
-                      ? 'Du comité de direction à la ligne de production : une seule langue, le P&L.'
-                      : 'Da sala de administração à linha de fabrico: uma única língua, o P&L.'}
+                    {f.bannerText}
                   </p>
                 </div>
                 <span className="font-mono text-xs text-slate-200">
-                  {isFr ? '25+ ans · PT / FR / International' : '25+ anos · PT / FR / Internacional'}
+                  {f.bannerMeta}
                 </span>
               </div>
             </div>
@@ -244,9 +241,9 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
 
           {/* 3 Pillars */}
           <div className="pt-8 border-t border-slate-200 space-y-6">
-            <h3 className="font-display font-extrabold text-2xl text-opex-dark">
+            <h2 className="font-display font-extrabold text-2xl text-opex-dark">
               {f.pillarsTitle}
-            </h3>
+            </h2>
             <div className="grid md:grid-cols-3 gap-6">
               {f.pillars.map((pillar) => (
                 <div
@@ -256,8 +253,91 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
                   <span className="font-mono font-bold text-lg text-opex-orange tabular-nums block">
                     {pillar.num}.
                   </span>
-                  <h4 className="font-display font-bold text-lg text-opex-dark">{pillar.title}</h4>
+                  <h3 className="font-display font-bold text-lg text-opex-dark">{pillar.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Double culture Finance & Lean Terrain */}
+          <div className="bg-[#1E2229] text-white rounded-2xl border border-[#424B5A]/40 p-6 sm:p-8 lg:p-10 space-y-6">
+            <div className="border-l-4 border-[#D75700] pl-4 sm:pl-5 space-y-2">
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                {isFr
+                  ? 'Double culture Finance & Lean Terrain'
+                  : 'Dupla cultura Finanças & Lean no Terreno'}
+              </h2>
+              <p className="text-sm sm:text-base text-[#EAEAEA] leading-relaxed max-w-3xl">
+                {isFr
+                  ? "Je relie directement les décisions du CODIR aux réalités de l'atelier : chaque chantier se lit dans le P&L, pas dans un classeur."
+                  : 'Ligo diretamente as decisões do CODIR à realidade operacional: cada intervenção mede-se no P&L, não em relatórios.'}
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5">
+              {(isFr
+                ? [
+                    {
+                      num: '01',
+                      title: 'Pilotage Économique & P&L',
+                      credential:
+                        '(Maîtrise de Sciences de Gestion Paris-Saclay, DUT Finance-Comptabilité Université Sorbonne Paris Nord)',
+                      desc: 'lecture directe des marges, coûts de structure et arbitrages.',
+                    },
+                    {
+                      num: '02',
+                      title: 'Excellence Opérationnelle & Flux',
+                      credential:
+                        '(MBA Lean Services & Pós-graduação Lean Management CLT Porto)',
+                      desc: 'flux, élimination des pertes et routines de performance durables.',
+                    },
+                    {
+                      num: '03',
+                      title: 'Leadership & Transmission',
+                      credential: '(Certificat de Formateur Professionnel / CCP)',
+                      desc: 'alignement des managers de proximité et autonomie au Gemba.',
+                    },
+                  ]
+                : [
+                    {
+                      num: '01',
+                      title: 'Gestão Económica & P&L',
+                      credential:
+                        '(Maîtrise em Ciências de Gestão Paris-Saclay, DUT Finanças e Contabilidade Université Sorbonne Paris Nord)',
+                      desc: 'leitura direta de margens, custos de estrutura e decisões orientadas para resultados.',
+                    },
+                    {
+                      num: '02',
+                      title: 'Excelência Operacional & Fluxos',
+                      credential:
+                        '(MBA Lean Services & Pós-graduação Lean Management CLT Porto)',
+                      desc: 'fluxos, eliminação de desperdícios e rotinas sustentáveis de desempenho.',
+                    },
+                    {
+                      num: '03',
+                      title: 'Liderança & Transferência',
+                      credential: '(Certificado de Formador Profissional / CCP)',
+                      desc: 'alinhamento de chefias intermédias e autonomia no Gemba.',
+                    },
+                  ]
+              ).map((item) => (
+                <div
+                  key={item.num}
+                  className="bg-white text-[#1E2229] rounded-xl border border-[#EAEAEA] border-t-4 border-t-[#D75700] p-6 flex flex-col justify-between space-y-3"
+                >
+                  <div className="space-y-2.5">
+                    <span className="font-mono font-bold text-sm text-[#D75700] tabular-nums block">
+                      {item.num}.
+                    </span>
+                    <h3 className="font-display font-bold text-lg text-[#1E2229] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="font-mono text-xs font-semibold text-[#D75700] bg-[#EAEAEA]/60 px-2.5 py-1.5 rounded leading-relaxed">
+                      {item.credential}
+                    </p>
+                  </div>
+                  <p className="text-sm text-[#1E2229]/85 leading-relaxed pt-1">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -331,9 +411,9 @@ export function FounderView({ lang, onNavigate }: FounderViewProps) {
           {/* Sectors with Direct Operational Photography */}
           <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
             <h3 className="font-display font-bold text-lg text-opex-dark">
-              {isFr ? 'Secteurs d’Intervention Directe' : 'Setores de Intervenção Direta'}
+              {f.sectorsTitle}
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {f.sectors.map((sec, idx) => {
                 const imgSrc = SECTOR_IMAGES[idx % SECTOR_IMAGES.length];
                 const hasFailed = Boolean(failedSectorImgs[idx]);

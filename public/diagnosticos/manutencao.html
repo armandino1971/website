@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPEX LEAN · Maturidade em Manutenção &amp; Fiabilidade (TPM / TRS)</title>
+  <title>OPEX LEAN · MATURIDADE EM MANUTENÇÃO &amp; FIABILIDADE (TPM / TRS)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="/assets/diagnosticExportStandalone.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -26,7 +28,7 @@
             }
           },
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           }
         }
@@ -58,16 +60,29 @@
       --opex-text-on-dark-muted: #CBD2D9;
     }
 
-    body { background-color: var(--opex-bg); color: var(--opex-dark); }
-    .view-fade { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .option-card { transition: all 0.14s ease; }
-    .option-card:hover { border-color: var(--opex-orange); background-color: var(--opex-orange-soft-hover); }
-    .option-card.selected { border-color: var(--opex-orange); background-color: var(--opex-orange-soft); box-shadow: inset 3px 0 0 var(--opex-orange); }
+    body {
+      background-color: var(--opex-bg);
+      color: var(--opex-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-waves {
+      background-color: var(--opex-dark);
+      background-image:
+        radial-gradient(circle at 12% 85%, rgb(var(--opex-orange-rgb) / 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgb(var(--opex-orange-bright-rgb) / 0.08) 0%, transparent 40%),
+        repeating-radial-gradient(circle at 0% 100%, transparent 0, transparent 28px, rgb(255 255 255 / 0.03) 29px, transparent 30px);
+    }
+
+    .view-fade { animation: fadeSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .option-card { transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
+    .option-card:hover { border-color: var(--opex-orange); background-color: var(--opex-orange-soft-hover); transform: translateX(2px); }
+    .option-card.selected { border-color: var(--opex-orange); background-color: var(--opex-orange-soft); box-shadow: 0 0 0 1px var(--opex-orange); }
     @media print {
-      .no-print { display: none !important; }
+      header, footer, .no-print { display: none !important; }
       body { background-color: var(--opex-surface) !important; }
-      .print-break-inside { break-inside: avoid; }
+      section, article { break-inside: avoid; box-shadow: none !important; }
     }
   
     .topbar {
@@ -172,12 +187,12 @@
     }
   </script>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased">
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-orange selection:text-white">
 
   <!-- TOAST -->
-  <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 bg-brand-charcoal text-white border-l-4 border-brand-orange px-4 py-3 rounded-lg shadow-xl text-xs font-mono items-center gap-2 no-print">
-    <span class="text-brand-orangeBright font-bold">✓</span>
-    <span id="toast-message"></span>
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange shadow-2xl font-mono text-xs no-print">
+    <span class="text-brand-orange font-bold">✓</span>
+    <span id="toast-message">Ação concluída</span>
   </div>
 
   <!-- =====================================================================
@@ -227,112 +242,101 @@
   <!-- =====================================================================
        2. CONTEÚDO PRINCIPAL
   ====================================================================== -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
     <!-- ===================================================================
          VISTA 1: APRESENTAÇÃO & ESCALA 1 A 5
     ==================================================================== -->
-    <section id="view-overview" class="space-y-6 view-fade">
+    <section id="view-overview" class="view-fade space-y-6">
       <div>
-        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-brand-slate hover:text-brand-orange transition">
+        <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-brand-orange hover:text-brand-orangeHover transition-colors">
           <span>←</span>
           <span data-i18n="backLink">Avaliações de Maturidade</span>
         </a>
       </div>
 
-      <!-- Hero Card -->
-      <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-6 sm:p-8 shadow-xs">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8 space-y-4">
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-brand-orangeLight border border-brand-orange/30 text-brand-orange font-mono text-[11px] font-bold uppercase tracking-wider">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
-              <span data-i18n="heroKicker">FERRAMENTA DE DIAGNOSTICO OPEX LEAN · TPM &amp; TRS</span>
+      <!-- Banner Principal Unificado (Anthracite #1E2229 + Badge #D75700) -->
+      <div class="hero-waves bg-[#1E2229] rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-[#D75700]">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center px-3 py-1 rounded bg-[#D75700] text-white font-mono text-[11px] font-bold uppercase tracking-widest" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNÓSTICO OPEX LEAN · TPM &amp; TRS
+          </div>
+
+          <h1 class="font-extrabold text-2xl sm:text-4xl text-white tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            MATURIDADE EM MANUTENÇÃO &amp; FIABILIDADE (TPM / TRS)
+          </h1>
+
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="heroDesc">
+            Este questionário avalia o nível de maturidade da manutenção industrial e a fiabilidade dos ativos em 6 eixos operacionais — desde a manutenção autónoma no posto até à preditiva, domínio do TRS/OEE e gestão de custos. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.
+          </p>
+
+          <!-- 4 Indicadores Chave -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">6</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">EIXOS TPM / TRS</div>
             </div>
-
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-charcoal tracking-tight uppercase leading-tight" data-i18n="heroTitle">
-              MATURIDADE EM MANUTENCAO &amp; FIABILIDADE (TPM / TRS)
-            </h1>
-
-            <p class="text-sm sm:text-base text-brand-slate leading-relaxed" data-i18n="heroDesc">
-              Este questionário avalia o nível de maturidade da manutenção industrial e a fiabilidade dos ativos em 6 eixos operacionais — desde a manutenção autónoma no posto até a preditiva, dominio do TRS/OEE e gestão de custos. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.
-            </p>
-
-            <div class="pt-1 flex flex-wrap items-center gap-3">
-              <button type="button" onclick="navigateTo('assessment')" class="px-5 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeBright text-white font-bold text-sm shadow transition flex items-center gap-2 cursor-pointer">
-                <span data-i18n="btnStart">Iniciar Diagnóstico (30 Perguntas)</span>
-                <span>→</span>
-              </button>
-              <button type="button" onclick="loadSampleDiagnostic()" class="px-4 py-3 rounded-lg bg-white hover:bg-brand-bg text-brand-charcoal border border-brand-border font-mono text-xs font-semibold transition cursor-pointer" data-i18n="btnDemo">
-                Ver Exemplo Radar
-              </button>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">30</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat2">PERGUNTAS</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURAÇÃO</div>
+            </div>
+            <div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">1–5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NÍVEIS MATURIDADE</div>
             </div>
           </div>
 
-          <div class="lg:col-span-4 grid grid-cols-2 gap-3">
-            <div class="p-4 rounded-lg bg-brand-bg/70 border border-brand-border text-center">
-              <div class="text-2xl font-extrabold font-mono text-brand-orange">6</div>
-              <div class="text-[11px] font-mono text-brand-slate uppercase mt-0.5" data-i18n="stat1">EIXOS TPM / TRS</div>
-            </div>
-            <div class="p-4 rounded-lg bg-brand-bg/70 border border-brand-border text-center">
-              <div class="text-2xl font-extrabold font-mono text-brand-charcoal">30</div>
-              <div class="text-[11px] font-mono text-brand-slate uppercase mt-0.5" data-i18n="stat2">PERGUNTAS</div>
-            </div>
-            <div class="p-4 rounded-lg bg-brand-bg/70 border border-brand-border text-center">
-              <div class="text-2xl font-extrabold font-mono text-brand-charcoal">8 min</div>
-              <div class="text-[11px] font-mono text-brand-slate uppercase mt-0.5" data-i18n="stat3">DURACAO</div>
-            </div>
-            <div class="p-4 rounded-lg bg-brand-bg/70 border border-brand-border text-center">
-              <div class="text-2xl font-extrabold font-mono text-brand-orange">1–5</div>
-              <div class="text-[11px] font-mono text-brand-slate uppercase mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
-            </div>
+          <!-- Botões de Ação Imediatos -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <button type="button" onclick="navigateTo('assessment')"
+              class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
+              <span data-i18n="btnStart">Iniciar Diagnóstico (30 Perguntas)</span>
+              <span>→</span>
+            </button>
+            <button type="button" onclick="loadSampleDiagnostic()"
+              class="px-5 py-3 rounded-lg bg-brand-slate/80 hover:bg-brand-slate text-white border border-gray-500 font-semibold text-sm transition cursor-pointer" data-i18n="btnDemo">
+              Ver Exemplo Radar
+            </button>
           </div>
         </div>
       </div>
 
       <!-- Escala de 5 Níveis -->
-      <div class="bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-5">
-        <div class="text-center">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-brand-slate" data-i18n="scaleHeader">
-            ESCALA DE MATURIDADE TPM / TRS — NIVEIS 1 A 5
-          </span>
+      <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
+          ESCALA DE MATURIDADE TPM / TRS — NÍVEIS 1 A 5
         </div>
 
-        <div class="relative">
-          <div class="hidden md:block absolute top-5 left-[10%] right-[10%] h-0.5 bg-brand-border z-0"></div>
-          <div id="maturity-stepper-grid" class="relative z-10 grid grid-cols-1 md:grid-cols-5 gap-4"></div>
+        <div class="relative pt-2">
+          <div class="hidden lg:block absolute top-6 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-brand-slate via-brand-orange to-brand-orangeBright z-0"></div>
+          <div id="maturity-stepper-grid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
         </div>
       </div>
 
-      <!-- 3 Cards Funcionamento -->
+      <!-- 3 Cartões Metodológicos -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white rounded-xl border border-brand-border p-5 shadow-xs space-y-2">
-          <div class="flex items-center gap-2 font-mono text-xs font-bold text-brand-orange uppercase">
-            <span>01</span>
-            <span>·</span>
-            <span data-i18n="card1Title">Questionário</span>
-          </div>
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card1Title">Questionário</h3>
           <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card1Desc">
-            30 situacoes observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual da fábrica.
+            30 situações observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual da fábrica.
           </p>
         </div>
-        <div class="bg-white rounded-xl border border-brand-border p-5 shadow-xs space-y-2">
-          <div class="flex items-center gap-2 font-mono text-xs font-bold text-brand-charcoal uppercase">
-            <span>02</span>
-            <span>·</span>
-            <span data-i18n="card2Title">Pontuação</span>
-          </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-charcoal p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card2Title">Pontuação</h3>
           <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card2Desc">
-            Cada resposta vale de 1 a 5. A média aritmetica das 5 perguntas define o nível do eixo. O índice global corresponde a média dos 6 eixos.
+            Cada resposta vale de 1 a 5. A média aritmética das 5 perguntas define o nível do eixo. O índice global corresponde à média dos 6 eixos.
           </p>
         </div>
-        <div class="bg-white rounded-xl border border-brand-border p-5 shadow-xs space-y-2">
-          <div class="flex items-center gap-2 font-mono text-xs font-bold text-brand-orange uppercase">
-            <span>03</span>
-            <span>·</span>
-            <span data-i18n="card3Title">Radar &amp; Plano</span>
-          </div>
+
+        <div class="bg-white rounded-xl border border-brand-border border-l-4 border-l-brand-orange p-5 shadow-xs space-y-1.5">
+          <h3 class="font-extrabold text-base text-brand-charcoal" data-i18n="card3Title">Radar &amp; Plano</h3>
           <p class="text-xs sm:text-sm text-brand-slate leading-relaxed" data-i18n="card3Desc">
-            O gráfico Radar exibe os 6 eixos em simultaneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.
+            O gráfico Radar exibe os 6 eixos em simultâneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.
           </p>
         </div>
       </div>
@@ -341,40 +345,39 @@
     <!-- ===================================================================
          VISTA 2: QUESTIONÁRIO INTERATIVO (6 EIXOS × 5 PERGUNTAS)
     ==================================================================== -->
-    <section id="view-assessment" class="hidden space-y-5 view-fade">
-      <div class="bg-white rounded-xl border border-brand-border p-4 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span id="axis-step-badge" class="font-mono text-xs font-bold text-brand-orange uppercase">EIXO 01/06</span>
-            <h2 id="axis-header-title" class="text-lg sm:text-xl font-extrabold text-brand-charcoal">Manutenção Autónoma (Operadores)</h2>
+    <section id="view-assessment" class="hidden view-fade space-y-5">
+      <div class="bg-white rounded-xl border border-brand-border p-4 sm:p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="axis-step-badge" class="px-2 py-0.5 rounded bg-brand-charcoal text-white font-mono text-xs font-bold">EIXO 01/06</span>
+            <h2 id="axis-header-title" class="text-base sm:text-lg font-extrabold text-brand-charcoal">Manutenção Autónoma (Operadores)</h2>
           </div>
 
           <div class="flex items-center gap-3">
-            <div class="text-right">
-              <div id="global-progress-text" class="text-xs font-mono font-bold text-brand-charcoal">0 / 30 (0%)</div>
-              <div class="w-32 h-2 bg-brand-bg rounded-full overflow-hidden border border-brand-border mt-1">
-                <div id="global-progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 0%;"></div>
-              </div>
-            </div>
-            <button type="button" onclick="resetAssessment()" class="px-2.5 py-1.5 rounded border border-brand-border text-xs font-mono text-brand-muted hover:text-red-600 hover:border-red-300 transition cursor-pointer" data-i18n="btnReset">
+            <span id="global-progress-text" class="text-xs font-mono font-bold text-brand-orange">0 / 30 (0%)</span>
+            <button type="button" onclick="resetAssessment()" class="text-xs font-mono text-brand-muted hover:text-brand-orange underline cursor-pointer" data-i18n="btnReset">
               Reiniciar
             </button>
           </div>
         </div>
 
-        <div id="axis-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2 border-t border-brand-border"></div>
+        <div class="w-full h-2 bg-brand-bg rounded-full overflow-hidden border border-brand-border">
+          <div id="global-progress-bar" class="h-full bg-brand-orange transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div id="axis-tabs-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1"></div>
       </div>
 
       <div id="active-axis-content" class="space-y-4"></div>
 
-      <div class="bg-white rounded-xl border border-brand-border p-4 shadow-xs flex items-center justify-between gap-3">
-        <button id="btn-prev-axis" type="button" onclick="prevAxis()" class="px-4 py-2.5 rounded-lg border border-brand-border bg-white hover:bg-brand-bg text-brand-charcoal font-bold text-xs sm:text-sm disabled:opacity-40 transition cursor-pointer">
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+        <button id="btn-prev-axis" type="button" onclick="prevAxis()" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-bold text-xs sm:text-sm border border-brand-border transition disabled:opacity-40 cursor-pointer">
           ← Eixo Anterior
         </button>
 
-        <span id="axis-status-hint" class="text-xs font-mono text-brand-muted hidden sm:inline">0 de 5 respondidas</span>
+        <span id="axis-status-hint" class="text-xs font-mono text-brand-muted text-center">0 de 5 respondidas</span>
 
-        <button id="btn-next-axis" type="button" onclick="nextAxis()" class="px-5 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orangeBright text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2 cursor-pointer">
+        <button id="btn-next-axis" type="button" onclick="nextAxis()" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
           <span>Próximo Eixo</span>
           <span>→</span>
         </button>
@@ -384,41 +387,44 @@
     <!-- ===================================================================
          VISTA 3: RELATÓRIO RADAR & PRIORIDADES GEMBA
     ==================================================================== -->
-    <section id="view-results" class="hidden space-y-6 view-fade">
-      <div id="incomplete-warning" class="hidden bg-brand-orangeLight border-l-4 border-brand-orange p-4 rounded-r-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
-        <div class="text-xs sm:text-sm text-brand-charcoal font-medium" id="incomplete-warning-text"></div>
-        <button type="button" onclick="navigateTo('assessment')" class="px-3 py-1.5 rounded bg-brand-orange text-white font-mono text-xs font-bold shrink-0 cursor-pointer" data-i18n="btnCompleteNow">
+    <section id="view-results" class="hidden view-fade space-y-6">
+      <div id="incomplete-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2.5 text-amber-900 text-xs sm:text-sm">
+          <span class="font-bold text-base">⚠️</span>
+          <span id="incomplete-warning-text">Respondeu a apenas parte das 30 perguntas.</span>
+        </div>
+        <button type="button" onclick="navigateTo('assessment')" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-mono font-bold hover:bg-amber-800 transition cursor-pointer" data-i18n="btnCompleteNow">
           Completar Questionário
         </button>
       </div>
 
-      <div class="bg-brand-charcoal text-white rounded-xl p-5 border-b-4 border-brand-orange flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase tracking-wider">OPEX LEAN · TPM &amp; TRS</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="repReadyTitle">
+      <div class="bg-white rounded-xl border border-brand-border p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+          <span class="text-sm font-extrabold text-brand-charcoal" data-i18n="repReadyTitle">
             Resultado do Diagnóstico de Manutenção &amp; Fiabilidade (TPM / TRS)
-          </h2>
+          </span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 no-print">
-          <button type="button" onclick="navigateTo('assessment')" class="px-3 py-2 rounded-lg bg-brand-slate hover:bg-gray-600 text-white text-xs font-mono font-bold transition cursor-pointer" data-i18n="btnEditAnswers">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('assessment')" class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
             ✎ Rever Respostas
           </button>
-          <button type="button" onclick="copyReportSummary()" class="px-3 py-2 rounded-lg bg-brand-slate hover:bg-gray-600 text-white text-xs font-mono font-bold transition cursor-pointer" data-i18n="radarCopyBtn">
+          <button type="button" onclick="copyReportSummary(this)" class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
             📋 Copiar Resumo
           </button>
-          <button type="button" onclick="exportPrintableReport()" class="px-3.5 py-2 rounded-lg bg-brand-orange hover:bg-brand-orangeBright text-white text-xs font-mono font-bold transition cursor-pointer" data-i18n="radarPrintBtn">
+          <button type="button" onclick="exportPrintableReport(this)" class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
             🖨 Exportar / PDF
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start print-break-inside">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
-          <div class="flex items-start justify-between gap-3 pb-3 border-b border-brand-border">
+          <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
             <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-brand-muted font-semibold" data-i18n="globalScoreLabel">
-                INDICE GLOBAL TPM / TRS
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">
+                ÍNDICE GLOBAL TPM / TRS
               </span>
               <div class="flex items-baseline gap-2 mt-1">
                 <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
@@ -426,7 +432,7 @@
               </div>
               <div class="mt-2">
                 <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
-                  NIVEL 1
+                  NÍVEL 1
                 </span>
               </div>
             </div>
@@ -484,6 +490,32 @@
         <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
       </div>
 
+      <!-- Bandeau Contact Direct Fin de Diagnostic -->
+      <div class="bg-[#1E2229] text-white rounded-xl border border-gray-700 border-l-4 border-l-[#D75700] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <p class="text-xs sm:text-sm font-medium text-gray-200" data-i18n="contactStripPrompt">
+          Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="contact-calendar-link"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=geral@opex-lean.eu"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#D75700] hover:bg-[#B84800] text-white font-mono text-xs font-bold transition">
+            <span data-i18n="contactCalendarBtn">Calendário Direto</span>
+          </a>
+          <a id="contact-whatsapp-link"
+            href="https://wa.me/351912771681"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-[#1E2229] font-mono text-xs font-bold transition">
+            WhatsApp
+          </a>
+          <a id="contact-email-link"
+            href="mailto:geral@opex-lean.eu"
+            class="px-3.5 py-2 rounded-lg bg-[#424B5A] hover:bg-gray-600 text-white font-mono text-xs font-semibold transition">
+            geral@opex-lean.eu
+          </a>
+        </div>
+      </div>
+
     </section>
 
   </main>
@@ -491,9 +523,9 @@
   <!-- =====================================================================
        3. MODALE FICHA FERRAMENTA TPM / TRS
   ====================================================================== -->
-  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
-    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
-      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/80 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade my-auto">
+      <div class="bg-[#1E2229] text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#D75700]">
         <div>
           <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Pilar TPM / TRS</span>
           <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">5S Máquina</h3>
@@ -505,14 +537,14 @@
 
       <div class="p-5 space-y-3.5 text-sm text-brand-slate">
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
-          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE É</div>
           <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
           <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
           <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
-        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+        <div class="p-3.5 rounded-lg bg-[#1E2229] text-white border-l-4 border-l-[#D75700]">
           <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">EXEMPLO NO GEMBA</div>
           <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
         </div>
@@ -565,7 +597,7 @@
         name: { pt: 'Estruturado', fr: 'Structuré' },
         subtitle: { pt: 'Preventiva Básica', fr: 'Préventif Basique' },
         description: {
-          pt: 'Planos preventivos de calendario e inicio de GMAO, mas frequentemente adiados por urgências de produção.',
+          pt: 'Planos preventivos de calendário e início de GMAO, mas frequentemente adiados por urgências de produção.',
           fr: 'Plans préventifs calendaires et début de GMAO, mais souvent reportés par les urgences production.',
         },
         cardStyle: 'bg-brand-slate text-white border-brand-slate',
@@ -577,7 +609,7 @@
         name: { pt: 'Integrado', fr: 'Intégré' },
         subtitle: { pt: 'Manutenção Autónoma', fr: 'Maintenance Autonome' },
         description: {
-          pt: 'Operadores executam rotinas diárias de 5S, limpeza-inspeção, aperto e lubrificacao. TRS medido por linha.',
+          pt: 'Operadores executam rotinas diárias de 5S, limpeza-inspeção, aperto e lubrificação. TRS medido por linha.',
           fr: 'Les opérateurs assurent les routines de 5S, nettoyage-inspection, serrage et graissage. TRS suivi par ligne.',
         },
         cardStyle: 'bg-white text-brand-charcoal border-2 border-brand-charcoal',
@@ -589,7 +621,7 @@
         name: { pt: 'Otimizado', fr: 'Optimisé' },
         subtitle: { pt: 'Preditiva & Causa Raiz', fr: 'Prédictive & Cause Racine' },
         description: {
-          pt: 'Monitorização condicional (vibracao, termografia) nos gargalos. Micro-paragens e setups (SMED) atacados.',
+          pt: 'Monitorização condicional (vibração, termografia) nos gargalos. Micro-paragens e setups (SMED) atacados.',
           fr: 'Surveillance conditionnelle (vibrations, thermographie) sur les goulots. Micro-arrêts et SMED attaqués.',
         },
         cardStyle: 'bg-brand-orange text-white border-brand-orange',
@@ -619,7 +651,7 @@
             id: 'Q01',
             principle: { pt: 'Eixo 1 • 5S Máquina', fr: 'Axe 1 • 5S Machine' },
             text: {
-              pt: 'Qual e o nível de organizacao e limpeza (5S) nos equipamentos e zonas envolventes?',
+              pt: 'Qual é o nível de organização e limpeza (5S) nos equipamentos e zonas envolventes?',
               fr: 'Quel est le niveau d’organisation et de propreté (5S) sur les équipements et abords de poste ?',
             },
             action: {
@@ -628,11 +660,11 @@
             },
             tool: '5S Máquina',
             options: [
-              { pt: 'Oleo, aparas, cabos soltos e ferramentas espalhadas acumulam-se junto as máquinas.', fr: 'Huile, copeaux, câbles et outils dispersés s’accumulent autour des machines.' },
+              { pt: 'Óleo, aparas, cabos soltos e ferramentas espalhadas acumulam-se junto às máquinas.', fr: 'Huile, copeaux, câbles et outils dispersés s’accumulent autour des machines.' },
               { pt: 'Limpezas ocasionais apenas antes de auditorias ou visitas de clientes.', fr: 'Nettoyages occasionnels uniquement avant audits ou visites clients.' },
-              { pt: 'Regras básicas de arrumacao existem, mas as fontes de sujidade não são eliminadas.', fr: 'Des règles basiques de rangement existent, mais les sources de salissure persistent.' },
+              { pt: 'Regras básicas de arrumação existem, mas as fontes de sujidade não são eliminadas.', fr: 'Des règles basiques de rangement existent, mais les sources de salissure persistent.' },
               { pt: '5S visual implementado nos postos com quadro de sombras e verificação por turno.', fr: '5S visuel déployé aux postes avec panneau d’ombres et vérification par équipe.' },
-              { pt: 'Disciplina 5S exemplar: qualquer fuga, folga ou ferramenta em falta e visivel em 3 segundos.', fr: 'Discipline 5S exemplaire : toute fuite, jeu ou outil manquant est visible en 3 secondes.' },
+              { pt: 'Disciplina 5S exemplar: qualquer fuga, folga ou ferramenta em falta é visível em 3 segundos.', fr: 'Discipline 5S exemplaire : toute fuite, jeu ou outil manquant est visible en 3 secondes.' },
             ],
           },
           {
@@ -648,38 +680,38 @@
             },
             tool: 'CIL & Etiquetas',
             options: [
-              { pt: 'Os operadores apenas conduzem a máquina; limpar ou inspecionar e visto como tarefa externa.', fr: 'Les opérateurs conduisent uniquement ; nettoyer ou inspecter est jugé externe.' },
+              { pt: 'Os operadores apenas conduzem a máquina; limpar ou inspecionar é visto como tarefa externa.', fr: 'Les opérateurs conduisent uniquement ; nettoyer ou inspecter est jugé externe.' },
               { pt: 'Limpeza superficial feita apenas quando há sobra de tempo no fim da semana.', fr: 'Nettoyage superficiel fait uniquement s’il reste du temps en fin de semaine.' },
-              { pt: 'Existe tempo dedicado a limpeza, mas sem roteiro de pontos críticos a inspecionar.', fr: 'Un temps de nettoyage existe, mais sans parcours des points critiques à inspecter.' },
-              { pt: 'Rotina diária de limpeza-inspeção ativa com verificação de níveis, temperaturas e ruidos.', fr: 'Routine quotidienne de nettoyage-inspection active (niveaux, températures, bruits).' },
-              { pt: 'Limpeza-inspeção e habito enraizado que previne mais de 50% das avarias antes de ocorrerem.', fr: 'Le nettoyage-inspection est un réflexe qui prévient plus de 50 % des pannes à la source.' },
+              { pt: 'Existe tempo dedicado à limpeza, mas sem roteiro de pontos críticos a inspecionar.', fr: 'Un temps de nettoyage existe, mais sans parcours des points critiques à inspecter.' },
+              { pt: 'Rotina diária de limpeza-inspeção ativa com verificação de níveis, temperaturas e ruídos.', fr: 'Routine quotidienne de nettoyage-inspection active (niveaux, températures, bruits).' },
+              { pt: 'Limpeza-inspeção é hábito enraizado que previne mais de 50% das avarias antes de ocorrerem.', fr: 'Le nettoyage-inspection est un réflexe qui prévient plus de 50 % des pannes à la source.' },
             ],
           },
           {
             id: 'Q03',
-            principle: { pt: 'Eixo 1 • Aperto & Lubrificacao', fr: 'Axe 1 • Serrage & Lubrification' },
+            principle: { pt: 'Eixo 1 • Aperto & Lubrificação', fr: 'Axe 1 • Serrage & Lubrification' },
             text: {
-              pt: 'As tarefas simples de aperto, lubrificacao e pequenas afinacoes são asseguradas pelos operadores?',
+              pt: 'As tarefas simples de aperto, lubrificação e pequenas afinações são asseguradas pelos operadores?',
               fr: 'Les tâches simples de serrage, lubrification et petits réglages sont-elles assurées par les opérateurs ?',
             },
             action: {
-              pt: 'Mapear pontos de lubrificacao e aperto de 1.º nível com códigos de cores na máquina e formar operadores.',
+              pt: 'Mapear pontos de lubrificação e aperto de 1.º nível com códigos de cores na máquina e formar operadores.',
               fr: 'Cartographier les points de graissage et serrage niveau 1 avec codes couleurs sur machine et former les opérateurs.',
             },
             tool: 'CIL & Etiquetas',
             options: [
-              { pt: 'Qualquer aperto de parafuso ou lubrificacao exige chamada da manutenção.', fr: 'Le moindre serrage ou graissage nécessite l’appel de la maintenance.' },
-              { pt: 'Alguns operadores mais antigos fazem ajustes informais sem criterio nem padrão.', fr: 'Quelques opérateurs expérimentés bricolent des réglages sans standard.' },
-              { pt: 'Pontos de lubrificacao identificados, mas cumpridos de forma irregular pela produção.', fr: 'Points de lubrification repérés, mais exécutés de façon irrégulière par la production.' },
-              { pt: 'Plano visual de lubrificacao e aperto (CIL) executado com rigor pelos operadores.', fr: 'Plan visuel de lubrification et serrage (CIL) exécuté rigoureusement par les opérateurs.' },
-              { pt: 'Condicoes básicas da máquina (limpeza, aperto, lubrificacao) mantidas a 100% no posto.', fr: 'Conditions de base machine (propreté, serrage, graissage) maintenues à 100 % au poste.' },
+              { pt: 'Qualquer aperto de parafuso ou lubrificação exige chamada da manutenção.', fr: 'Le moindre serrage ou graissage nécessite l’appel de la maintenance.' },
+              { pt: 'Alguns operadores mais antigos fazem ajustes informais sem critério nem padrão.', fr: 'Quelques opérateurs expérimentés bricolent des réglages sans standard.' },
+              { pt: 'Pontos de lubrificação identificados, mas cumpridos de forma irregular pela produção.', fr: 'Points de lubrification repérés, mais exécutés de façon irrégulière par la production.' },
+              { pt: 'Plano visual de lubrificação e aperto (CIL) executado com rigor pelos operadores.', fr: 'Plan visuel de lubrification et serrage (CIL) exécuté rigoureusement par les opérateurs.' },
+              { pt: 'Condições básicas da máquina (limpeza, aperto, lubrificação) mantidas a 100% no posto.', fr: 'Conditions de base machine (propreté, serrage, graissage) maintenues à 100 % au poste.' },
             ],
           },
           {
             id: 'Q04',
             principle: { pt: 'Eixo 1 • Etiquetas TPM', fr: 'Axe 1 • Étiquettes TPM' },
             text: {
-              pt: 'Como são sinalizadas e tratadas as pequenas anomalias (fugas, vibracoes, aquecimento) detetadas no posto?',
+              pt: 'Como são sinalizadas e tratadas as pequenas anomalias (fugas, vibrações, aquecimento) detetadas no posto?',
               fr: 'Comment sont signalées et traitées les petites anomalies (fuites, vibrations, échauffements) détectées au poste ?',
             },
             action: {
@@ -688,9 +720,9 @@
             },
             tool: 'CIL & Etiquetas',
             options: [
-              { pt: 'Pequenas fugas ou ruidos anormais são ignorados até a máquina parar por avaria.', fr: 'Petites fuites ou bruits anormaux sont ignorés jusqu’à la panne bloquante.' },
+              { pt: 'Pequenas fugas ou ruídos anormais são ignorados até a máquina parar por avaria.', fr: 'Petites fuites ou bruits anormaux sont ignorés jusqu’à la panne bloquante.' },
               { pt: 'Avisos verbais informais entre operadores e técnicos que facilmente se perdem.', fr: 'Signalements verbaux informels entre opérateurs et techniciens qui se perdent.' },
-              { pt: 'Existe registo de anomalias, mas o tempo de resposta e lento e desmotiva a equipa.', fr: 'Un registre existe, mais la lenteur de traitement décourage les équipes.' },
+              { pt: 'Existe registo de anomalias, mas o tempo de resposta é lento e desmotiva a equipa.', fr: 'Un registre existe, mais la lenteur de traitement décourage les équipes.' },
               { pt: 'Sistema visual de etiquetas TPM ativo com triagem semanal e fecho monitorizado.', fr: 'Système visuel d’étiquettes TPM actif avec tri hebdomadaire et clôture suivie.' },
               { pt: 'Taxa de fecho de etiquetas > 90% em menos de 15 dias; anomalias eliminadas na origem.', fr: 'Taux de clôture des étiquettes > 90 % sous 15 jours ; anomalies éradiquées à la source.' },
             ],
@@ -699,20 +731,20 @@
             id: 'Q05',
             principle: { pt: 'Eixo 1 • Padrões Visuais', fr: 'Axe 1 • Standards Visuels' },
             text: {
-              pt: 'Os equipamentos possuem gestão visual (manometros, níveis) e sentido de posse pelos operadores?',
+              pt: 'Os equipamentos possuem gestão visual (manómetros, níveis) e sentido de posse pelos operadores?',
               fr: 'Les équipements disposent-ils de management visuel (manomètres, niveaux) et d’appropriation par les opérateurs ?',
             },
             action: {
-              pt: 'Aplicar marcas visuais diretas nos equipamentos (faixas verdes/vermelhas, níveis min/max).',
+              pt: 'Aplicar marcas visuais diretas nos equipamentos (faixas verdes/vermelhas, níveis mín/máx).',
               fr: 'Apposer des repères visuels directs sur les machines (plages vertes/rouges, niveaux min/max).',
             },
             tool: '5S Máquina',
             options: [
               { pt: 'Nenhuma marca visual; mentalidade «eu opero, a manutenção arranja» com zero envolvimento.', fr: 'Aucun repère visuel ; mentalité « je conduis, la maintenance répare » sans implication.' },
-              { pt: 'Manuais técnicos arquivados em gabinete, mas nada visivel na propria máquina.', fr: 'Manuels techniques rangés au bureau, mais rien de visible sur la machine elle-même.' },
+              { pt: 'Manuais técnicos arquivados em gabinete, mas nada visível na própria máquina.', fr: 'Manuels techniques rangés au bureau, mais rien de visible sur la machine elle-même.' },
               { pt: 'Algumas etiquetas básicas nas máquinas novas, mas sem acompanhamento ativo das equipas.', fr: 'Quelques étiquettes basiques sur machines récentes, sans suivi actif des équipes.' },
-              { pt: 'Manometros, níveis e ajustes marcados no terreno; equipas acompanham anomalias do posto.', fr: 'Manomètres, niveaux et réglages repérés ; les équipes suivent les anomalies du poste.' },
-              { pt: 'Qualquer desvio técnico e detetado em 5 segundos e os operadores protegem o ativo.', fr: 'Toute dérive technique est détectée en 5 secondes et les opérateurs protègent leur outil.' },
+              { pt: 'Manómetros, níveis e ajustes marcados no terreno; equipas acompanham anomalias do posto.', fr: 'Manomètres, niveaux et réglages repérés ; les équipes suivent les anomalies du poste.' },
+              { pt: 'Qualquer desvio técnico é detetado em 5 segundos e os operadores protegem o ativo.', fr: 'Toute dérive technique est détectée en 5 secondes et les opérateurs protègent leur outil.' },
             ],
           },
         ],
@@ -735,8 +767,8 @@
             },
             tool: 'Plano Preventivo',
             options: [
-              { pt: 'Não existe plano preventivo; intervencoes feitas apenas após rotura ou paragem.', fr: 'Aucun plan préventif ; interventions déclenchées uniquement après casse ou arrêt.' },
-              { pt: 'Existe um plano em Excel/GMAO, mas e constantemente adiado por urgências de produção.', fr: 'Un plan existe sous Excel/GMAO, mais il est sans cesse reporté par la production.' },
+              { pt: 'Não existe plano preventivo; intervenções feitas apenas após rotura ou paragem.', fr: 'Aucun plan préventif ; interventions déclenchées uniquement après casse ou arrêt.' },
+              { pt: 'Existe um plano em Excel/GMAO, mas é constantemente adiado por urgências de produção.', fr: 'Un plan existe sous Excel/GMAO, mais il est sans cesse reporté par la production.' },
               { pt: 'Preventiva cumprida em cerca de 60–75% nos equipamentos principais, mas com atrasos.', fr: 'Préventif réalisé à 60–75 % sur les équipements clés, mais avec des retards fréquents.' },
               { pt: 'Taxa de cumprimento > 85–90% com janelas acordadas entre Produção e Manutenção.', fr: 'Taux de respect > 85–90 % avec créneaux négociés entre Production et Maintenance.' },
               { pt: 'Cumprimento > 95% de forma disciplinada, eliminando quase todas as avarias imprevistas.', fr: 'Respect > 95 % de façon disciplinée, éliminant la quasi-totalité des pannes imprévues.' },
@@ -746,45 +778,45 @@
             id: 'Q07',
             principle: { pt: 'Eixo 2 • Preditiva (CBM)', fr: 'Axe 2 • Prédictive (CBM)' },
             text: {
-              pt: 'Utiliza técnicas preditivas/condicionais (vibracao, termografia, análise de oleo) nos ativos críticos?',
+              pt: 'Utiliza técnicas preditivas/condicionais (vibração, termografia, análise de óleo) nos ativos críticos?',
               fr: 'Utilisez-vous des techniques prédictives/conditionnelles (vibrations, thermographie, analyse d’huile) ?',
             },
             action: {
-              pt: 'Implementar rotas periodicas de termografia e análise vibratoria nos equipamentos gargalo de classe A.',
+              pt: 'Implementar rotas periódicas de termografia e análise vibratória nos equipamentos gargalo de classe A.',
               fr: 'Déployer des rondes périodiques de thermographie et d’analyse vibratoire sur les goulots de classe A.',
             },
             tool: 'Preditiva CBM',
             options: [
-              { pt: 'Nenhuma inspeção condicional; substituimos peças apenas quando partem ou falham.', fr: 'Aucune inspection conditionnelle ; remplacement uniquement après rupture.' },
-              { pt: 'Apenas verificações sensoriais básicas (ouvir ruidos ou tocar) sem instrumentacao.', fr: 'Uniquement des contrôles sensoriels basiques (bruit, toucher) sans instrumentation.' },
-              { pt: 'Ensaios externos anuais (ex: termografia eletrica legal) sem integração na rotina.', fr: 'Contrôles externes annuels (ex : thermographie réglementaire) sans intégration courante.' },
-              { pt: 'Rotas regulares de análise vibratoria, termografia e oleos antecipam falhas em gargalos.', fr: 'Rondes régulières d’analyse vibratoire, thermographie et huiles anticipent les défaillances.' },
-              { pt: 'Monitorização preditiva continua (sensores IIoT / CBM) otimiza intervencoes antes da falha.', fr: 'Surveillance prédictive continue (capteurs IIoT / CBM) déclenchant l’action avant défaillance.' },
+              { pt: 'Nenhuma inspeção condicional; substituímos peças apenas quando partem ou falham.', fr: 'Aucune inspection conditionnelle ; remplacement uniquement après rupture.' },
+              { pt: 'Apenas verificações sensoriais básicas (ouvir ruídos ou tocar) sem instrumentação.', fr: 'Uniquement des contrôles sensoriels basiques (bruit, toucher) sans instrumentation.' },
+              { pt: 'Ensaios externos anuais (ex: termografia elétrica legal) sem integração na rotina.', fr: 'Contrôles externes annuels (ex : thermographie réglementaire) sans intégration courante.' },
+              { pt: 'Rotas regulares de análise vibratória, termografia e óleos antecipam falhas em gargalos.', fr: 'Rondes régulières d’analyse vibratoire, thermographie et huiles anticipent les défaillances.' },
+              { pt: 'Monitorização preditiva contínua (sensores IIoT / CBM) otimiza intervenções antes da falha.', fr: 'Surveillance prédictive continue (capteurs IIoT / CBM) déclenchant l’action avant défaillance.' },
             ],
           },
           {
             id: 'Q08',
             principle: { pt: 'Eixo 2 • Preparação & Kitting', fr: 'Axe 2 • Préparation & Kitting' },
             text: {
-              pt: 'As intervencoes e paragens técnicas são preparadas previamente (kits de peças, ferramentas, caminho crítico)?',
+              pt: 'As intervenções e paragens técnicas são preparadas previamente (kits de peças, ferramentas, caminho crítico)?',
               fr: 'Les interventions et arrêts techniques sont-ils préparés en amont (kits pièces, outillages, chemin critique) ?',
             },
             action: {
-              pt: 'Criar rotina de Preparação de Trabalhos: kitting de peças e ferramentas 48h antes da intervencao.',
+              pt: 'Criar rotina de Preparação de Trabalhos: kitting de peças e ferramentas 48h antes da intervenção.',
               fr: 'Instaurer une routine de Préparation Méthodes : kitting des pièces et outillages 48h avant intervention.',
             },
             tool: 'Plano Preventivo',
             options: [
-              { pt: 'Técnicos vao para a máquina sem preparação e perdem tempo a procurar peças.', fr: 'Les techniciens partent sur machine sans préparation et perdent du temps à chercher des pièces.' },
+              { pt: 'Técnicos vão para a máquina sem preparação e perdem tempo a procurar peças.', fr: 'Les techniciens partent sur machine sans préparation et perdent du temps à chercher des pièces.' },
               { pt: 'A preparação limita-se a abrir a ordem de trabalho sem verificar stock nem ferramentas.', fr: 'La préparation se limite à ouvrir l’OT sans vérifier le stock ni l’outillage.' },
               { pt: 'Grandes paragens são preparadas, mas a preventiva semanal sofre atrasos por falta de peças.', fr: 'Les grands arrêts sont préparés, mais le préventif hebdomadaire manque souvent de pièces.' },
-              { pt: 'Kits de peças, gamas operatorias e caminho crítico preparados antes de cada intervencao.', fr: 'Kits de pièces, gammes opératoires et chemin critique préparés avant chaque intervention.' },
+              { pt: 'Kits de peças, gamas operatórias e caminho crítico preparados antes de cada intervenção.', fr: 'Kits de pièces, gammes opératoires et chemin critique préparés avant chaque intervention.' },
               { pt: 'Kitting exemplar maximiza o tempo produtivo (Wrench Time > 55%) e cumpre prazos de arranque.', fr: 'Kitting exemplaire maximisant le temps productif (Wrench Time > 55 %) et délais de redémarrage.' },
             ],
           },
           {
             id: 'Q09',
-            principle: { pt: 'Eixo 2 • Revisao Dinâmica', fr: 'Axe 2 • Révision Dynamique' },
+            principle: { pt: 'Eixo 2 • Revisão Dinâmica', fr: 'Axe 2 • Révision Dynamique' },
             text: {
               pt: 'Os planos preventivos são revistos e otimizados com base no histórico real de avarias e desgaste?',
               fr: 'Les plans préventifs sont-ils révisés et optimisés selon l’historique réel des pannes et de l’usure ?',
@@ -795,30 +827,30 @@
             },
             tool: 'Plano Preventivo',
             options: [
-              { pt: 'Planos estaticos copiados dos manuais do fabricante há anos sem nunca serem atualizados.', fr: 'Plans figés copiés des manuels constructeurs depuis des années sans mise à jour.' },
-              { pt: 'Só se altera uma gama preventiva após uma avaria catastrofica.', fr: 'On ne modifie une gamme préventive qu’après une panne catastrophique.' },
-              { pt: 'Atualizações pontuais feitas pelos técnicos mais experientes sem metodo formal.', fr: 'Mises à jour ponctuelles par les techniciens seniors sans méthode formelle.' },
-              { pt: 'Revisao periódica baseada nos dados da GMAO (elimina tarefas inuteis e reforca pontos críticos).', fr: 'Révision périodique appuyée sur la GMAO (suppression des tâches inutiles, renfort des points critiques).' },
-              { pt: 'Engenharia de fiabilidade (RCM / FMEA) ajusta continuamente frequencias e ciclos de vida.', fr: 'Ingénierie de fiabilité (MBF / AMDEC) ajuste en continu fréquences et cycles de vie.' },
+              { pt: 'Planos estáticos copiados dos manuais do fabricante há anos sem nunca serem atualizados.', fr: 'Plans figés copiés des manuels constructeurs depuis des années sans mise à jour.' },
+              { pt: 'Só se altera uma gama preventiva após uma avaria catastrófica.', fr: 'On ne modifie une gamme préventive qu’après une panne catastrophique.' },
+              { pt: 'Atualizações pontuais feitas pelos técnicos mais experientes sem método formal.', fr: 'Mises à jour ponctuelles par les techniciens seniors sans méthode formelle.' },
+              { pt: 'Revisão periódica baseada nos dados da GMAO (elimina tarefas inúteis e reforça pontos críticos).', fr: 'Révision périodique appuyée sur la GMAO (suppression des tâches inutiles, renfort des points critiques).' },
+              { pt: 'Engenharia de fiabilidade (RCM / FMEA) ajusta continuamente frequências e ciclos de vida.', fr: 'Ingénierie de fiabilité (MBF / AMDEC) ajuste en continu fréquences et cycles de vie.' },
             ],
           },
           {
             id: 'Q10',
             principle: { pt: 'Eixo 2 • Segurança LOTO', fr: 'Axe 2 • Sécurité LOTO' },
             text: {
-              pt: 'Os procedimentos de consignacao (LOTO — Lockout/Tagout) e segurança em intervencao são aplicados?',
+              pt: 'Os procedimentos de consignação (LOTO — Lockout/Tagout) e segurança em intervenção são aplicados?',
               fr: 'Les procédures de consignation (LOTO — Lockout/Tagout) et de sécurité en intervention sont-elles appliquées ?',
             },
             action: {
-              pt: 'Auditar pontos de consignacao LOTO nas máquinas críticas com cadeados individuais e fichas no posto.',
+              pt: 'Auditar pontos de consignação LOTO nas máquinas críticas com cadeados individuais e fichas no posto.',
               fr: 'Auditer les points de consignation LOTO sur les machines critiques avec cadenas individuels au poste.',
             },
             tool: 'Segurança LOTO',
             options: [
-              { pt: 'Intervencoes feitas frequentemente com máquinas em marcha ou sem bloqueio de energias.', fr: 'Interventions fréquentes machines en marche ou sans coupure/consignation des énergies.' },
+              { pt: 'Intervenções feitas frequentemente com máquinas em marcha ou sem bloqueio de energias.', fr: 'Interventions fréquentes machines en marche ou sans coupure/consignation des énergies.' },
               { pt: 'Regras gerais de segurança existem, mas sem fichas LOTO específicas por equipamento.', fr: 'Des règles générales existent, mais sans fiches LOTO spécifiques par équipement.' },
-              { pt: 'Consignacao aplicada em grandes intervencoes, mas negligenciada em desbloqueios rapidos.', fr: 'Consignation appliquée sur gros travaux, mais négligée lors des débourrages rapides.' },
-              { pt: 'Procedimentos LOTO visuais por máquina e auditorias regulares de segurança em intervencao.', fr: 'Procédures LOTO visuelles par machine et audits réguliers de sécurité en intervention.' },
+              { pt: 'Consignação aplicada em grandes intervenções, mas negligenciada em desbloqueios rápidos.', fr: 'Consignation appliquée sur gros travaux, mais négligée lors des débourrages rapides.' },
+              { pt: 'Procedimentos LOTO visuais por máquina e auditorias regulares de segurança em intervenção.', fr: 'Procédures LOTO visuelles par machine et audits réguliers de sécurité en intervention.' },
               { pt: 'Cultura Zero Acidentes: bloqueio total de energias e análise de risco sistemática antes de agir.', fr: 'Culture Zéro Accident : consignation systématique des énergies et analyse de risque avant action.' },
             ],
           },
@@ -837,35 +869,35 @@
               fr: 'Les équipements sont-ils classés par criticité (ABC) selon leur impact sécurité, qualité et flux ?',
             },
             action: {
-              pt: 'Classificar todo o parque de máquinas em A (Gargalo/Crítico), B (Importante) e C (Secundario).',
+              pt: 'Classificar todo o parque de máquinas em A (Gargalo/Crítico), B (Importante) e C (Secundário).',
               fr: 'Classer l’ensemble du parc machines en A (Goulot/Critique), B (Important) et C (Secondaire).',
             },
             tool: 'Criticidade ABC',
             options: [
               { pt: 'Todos os equipamentos são tratados da mesma forma; não há matriz de criticidade.', fr: 'Tous les équipements sont traités à l’identique ; aucune matrice de criticité.' },
-              { pt: 'Criticidade informal baseada apenas na percecao de quem reclama mais alto.', fr: 'Criticité informelle dictée par l’urgence ou la pression du moment.' },
-              { pt: 'Lista de máquinas críticas existe, mas desatualizada face as alterações de produto/fluxo.', fr: 'Une liste de machines critiques existe, mais obsolète face aux évolutions de flux.' },
+              { pt: 'Criticidade informal baseada apenas na perceção de quem reclama mais alto.', fr: 'Criticité informelle dictée par l’urgence ou la pression du moment.' },
+              { pt: 'Lista de máquinas críticas existe, mas desatualizada face às alterações de produto/fluxo.', fr: 'Une liste de machines critiques existe, mais obsolète face aux évolutions de flux.' },
               { pt: 'Matriz ABC documentada orienta planos preventivos, peças de reserva e prioridade de resposta.', fr: 'Matrice ABC documentée pilotant plans préventifs, pièces de rechange et priorités d’action.' },
               { pt: 'Criticidade dinâmica revista anualmente garante foco total nos ativos que protegem o cliente.', fr: 'Criticité dynamique revue chaque année garantissant un focus total sur les actifs clés.' },
             ],
           },
           {
             id: 'Q12',
-            principle: { pt: 'Eixo 3 • Stock Min/Max', fr: 'Axe 3 • Stock Min/Max' },
+            principle: { pt: 'Eixo 3 • Stock Mín/Máx', fr: 'Axe 3 • Stock Min/Max' },
             text: {
-              pt: 'Como e gerido o stock de peças sobressalentes críticas (níveis min/max, prazos, obsolescencia)?',
+              pt: 'Como é gerido o stock de peças sobressalentes críticas (níveis mín/máx, prazos, obsolescência)?',
               fr: 'Comment est géré le stock de pièces de rechange critiques (seuils min/max, délais, obsolescence) ?',
             },
             action: {
-              pt: 'Definir pontos de encomenda (Min/Max) para peças críticas de longo prazo e purgar obsoletos.',
+              pt: 'Definir pontos de encomenda (Mín/Máx) para peças críticas de longo prazo e purgar obsoletos.',
               fr: 'Définir des seuils de réapprovisionnement (Min/Max) pour les pièces critiques et purger les obsolètes.',
             },
             tool: 'Criticidade ABC',
             options: [
               { pt: 'Ruturas frequentes que param linhas por dias, coexistindo com pilhas de peças obsoletas.', fr: 'Ruptures fréquentes bloquant les lignes plusieurs jours, coexistant avec des pièces obsolètes.' },
               { pt: 'Compras feitas apenas em urgência após avaria, com custos elevados de transporte expresso.', fr: 'Achats faits uniquement en urgence après panne, avec surcoûts de transport express.' },
-              { pt: 'Registo básico de entradas/saidas, mas sem parametros Min/Max ligados a criticidade.', fr: 'Suivi basique entrées/sorties, mais sans seuils Min/Max reliés à la criticité.' },
-              { pt: 'Peças críticas tem stock de segurança calculado (Min/Max) e inventário rotativo fiavel.', fr: 'Les pièces critiques ont un stock de sécurité calculé (Min/Max) et un inventaire fiable.' },
+              { pt: 'Registo básico de entradas/saídas, mas sem parâmetros Mín/Máx ligados à criticidade.', fr: 'Suivi basique entrées/sorties, mais sans seuils Min/Max reliés à la criticité.' },
+              { pt: 'Peças críticas têm stock de segurança calculado (Mín/Máx) e inventário rotativo fiável.', fr: 'Les pièces critiques ont un stock de sécurité calculé (Min/Max) et un inventaire fiable.' },
               { pt: 'Gestão otimizada do inventário técnico: zero rutura em peças A e capital empatado controlado.', fr: 'Gestion optimisée du magasin technique : zéro rupture sur pièces A et BFR maîtrisé.' },
             ],
           },
@@ -873,27 +905,27 @@
             id: 'Q13',
             principle: { pt: 'Eixo 3 • Rastreabilidade GMAO', fr: 'Axe 3 • Traçabilité GMAO' },
             text: {
-              pt: 'As ordens de trabalho (OT) e relatorios de intervencao são registados com rigor na GMAO?',
+              pt: 'As ordens de trabalho (OT) e relatórios de intervenção são registados com rigor na GMAO?',
               fr: 'Les ordres de travail (OT) et comptes-rendus d’intervention sont-ils saisis avec rigueur dans la GMAO ?',
             },
             action: {
-              pt: 'Simplificar o fecho de OT na GMAO (códigos sintoma, causa e ação padronizados) para ter histórico fiavel.',
+              pt: 'Simplificar o fecho de OT na GMAO (códigos sintoma, causa e ação padronizados) para ter histórico fiável.',
               fr: 'Simplifier la clôture des OT dans la GMAO (codes symptôme, cause et action standardisés).',
             },
             tool: 'GMAO & MTBF',
             options: [
-              { pt: 'Não há GMAO; histórico reside apenas na memoria dos técnicos ou em cadernos soltos.', fr: 'Pas de GMAO ; l’historique repose uniquement sur la mémoire des techniciens ou des cahiers.' },
+              { pt: 'Não há GMAO; histórico reside apenas na memória dos técnicos ou em cadernos soltos.', fr: 'Pas de GMAO ; l’historique repose uniquement sur la mémoire des techniciens ou des cahiers.' },
               { pt: 'GMAO subutilizada: abrem-se pedidos, mas os fechos não descrevem causa nem peças usadas.', fr: 'GMAO sous-utilisée : demandes ouvertes, mais clôtures sans cause ni pièces consommées.' },
-              { pt: 'Registo parcial das intervencoes corretivas, mas fraca rastreabilidade de custos e horas.', fr: 'Saisie partielle des interventions correctives, mais faible traçabilité des heures et coûts.' },
+              { pt: 'Registo parcial das intervenções corretivas, mas fraca rastreabilidade de custos e horas.', fr: 'Saisie partielle des interventions correctives, mais faible traçabilité des heures et coûts.' },
               { pt: 'Todas as OT (preventivas e corretivas) são fechadas na GMAO com tempos, peças e causas.', fr: 'Tous les OT (préventifs et correctifs) sont clôturés en GMAO avec temps, pièces et causes.' },
-              { pt: 'GMAO movel (tablet/telemovel no terreno) alimenta analises em tempo real de fiabilidade.', fr: 'GMAO mobile sur le terrain alimentant en temps réel les analyses de fiabilité.' },
+              { pt: 'GMAO móvel (tablet/telemóvel no terreno) alimenta análises em tempo real de fiabilidade.', fr: 'GMAO mobile sur le terrain alimentant en temps réel les analyses de fiabilité.' },
             ],
           },
           {
             id: 'Q14',
             principle: { pt: 'Eixo 3 • MTBF & MTTR', fr: 'Axe 3 • MTBF & MTTR' },
             text: {
-              pt: 'A empresa calcula e analisa o MTBF (Tempo Médio Entre Avarias) e o MTTR (Tempo Médio de Reparacao)?',
+              pt: 'A empresa calcula e analisa o MTBF (Tempo Médio Entre Avarias) e o MTTR (Tempo Médio de Reparação)?',
               fr: 'L’entreprise calcule-t-elle et analyse-t-elle le MTBF et le MTTR sur les équipements critiques ?',
             },
             action: {
@@ -904,7 +936,7 @@
             options: [
               { pt: 'Desconhecemos os conceitos ou não calculamos MTBF nem MTTR em nenhum equipamento.', fr: 'Concepts méconnus ou aucun calcul de MTBF ni MTTR sur les équipements.' },
               { pt: 'Olhamos apenas para o total mensal de horas paradas sem distinguir frequência vs. duração.', fr: 'Suivi uniquement du total d’heures d’arrêt sans distinguer fréquence et durée.' },
-              { pt: 'Indicadores extraidos pontualmente para relatorios anuais, sem ação operacional.', fr: 'Indicateurs extraits ponctuellement pour des bilans annuels, sans action terrain.' },
+              { pt: 'Indicadores extraídos pontualmente para relatórios anuais, sem ação operacional.', fr: 'Indicateurs extraits ponctuellement pour des bilans annuels, sans action terrain.' },
               { pt: 'MTBF e MTTR acompanhados nos ativos críticos para orientar melhorias técnicas e formação.', fr: 'MTBF et MTTR suivis sur les actifs critiques pour orienter améliorations et formations.' },
               { pt: 'Tendência comprovada de subida do MTBF e redução do MTTR em todas as linhas-chave.', fr: 'Tendance prouvée de hausse du MTBF et baisse du MTTR sur toutes les lignes clés.' },
             ],
@@ -913,19 +945,19 @@
             id: 'Q15',
             principle: { pt: 'Eixo 3 • 5S Armazém Técnico', fr: 'Axe 3 • 5S Magasin Technique' },
             text: {
-              pt: 'O armazém técnico esta organizado em 5S e os esquemas (eletricos/pneumaticos) estão atualizados?',
+              pt: 'O armazém técnico está organizado em 5S e os esquemas (elétricos/pneumáticos) estão atualizados?',
               fr: 'Le magasin technique est-il organisé en 5S et les schémas (électriques/pneumatiques) sont-ils à jour ?',
             },
             action: {
-              pt: 'Aplicar 5S no armazém (enderecamento visual ligado a GMAO) e digitalizar esquemas técnicos.',
+              pt: 'Aplicar 5S no armazém (endereçamento visual ligado à GMAO) e digitalizar esquemas técnicos.',
               fr: 'Appliquer le 5S au magasin (adressage visuel relié à la GMAO) et numériser les schémas.',
             },
             tool: '5S Máquina',
             options: [
-              { pt: 'Peças espalhadas sem localizacao e esquemas perdidos, rasgados ou desatualizados.', fr: 'Pièces dispersées sans adresse et schémas perdus, déchirés ou obsolètes.' },
-              { pt: 'Só o fiel de armazém encontra peças; documentacao dispersa em pastas de papel.', fr: 'Seul le magasinier trouve les pièces ; documentation dispersée dans des classeurs.' },
-              { pt: 'Prateleiras por familia e esquemas disponiveis apenas para as máquinas mais recentes.', fr: 'Étagères par famille et schémas disponibles uniquement sur les machines récentes.' },
-              { pt: 'Armazém 5S enderecado (QR/código GMAO) e dossies técnicos digitais organizados por ativo.', fr: 'Magasin 5S adressé (QR/code GMAO) et dossiers techniques numériques classés par actif.' },
+              { pt: 'Peças espalhadas sem localização e esquemas perdidos, rasgados ou desatualizados.', fr: 'Pièces dispersées sans adresse et schémas perdus, déchirés ou obsolètes.' },
+              { pt: 'Só o fiel de armazém encontra peças; documentação dispersa em pastas de papel.', fr: 'Seul le magasinier trouve les pièces ; documentation dispersée dans des classeurs.' },
+              { pt: 'Prateleiras por família e esquemas disponíveis apenas para as máquinas mais recentes.', fr: 'Étagères par famille et schémas disponibles uniquement sur les machines récentes.' },
+              { pt: 'Armazém 5S endereçado (QR/código GMAO) e dossiês técnicos digitais organizados por ativo.', fr: 'Magasin 5S adressé (QR/code GMAO) et dossiers techniques numériques classés par actif.' },
               { pt: 'Qualquer peça localizada em < 30s e toda alteração técnica atualiza esquemas e listas.', fr: 'Toute pièce localisée en < 30s et toute modification met à jour schémas et nomenclatures.' },
             ],
           },
@@ -940,7 +972,7 @@
             id: 'Q16',
             principle: { pt: 'Eixo 4 • Medição TRS / OEE', fr: 'Axe 4 • Mesure TRS / OEE' },
             text: {
-              pt: 'O TRS/OEE (Disponibilidade × Performance × Qualidade) e medido com rigor e transparência nos gargalos?',
+              pt: 'O TRS/OEE (Disponibilidade × Performance × Qualidade) é medido com rigor e transparência nos gargalos?',
               fr: 'Le TRS/OEE (Disponibilité × Performance × Qualité) est-il mesuré avec rigueur sur les goulots ?',
             },
             action: {
@@ -949,11 +981,11 @@
             },
             tool: 'TRS / OEE',
             options: [
-              { pt: 'Não medimos TRS/OEE ou usamos apenas volumes produzidos sem relacao com o tempo disponivel.', fr: 'Pas de mesure TRS/OEE ou suivi uniquement des volumes sans lien avec le temps ouvert.' },
-              { pt: 'Cálculo manual em Excel com formulas inconsistentes que excluem varias paragens.', fr: 'Calcul manuel sous Excel aux formules biaisées excluant de nombreux arrêts.' },
+              { pt: 'Não medimos TRS/OEE ou usamos apenas volumes produzidos sem relação com o tempo disponível.', fr: 'Pas de mesure TRS/OEE ou suivi uniquement des volumes sans lien avec le temps ouvert.' },
+              { pt: 'Cálculo manual em Excel com fórmulas inconsistentes que excluem várias paragens.', fr: 'Calcul manuel sous Excel aux formules biaisées excluant de nombreux arrêts.' },
               { pt: 'TRS medido mensalmente nas linhas principais, mas com fiabilidade questionada.', fr: 'TRS calculé mensuellement sur les lignes clés, mais à la fiabilité contestée.' },
-              { pt: 'TRS medido por turno com decomposicao clara das 6 grandes perdas (Disponibilidade/Perf/Qual).', fr: 'TRS suivi par équipe avec décomposition claire des 6 grandes pertes (Dispo/Perf/Qualité).' },
-              { pt: 'Aquisicao automática e fiavel do TRS em tempo real orienta as decisões diárias de melhoria.', fr: 'Acquisition automatique et fiable du TRS en temps réel pilotant les actions quotidiennes.' },
+              { pt: 'TRS medido por turno com decomposição clara das 6 grandes perdas (Disponibilidade/Perf/Qual).', fr: 'TRS suivi par équipe avec décomposition claire des 6 grandes pertes (Dispo/Perf/Qualité).' },
+              { pt: 'Aquisição automática e fiável do TRS em tempo real orienta as decisões diárias de melhoria.', fr: 'Acquisition automatique et fiable du TRS en temps réel pilotant les actions quotidiennes.' },
             ],
           },
           {
@@ -970,10 +1002,10 @@
             tool: 'TRS / OEE',
             options: [
               { pt: 'Só registamos grandes avarias (> 30 min); micro-paragens são consideradas «normais».', fr: 'Seules les grosses pannes (> 30 min) sont notées ; les micro-arrêts sont jugés « normaux ».' },
-              { pt: 'Sabemos que as máquinas param muito, mas não temos dados sobre onde e porque.', fr: 'On sait que la ligne s’arrête souvent, mais sans données sur le lieu ni la cause.' },
+              { pt: 'Sabemos que as máquinas param muito, mas não temos dados sobre onde e porquê.', fr: 'On sait que la ligne s’arrête souvent, mais sans données sur le lieu ni la cause.' },
               { pt: 'Levantamentos pontuais feitos durante auditorias, mas sem continuidade.', fr: 'Relevés ponctuels lors d’audits, mais sans suivi continu.' },
               { pt: 'Registo sistemático de micro-paragens e perdas de velocidade com Pareto semanal.', fr: 'Relevé systématique des micro-arrêts et baisses de cadence avec Pareto hebdomadaire.' },
-              { pt: 'Ataque continuo ao Top 3 do Pareto de micro-paragens recupera capacidade livre todos os meses.', fr: 'Attaque continue du Top 3 Pareto des micro-arrêts libérant de la capacité chaque mois.' },
+              { pt: 'Ataque contínuo ao Top 3 do Pareto de micro-paragens recupera capacidade livre todos os meses.', fr: 'Attaque continue du Top 3 Pareto des micro-arrêts libérant de la capacité chaque mois.' },
             ],
           },
           {
@@ -990,10 +1022,10 @@
             tool: '5 Porquês',
             options: [
               { pt: 'Modo bombeiro puro: repara-se o sintoma para arrancar rápido e volta-se a avariar dias depois.', fr: 'Mode pompier pur : on répare le symptôme pour redémarrer vite et la panne revient.' },
-              { pt: 'A causa e frequentemente atribuida a «erro do operador» ou «azar» sem investigação.', fr: 'La cause est souvent attribuée à « l’erreur opérateur » ou « pas de chance » sans enquête.' },
-              { pt: 'Análise feita apenas em paragens catastroficas exigidas pela direção.', fr: 'Analyse menée uniquement sur les arrêts catastrophiques exigés par la direction.' },
+              { pt: 'A causa é frequentemente atribuída a «erro do operador» ou «azar» sem investigação.', fr: 'La cause est souvent attribuée à « l’erreur opérateur » ou « pas de chance » sans enquête.' },
+              { pt: 'Análise feita apenas em paragens catastróficas exigidas pela direção.', fr: 'Analyse menée uniquement sur les arrêts catastrophiques exigés par la direction.' },
               { pt: 'Equipas mistas (Operador + Técnico) fazem 5 Porquês no Gemba para eliminar causas raiz.', fr: 'Équipes mixtes (Opérateur + Technicien) mènent des 5 Pourquoi au Gemba à la racine.' },
-              { pt: 'Padrão de análise sistemática (5P / Ishikawa) erradica definitivamente avarias cronicas.', fr: 'Standard d’analyse systématique (5P / Ishikawa) éradiquant durablement les pannes chroniques.' },
+              { pt: 'Padrão de análise sistemática (5P / Ishikawa) erradica definitivamente avarias crónicas.', fr: 'Standard d’analyse systématique (5P / Ishikawa) éradiquant durablement les pannes chroniques.' },
             ],
           },
           {
@@ -1010,29 +1042,29 @@
             tool: 'SMED',
             options: [
               { pt: 'Mudanças de série demoram horas e obrigam a produzir lotes gigantescos para «compensar».', fr: 'Changements de série de plusieurs heures imposant de gros lots rigides pour « amortir ».' },
-              { pt: 'Tempo de setup varia fortemente conforme o operador ou técnico que faz a afinacao.', fr: 'Temps de réglage très variable selon l’opérateur ou le régleur présent.' },
+              { pt: 'Tempo de setup varia fortemente conforme o operador ou técnico que faz a afinação.', fr: 'Temps de réglage très variable selon l’opérateur ou le régleur présent.' },
               { pt: 'Tempos de setup medidos no TRS, mas sem projetos estruturados de redução.', fr: 'Temps de setup mesurés dans le TRS, mais sans chantiers structurés de réduction.' },
               { pt: 'Chantiers SMED aplicados nos gargalos com preparação externa e padrões de ajuste rápido.', fr: 'Chantiers SMED déployés sur les goulots avec préparation externe et réglages rapides.' },
-              { pt: 'Setups rapidos (< 10 min ou single-digit) dao total flexibilidade para pequenos lotes.', fr: 'Changements rapides (< 10 min) offrant une flexibilité totale pour les petites séries.' },
+              { pt: 'Setups rápidos (< 10 min ou single-digit) dão total flexibilidade para pequenos lotes.', fr: 'Changements rapides (< 10 min) offrant une flexibilité totale pour les petites séries.' },
             ],
           },
           {
             id: 'Q20',
             principle: { pt: 'Eixo 4 • Gestão Visual TRS', fr: 'Axe 4 • Management Visuel TRS' },
             text: {
-              pt: 'Os indicadores TRS estão visiveis na linha e os refugos de arranque/afinacao são padronizados?',
+              pt: 'Os indicadores TRS estão visíveis na linha e os refugos de arranque/afinação são padronizados?',
               fr: 'Les indicateurs TRS sont-ils affichés en ligne et les rebuts au démarrage/réglage maîtrisés ?',
             },
             action: {
-              pt: 'Instalar quadros visuais SQCDP no Gemba e criar fichas de parametros otimos de arranque.',
+              pt: 'Instalar quadros visuais SQCDP no Gemba e criar fichas de parâmetros ótimos de arranque.',
               fr: 'Installer des tableaux visuels SQCDP au Gemba et établir des fiches de paramètres de démarrage.',
             },
             tool: 'TRS / OEE',
             options: [
-              { pt: 'Operadores desconhecem o TRS e há elevado refugo nos arranques aceite como inevitavel.', fr: 'Les opérateurs ignorent le TRS et les rebuts au démarrage sont jugés inévitables.' },
-              { pt: 'Graficos antigos na parede; qualidade e manutenção não cruzam defeitos com máquina.', fr: 'Graphiques anciens au mur ; qualité et maintenance ne croisent pas défauts et machine.' },
-              { pt: 'Indicadores semanais da chefia, mas sem ligacao direta entre parametros e refugo técnico.', fr: 'Indicateurs hebdomadaires encadrement, sans lien direct entre réglages et rebuts.' },
-              { pt: 'Quadros visuais Verde/Vermelho no Gemba e parametros de arranque padronizados reduzem refugo.', fr: 'Tableaux visuels Vert/Rouge au Gemba et paramètres de démarrage standardisés réduisant les rebuts.' },
+              { pt: 'Operadores desconhecem o TRS e há elevado refugo nos arranques aceite como inevitável.', fr: 'Les opérateurs ignorent le TRS et les rebuts au démarrage sont jugés inévitables.' },
+              { pt: 'Gráficos antigos na parede; qualidade e manutenção não cruzam defeitos com máquina.', fr: 'Graphiques anciens au mur ; qualité et maintenance ne croisent pas défauts et machine.' },
+              { pt: 'Indicadores semanais da chefia, mas sem ligação direta entre parâmetros e refugo técnico.', fr: 'Indicateurs hebdomadaires encadrement, sans lien direct entre réglages et rebuts.' },
+              { pt: 'Quadros visuais Verde/Vermelho no Gemba e parâmetros de arranque padronizados reduzem refugo.', fr: 'Tableaux visuels Vert/Rouge au Gemba et paramètres de démarrage standardisés réduisant les rebuts.' },
               { pt: 'Gestão visual em tempo real e Poka-Yokes garantem zero defeito induzido por equipamento.', fr: 'Management visuel temps réel et Poka-Yokes garantissant zéro défaut induit par machine.' },
             ],
           },
@@ -1047,7 +1079,7 @@
             id: 'Q21',
             principle: { pt: 'Eixo 5 • Rituais Diários AIC', fr: 'Axe 5 • Rituels Quotidiens AIC' },
             text: {
-              pt: 'Existem rituais diários curtos (5–15 min) entre Produção e Manutenção para priorizar intervencoes?',
+              pt: 'Existem rituais diários curtos (5–15 min) entre Produção e Manutenção para priorizar intervenções?',
               fr: 'Existe-t-il des rituels quotidiens courts (5–15 min) entre Production et Maintenance ?',
             },
             action: {
@@ -1056,9 +1088,9 @@
             },
             tool: 'Rituais AIC',
             options: [
-              { pt: 'Comunicação baseada em telefonemas urgentes e conflitos sobre prioridades de reparacao.', fr: 'Communication basée sur des appels urgents et conflits sur les priorités de dépannage.' },
-              { pt: 'Reuniões esporadicas apenas quando uma linha crítica esta parada há varias horas.', fr: 'Réunions épisodiques uniquement lorsqu’une ligne critique est arrêtée depuis des heures.' },
-              { pt: 'Reunião semanal de planeamento, mas falta sincronização diária no chao de fábrica.', fr: 'Réunion hebdomadaire de planning, mais manque de synchronisation quotidienne terrain.' },
+              { pt: 'Comunicação baseada em telefonemas urgentes e conflitos sobre prioridades de reparação.', fr: 'Communication basée sur des appels urgents et conflits sur les priorités de dépannage.' },
+              { pt: 'Reuniões esporádicas apenas quando uma linha crítica está parada há várias horas.', fr: 'Réunions épisodiques uniquement lorsqu’une ligne critique est arrêtée depuis des heures.' },
+              { pt: 'Reunião semanal de planeamento, mas falta sincronização diária no chão de fábrica.', fr: 'Réunion hebdomadaire de planning, mais manque de synchronisation quotidienne terrain.' },
               { pt: 'Ritual diário curto (AIC) alinha paragens do dia anterior, preventiva e urgências do turno.', fr: 'Rituel quotidien court (AIC) alignant arrêts de la veille, préventif et priorités du jour.' },
               { pt: 'Parceria exemplar Prod–Maint: prioridades claras, decisões rápidas e objetivos comuns de TRS.', fr: 'Partenariat exemplaire Prod–Maint : priorités claires, décisions rapides et cibles TRS communes.' },
             ],
@@ -1067,25 +1099,25 @@
             id: 'Q22',
             principle: { pt: 'Eixo 5 • Matriz ILUO', fr: 'Axe 5 • Matrice ILUO' },
             text: {
-              pt: 'As competências técnicas da manutenção e operação estão mapeadas numa Matriz de Polivalencia (ILUO)?',
+              pt: 'As competências técnicas da manutenção e operação estão mapeadas numa Matriz de Polivalência (ILUO)?',
               fr: 'Les compétences techniques maintenance et conduite sont-elles cartographiées dans une Matrice ILUO ?',
             },
             action: {
-              pt: 'Construir a Matriz ILUO por tecnologia (mecanica, eletrica, automacao, pneumatica) com tutoria.',
+              pt: 'Construir a Matriz ILUO por tecnologia (mecânica, elétrica, automação, pneumática) com tutoria.',
               fr: 'Bâtir la Matrice ILUO par technologie (mécanique, électricité, automatisme, pneumatique) avec tutorat.',
             },
             tool: 'Matriz ILUO',
             options: [
-              { pt: 'Forte dependencia de 1 ou 2 técnicos «salvadores» que detém todo o conhecimento crítico.', fr: 'Forte dépendance à 1 ou 2 techniciens « sauveurs » détenant tout le savoir critique.' },
-              { pt: 'Conhecemos informalmente quem sabe o que, mas sem matriz nem plano de sucessao.', fr: 'On sait informellement qui sait quoi, mais sans matrice ni plan de relève.' },
-              { pt: 'Matriz de competências existe em RH, mas não e usada para planear turnos nem formação.', fr: 'Une matrice existe aux RH, mais n’est pas utilisée pour les équipes ni la formation.' },
-              { pt: 'Matriz ILUO visivel na oficina orienta formacoes cruzadas e garante cobertura por turno.', fr: 'Matrice ILUO affichée à l’atelier guidant les formations croisées et la couverture par équipe.' },
-              { pt: 'Elevada polivalencia técnica elimina gargalos de competência e acelera diagnósticos.', fr: 'Haute polyvalence technique éliminant les goulots de compétence et accélérant les diagnostics.' },
+              { pt: 'Forte dependência de 1 ou 2 técnicos «salvadores» que detêm todo o conhecimento crítico.', fr: 'Forte dépendance à 1 ou 2 techniciens « sauveurs » détenant tout le savoir critique.' },
+              { pt: 'Conhecemos informalmente quem sabe o quê, mas sem matriz nem plano de sucessão.', fr: 'On sait informellement qui sait quoi, mais sans matrice ni plan de relève.' },
+              { pt: 'Matriz de competências existe em RH, mas não é usada para planear turnos nem formação.', fr: 'Une matrice existe aux RH, mais n’est pas utilisée pour les équipes ni la formation.' },
+              { pt: 'Matriz ILUO visível na oficina orienta formações cruzadas e garante cobertura por turno.', fr: 'Matrice ILUO affichée à l’atelier guidant les formations croisées et la couverture par équipe.' },
+              { pt: 'Elevada polivalência técnica elimina gargalos de competência e acelera diagnósticos.', fr: 'Haute polyvalence technique éliminant les goulots de compétence et accélérant les diagnostics.' },
             ],
           },
           {
             id: 'Q23',
-            principle: { pt: 'Eixo 5 • Transferencia Técnica', fr: 'Axe 5 • Transfert Technique' },
+            principle: { pt: 'Eixo 5 • Transferência Técnica', fr: 'Axe 5 • Transfert Technique' },
             text: {
               pt: 'Existe um programa estruturado para formar operadores e transferir tarefas simples de manutenção?',
               fr: 'Existe-t-il un programme structuré pour former les opérateurs aux tâches simples de maintenance ?',
@@ -1096,7 +1128,7 @@
             },
             tool: 'Matriz ILUO',
             options: [
-              { pt: 'Nenhuma transferencia; técnicos gastam mais de 40% do tempo em tarefas básicas de rotina.', fr: 'Aucun transfert ; les techniciens passent plus de 40 % du temps sur des tâches basiques.' },
+              { pt: 'Nenhuma transferência; técnicos gastam mais de 40% do tempo em tarefas básicas de rotina.', fr: 'Aucun transfert ; les techniciens passent plus de 40 % du temps sur des tâches basiques.' },
               { pt: 'Tentativas informais falharam por falta de formação prática e apoio da manutenção.', fr: 'Tentatives informelles avortées par manque de formation pratique et d’appui maintenance.' },
               { pt: 'Operadores executam trocas de formato, mas sem formação técnica sobre funcionamento.', fr: 'Les opérateurs font les changements de format, mais sans formation technique machine.' },
               { pt: 'Formação prática no posto capacita operadores em manutenção de 1.º nível.', fr: 'Coaching terrain habilitant les opérateurs aux interventions de niveau 1.' },
@@ -1111,13 +1143,13 @@
               fr: 'Utilisez-vous des Leçons Ponctuelles (OPL — 1 fiche visuelle de 5 min) pour partager les bonnes pratiques ?',
             },
             action: {
-              pt: 'Introduzir o formato OPL (1 pagina ilustrada) após cada avaria evitavel ou melhoria para treinar equipas.',
+              pt: 'Introduzir o formato OPL (1 página ilustrada) após cada avaria evitável ou melhoria para treinar equipas.',
               fr: 'Introduire le format OPL (1 page illustrée) après chaque panne évitable ou progrès pour former les équipes.',
             },
             tool: 'OPL (Lição Um Ponto)',
             options: [
               { pt: 'Nenhuma partilha visual de conhecimento; os mesmos erros repetem-se entre turnos.', fr: 'Aucun partage visuel de savoir ; les mêmes erreurs se répètent d’une équipe à l’autre.' },
-              { pt: 'Comunicacoes feitas por circulares longas em texto que ninguém le no terreno.', fr: 'Communications par notes de service longues que personne ne lit sur le terrain.' },
+              { pt: 'Comunicações feitas por circulares longas em texto que ninguém lê no terreno.', fr: 'Communications par notes de service longues que personne ne lit sur le terrain.' },
               { pt: 'Algumas fichas técnicas existem, mas criadas apenas por engenheiros sem linguagem visual.', fr: 'Quelques fiches existent, mais rédigées sans langage visuel terrain.' },
               { pt: 'OPL visuais criadas por técnicos e operadores são afixadas e explicadas em 5 minutos.', fr: 'Des OPL visuelles créées par techniciens et opérateurs sont affichées et expliquées en 5 min.' },
               { pt: 'Biblioteca viva de OPL acelera a aprendizagem coletiva e consolida padrões TPM.', fr: 'Bibliothèque vivante d’OPL accélérant l’apprentissage collectif et ancrant les standards TPM.' },
@@ -1131,12 +1163,12 @@
               fr: 'Les équipes maintenance et production participent-elles au cahier des charges des équipements neufs ?',
             },
             action: {
-              pt: 'Incluir criterios obrigatórios de acessibilidade, lubrificacao, peças standard e LOTO nas compras.',
+              pt: 'Incluir critérios obrigatórios de acessibilidade, lubrificação, peças standard e LOTO nas compras.',
               fr: 'Intégrer des critères obligatoires d’accessibilité, graissage, pièces standard et LOTO aux achats machines.',
             },
             tool: 'Segurança LOTO',
             options: [
-              { pt: 'Máquinas compradas apenas pelo preco; manutenção descobre o equipamento na chegada ao cais.', fr: 'Machines achetées uniquement au prix ; la maintenance découvre l’actif à la livraison.' },
+              { pt: 'Máquinas compradas apenas pelo preço; manutenção descobre o equipamento na chegada ao cais.', fr: 'Machines achetées uniquement au prix ; la maintenance découvre l’actif à la livraison.' },
               { pt: 'Consulta meramente formal sem poder de veto sobre acessibilidade ou peças críticas.', fr: 'Consultation purement formelle sans poids sur l’accessibilité ou les pièces critiques.' },
               { pt: 'Manutenção participa nos testes finais (FAT/SAT), mas tarde para corrigir falhas de conceção.', fr: 'Maintenance associée aux essais finaux (FAT/SAT), trop tard pour corriger la conception.' },
               { pt: 'Checklist de fiabilidade e manutenibilidade validada antes da encomenda e na receção.', fr: 'Checklist de fiabilité et maintenabilité validée avant commande et à la réception.' },
@@ -1154,7 +1186,7 @@
             id: 'Q26',
             principle: { pt: 'Eixo 6 • Cadernos de Encargos', fr: 'Axe 6 • Cahiers des Charges' },
             text: {
-              pt: 'Os trabalhos subcontratados são enquadrados por cadernos de encargos claros antes da adjudicacao?',
+              pt: 'Os trabalhos subcontratados são enquadrados por cadernos de encargos claros antes da adjudicação?',
               fr: 'Les travaux sous-traités sont-ils encadrés par des cahiers des charges précis avant commande ?',
             },
             action: {
@@ -1163,10 +1195,10 @@
             },
             tool: 'Caderno de Encargos',
             options: [
-              { pt: 'Chamados verbais em emergencia sem definicao de escopo, prazos nem orçamento fechado.', fr: 'Appels verbaux en urgence sans périmètre défini, délais ni budget fermé.' },
-              { pt: 'Orcamentos comparados apenas pelo valor total sem detalhe técnico das operações.', fr: 'Devis comparés uniquement au prix global sans détail technique des prestations.' },
-              { pt: 'Especificações detalhadas apenas para grandes obras ou instalacoes novas.', fr: 'Spécifications détaillées uniquement pour les gros chantiers ou installations neuves.' },
-              { pt: 'Escopo técnico, normas de segurança e entregaveis definidos antes de qualquer intervencao.', fr: 'Périmètre technique, règles sécurité et livrables définis avant toute intervention.' },
+              { pt: 'Chamados verbais em emergência sem definição de escopo, prazos nem orçamento fechado.', fr: 'Appels verbaux en urgence sans périmètre défini, délais ni budget fermé.' },
+              { pt: 'Orçamentos comparados apenas pelo valor total sem detalhe técnico das operações.', fr: 'Devis comparés uniquement au prix global sans détail technique des prestations.' },
+              { pt: 'Especificações detalhadas apenas para grandes obras ou instalações novas.', fr: 'Spécifications détaillées uniquement pour les gros chantiers ou installations neuves.' },
+              { pt: 'Escopo técnico, normas de segurança e entregáveis definidos antes de qualquer intervenção.', fr: 'Périmètre technique, règles sécurité et livrables définis avant toute intervention.' },
               { pt: 'Cadernos de encargos orientados a desempenho técnico e fiabilidade eliminam derrapagens.', fr: 'Cahiers des charges orientés performance et fiabilité éliminant tout dérapage.' },
             ],
           },
@@ -1174,20 +1206,20 @@
             id: 'Q27',
             principle: { pt: 'Eixo 6 • Receção Técnica', fr: 'Axe 6 • Réception Technique' },
             text: {
-              pt: 'As intervencoes externas são validadas por receção técnica e registadas na GMAO antes do pagamento?',
+              pt: 'As intervenções externas são validadas por receção técnica e registadas na GMAO antes do pagamento?',
               fr: 'Les interventions externes sont-elles validées par réception technique et tracées en GMAO ?',
             },
             action: {
-              pt: 'Exigir checklist de receção técnica assinada no terreno e relatorio na GMAO para validar a fatura.',
+              pt: 'Exigir checklist de receção técnica assinada no terreno e relatório na GMAO para validar a fatura.',
               fr: 'Exiger une checklist de réception technique signée sur le terrain et saisie GMAO avant paiement.',
             },
             tool: 'Caderno de Encargos',
             options: [
               { pt: 'Faturas pagas sem verificação técnica no equipamento nem registo histórico.', fr: 'Factures réglées sans contrôle technique sur machine ni traçabilité historique.' },
-              { pt: 'Assinatura de guia de remessa sem teste de funcionamento a cadência nominal.', fr: 'Signature du bon d’intervention sans essai de fonctionnement à cadence nominale.' },
-              { pt: 'Relatorio técnico entregue em papel, mas raramente integrado no histórico da GMAO.', fr: 'Rapport technique remis sur papier, rarement intégré dans l’historique GMAO.' },
+              { pt: 'Assinatura de guia de remessa sem teste de funcionamento à cadência nominal.', fr: 'Signature du bon d’intervention sans essai de fonctionnement à cadence nominale.' },
+              { pt: 'Relatório técnico entregue em papel, mas raramente integrado no histórico da GMAO.', fr: 'Rapport technique remis sur papier, rarement intégré dans l’historique GMAO.' },
               { pt: 'Checklist de receção validada com testes e registo obrigatório na GMAO antes de faturar.', fr: 'Checklist de réception validée avec essais et saisie obligatoire en GMAO avant facturation.' },
-              { pt: 'Avaliação periódica dos prestadores (qualidade, prazo, segurança) orienta renovacoes.', fr: 'Évaluation périodique des prestataires (qualité, délai, sécurité) pilotant les contrats.' },
+              { pt: 'Avaliação periódica dos prestadores (qualidade, prazo, segurança) orienta renovações.', fr: 'Évaluation périodique des prestataires (qualité, délai, sécurité) pilotant les contrats.' },
             ],
           },
           {
@@ -1198,23 +1230,23 @@
               fr: 'Les contrats de maintenance externe comportent-ils des SLA clairs de temps de réponse et disponibilité ?',
             },
             action: {
-              pt: 'Rever contratos críticos (compressores, frio, caldeiras, robotica) com tempos maximos de resposta.',
+              pt: 'Rever contratos críticos (compressores, frio, caldeiras, robótica) com tempos máximos de resposta.',
               fr: 'Réviser les contrats critiques (air comprimé, froid, chaudières, robotique) avec délais garantis.',
             },
             tool: 'Caderno de Encargos',
             options: [
               { pt: 'Sem contratos estruturados; dependemos da disponibilidade comercial do fornecedor na hora.', fr: 'Aucun contrat structuré ; dépendance totale à la disponibilité du fournisseur sur le moment.' },
-              { pt: 'Contratos de visita anual generica sem compromisso de tempo de resposta em avaria.', fr: 'Contrats de visite annuelle générique sans engagement de délai en cas de panne.' },
+              { pt: 'Contratos de visita anual genérica sem compromisso de tempo de resposta em avaria.', fr: 'Contrats de visite annuelle générique sans engagement de délai en cas de panne.' },
               { pt: 'SLAs definidos apenas para equipamentos regulamentares ou garantias de fabricante.', fr: 'SLA définis uniquement pour les équipements réglementaires ou sous garantie constructeur.' },
               { pt: 'Contratos com tempos de resposta garantidos (4h/24h) e peças críticas asseguradas.', fr: 'Contrats avec délais d’intervention garantis (4h/24h) et pièces critiques sécurisées.' },
-              { pt: 'Parceiros técnicos comprometidos com metas de disponibilidade e transferencia de saber.', fr: 'Partenaires techniques engagés sur des cibles de disponibilité et le transfert de savoir.' },
+              { pt: 'Parceiros técnicos comprometidos com metas de disponibilidade e transferência de saber.', fr: 'Partenaires techniques engagés sur des cibles de disponibilité et le transfert de savoir.' },
             ],
           },
           {
             id: 'Q29',
             principle: { pt: 'Eixo 6 • Corretiva vs. Preventiva', fr: 'Axe 6 • Correctif vs Préventif' },
             text: {
-              pt: 'A empresa distingue e monitoriza a reparticao entre custos corretivos urgentes e preventiva/melhoria?',
+              pt: 'A empresa distingue e monitoriza a repartição entre custos corretivos urgentes e preventiva/melhoria?',
               fr: 'L’entreprise distingue-t-elle et pilote-t-elle la répartition entre coûts correctifs urgents et préventif ?',
             },
             action: {
@@ -1223,18 +1255,18 @@
             },
             tool: 'Custo Global LCC',
             options: [
-              { pt: 'Todos os gastos caem num saco único; despesas imprevisiveis dominadas por urgências.', fr: 'Toutes les dépenses sont regroupées ; budget imprévisible dominé par les urgences.' },
+              { pt: 'Todos os gastos caem num saco único; despesas imprevisíveis dominadas por urgências.', fr: 'Toutes les dépenses sont regroupées ; budget imprévisible dominé par les urgences.' },
               { pt: 'Orçamento visto apenas como centro de custo a cortar linearmente todos os anos.', fr: 'Budget perçu uniquement comme centre de coût à réduire linéairement chaque année.' },
               { pt: 'Controlo contabilístico mensal global, mas sem visibilidade do peso das urgências.', fr: 'Suivi comptable mensuel global, sans visibilité sur le poids des dépannages urgents.' },
-              { pt: 'Reparticao monitorizada mensalmente com objetivo claro de reduzir horas/compras urgentes.', fr: 'Répartition suivie mensuellement avec objectif clair de baisse des heures/achats urgents.' },
-              { pt: '> 75% do esforco financeiro dedicado a preventiva, preditiva e melhoria de fiabilidade.', fr: '> 75 % de l’effort financier dédié au préventif, prédictif et à l’amélioration fiabilité.' },
+              { pt: 'Repartição monitorizada mensalmente com objetivo claro de reduzir horas/compras urgentes.', fr: 'Répartition suivie mensuellement avec objectif clair de baisse des heures/achats urgents.' },
+              { pt: '> 75% do esforço financeiro dedicado à preventiva, preditiva e melhoria de fiabilidade.', fr: '> 75 % de l’effort financier dédié au préventif, prédictif et à l’amélioration fiabilité.' },
             ],
           },
           {
             id: 'Q30',
             principle: { pt: 'Eixo 6 • Custo Ciclo de Vida (LCC)', fr: 'Axe 6 • Coût Global (LCC)' },
             text: {
-              pt: 'As decisões de investimento e renovacao de ativos baseiam-se no Custo Total (LCC) e ganho de TRS?',
+              pt: 'As decisões de investimento e renovação de ativos baseiam-se no Custo Total (LCC) e ganho de TRS?',
               fr: 'Les décisions d’investissement et de renouvellement s’appuient-elles sur le Coût Global (LCC) et le TRS ?',
             },
             action: {
@@ -1244,7 +1276,7 @@
             tool: 'Custo Global LCC',
             options: [
               { pt: 'Desconhecemos o custo da hora parada; investimentos aprovados apenas após colapso.', fr: 'Coût de l’heure d’arrêt inconnu ; investissements validés uniquement après effondrement.' },
-              { pt: 'Decisões guiadas pelo menor preco de compra inicial, ignorando consumo e manutenção.', fr: 'Décisions guidées par le prix d’achat le plus bas, ignorant énergie et maintenance.' },
+              { pt: 'Decisões guiadas pelo menor preço de compra inicial, ignorando consumo e manutenção.', fr: 'Décisions guidées par le prix d’achat le plus bas, ignorant énergie et maintenance.' },
               { pt: 'Cálculos de retorno feitos pontualmente para grandes CAPEX, mas não para melhorias.', fr: 'Calculs de retour faits ponctuellement pour les gros CAPEX, pas pour l’amélioration.' },
               { pt: 'Custo da hora parada calculado orienta prioridades de fiabilidade e retrofits.', fr: 'Coût de l’heure d’arrêt chiffré orientant les priorités de fiabilité et rétrofits.' },
               { pt: 'Gestão patrimonial orientada pelo LCC (Custo de Ciclo de Vida) e retorno em TRS ganho.', fr: 'Gestion patrimoniale pilotée par le LCC (Coût Global) et le retour en TRS gagné.' },
@@ -1495,29 +1527,29 @@
         navQuiz: '02. Questionário',
         navRadar: '03. Radar & Plano',
         backLink: 'Avaliações de Maturidade',
-        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN · TPM & TRS',
-        heroTitle: 'MATURIDADE EM MANUTENCAO & FIABILIDADE (TPM / TRS)',
-        heroDesc: 'Este questionário avalia o nível de maturidade da manutenção industrial e a fiabilidade dos ativos em 6 eixos operacionais — desde a manutenção autónoma no posto até a preditiva, dominio do TRS/OEE e gestão de custos. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.',
+        heroKicker: 'FERRAMENTA DE DIAGNÓSTICO OPEX LEAN · TPM & TRS',
+        heroTitle: 'MATURIDADE EM MANUTENÇÃO & FIABILIDADE (TPM / TRS)',
+        heroDesc: 'Este questionário avalia o nível de maturidade da manutenção industrial e a fiabilidade dos ativos em 6 eixos operacionais — desde a manutenção autónoma no posto até à preditiva, domínio do TRS/OEE e gestão de custos. No final, recebe um gráfico Radar imediato, pontuação por eixo e prioridades práticas para o terreno.',
         stat1: 'EIXOS TPM / TRS',
         stat2: 'PERGUNTAS',
-        stat3: 'DURACAO',
-        stat4: 'NIVEIS MATURIDADE',
+        stat3: 'DURAÇÃO',
+        stat4: 'NÍVEIS MATURIDADE',
         btnStart: 'Iniciar Diagnóstico (30 Perguntas)',
         btnDemo: 'Ver Exemplo Radar',
-        scaleHeader: 'ESCALA DE MATURIDADE TPM / TRS — NIVEIS 1 A 5',
+        scaleHeader: 'ESCALA DE MATURIDADE TPM / TRS — NÍVEIS 1 A 5',
         card1Title: 'Questionário',
-        card1Desc: '30 situacoes observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual da fábrica.',
+        card1Desc: '30 situações observáveis no terreno (5 perguntas por cada um dos 6 eixos). Para cada pergunta, selecione a afirmação de 1 a 5 que melhor descreve a realidade atual da fábrica.',
         card2Title: 'Pontuação',
-        card2Desc: 'Cada resposta vale de 1 a 5. A média aritmetica das 5 perguntas define o nível do eixo. O índice global corresponde a média dos 6 eixos.',
+        card2Desc: 'Cada resposta vale de 1 a 5. A média aritmética das 5 perguntas define o nível do eixo. O índice global corresponde à média dos 6 eixos.',
         card3Title: 'Radar & Plano',
-        card3Desc: 'O gráfico Radar exibe os 6 eixos em simultaneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.',
+        card3Desc: 'O gráfico Radar exibe os 6 eixos em simultâneo face ao benchmark industrial (3.50) e gera automaticamente as prioridades práticas para o Gemba.',
         btnReset: 'Reiniciar',
         btnCompleteNow: 'Completar Questionário',
         repReadyTitle: 'Resultado do Diagnóstico de Manutenção & Fiabilidade (TPM / TRS)',
         btnEditAnswers: '✎ Rever Respostas',
         radarCopyBtn: '📋 Copiar Resumo',
         radarPrintBtn: '🖨 Exportar / PDF',
-        globalScoreLabel: 'INDICE GLOBAL TPM / TRS',
+        globalScoreLabel: 'ÍNDICE GLOBAL TPM / TRS',
         legendOrg: 'A Sua Fábrica',
         legendBench: 'Benchmark (3.50)',
         axesBreakdownTitle: 'Pontuação nos 6 Eixos TPM / TRS',
@@ -1525,10 +1557,12 @@
         roadmapKicker: 'ROTEIRO DE FIABILIDADE GEMBA',
         roadmapTitle: 'Prioridades de Ação por Horizonte',
         toolHint: 'Clique nas ferramentas para ver a ficha prática',
-        drawerWhatLabel: 'O QUE E',
+        drawerWhatLabel: 'O QUE É',
         drawerWhenLabel: 'QUANDO APLICAR',
         drawerImpactLabel: 'EXEMPLO NO GEMBA',
         drawerCloseBtn: 'Fechar',
+        contactStripPrompt: 'Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:',
+        contactCalendarBtn: 'Calendário Direto',
       },
       fr: {
         navIntro: '01. Présentation',
@@ -1569,6 +1603,8 @@
         drawerWhenLabel: 'QUAND L’APPLIQUER',
         drawerImpactLabel: 'EXEMPLE SUR LE GEMBA',
         drawerCloseBtn: 'Fermer',
+        contactStripPrompt: 'Partagez ce diagnostic ou planifiez un créneau direct avec Armandino Seixas :',
+        contactCalendarBtn: 'Agenda Direct',
       },
     };
 
@@ -1971,7 +2007,7 @@
           warningEl.classList.remove('hidden');
           if (warningText) {
             warningText.textContent = lang === 'pt'
-              ? `Respondeu a ${metrics.totalAnswered} de 30 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              ? `Respondeu a ${metrics.totalAnswered} de 30 perguntas. As perguntas pendentes assumem o valor mínimo (1.00).`
               : `Vous avez répondu à ${metrics.totalAnswered} sur 30 questions. Les questions en attente prennent la valeur minimale (1.00).`;
           }
         } else {
@@ -1980,7 +2016,7 @@
       }
 
       document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
-      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NÍVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
       document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
 
       drawRadarChart(metrics.axisResults);
@@ -2056,8 +2092,8 @@
                   <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
                   <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
                   <div class="pt-1">
-                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
-                      ⚙ ${item.tool}
+                    <button type="button" data-tool-key="${escapeHtml(item.tool)}" onclick="openToolDrawer(this.getAttribute('data-tool-key'))" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${escapeHtml(item.tool)}
                     </button>
                   </div>
                 </div>
@@ -2066,6 +2102,33 @@
           </div>
         `).join('');
       }
+
+      updateContactLinks(metrics);
+    }
+
+    function buildSummaryLines(metrics) {
+      const lang = currentLang;
+      return [
+        `OPEX LEAN · ${lang === 'pt' ? 'MATURIDADE EM MANUTENÇÃO & FIABILIDADE (TPM / TRS)' : 'MATURITÉ EN MAINTENANCE & FIABILITÉ (TPM / TRS)'} (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Indice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+        '',
+        ...metrics.axisResults.map((a) => `- ${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        '',
+        `${lang === 'pt' ? 'Top 3 Prioridades Gemba:' : 'Top 3 Priorités Gemba :'}`,
+        ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
+      ].join('\n');
+    }
+
+    function updateContactLinks(metrics) {
+      const lang = currentLang;
+      const summary = buildSummaryLines(metrics);
+      const subject = lang === 'pt'
+        ? `Diagnóstico Manutenção TPM & TRS OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`
+        : `Diagnostic Maintenance TPM & TRS OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`;
+      const waEl = document.getElementById('contact-whatsapp-link');
+      const mailEl = document.getElementById('contact-email-link');
+      if (waEl) waEl.href = `https://wa.me/351912771681?text=${encodeURIComponent(summary)}`;
+      if (mailEl) mailEl.href = `mailto:geral@opex-lean.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
     }
 
     function selectAxisAndGo(idx) {
@@ -2153,6 +2216,13 @@
     function openToolDrawer(toolKey) {
       const spec = TOOLS_TECHNICAL_SPECS[toolKey];
       if (!spec) return;
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'OPEX_OPEN_TOOL_MODAL', toolKey, spec }, '*');
+          return;
+        } catch (e) {}
+      }
       const content = spec[currentLang];
       document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
       document.getElementById('drawer-tool-title').textContent = spec.title;
@@ -2160,6 +2230,7 @@
       document.getElementById('drawer-when-text').textContent = content.when;
       document.getElementById('drawer-impact-text').textContent = content.impact;
       document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+      document.getElementById('drawer-close-x')?.focus();
     }
 
     function closeToolDrawer(event) {
@@ -2167,34 +2238,72 @@
       document.getElementById('tool-drawer-overlay').classList.add('hidden');
     }
 
-    function copyReportSummary() {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('tool-drawer-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          closeToolDrawer();
+        }
+      }
+    });
+
+    function buildExportData(metrics) {
+      const lang = currentLang;
+      return {
+        title: lang === 'pt'
+          ? 'Maturidade em Manutenção & Fiabilidade (TPM / TRS)'
+          : 'Maturité en Maintenance & Fiabilité (TPM / TRS)',
+        subtitle: lang === 'pt'
+          ? 'Síntese Executiva & Plano de Ação Terreno'
+          : "Synthèse Exécutive & Plan d'Action Terrain",
+        globalScore: {
+          value: `${metrics.globalScore.toFixed(2)} / 5.00`,
+          label: lang === 'pt' ? 'ÍNDICE GLOBAL TPM / TRS' : 'INDICE GLOBAL TPM / TRS',
+          interpretation: `${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]}`,
+        },
+        summaryText: metrics.levelObj.description[lang],
+        metrics: metrics.axisResults.map((a) => ({
+          label: `${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]})`,
+          value: `${a.score.toFixed(2)} / 5.00`,
+          max: 5,
+          percentage: (a.score / 5) * 100,
+        })),
+        recommendations: metrics.priorities.slice(0, 6).map(
+          (p) => `[${p.axisShort} · ${p.id}] ${p.action[lang]}`
+        ),
+        lang: lang === 'fr' ? 'fr-FR' : 'pt-PT',
+        fileNamePrefix: 'Maintenance-TPM-TRS',
+      };
+    }
+
+    function copyReportSummary(btn) {
       const lang = currentLang;
       const metrics = computeMetrics();
-      const lines = [
-        `OPEX LEAN · MATURIDADE EM MANUTENCAO & FIABILIDADE (TPM / TRS) (opex-lean.eu)`,
-        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
-        '',
-        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
-        '',
-        `${lang === 'pt' ? 'Top 3 Prioridades Gemba:' : 'Top 3 Priorités Gemba :'}`,
-        ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
-      ];
-
+      const targetBtn = btn || document.querySelector('[data-i18n="radarCopyBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerCopy(targetBtn, buildExportData(metrics));
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
+        return;
+      }
       const ta = document.createElement('textarea');
-      ta.value = lines.join('\n');
+      ta.value = buildSummaryLines(metrics);
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
       } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function exportPrintableReport() {
-      window.print();
+    function exportPrintableReport(btn) {
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarPrintBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerPdf(targetBtn, buildExportData(metrics));
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {

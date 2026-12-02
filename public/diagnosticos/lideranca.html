@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPEX LEAN · ESTILO DE GESTAO &amp; CULTURA DE LIDERANCA (5 EIXOS · 25 PERGUNTAS)</title>
+  <title>OPEX LEAN · ESTILO DE GESTÃO &amp; CULTURA DE LIDERANÇA (5 EIXOS · 25 PERGUNTAS)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="/assets/diagnosticExportStandalone.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -275,26 +277,26 @@
         </a>
       </div>
 
-      <!-- Banner principal depurado (Hero Card) -->
-      <div class="hero-waves rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-brand-orange">
+      <!-- Banner principal unificado (Anthracite #1E2229 + Badge #D75700) -->
+      <div class="hero-waves bg-[#1E2229] rounded-2xl p-6 sm:p-10 text-white shadow-lg border-b-4 border-[#D75700]">
         <div class="max-w-3xl space-y-4">
-          <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orangeBright" data-i18n="heroKicker">
-            FERRAMENTA DE DIAGNOSTICO OPEX LEAN
+          <div class="inline-flex items-center px-3 py-1 rounded bg-[#D75700] text-white font-mono text-[11px] font-bold uppercase tracking-widest" data-i18n="heroKicker">
+            FERRAMENTA DE DIAGNÓSTICO OPEX LEAN
           </div>
 
-          <h1 class="font-extrabold text-2xl sm:text-4xl tracking-tight uppercase leading-tight" data-i18n="heroTitle">
-            ESTILO DE GESTAO &amp; CULTURA DE LIDERANCA
+          <h1 class="font-extrabold text-2xl sm:text-4xl text-white tracking-tight uppercase leading-tight" data-i18n="heroTitle">
+            ESTILO DE GESTÃO &amp; CULTURA DE LIDERANÇA
           </h1>
 
-          <p class="text-sm sm:text-base text-gray-200 leading-relaxed" data-i18n="heroDesc">
-            Avaliação estruturada da postura de liderança no terreno (Gemba), animacao a intervalo curto (AIC), resolução de problemas na origem, autonomia das equipas (ILUO) e alinhamento estratégico. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="heroDesc">
+            Avaliação estruturada da postura de liderança no terreno (Gemba), animação a intervalo curto (AIC), resolução de problemas na origem, autonomia das equipas (ILUO) e alinhamento estratégico. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.
           </p>
 
-          <!-- 4 Numeros Chave -->
+          <!-- 4 Números Chave -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/15 max-w-xl">
             <div>
               <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">EIXOS LIDERANCA</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat1">EIXOS LIDERANÇA</div>
             </div>
             <div>
               <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">25</div>
@@ -302,15 +304,15 @@
             </div>
             <div>
               <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">~8 min</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURACAO</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat3">DURAÇÃO</div>
             </div>
             <div>
-              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">5</div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NIVEIS MATURIDADE</div>
+              <div class="font-mono font-extrabold text-2xl sm:text-3xl text-white">1–5</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-gray-300 mt-0.5" data-i18n="stat4">NÍVEIS MATURIDADE</div>
             </div>
           </div>
 
-          <!-- Botoes de acao imediatos -->
+          <!-- Botões de ação imediatos -->
           <div class="flex flex-wrap items-center gap-3 pt-4">
             <button type="button" onclick="navigateTo('assessment')"
               class="px-6 py-3 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm tracking-wide transition shadow-md flex items-center gap-2 cursor-pointer">
@@ -325,10 +327,10 @@
         </div>
       </div>
 
-      <!-- Escala de Maturidade Lideranca — Friso horizontal Niveis 1 a 5 -->
+      <!-- Escala de Maturidade Liderança — Friso horizontal Níveis 1 a 5 -->
       <div class="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-xs space-y-6">
         <div class="text-xs font-mono font-bold uppercase tracking-widest text-brand-orange" data-i18n="scaleHeader">
-          ESCALA DE MATURIDADE GERENCIAL — NIVEIS 1 A 5
+          ESCALA DE MATURIDADE GERENCIAL — NÍVEIS 1 A 5
         </div>
 
         <div class="relative pt-2">
@@ -443,11 +445,11 @@
             class="px-3 py-1.5 rounded-lg bg-brand-bg hover:bg-gray-200 text-brand-charcoal font-mono font-bold text-xs border border-brand-border transition cursor-pointer" data-i18n="btnEditAnswers">
             ✎ Rever Respostas
           </button>
-          <button type="button" onclick="copyReportSummary()"
+          <button type="button" onclick="copyReportSummary(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarCopyBtn">
             📋 Copiar Resumo
           </button>
-          <button type="button" onclick="exportPrintableReport()"
+          <button type="button" onclick="exportPrintableReport(this)"
             class="px-3 py-1.5 rounded-lg bg-brand-charcoal hover:bg-brand-slate text-white font-mono font-bold text-xs transition cursor-pointer" data-i18n="radarPrintBtn">
             🖨 Exportar / PDF
           </button>
@@ -461,14 +463,14 @@
         <div class="lg:col-span-5 bg-white rounded-xl border border-brand-border p-6 shadow-xs space-y-4">
           <div class="flex items-start justify-between border-b border-brand-border pb-4 gap-2">
             <div>
-              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">INDICE GLOBAL DE MATURIDADE</span>
+              <span class="text-[11px] font-mono uppercase tracking-wider text-brand-muted" data-i18n="globalScoreLabel">ÍNDICE GLOBAL DE MATURIDADE</span>
               <div class="flex items-baseline gap-2 mt-1">
                 <span id="res-global-score" class="text-4xl font-extrabold font-mono text-brand-orange">0.00</span>
                 <span class="text-sm font-mono font-bold text-brand-charcoal">/ 5.00</span>
               </div>
               <div class="mt-2">
                 <span id="res-level-badge" class="inline-block px-2.5 py-0.5 rounded bg-brand-charcoal text-white font-mono text-[11px] font-bold">
-                  NIVEL 1
+                  NÍVEL 1
                 </span>
               </div>
             </div>
@@ -482,7 +484,7 @@
           <p id="res-level-summary" class="text-xs sm:text-sm text-brand-slate leading-relaxed"></p>
 
           <div class="relative flex flex-col items-center pt-1">
-            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Grafico Radar 5 Eixos Lideranca OpEx Lean"></svg>
+            <svg id="radar-svg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto overflow-visible" role="img" aria-label="Gráfico Radar 5 Eixos Liderança OpEx Lean"></svg>
             <div id="radar-tooltip" class="hidden absolute z-20 pointer-events-none bg-brand-charcoal text-white text-xs rounded-lg px-3 py-2 shadow-lg border border-gray-700"></div>
 
             <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-mono mt-2">
@@ -516,7 +518,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-brand-border">
           <div>
             <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-orange" data-i18n="roadmapKicker">
-              ROTEIRO PRATICO GEMBA-FIRST
+              ROTEIRO PRÁTICO GEMBA-FIRST
             </span>
             <h3 class="text-lg sm:text-xl font-extrabold text-brand-charcoal" data-i18n="roadmapTitle">
               Plano de Ação Prioritário por Horizonte
@@ -528,16 +530,42 @@
         <div id="action-plan-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
       </div>
 
+      <!-- Bandeau Contact Direct Fin de Diagnostic -->
+      <div class="bg-[#1E2229] text-white rounded-xl border border-gray-700 border-l-4 border-l-[#D75700] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <p class="text-xs sm:text-sm font-medium text-gray-200" data-i18n="contactStripPrompt">
+          Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="contact-calendar-link"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=geral@opex-lean.eu"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#D75700] hover:bg-[#B84800] text-white font-mono text-xs font-bold transition">
+            <span data-i18n="contactCalendarBtn">Calendário Direto</span>
+          </a>
+          <a id="contact-whatsapp-link"
+            href="https://wa.me/351912771681"
+            target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-[#1E2229] font-mono text-xs font-bold transition">
+            WhatsApp
+          </a>
+          <a id="contact-email-link"
+            href="mailto:geral@opex-lean.eu"
+            class="px-3.5 py-2 rounded-lg bg-[#424B5A] hover:bg-gray-600 text-white font-mono text-xs font-semibold transition">
+            geral@opex-lean.eu
+          </a>
+        </div>
+      </div>
+
     </section>
 
   </main>
 
   <!-- =====================================================================
-       3. MODAL FICHA FERRAMENTA LIDERANCA & GEMBA
+       3. MODAL FICHA FERRAMENTA LIDERANÇA & GEMBA
   ====================================================================== -->
-  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/75 backdrop-blur-[1px] flex items-center justify-center p-4 no-print">
-    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade">
-      <div class="bg-brand-charcoal text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-brand-orange">
+  <div id="tool-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title" onclick="closeToolDrawer(event)" class="hidden fixed inset-0 z-50 bg-brand-charcoal/80 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div onclick="event.stopPropagation()" class="bg-white w-full max-w-lg rounded-xl border-2 border-brand-charcoal shadow-2xl overflow-hidden view-fade my-auto">
+      <div class="bg-[#1E2229] text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#D75700]">
         <div>
           <span id="drawer-principle-tag" class="font-mono text-[11px] text-brand-orangeBright font-bold uppercase">Alavanca Liderança</span>
           <h3 id="drawer-tool-title" class="font-extrabold text-lg text-white">Gemba Walk</h3>
@@ -549,14 +577,14 @@
 
       <div class="p-5 space-y-3.5 text-sm text-brand-slate">
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
-          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE E</div>
+          <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhatLabel">O QUE É</div>
           <p id="drawer-what-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
         <div class="p-3.5 rounded-lg bg-brand-bg/70 border border-brand-border">
           <div class="font-mono text-[11px] font-bold text-brand-charcoal uppercase mb-1" data-i18n="drawerWhenLabel">QUANDO APLICAR</div>
           <p id="drawer-when-text" class="text-xs sm:text-sm leading-relaxed"></p>
         </div>
-        <div class="p-3.5 rounded-lg bg-brand-charcoal text-white border-l-4 border-l-brand-orange">
+        <div class="p-3.5 rounded-lg bg-[#1E2229] text-white border-l-4 border-l-[#D75700]">
           <div class="font-mono text-[11px] font-bold text-brand-orangeBright uppercase mb-1" data-i18n="drawerImpactLabel">IMPACTO NO TERRENO &amp; P&amp;L</div>
           <p id="drawer-impact-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
         </div>
@@ -571,7 +599,7 @@
   </div>
 
   <!-- =====================================================================
-       4. RODAPE SOBRIO
+       4. RODAPÉ SÓBRIO
   ====================================================================== -->
   <footer class="bg-brand-charcoal text-gray-400 border-t-2 border-brand-orange py-4 px-4 text-center text-xs font-mono no-print">
     OPEX LEAN · <a href="https://opex-lean.eu" target="_blank" rel="noopener noreferrer" class="text-brand-orangeBright hover:underline">opex-lean.eu</a> · <a href="mailto:geral@opex-lean.eu" class="text-gray-300 hover:text-white">geral@opex-lean.eu</a>
@@ -590,7 +618,7 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // 5 Niveis de Maturidade Gerencial
+    // 5 Níveis de Maturidade Gerencial
     const MATURITY_LEVELS = [
       {
         level: 1,
@@ -644,9 +672,9 @@
         level: 5,
         range: '4.21 – 5.00',
         name: { pt: 'Orquestrado', fr: 'Orchestré' },
-        subtitle: { pt: 'Organizacao Aprendente', fr: 'Organisation Apprenante' },
+        subtitle: { pt: 'Organização Aprendente', fr: 'Organisation Apprenante' },
         description: {
-          pt: 'Cultura de melhoria continua autossustentada: alinhamento Hoshin Kanri do topo ao posto, zero silos e autonomia disciplinada.',
+          pt: 'Cultura de melhoria contínua autossustentada: alinhamento Hoshin Kanri do topo ao posto, zero silos e autonomia disciplinada.',
           fr: 'Culture d’amélioration continue auto-entretenue : alignement Hoshin Kanri du sommet au poste, zéro silo et autonomie disciplinée.',
         },
         cardStyle: 'bg-brand-orangeBright text-white border-brand-orangeBright',
@@ -654,7 +682,7 @@
       },
     ];
 
-    // 5 Eixos x 5 Perguntas = 25 Situacoes Observaveis
+    // 5 Eixos x 5 Perguntas = 25 Situações Observáveis
     const AXES_DATA = [
       {
         id: '01',
@@ -669,23 +697,23 @@
               fr: 'Comment les managers et directeurs réalisent-ils leurs tournées terrain (Gemba Walks) ?',
             },
             action: {
-              pt: 'Instituir um calendario semanal de Gemba Walks estruturados (30 min com guiao de observacao de processo, sem telemovel) para toda a linha hierarquica.',
+              pt: 'Instituir um calendário semanal de Gemba Walks estruturados (30 min com guião de observação de processo, sem telemóvel) para toda a linha hierárquica.',
               fr: 'Instaurer un calendrier hebdomadaire de Gemba Walks structurés (30 min avec grille d’observation processus, sans téléphone) pour toute la ligne managériale.',
             },
             tool: 'Gemba Walk',
             options: [
-              { pt: 'Os gestores raramente saem dos gabinetes ou salas de reunião; o terreno só e visitado em crises graves.', fr: 'Les managers sortent rarement des bureaux ou salles de réunion ; le terrain n’est visité qu’en crise grave.' },
+              { pt: 'Os gestores raramente saem dos gabinetes ou salas de reunião; o terreno só é visitado em crises graves.', fr: 'Les managers sortent rarement des bureaux ou salles de réunion ; le terrain n’est visité qu’en crise grave.' },
               { pt: 'Passagens rápidas e informais pelos corredores apenas para cumprimentar ou cobrar atrasos.', fr: 'Passages rapides et informels dans les allées uniquement pour saluer ou relancer des retards.' },
               { pt: 'Visitas regulares ao terreno, mas sem objetivo definido nem foco sistemático nos padrões.', fr: 'Visites régulières sur le terrain, mais sans objectif précis ni focus systématique sur les standards.' },
-              { pt: 'Gemba Walks semanais agendados com roteiro de perguntas abertas para compreender obstaculos reais.', fr: 'Gemba Walks hebdomadaires planifiés avec trame de questions ouvertes pour comprendre les obstacles réels.' },
+              { pt: 'Gemba Walks semanais agendados com roteiro de perguntas abertas para compreender obstáculos reais.', fr: 'Gemba Walks hebdomadaires planifiés avec trame de questions ouvertes pour comprendre les obstacles réels.' },
               { pt: 'Rotina disciplinada de Gemba Walks em todos os níveis, observando o processo real e removendo entraves.', fr: 'Routine disciplinée de Gemba Walks à tous les niveaux, observant le processus réel et levant les freins.' },
             ],
           },
           {
             id: 'L02',
-            principle: { pt: 'Eixo 1 • Escuta Ativa vs. Monologo Vertical', fr: 'Axe 1 • Écoute Active vs Monologue' },
+            principle: { pt: 'Eixo 1 • Escuta Ativa vs. Monólogo Vertical', fr: 'Axe 1 • Écoute Active vs Monologue' },
             text: {
-              pt: 'Qual e a postura predominante dos lideres quando dialogam com operadores ou técnicos no posto?',
+              pt: 'Qual é a postura predominante dos líderes quando dialogam com operadores ou técnicos no posto?',
               fr: 'Quelle est la posture dominante des leaders lorsqu’ils échangent avec les opérateurs ou techniciens au poste ?',
             },
             action: {
@@ -694,51 +722,51 @@
             },
             tool: 'Gemba Walk',
             options: [
-              { pt: 'Comunicação unilateral («eu mando, tu executas»); opinioes do terreno são ignoradas ou interrompidas.', fr: 'Communication unilatérale (« je commande, tu exécutes ») ; les avis du terrain sont ignorés ou coupés.' },
-              { pt: 'O gestor fala a maior parte do tempo dando instrucoes longas sem verificar compreensao.', fr: 'Le manager parle la majorité du temps en donnant de longues consignes sans vérifier la compréhension.' },
-              { pt: 'Escuta pontual quando o colaborador levanta a mao, mas com tendência rápida para dar a resposta.', fr: 'Écoute ponctuelle quand le collaborateur interpelle, mais tendance rapide à imposer la solution.' },
-              { pt: 'Lideres praticam escuta ativa, fazem perguntas de diagnóstico e valorizam o conhecimento do posto.', fr: 'Les leaders pratiquent l’écoute active, posent des questions de diagnostic et valorisent l’expertise du poste.' },
-              { pt: 'Postura de humildade e curiosidade genuina: lideres ouvem primeiro os factos de quem cria valor.', fr: 'Posture d’humilité et de curiosité authentique : les leaders écoutent d’abord les faits de ceux qui créent la valeur.' },
+              { pt: 'Comunicação unilateral («eu mando, tu executas»); opiniões do terreno são ignoradas ou interrompidas.', fr: 'Communication unilatérale (« je commande, tu exécutes ») ; les avis du terrain sont ignorés ou coupés.' },
+              { pt: 'O gestor fala a maior parte do tempo dando instruções longas sem verificar compreensão.', fr: 'Le manager parle la majorité du temps en donnant de longues consignes sans vérifier la compréhension.' },
+              { pt: 'Escuta pontual quando o colaborador levanta a mão, mas com tendência rápida para dar a resposta.', fr: 'Écoute ponctuelle quand le collaborateur interpelle, mais tendance rapide à imposer la solution.' },
+              { pt: 'Líderes praticam escuta ativa, fazem perguntas de diagnóstico e valorizam o conhecimento do posto.', fr: 'Les leaders pratiquent l’écoute active, posent des questions de diagnostic et valorisent l’expertise du poste.' },
+              { pt: 'Postura de humildade e curiosidade genuína: líderes ouvem primeiro os factos de quem cria valor.', fr: 'Posture d’humilité et de curiosité authentique : les leaders écoutent d’abord les faits de ceux qui créent la valeur.' },
             ],
           },
           {
             id: 'L03',
             principle: { pt: 'Eixo 1 • Exemplaridade nos Padrões', fr: 'Axe 1 • Exemplarité sur les Standards' },
             text: {
-              pt: 'Os gestores dao o exemplo no cumprimento rigoroso das regras de segurança, 5S e padrões visuais?',
+              pt: 'Os gestores dão o exemplo no cumprimento rigoroso das regras de segurança, 5S e padrões visuais?',
               fr: 'Les managers montrent-ils l’exemple dans le respect strict des règles de sécurité, 5S et standards visuels ?',
             },
             action: {
-              pt: 'Estabelecer o compromisso de exemplaridade visivel: EPIs completos, respeito pelos corredores pedonais e 5S exemplar nas mesas e gabinetes de gestão.',
+              pt: 'Estabelecer o compromisso de exemplaridade visível: EPIs completos, respeito pelos corredores pedonais e 5S exemplar nas mesas e gabinetes de gestão.',
               fr: 'Établir un pacte d’exemplarité visible : EPI complets, respect des allées piétonnes et 5S irréprochable dans les bureaux et salles de pilotage.',
             },
             tool: 'Gemba Walk',
             options: [
-              { pt: '«Faz o que eu digo, não o que eu faco»: gestores atravessam zonas sem EPI ou ignoram regras 5S.', fr: '« Fais ce que je dis, pas ce que je fais » : managers circulant sans EPI ou ignorant les règles 5S.' },
+              { pt: '«Faz o que eu digo, não o que eu faço»: gestores atravessam zonas sem EPI ou ignoram regras 5S.', fr: '« Fais ce que je dis, pas ce que je fais » : managers circulant sans EPI ou ignorant les règles 5S.' },
               { pt: 'Regras exigidas com rigor aos operadores, mas relativizadas quando se trata de chefias ou visitas.', fr: 'Règles exigées strictement aux opérateurs, mais assouplies pour l’encadrement ou les visiteurs.' },
-              { pt: 'Cumprimento das regras básicas de segurança, mas fraca exemplaridade na organizacao e pontualidade.', fr: 'Respect des règles basiques de sécurité, mais faible exemplarité sur l’organisation et la ponctualité.' },
+              { pt: 'Cumprimento das regras básicas de segurança, mas fraca exemplaridade na organização e pontualidade.', fr: 'Respect des règles basiques de sécurité, mais faible exemplarité sur l’organisation et la ponctualité.' },
               { pt: 'Chefias cumprem escrupulosamente todos os padrões do terreno e corrigem desvios com respeito.', fr: 'L’encadrement respecte scrupuleusement tous les standards terrain et recadre les écarts avec respect.' },
-              { pt: 'Exemplaridade total do topo a base: o comportamento visivel dos lideres e a principal referência cultural.', fr: 'Exemplarité totale du sommet à la base : le comportement visible des leaders est la référence culturelle.' },
+              { pt: 'Exemplaridade total do topo à base: o comportamento visível dos líderes é a principal referência cultural.', fr: 'Exemplarité totale du sommet à la base : le comportement visible des leaders est la référence culturelle.' },
             ],
           },
           {
             id: 'L04',
             principle: { pt: 'Eixo 1 • Tempo no Terreno vs. Emails/Slides', fr: 'Axe 1 • Temps Terrain vs Emails/Slides' },
             text: {
-              pt: 'Como se reparte o tempo diário da linha hierarquica entre o terreno (Gemba) e o trabalho administrativo/reuniões?',
+              pt: 'Como se reparte o tempo diário da linha hierárquica entre o terreno (Gemba) e o trabalho administrativo/reuniões?',
               fr: 'Comment se répartit le temps quotidien de la ligne managériale entre le terrain (Gemba) et l’administratif/réunions ?',
             },
             action: {
-              pt: 'Auditar a agenda dos supervisores, eliminar relatorios redundantes e proteger blocos diários obrigatórios («No-Meeting Zones») no chao de fábrica.',
+              pt: 'Auditar a agenda dos supervisores, eliminar relatórios redundantes e proteger blocos diários obrigatórios («No-Meeting Zones») no chão de fábrica.',
               fr: 'Auditer l’agenda des superviseurs, supprimer les reportings redondants et sanctuariser des créneaux quotidiens (« No-Meeting Zones ») sur le terrain.',
             },
             tool: 'Gemba Walk',
             options: [
               { pt: 'Mais de 80% do tempo gasto em emails, Excel e reuniões internas longe da operação real.', fr: 'Plus de 80 % du temps passé sur emails, Excel et réunions internes loin de l’opération réelle.' },
-              { pt: 'Supervisores sobrecarregados com tarefas burocraticas que os impedem de acompanhar as equipas.', fr: 'Superviseurs submergés par des tâches administratives qui les empêchent d’accompagner les équipes.' },
-              { pt: 'Presença equilibrada apenas para supervisores de 1ª linha; gestão intermédia presa em relatorios.', fr: 'Présence équilibrée uniquement pour les chefs d’équipe ; managers intermédiaires bloqués en reporting.' },
-              { pt: 'Blocos horarios protegidos garantem presença diária relevante de toda a gestão no Gemba.', fr: 'Créneaux horaires protégés garantissant une présence quotidienne significative de tout le management au Gemba.' },
-              { pt: 'Organizacao desenhada para servir o Gemba: burocracia mínima e liderança presente onde o valor nasce.', fr: 'Organisation conçue pour servir le Gemba : bureaucratie minimale et leadership présent là où naît la valeur.' },
+              { pt: 'Supervisores sobrecarregados com tarefas burocráticas que os impedem de acompanhar as equipas.', fr: 'Superviseurs submergés par des tâches administratives qui les empêchent d’accompagner les équipes.' },
+              { pt: 'Presença equilibrada apenas para supervisores de 1ª linha; gestão intermédia presa em relatórios.', fr: 'Présence équilibrée uniquement pour les chefs d’équipe ; managers intermédiaires bloqués en reporting.' },
+              { pt: 'Blocos horários protegidos garantem presença diária relevante de toda a gestão no Gemba.', fr: 'Créneaux horaires protégés garantissant une présence quotidienne significative de tout le management au Gemba.' },
+              { pt: 'Organização desenhada para servir o Gemba: burocracia mínima e liderança presente onde o valor nasce.', fr: 'Organisation conçue pour servir le Gemba : bureaucratie minimale et leadership présent là où naît la valeur.' },
             ],
           },
           {
@@ -749,16 +777,16 @@
               fr: 'Où et comment sont prises les décisions opérationnelles face à un écart de qualité, délai ou sécurité ?',
             },
             action: {
-              pt: 'Aplicar a regra dos «3 Reais» (Genchi Genbutsu): ir ao local real, ver a peça/situacao real e verificar os dados reais antes de decidir.',
+              pt: 'Aplicar a regra dos «3 Reais» (Genchi Genbutsu): ir ao local real, ver a peça/situação real e verificar os dados reais antes de decidir.',
               fr: 'Appliquer la règle des « 3 Réels » (Genchi Genbutsu) : aller sur le lieu réel, voir la pièce/situation réelle et vérifier les faits avant de décider.',
             },
             tool: 'Gemba Walk',
             options: [
-              { pt: 'Decisões tomadas em sala de reuniões com base em opinioes, suposicoes ou graficos desatualizados.', fr: 'Décisions prises en salle de réunion sur la base d’opinions, suppositions ou graphiques obsolètes.' },
+              { pt: 'Decisões tomadas em sala de reuniões com base em opiniões, suposições ou gráficos desatualizados.', fr: 'Décisions prises en salle de réunion sur la base d’opinions, suppositions ou graphiques obsolètes.' },
               { pt: 'Decisões reativas tomadas por telefone sem observar fisicamente o problema no posto.', fr: 'Décisions réactives prises par téléphone sans observer physiquement le problème au poste.' },
               { pt: 'Verificação no terreno feita apenas quando há divergência entre departamentos.', fr: 'Vérification sur le terrain faite uniquement lorsqu’il y a désaccord entre services.' },
-              { pt: 'Prática habitual de ir ao posto observar o fenomeno real (Genchi Genbutsu) antes de arbitrar.', fr: 'Pratique habituelle d’aller au poste observer le phénomène réel (Genchi Genbutsu) avant d’arbitrer.' },
-              { pt: 'Cultura factual absoluta: nenhuma decisão crítica e tomada longe do Gemba e sem evidencia objetiva.', fr: 'Culture factuelle absolue : aucune décision critique n’est prise loin du Gemba ni sans preuve objective.' },
+              { pt: 'Prática habitual de ir ao posto observar o fenómeno real (Genchi Genbutsu) antes de arbitrar.', fr: 'Pratique habituelle d’aller au poste observer le phénomène réel (Genchi Genbutsu) avant d’arbitrer.' },
+              { pt: 'Cultura factual absoluta: nenhuma decisão crítica é tomada longe do Gemba e sem evidência objetiva.', fr: 'Culture factuelle absolue : aucune décision critique n’est prise loin du Gemba ni sans preuve objective.' },
             ],
           },
         ],
@@ -766,57 +794,57 @@
       {
         id: '02',
         short: { pt: '02. Rituais AIC', fr: '02. Rituels AIC' },
-        title: { pt: 'Rituais de Gestão & Animacao a Intervalo Curto (AIC)', fr: 'Rituels de Management & Animation à Intervalle Court (AIC)' },
+        title: { pt: 'Rituais de Gestão & Animação a Intervalo Curto (AIC)', fr: 'Rituels de Management & Animation à Intervalle Court (AIC)' },
         questions: [
           {
             id: 'L06',
             principle: { pt: 'Eixo 2 • Rituais Diários Top 5 / Top 15', fr: 'Axe 2 • Rituels Quotidiens Top 5 / Top 15' },
             text: {
-              pt: 'Existem rituais diários curtos (5 a 15 min), de pe e estruturados junto aos quadros visuais da equipa?',
+              pt: 'Existem rituais diários curtos (5 a 15 min), de pé e estruturados junto aos quadros visuais da equipa?',
               fr: 'Existe-t-il des rituels quotidiens courts (5 à 15 min), debout et structurés devant les tableaux visuels d’équipe ?',
             },
             action: {
-              pt: 'Lancar rituais AIC diários de pe (Top 5 na equipa as 08h00, Top 15 de area as 08h30) com agenda fixa SQCDP (Segurança, Qualidade, Custo, Prazo, Pessoas).',
+              pt: 'Lançar rituais AIC diários de pé (Top 5 na equipa às 08h00, Top 15 de área às 08h30) com agenda fixa SQCDP (Segurança, Qualidade, Custo, Prazo, Pessoas).',
               fr: 'Lancer des rituels AIC quotidiens debout (Top 5 équipe à 08h00, Top 15 secteur à 08h30) avec trame fixe SQCDP.',
             },
             tool: 'Rituais AIC',
             options: [
               { pt: 'Não existem rituais diários estruturados; o dia arranca no improviso ou apenas com ordens avulsas.', fr: 'Aucun rituel quotidien structuré ; la journée démarre dans l’improvisation ou par ordres dispersés.' },
               { pt: 'Reuniões matinais irregulares que frequentemente se transformam em conversas longas de 45 minutos.', fr: 'Points matinaux irréguliers qui dégénèrent souvent en discussions longues de 45 minutes.' },
-              { pt: 'Ritual diário instalado na maioria das areas, mas ainda dependente da presença do chefe.', fr: 'Rituel quotidien installé dans la majorité des zones, mais encore dépendant de la présence du chef.' },
-              { pt: 'Top 5 / Top 15 diários pontuais, de pe, seguindo sequência clara SQCDP com participacao ativa.', fr: 'Top 5 / Top 15 quotidiens ponctuels, debout, suivant une trame claire SQCDP avec participation active.' },
-              { pt: 'Cadência de rituais sincronizada em cascata (equipa → area → direção) em menos de 45 min totais.', fr: 'Cadence de rituels synchronisée en cascade (équipe → secteur → direction) en moins de 45 min au total.' },
+              { pt: 'Ritual diário instalado na maioria das áreas, mas ainda dependente da presença do chefe.', fr: 'Rituel quotidien installé dans la majorité des zones, mais encore dépendant de la présence du chef.' },
+              { pt: 'Top 5 / Top 15 diários pontuais, de pé, seguindo sequência clara SQCDP com participação ativa.', fr: 'Top 5 / Top 15 quotidiens ponctuels, debout, suivant une trame claire SQCDP avec participation active.' },
+              { pt: 'Cadência de rituais sincronizada em cascata (equipa → área → direção) em menos de 45 min totais.', fr: 'Cadence de rituels synchronisée en cascade (équipe → secteur → direction) en moins de 45 min au total.' },
             ],
           },
           {
             id: 'L07',
             principle: { pt: 'Eixo 2 • Gestão Visual & Regra dos 5 Segundos', fr: 'Axe 2 • Management Visuel & Règle 5s' },
             text: {
-              pt: 'Os quadros de gestão visual permitem compreender em 5 segundos se a equipa esta a ganhar ou a perder o dia?',
+              pt: 'Os quadros de gestão visual permitem compreender em 5 segundos se a equipa está a ganhar ou a perder o dia?',
               fr: 'Les tableaux de management visuel permettent-ils de savoir en 5 secondes si l’équipe gagne ou perd sa journée ?',
             },
             action: {
-              pt: 'Redesenhar os quadros visuais do Gemba com códigos simples Verde/Vermelho (meta vs. real hora a hora) legiveis a 3 metros de distancia.',
+              pt: 'Redesenhar os quadros visuais do Gemba com códigos simples Verde/Vermelho (meta vs. real hora a hora) legíveis a 3 metros de distância.',
               fr: 'Refondre les tableaux visuels au Gemba avec codes simples Vert/Rouge (cible vs réel heure par heure) lisibles à 3 mètres.',
             },
             tool: 'Gestão Visual SQCDP',
             options: [
-              { pt: 'Não há quadros visuais no terreno ou estão cobertos de papeis antigos e ilegiveis.', fr: 'Pas de tableaux visuels sur le terrain ou tableaux recouverts de documents anciens et illisibles.' },
-              { pt: 'Quadros existem com tabelas complexas em letra pequena que ninguém le nem atualiza.', fr: 'Tableaux présents avec tableaux complexes en petits caractères que personne ne lit ni ne met à jour.' },
-              { pt: 'Indicadores atualizados semanalmente, mas sem acompanhamento horario ou diário do fluxo.', fr: 'Indicateurs mis à jour chaque semaine, mais sans suivi horaire ou quotidien du flux.' },
+              { pt: 'Não há quadros visuais no terreno ou estão cobertos de papéis antigos e ilegíveis.', fr: 'Pas de tableaux visuels sur le terrain ou tableaux recouverts de documents anciens et illisibles.' },
+              { pt: 'Quadros existem com tabelas complexas em letra pequena que ninguém lê nem atualiza.', fr: 'Tableaux présents avec tableaux complexes en petits caractères que personne ne lit ni ne met à jour.' },
+              { pt: 'Indicadores atualizados semanalmente, mas sem acompanhamento horário ou diário do fluxo.', fr: 'Indicateurs mis à jour chaque semaine, mais sans suivi horaire ou quotidien du flux.' },
               { pt: 'Quadros SQCDP atualizados manualmente pela equipa revelam desvios Verde/Vermelho em 5 segundos.', fr: 'Tableaux SQCDP renseignés manuellement par l’équipe révélant les écarts Vert/Rouge en 5 secondes.' },
-              { pt: 'Gestão visual viva: qualquer desvio dispara imediatamente uma contramedida visivel no quadro.', fr: 'Management visuel vivant : tout écart déclenche immédiatement une contre-mesure visible au tableau.' },
+              { pt: 'Gestão visual viva: qualquer desvio dispara imediatamente uma contramedida visível no quadro.', fr: 'Management visuel vivant : tout écart déclenche immédiatement une contre-mesure visible au tableau.' },
             ],
           },
           {
             id: 'L08',
             principle: { pt: 'Eixo 2 • Velocidade de Escalada de Bloqueios', fr: 'Axe 2 • Vitesse d’Escalade des Blocages' },
             text: {
-              pt: 'Quando surge um bloqueio que a equipa não consegue resolver sozinha, com que rapidez e escalado e tratado?',
+              pt: 'Quando surge um bloqueio que a equipa não consegue resolver sozinha, com que rapidez é escalado e tratado?',
               fr: 'Lorsqu’un blocage survient et dépasse l’équipe, à quelle vitesse est-il escaladé et traité ?',
             },
             action: {
-              pt: 'Definir regras explicitas de escalada (ex: paragem > 15 min escala ao supervisor; > 1h escala ao gerente) com compromisso de resposta rápida.',
+              pt: 'Definir regras explícitas de escalada (ex: paragem > 15 min escala ao supervisor; > 1h escala ao gerente) com compromisso de resposta rápida.',
               fr: 'Définir des règles explicites d’escalade (ex : arrêt > 15 min escalade superviseur ; > 1h manager) avec engagement de réponse.',
             },
             tool: 'Rituais AIC',
@@ -824,35 +852,35 @@
               { pt: 'Bloqueios arrastam-se durante dias ou semanas porque ninguém sabe a quem pedir ajuda ou há medo.', fr: 'Les blocages traînent des jours ou semaines car personne ne sait qui solliciter ou par crainte.' },
               { pt: 'A escalada acontece tarde demais, apenas quando o cliente já reclamou ou o prazo falhou.', fr: 'L’escalade intervient trop tard, uniquement quand le client réclame ou que le délai est dépassé.' },
               { pt: 'Os problemas sobem na reunião semanal, mas perdem urgência entre turnos.', fr: 'Les problèmes remontent en réunion hebdomadaire, mais perdent en réactivité entre équipes.' },
-              { pt: 'Cadeia de ajuda (Andon / escalada AIC) leva os bloqueios as funcoes de suporte no proprio dia.', fr: 'Chaîne d’aide (Andon / escalade AIC) portant les blocages aux fonctions support dans la journée.' },
-              { pt: 'Escalada instantanea e sem atrito: funcoes de suporte respondem com prioridade máxima ao Gemba.', fr: 'Escalade instantanée et fluide : les fonctions support répondent en priorité absolue au Gemba.' },
+              { pt: 'Cadeia de ajuda (Andon / escalada AIC) leva os bloqueios às funções de suporte no próprio dia.', fr: 'Chaîne d’aide (Andon / escalade AIC) portant les blocages aux fonctions support dans la journée.' },
+              { pt: 'Escalada instantânea e sem atrito: funções de suporte respondem com prioridade máxima ao Gemba.', fr: 'Escalade instantanée et fluide : les fonctions support répondent en priorité absolue au Gemba.' },
             ],
           },
           {
             id: 'L09',
-            principle: { pt: 'Eixo 2 • Foco em Ação vs. Justificacoes', fr: 'Axe 2 • Focus Action vs Justifications' },
+            principle: { pt: 'Eixo 2 • Foco em Ação vs. Justificações', fr: 'Axe 2 • Focus Action vs Justifications' },
             text: {
-              pt: 'Nos rituais de gestão, o tempo e gasto a definir ações concretas (Quem / O que / Quando) ou a ouvir desculpas?',
+              pt: 'Nos rituais de gestão, o tempo é gasto a definir ações concretas (Quem / O quê / Quando) ou a ouvir desculpas?',
               fr: 'Lors des rituels de pilotage, le temps sert-il à décider des actions (Qui / Quoi / Quand) ou à écouter des justifications ?',
             },
             action: {
-              pt: 'Impor a regra «Facto → Causa → Ação (Quem + Data)» nos quadros AIC e limitar a 30 segundos a explicacao de qualquer desvio.',
+              pt: 'Impor a regra «Facto → Causa → Ação (Quem + Data)» nos quadros AIC e limitar a 30 segundos a explicação de qualquer desvio.',
               fr: 'Imposer la règle « Fait → Cause → Action (Qui + Date) » sur les tableaux AIC et limiter à 30 secondes l’exposé d’un écart.',
             },
             tool: 'Gestão Visual SQCDP',
             options: [
-              { pt: 'Reuniões dominadas por longas justificacoes, atribuicao de culpas entre areas e zero ações.', fr: 'Réunions dominées par de longues justifications, renvois de balle entre services et zéro action.' },
-              { pt: 'Listas enormes de ações vagas sem responsavel único nem data realista de fecho.', fr: 'Listes interminables d’actions vagues sans pilote unique ni échéance réaliste.' },
-              { pt: 'Ações registadas nos rituais, mas taxa de conclusao semanal abaixo de 50%.', fr: 'Actions notées lors des rituels, mais taux de réalisation hebdomadaire inférieur à 50 %.' },
+              { pt: 'Reuniões dominadas por longas justificações, atribuição de culpas entre áreas e zero ações.', fr: 'Réunions dominées par de longues justifications, renvois de balle entre services et zéro action.' },
+              { pt: 'Listas enormes de ações vagas sem responsável único nem data realista de fecho.', fr: 'Listes interminables d’actions vagues sans pilote unique ni échéance réaliste.' },
+              { pt: 'Ações registadas nos rituais, mas taxa de conclusão semanal abaixo de 50%.', fr: 'Actions notées lors des rituels, mais taux de réalisation hebdomadaire inférieur à 50 %.' },
               { pt: 'Foco objetivo nos desvios vermelhos com plano de ação claro (Quem/Quando) e fecho > 80%.', fr: 'Focus objectif sur les écarts rouges avec plan d’action clair (Qui/Quand) et clôture > 80 %.' },
               { pt: 'Disciplina de execução exemplar: rituais curtos, zero desculpas e > 90% das ações fechadas no prazo.', fr: 'Discipline d’exécution exemplaire : rituels courts, zéro excuse et > 90 % des actions closes à temps.' },
             ],
           },
           {
             id: 'L10',
-            principle: { pt: 'Eixo 2 • Eliminacao de Reuniões Estereis', fr: 'Axe 2 • Élimination des Réunions Stériles' },
+            principle: { pt: 'Eixo 2 • Eliminação de Reuniões Estéreis', fr: 'Axe 2 • Élimination des Réunions Stériles' },
             text: {
-              pt: 'A organizacao controla o número e a eficácia das reuniões internas (eliminando apresentacoes de slides improdutivas)?',
+              pt: 'A organização controla o número e a eficácia das reuniões internas (eliminando apresentações de slides improdutivas)?',
               fr: 'L’organisation maîtrise-t-elle le volume et l’efficacité des réunions internes (suppression des slides improductifs) ?',
             },
             action: {
@@ -862,10 +890,10 @@
             tool: 'Rituais AIC',
             options: [
               { pt: 'Cultura de «reunionite»: gestores passam o dia a preparar e assistir a PowerPoints sem impacto.', fr: 'Culture de « réunionite » : managers passant la journée à préparer et subir des PowerPoints sans impact.' },
-              { pt: 'Reuniões comecam atrasadas, sem pauta clara e terminam sem ata nem decisões firmes.', fr: 'Réunions démarrant en retard, sans ordre du jour clair et se terminant sans décisions fermes.' },
-              { pt: 'Reuniões operacionais mais curtas, mas ainda excesso de comites semanais redundantes.', fr: 'Points opérationnels plus courts, mais encore trop de comités hebdomadaires redondants.' },
+              { pt: 'Reuniões começam atrasadas, sem pauta clara e terminam sem ata nem decisões firmes.', fr: 'Réunions démarrant en retard, sans ordre du jour clair et se terminant sans décisions fermes.' },
+              { pt: 'Reuniões operacionais mais curtas, mas ainda excesso de comités semanais redundantes.', fr: 'Points opérationnels plus courts, mais encore trop de comités hebdomadaires redondants.' },
               { pt: 'Reuniões enxutas com pauta rigorosa, timeboxing e apoio direto em quadros visuais.', fr: 'Réunions sobres avec ordre du jour strict, timeboxing et appui direct sur les tableaux visuels.' },
-              { pt: 'Zero reuniões estereis: cada encontro tem proposito claro, comeca a hora e gera valor imediato.', fr: 'Zéro réunion stérile : chaque point a un objectif clair, démarre à l’heure et génère de la valeur.' },
+              { pt: 'Zero reuniões estéreis: cada encontro tem propósito claro, começa à hora e gera valor imediato.', fr: 'Zéro réunion stérile : chaque point a un objectif clair, démarre à l’heure et génère de la valeur.' },
             ],
           },
         ],
@@ -877,29 +905,29 @@
         questions: [
           {
             id: 'L11',
-            principle: { pt: 'Eixo 3 • Reação Sem Culpa («Otimo! Um Problema»)', fr: 'Axe 3 • Réaction Sans Blâme' },
+            principle: { pt: 'Eixo 3 • Reação Sem Culpa («Ótimo! Um Problema»)', fr: 'Axe 3 • Réaction Sans Blâme' },
             text: {
-              pt: 'Qual e a reação imediata da liderança quando um colaborador reporta um erro, anomalia ou paragem?',
+              pt: 'Qual é a reação imediata da liderança quando um colaborador reporta um erro, anomalia ou paragem?',
               fr: 'Quelle est la réaction immédiate du leadership lorsqu’un collaborateur signale une erreur, anomalie ou arrêt ?',
             },
             action: {
-              pt: 'Instaurar o principio da «Segurança Psicológica Operacional»: agradecer sempre quem reporta um problema e focar a análise no processo, nunca na pessoa.',
+              pt: 'Instaurar o princípio da «Segurança Psicológica Operacional»: agradecer sempre quem reporta um problema e focar a análise no processo, nunca na pessoa.',
               fr: 'Instaurer le principe de « Sécurité Psychologique Opérationnelle » : remercier celui qui remonte un problème et analyser le processus, jamais la personne.',
             },
             tool: '5 Porquês & PDCA',
             options: [
-              { pt: 'Reação punitiva ou crítica: colaboradores escondem erros por medo de repreensao.', fr: 'Réaction punitive ou critique : les collaborateurs cachent les erreurs par peur de sanction.' },
+              { pt: 'Reação punitiva ou crítica: colaboradores escondem erros por medo de repreensão.', fr: 'Réaction punitive ou critique : les collaborateurs cachent les erreurs par peur de sanction.' },
               { pt: 'Busca imediata de «quem fez asneira» antes de compreender porque o processo permitiu o erro.', fr: 'Recherche immédiate de « qui a fait la faute » avant de comprendre pourquoi le système l’a permise.' },
-              { pt: 'Problemas de segurança são aceites sem culpa, mas erros de qualidade/prazo geram tensao.', fr: 'Les alertes sécurité sont acceptées sans blâme, mais les erreurs qualité/délai créent des tensions.' },
-              { pt: 'Lideres agradecem a transparência, vao ver o processo e protegem quem sinaliza anomalias.', fr: 'Les leaders remercient la transparence, vont voir le processus et protègent ceux qui alertent.' },
-              { pt: 'Cultura «Otimo! Um problema»: cada anomalia visivel e celebrada como oportunidade de melhoria.', fr: 'Culture « Super ! Un problème » : chaque anomalie visible est accueillie comme levier de progrès.' },
+              { pt: 'Problemas de segurança são aceites sem culpa, mas erros de qualidade/prazo geram tensão.', fr: 'Les alertes sécurité sont acceptées sans blâme, mais les erreurs qualité/délai créent des tensions.' },
+              { pt: 'Líderes agradecem a transparência, vão ver o processo e protegem quem sinaliza anomalias.', fr: 'Les leaders remercient la transparence, vont voir le processus et protègent ceux qui alertent.' },
+              { pt: 'Cultura «Ótimo! Um problema»: cada anomalia visível é celebrada como oportunidade de melhoria.', fr: 'Culture « Super ! Un problème » : chaque anomalie visible est accueillie comme levier de progrès.' },
             ],
           },
           {
             id: 'L12',
             principle: { pt: 'Eixo 3 • Análise Estruturada (5 Porquês / Ishikawa)', fr: 'Axe 3 • Analyse Structurée (5 Pourquoi)' },
             text: {
-              pt: 'Como são analisados os problemas recorrentes: metodo estruturado de causa raiz ou solucoes rápidas tipo «bombeiro»?',
+              pt: 'Como são analisados os problemas recorrentes: método estruturado de causa raiz ou soluções rápidas tipo «bombeiro»?',
               fr: 'Comment sont analysés les problèmes récurrents : méthode structurée cause racine ou rustines en mode « pompier » ?',
             },
             action: {
@@ -909,57 +937,57 @@
             tool: '5 Porquês & PDCA',
             options: [
               { pt: 'Modo bombeiro permanente: aplica-se um remendo rápido para despachar sem nunca procurar a causa.', fr: 'Mode pompier permanent : on pose une rustine rapide pour repartir sans chercher la cause.' },
-              { pt: 'Analises superficiais que terminam quase sempre em «falta de atenção do operador — dar formação».', fr: 'Analyses superficielles concluant presque toujours à « manque d’attention — refaire une sensibilisation ».' },
+              { pt: 'Análises superficiais que terminam quase sempre em «falta de atenção do operador — dar formação».', fr: 'Analyses superficielles concluant presque toujours à « manque d’attention — refaire une sensibilisation ».' },
               { pt: '5 Porquês ou 8D usados apenas em reclamações graves de clientes externos.', fr: '5 Pourquoi ou 8D utilisés uniquement sur les réclamations graves de clients externes.' },
               { pt: 'Prática regular de 5 Porquês / Ishikawa no terreno pela equipa para atacar causas sistémicas.', fr: 'Pratique régulière des 5 Pourquoi / Ishikawa sur le terrain par l’équipe sur les causes systémiques.' },
-              { pt: 'Dominio rigoroso da resolução cientifica de problemas (PDCA / A3) erradica causas na origem.', fr: 'Maîtrise rigoureuse de la résolution scientifique de problèmes (PDCA / A3) éradiquant les causes.' },
+              { pt: 'Domínio rigoroso da resolução científica de problemas (PDCA / A3) erradica causas na origem.', fr: 'Maîtrise rigoureuse de la résolution scientifique de problèmes (PDCA / A3) éradiquant les causes.' },
             ],
           },
           {
             id: 'L13',
-            principle: { pt: 'Eixo 3 • Padronização Pos-PDCA (Verificação)', fr: 'Axe 3 • Standardisation Post-PDCA' },
+            principle: { pt: 'Eixo 3 • Padronização Pós-PDCA (Verificação)', fr: 'Axe 3 • Standardisation Post-PDCA' },
             text: {
-              pt: 'Após resolver um problema, a solucao e transformada em padrão (standard) e verificada no terreno semanas depois?',
+              pt: 'Após resolver um problema, a solução é transformada em padrão (standard) e verificada no terreno semanas depois?',
               fr: 'Après résolution d’un problème, la solution est-elle figée en standard et vérifiée sur le terrain quelques semaines plus tard ?',
             },
             action: {
-              pt: 'Criar o passo obrigatório «Check & Act» a 30 dias em todos os planos de ação para confirmar que o padrão esta vivo e o problema não voltou.',
+              pt: 'Criar o passo obrigatório «Check & Act» a 30 dias em todos os planos de ação para confirmar que o padrão está vivo e o problema não voltou.',
               fr: 'Instaurer l’étape obligatoire « Check & Act » à 30 jours sur tous les plans d’action pour vérifier la tenue du standard.',
             },
             tool: '5 Porquês & PDCA',
             options: [
               { pt: 'As ações são fechadas assim que se envia um email ou se faz uma reunião, sem mudar padrões.', fr: 'Les actions sont closes dès l’envoi d’un email ou d’une réunion, sans mise à jour des standards.' },
-              { pt: 'Padrões escritos em dossies arquivados que ninguém consulta nem verifica no posto.', fr: 'Standards rédigés dans des classeurs archivés que personne ne consulte ni ne vérifie au poste.' },
-              { pt: 'Atualização de instrucoes feita pontualmente, mas sem auditoria de eficácia a 30 dias.', fr: 'Mise à jour des instructions ponctuelle, mais sans vérification d’efficacité à 30 jours.' },
-              { pt: 'Toda causa raiz eliminada atualiza o padrão visual/Poka-Yoke e e auditada após 30 dias.', fr: 'Toute cause racine éliminée met à jour le standard visuel/Poka-Yoke et est auditée à 30 jours.' },
+              { pt: 'Padrões escritos em dossiês arquivados que ninguém consulta nem verifica no posto.', fr: 'Standards rédigés dans des classeurs archivés que personne ne consulte ni ne vérifie au poste.' },
+              { pt: 'Atualização de instruções feita pontualmente, mas sem auditoria de eficácia a 30 dias.', fr: 'Mise à jour des instructions ponctuelle, mais sans vérification d’efficacité à 30 jours.' },
+              { pt: 'Toda causa raiz eliminada atualiza o padrão visual/Poka-Yoke e é auditada após 30 dias.', fr: 'Toute cause racine éliminée met à jour le standard visuel/Poka-Yoke et est auditée à 30 jours.' },
               { pt: 'Ciclo PDCA completo e disciplinado: os problemas resolvidos nunca mais regressam.', fr: 'Cycle PDCA complet et discipliné : les problèmes résolus ne reviennent jamais.' },
             ],
           },
           {
             id: 'L14',
-            principle: { pt: 'Eixo 3 • Intolerancia a Desenrascancos (Workarounds)', fr: 'Axe 3 • Intolérance aux Bricolages' },
+            principle: { pt: 'Eixo 3 • Intolerância a Desenrascanços (Workarounds)', fr: 'Axe 3 • Intolérance aux Bricolages' },
             text: {
-              pt: 'Como a gestão lida com «desenrascancos» cronicos (ferramentas improvisadas, ajustes manuais constantes, retrabalho oculto)?',
+              pt: 'Como a gestão lida com «desenrascanços» crónicos (ferramentas improvisadas, ajustes manuais constantes, retrabalho oculto)?',
               fr: 'Comment le management réagit-il face aux bricolages chroniques (outils improvisés, réglages constants, retouches cachées) ?',
             },
             action: {
-              pt: 'Fazer uma «caca aos desenrascancos» durante os Gemba Walks: listar cada ajuste improvisado e transforma-lo numa melhoria técnica definitiva.',
+              pt: 'Fazer uma «caça aos desenrascanços» durante os Gemba Walks: listar cada ajuste improvisado e transformá-lo numa melhoria técnica definitiva.',
               fr: 'Mener une « chasse aux bricolages » lors des Gemba Walks : lister chaque ajustement improvisé pour le traiter techniquement.',
             },
             tool: '5 Porquês & PDCA',
             options: [
-              { pt: 'O «desenrascanco» e elogiado como criatividade, normalizando processos instaveis e precarios.', fr: 'Le « système D » est valorisé comme de la débrouillardise, normalisant des processus instables.' },
-              { pt: 'Chefias conhecem os problemas cronicos mas toleram-nos por falta de tempo para resolver.', fr: 'Les managers connaissent les irritants chroniques mais les tolèrent faute de temps.' },
+              { pt: 'O «desenrascanço» é elogiado como criatividade, normalizando processos instáveis e precários.', fr: 'Le « système D » est valorisé comme de la débrouillardise, normalisant des processus instables.' },
+              { pt: 'Chefias conhecem os problemas crónicos mas toleram-nos por falta de tempo para resolver.', fr: 'Les managers connaissent les irritants chroniques mais les tolèrent faute de temps.' },
               { pt: 'Apenas os workarounds que afetam diretamente o cliente externo são atacados.', fr: 'Seuls les contournements impactant directement le client externe sont traités.' },
-              { pt: 'Irritantes operacionais e ajustes improvisados são visiveis nos quadros e eliminados progressivamente.', fr: 'Irritants opérationnels et ajustements improvisés sont affichés et éliminés progressivement.' },
-              { pt: 'Intolerancia construtiva a anormalidade: qualquer desvio ao padrão dispara ação imediata.', fr: 'Intolérance constructive à l’anormalité : tout écart au standard déclenche une action immédiate.' },
+              { pt: 'Irritantes operacionais e ajustes improvisados são visíveis nos quadros e eliminados progressivamente.', fr: 'Irritants opérationnels et ajustements improvisés sont affichés et éliminés progressivement.' },
+              { pt: 'Intolerância construtiva à anormalidade: qualquer desvio ao padrão dispara ação imediata.', fr: 'Intolérance constructive à l’anormalité : tout écart au standard déclenche une action immédiate.' },
             ],
           },
           {
             id: 'L15',
             principle: { pt: 'Eixo 3 • Partilha Transversal (Yokoten)', fr: 'Axe 3 • Partage Transverse (Yokoten)' },
             text: {
-              pt: 'As lições aprendidas numa linha ou turno são partilhadas transversalmente (Yokoten) para evitar repetir o erro noutra area?',
+              pt: 'As lições aprendidas numa linha ou turno são partilhadas transversalmente (Yokoten) para evitar repetir o erro noutra área?',
               fr: 'Les leçons apprises sur une ligne ou équipe sont-elles déployées transversalement (Yokoten) pour éviter la répétition ailleurs ?',
             },
             action: {
@@ -968,8 +996,8 @@
             },
             tool: 'Yokoten & OPL',
             options: [
-              { pt: 'Cada linha ou turno vive isolado; o mesmo erro repete-se em máquinas irmas meses depois.', fr: 'Chaque ligne ou équipe vit en vase clos ; la même erreur se répète sur des machines sœurs.' },
-              { pt: 'Partilha informal apenas entre colegas proximos sem registo visual.', fr: 'Partage informel uniquement entre collègues proches sans support visuel.' },
+              { pt: 'Cada linha ou turno vive isolado; o mesmo erro repete-se em máquinas irmãs meses depois.', fr: 'Chaque ligne ou équipe vit en vase clos ; la même erreur se répète sur des machines sœurs.' },
+              { pt: 'Partilha informal apenas entre colegas próximos sem registo visual.', fr: 'Partage informel uniquement entre collègues proches sans support visuel.' },
               { pt: 'Comunicados pontuais em caso de acidente grave de segurança.', fr: 'Communications ponctuelles uniquement en cas d’accident grave de sécurité.' },
               { pt: 'Lições de Um Ponto (OPL) e alertas visuais replicam boas práticas entre linhas e turnos.', fr: 'Leçons Ponctuelles (OPL) et alertes visuelles répliquent les bonnes pratiques entre lignes.' },
               { pt: 'Prática sistemática de Yokoten: uma melhoria num posto multiplica-se rapidamente por toda a operação.', fr: 'Pratique systématique du Yokoten : un progrès sur un poste se déploie vite sur tout le site.' },
@@ -984,29 +1012,29 @@
         questions: [
           {
             id: 'L16',
-            principle: { pt: 'Eixo 4 • Papeis Claros (RACI) vs. Microgestao', fr: 'Axe 4 • Rôles Clairs (RACI) vs Micro-Management' },
+            principle: { pt: 'Eixo 4 • Papéis Claros (RACI) vs. Microgestão', fr: 'Axe 4 • Rôles Clairs (RACI) vs Micro-Management' },
             text: {
-              pt: 'Os papeis e níveis de decisão estão claros (RACI), permitindo autonomia sem microgestao constante?',
+              pt: 'Os papéis e níveis de decisão estão claros (RACI), permitindo autonomia sem microgestão constante?',
               fr: 'Les rôles et niveaux de décision sont-ils clairs (RACI), permettant l’autonomie sans micro-management constant ?',
             },
             action: {
-              pt: 'Clarificar por escrito o perímetro de decisão de cada nível (Operador, Team Leader, Supervisor, Gerente) para eliminar validacoes desnecessarias.',
+              pt: 'Clarificar por escrito o perímetro de decisão de cada nível (Operador, Team Leader, Supervisor, Gerente) para eliminar validações desnecessárias.',
               fr: 'Clarifier par écrit le périmètre de décision de chaque niveau (Opérateur, Team Leader, Superviseur, Manager) pour supprimer les validations inutiles.',
             },
             tool: 'Toyota Kata',
             options: [
-              { pt: 'Centralizacao total: até pequenas decisões do dia a dia exigem aprovacao da direção.', fr: 'Centralisation totale : même les petites décisions quotidiennes exigent l’aval de la direction.' },
-              { pt: 'Sobreposicao de ordens entre chefias gera confusao sobre quem decide o que no terreno.', fr: 'Chevauchement d’ordres entre responsables créant de la confusion sur qui décide quoi.' },
-              { pt: 'Descricoes de funcao existem em RH, mas no dia a dia persiste microgestao em momentos de pressao.', fr: 'Fiches de poste existantes aux RH, mais micro-management récurrent sous pression.' },
-              { pt: 'Papeis e limites de autonomia claros (RACI) permitem decisões rápidas no nível mais próximo do facto.', fr: 'Rôles et seuils d’autonomie clairs (RACI) permettant des décisions rapides au plus près du terrain.' },
-              { pt: 'Autonomia disciplinada: cada nível exerce plenamente o seu papel com confiança mutua.', fr: 'Autonomie disciplinée : chaque niveau exerce pleinement son rôle avec confiance mutuelle.' },
+              { pt: 'Centralização total: até pequenas decisões do dia a dia exigem aprovação da direção.', fr: 'Centralisation totale : même les petites décisions quotidiennes exigent l’aval de la direction.' },
+              { pt: 'Sobreposição de ordens entre chefias gera confusão sobre quem decide o quê no terreno.', fr: 'Chevauchement d’ordres entre responsables créant de la confusion sur qui décide quoi.' },
+              { pt: 'Descrições de função existem em RH, mas no dia a dia persiste microgestão em momentos de pressão.', fr: 'Fiches de poste existantes aux RH, mais micro-management récurrent sous pression.' },
+              { pt: 'Papéis e limites de autonomia claros (RACI) permitem decisões rápidas no nível mais próximo do facto.', fr: 'Rôles et seuils d’autonomie clairs (RACI) permettant des décisions rapides au plus près du terrain.' },
+              { pt: 'Autonomia disciplinada: cada nível exerce plenamente o seu papel com confiança mútua.', fr: 'Autonomie disciplinée : chaque niveau exerce pleinement son rôle avec confiance mutuelle.' },
             ],
           },
           {
             id: 'L17',
-            principle: { pt: 'Eixo 4 • Matriz de Polivalencia (ILUO)', fr: 'Axe 4 • Matrice de Polyvalence (ILUO)' },
+            principle: { pt: 'Eixo 4 • Matriz de Polivalência (ILUO)', fr: 'Axe 4 • Matrice de Polyvalence (ILUO)' },
             text: {
-              pt: 'A polivalencia das equipas e gerida visualmente através de uma Matriz ILUO atualizada e ativa?',
+              pt: 'A polivalência das equipas é gerida visualmente através de uma Matriz ILUO atualizada e ativa?',
               fr: 'La polyvalence des équipes est-elle pilotée visuellement via une Matrice ILUO à jour et active ?',
             },
             action: {
@@ -1015,11 +1043,11 @@
             },
             tool: 'Matriz ILUO',
             options: [
-              { pt: 'Forte dependencia de pessoas-chave; uma falta ou ferias paralisa postos críticos.', fr: 'Forte dépendance à quelques personnes clés ; une absence ou des congés paralysent des postes.' },
-              { pt: 'Polivalencia informal sem registo visual nem criterios objetivos de validação.', fr: 'Polyvalence informelle sans affichage visuel ni critères objectifs de validation.' },
+              { pt: 'Forte dependência de pessoas-chave; uma falta ou férias paralisa postos críticos.', fr: 'Forte dépendance à quelques personnes clés ; une absence ou des congés paralysent des postes.' },
+              { pt: 'Polivalência informal sem registo visual nem critérios objetivos de validação.', fr: 'Polyvalence informelle sans affichage visuel ni critères objectifs de validation.' },
               { pt: 'Matriz de competências preenchida anualmente para auditoria, mas sem uso no planeamento diário.', fr: 'Matrice remplie une fois par an pour audit, mais inutilisée dans le pilotage quotidien.' },
-              { pt: 'Matriz ILUO visivel no Gemba orienta rotacoes de posto e planos de formação cruzada.', fr: 'Matrice ILUO affichée au Gemba pilotant les rotations de poste et plans de formation croisée.' },
-              { pt: 'Polivalencia robusta e dinâmica garante flexibilidade total de fluxo e crescimento profissional.', fr: 'Polyvalence robuste et dynamique garantissant flexibilité totale du flux et évolution des équipes.' },
+              { pt: 'Matriz ILUO visível no Gemba orienta rotações de posto e planos de formação cruzada.', fr: 'Matrice ILUO affichée au Gemba pilotant les rotations de poste et plans de formation croisée.' },
+              { pt: 'Polivalência robusta e dinâmica garante flexibilidade total de fluxo e crescimento profissional.', fr: 'Polyvalence robuste et dynamique garantissant flexibilité totale du flux et évolution des équipes.' },
             ],
           },
           {
@@ -1035,11 +1063,11 @@
             },
             tool: 'Matriz ILUO',
             options: [
-              { pt: '«Atirar para a agua»: o novo colaborador e colocado no posto sem treino estruturado.', fr: '« Jeté à l’eau » : le nouvel arrivant est mis au poste sans formation structurée.' },
+              { pt: '«Atirar para a água»: o novo colaborador é colocado no posto sem treino estruturado.', fr: '« Jeté à l’eau » : le nouvel arrivant est mis au poste sans formation structurée.' },
               { pt: 'Acompanhamento informal ao lado de um colega ocupado, sem padrões escritos.', fr: 'Doublon informel aux côtés d’un collègue occupé, sans standards écrits.' },
-              { pt: 'Acolhimento inicial de segurança, mas treino técnico variavel conforme o turno.', fr: 'Accueil sécurité initial, mais formation technique variable selon l’équipe.' },
+              { pt: 'Acolhimento inicial de segurança, mas treino técnico variável conforme o turno.', fr: 'Accueil sécurité initial, mais formation technique variable selon l’équipe.' },
               { pt: 'Percurso estruturado com tutor formado, padrões visuais e validação formal de competência.', fr: 'Parcours structuré avec tuteur formé, standards visuels et validation formelle des acquis.' },
-              { pt: 'Onboarding de excelencia (metodo TWI) acelera a curva de aprendizagem com zero defeitos.', fr: 'Onboarding d’excellence (méthode TWI) accélérant la montée en compétence avec zéro défaut.' },
+              { pt: 'Onboarding de excelência (método TWI) acelera a curva de aprendizagem com zero defeitos.', fr: 'Onboarding d’excellence (méthode TWI) accélérant la montée en compétence avec zéro défaut.' },
             ],
           },
           {
@@ -1050,36 +1078,36 @@
               fr: 'À quelle vitesse les idées d’amélioration des opérateurs sont-elles évaluées et testées sur le terrain ?',
             },
             action: {
-              pt: 'Substituir caixas de sugestoes burocraticas por cartoes Kaizen visuais no quadro AIC com compromisso de teste rápido em 48 horas.',
+              pt: 'Substituir caixas de sugestões burocráticas por cartões Kaizen visuais no quadro AIC com compromisso de teste rápido em 48 horas.',
               fr: 'Remplacer les boîtes à idées bureaucratiques par des cartes Kaizen visuelles au tableau AIC avec test rapide sous 48 heures.',
             },
             tool: 'Gestão Visual SQCDP',
             options: [
-              { pt: 'Não há canal para ideias ou as sugestoes ficam meses numa caixa sem qualquer resposta.', fr: 'Aucun canal pour les idées ou suggestions bloquées des mois dans une boîte sans réponse.' },
-              { pt: 'Processo burocrático com comites lentos que desmotivam quem propoe melhorias simples.', fr: 'Processus bureaucratique avec comités lents qui découragent ceux qui proposent des progrès simples.' },
+              { pt: 'Não há canal para ideias ou as sugestões ficam meses numa caixa sem qualquer resposta.', fr: 'Aucun canal pour les idées ou suggestions bloquées des mois dans une boîte sans réponse.' },
+              { pt: 'Processo burocrático com comités lentos que desmotivam quem propõe melhorias simples.', fr: 'Processus bureaucratique avec comités lents qui découragent ceux qui proposent des progrès simples.' },
               { pt: 'Ideias recolhidas em campanhas pontuais, mas com baixo acompanhamento de execução.', fr: 'Idées recueillies lors de campagnes ponctuelles, mais faible suivi de mise en œuvre.' },
               { pt: 'Quadro visual de ideias na equipa permite testar melhorias simples em menos de 48–72 horas.', fr: 'Tableau visuel d’idées en équipe permettant de tester les améliorations simples sous 48–72 heures.' },
-              { pt: 'Fluxo continuo de micro-melhorias (Kaizen diário) impulsionado pelas proprias equipas.', fr: 'Flux continu de micro-améliorations (Kaizen quotidien) porté par les équipes elles-mêmes.' },
+              { pt: 'Fluxo contínuo de micro-melhorias (Kaizen diário) impulsionado pelas próprias equipas.', fr: 'Flux continu de micro-améliorations (Kaizen quotidien) porté par les équipes elles-mêmes.' },
             ],
           },
           {
             id: 'L20',
             principle: { pt: 'Eixo 4 • Coaching por Perguntas (Toyota Kata)', fr: 'Axe 4 • Coaching par Questions (Kata)' },
             text: {
-              pt: 'Quando um colaborador traz um problema, o lider da logo a solucao pronta ou faz perguntas de coaching?',
+              pt: 'Quando um colaborador traz um problema, o líder dá logo a solução pronta ou faz perguntas de coaching?',
               fr: 'Lorsqu’un collaborateur apporte un problème, le leader donne-t-il la solution toute faite ou pose-t-il des questions de coaching ?',
             },
             action: {
-              pt: 'Adotar o guiao Toyota Kata nas interacoes diárias: «Qual e o estado alvo? Qual e o estado atual? Que obstaculo impede? Qual o próximo passo?».',
+              pt: 'Adotar o guião Toyota Kata nas interações diárias: «Qual é o estado alvo? Qual é o estado atual? Que obstáculo impede? Qual o próximo passo?».',
               fr: 'Adopter la trame Toyota Kata au quotidien : « Quelle est la cible ? Quel est l’état actuel ? Quel obstacle bloque ? Quel prochain pas ? ».',
             },
             tool: 'Toyota Kata',
             options: [
-              { pt: 'O gestor da sempre a ordem imediata ou resolve ele mesmo para «não perder tempo».', fr: 'Le manager donne toujours l’ordre immédiat ou résout lui-même pour « ne pas perdre de temps ».' },
-              { pt: 'Tendência para dizer exatamente como fazer, criando equipas passivas que esperam instrucoes.', fr: 'Tendance à dicter exactement comment faire, créant des équipes passives en attente d’ordres.' },
+              { pt: 'O gestor dá sempre a ordem imediata ou resolve ele mesmo para «não perder tempo».', fr: 'Le manager donne toujours l’ordre immédiat ou résout lui-même pour « ne pas perdre de temps ».' },
+              { pt: 'Tendência para dizer exatamente como fazer, criando equipas passivas que esperam instruções.', fr: 'Tendance à dicter exactement comment faire, créant des équipes passives en attente d’ordres.' },
               { pt: 'Alguns gestores fazem perguntas, mas perante urgências voltam ao comando diretivo.', fr: 'Certains managers questionnent, mais face à l’urgence reviennent au mode directif.' },
-              { pt: 'Lideres usam perguntas abertas para desenvolver o raciocinio crítico e a autonomia da equipa.', fr: 'Les leaders utilisent des questions ouvertes pour développer l’esprit critique et l’autonomie.' },
-              { pt: 'Cultura coaching enraizada (estilo Kata): cada lider forma novos resolvedores de problemas todos os dias.', fr: 'Culture coaching ancrée (style Kata) : chaque leader développe des résolveurs de problèmes chaque jour.' },
+              { pt: 'Líderes usam perguntas abertas para desenvolver o raciocínio crítico e a autonomia da equipa.', fr: 'Les leaders utilisent des questions ouvertes pour développer l’esprit critique et l’autonomie.' },
+              { pt: 'Cultura coaching enraizada (estilo Kata): cada líder forma novos resolvedores de problemas todos os dias.', fr: 'Culture coaching ancrée (style Kata) : chaque leader développe des résolveurs de problèmes chaque jour.' },
             ],
           },
         ],
@@ -1087,24 +1115,24 @@
       {
         id: '05',
         short: { pt: '05. Alinhamento', fr: '05. Alignement' },
-        title: { pt: 'Alinhamento Estratégico, Coerencia & Transparência', fr: 'Alignement Stratégique, Cohérence & Transparence' },
+        title: { pt: 'Alinhamento Estratégico, Coerência & Transparência', fr: 'Alignement Stratégique, Cohérence & Transparence' },
         questions: [
           {
             id: 'L21',
             principle: { pt: 'Eixo 5 • Desdobramento Hoshin Kanri ao Posto', fr: 'Axe 5 • Déploiement Hoshin Kanri' },
             text: {
-              pt: 'Os objetivos estrategicos da empresa estão desdobrados de forma clara até aos indicadores diários das equipas?',
+              pt: 'Os objetivos estratégicos da empresa estão desdobrados de forma clara até aos indicadores diários das equipas?',
               fr: 'Les objectifs stratégiques de l’entreprise sont-ils déclinés clairement jusqu’aux indicateurs quotidiens des équipes ?',
             },
             action: {
-              pt: 'Construir a arvore de alinhamento (Hoshin Kanri / Catchball) ligando cada KPI de linha a um objetivo estratégico visivel no quadro.',
+              pt: 'Construir a árvore de alinhamento (Hoshin Kanri / Catchball) ligando cada KPI de linha a um objetivo estratégico visível no quadro.',
               fr: 'Construire l’arbre d’alignement (Hoshin Kanri / Catchball) reliant chaque KPI de ligne à un objectif stratégique affiché au tableau.',
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'A estrategia fica fechada na administracao; as equipas não sabem para onde a empresa caminha.', fr: 'La stratégie reste confinée à la direction ; les équipes ignorent le cap de l’entreprise.' },
-              { pt: 'Comunicação anual vaga em formato discurso sem ligacao aos indicadores do dia a dia.', fr: 'Communication annuelle vague sous forme de discours sans lien avec les indicateurs quotidiens.' },
-              { pt: 'Objetivos definidos por departamento, mas sem traducao clara para o trabalho do operador.', fr: 'Objectifs définis par service, mais sans traduction concrète pour le travail de l’opérateur.' },
+              { pt: 'A estratégia fica fechada na administração; as equipas não sabem para onde a empresa caminha.', fr: 'La stratégie reste confinée à la direction ; les équipes ignorent le cap de l’entreprise.' },
+              { pt: 'Comunicação anual vaga em formato discurso sem ligação aos indicadores do dia a dia.', fr: 'Communication annuelle vague sous forme de discours sans lien avec les indicateurs quotidiens.' },
+              { pt: 'Objetivos definidos por departamento, mas sem tradução clara para o trabalho do operador.', fr: 'Objectifs définis par service, mais sans traduction concrète pour le travail de l’opérateur.' },
               { pt: 'Desdobramento visual liga as metas da fábrica aos quadros SQCDP de cada equipa.', fr: 'Déploiement visuel reliant les objectifs du site aux tableaux SQCDP de chaque équipe.' },
               { pt: 'Alinhamento Hoshin Kanri vivo: cada colaborador sabe como a sua ação hoje impacta o cliente.', fr: 'Alignement Hoshin Kanri vivant : chaque collaborateur sait comment son action du jour sert le client.' },
             ],
@@ -1113,47 +1141,47 @@
             id: 'L22',
             principle: { pt: 'Eixo 5 • Foco em 3 Prioridades Claras', fr: 'Axe 5 • Focus sur 3 Priorités Claires' },
             text: {
-              pt: 'A liderança consegue manter foco disciplinado em poucas prioridades (max. 3) em vez de lancar projetos em excesso?',
+              pt: 'A liderança consegue manter foco disciplinado em poucas prioridades (máx. 3) em vez de lançar projetos em excesso?',
               fr: 'Le leadership maintient-il un focus discipliné sur peu de priorités (max. 3) plutôt que de lancer trop de chantiers ?',
             },
             action: {
-              pt: 'Fazer um inventário de todos os projetos em curso, congelar os secundarios e concentrar 80% da energia nas 3 prioridades críticas do trimestre.',
+              pt: 'Fazer um inventário de todos os projetos em curso, congelar os secundários e concentrar 80% da energia nas 3 prioridades críticas do trimestre.',
               fr: 'Inventorier tous les projets en cours, geler les secondaires et concentrer 80 % de l’énergie sur les 3 priorités critiques du trimestre.',
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: '«Tudo e urgente e prioritário»: novos projetos lancados todas as semanas sem concluir os anteriores.', fr: '« Tout est urgent et prioritaire » : nouveaux projets lancés chaque semaine sans finir les précédents.' },
-              { pt: 'Mudança constante de prioridades conforme a ultima urgência ou visita da direção.', fr: 'Changement permanent de priorités au gré de la dernière urgence ou visite de direction.' },
-              { pt: 'Prioridades definidas no inicio do ano, mas dispersao progressiva ao longo dos meses.', fr: 'Priorités fixées en début d’année, mais dispersion progressive au fil des mois.' },
-              { pt: 'Máximo de 3 prioridades claras por area, revistas mensalmente com foco na conclusao.', fr: 'Maximum de 3 priorités claires par secteur, revues mensuellement avec exigence d’achèvement.' },
-              { pt: 'Disciplina estratégica exemplar: saber dizer «não» ao acessorio garante execução superior.', fr: 'Discipline stratégique exemplaire : savoir dire « non » à l’accessoire garantit une exécution supérieure.' },
+              { pt: '«Tudo é urgente e prioritário»: novos projetos lançados todas as semanas sem concluir os anteriores.', fr: '« Tout est urgent et prioritaire » : nouveaux projets lancés chaque semaine sans finir les précédents.' },
+              { pt: 'Mudança constante de prioridades conforme a última urgência ou visita da direção.', fr: 'Changement permanent de priorités au gré de la dernière urgence ou visite de direction.' },
+              { pt: 'Prioridades definidas no início do ano, mas dispersão progressiva ao longo dos meses.', fr: 'Priorités fixées en début d’année, mais dispersion progressive au fil des mois.' },
+              { pt: 'Máximo de 3 prioridades claras por área, revistas mensalmente com foco na conclusão.', fr: 'Maximum de 3 priorités claires par secteur, revues mensuellement avec exigence d’achèvement.' },
+              { pt: 'Disciplina estratégica exemplar: saber dizer «não» ao acessório garante execução superior.', fr: 'Discipline stratégique exemplaire : savoir dire « non » à l’accessoire garantit une exécution supérieure.' },
             ],
           },
           {
             id: 'L23',
-            principle: { pt: 'Eixo 5 • Coerencia entre Discurso e KPIs Diários', fr: 'Axe 5 • Cohérence Discours & KPI' },
+            principle: { pt: 'Eixo 5 • Coerência entre Discurso e KPIs Diários', fr: 'Axe 5 • Cohérence Discours & KPI' },
             text: {
-              pt: 'Existe coerencia total entre o discurso da direção (ex: «Segurança e Qualidade primeiro») e a pressao diária por volume?',
+              pt: 'Existe coerência total entre o discurso da direção (ex: «Segurança e Qualidade primeiro») e a pressão diária por volume?',
               fr: 'Existe-t-il une cohérence totale entre le discours de direction (ex : « Sécurité et Qualité d’abord ») et la pression quotidienne sur le volume ?',
             },
             action: {
-              pt: 'Auditar as decisões em momentos de tensao: garantir que parar uma linha por risco de segurança ou defeito e sempre apoiado pela direção.',
+              pt: 'Auditar as decisões em momentos de tensão: garantir que parar uma linha por risco de segurança ou defeito é sempre apoiado pela direção.',
               fr: 'Auditer les arbitrages sous tension : garantir qu’arrêter une ligne pour risque sécurité ou défaut est toujours soutenu par la direction.',
             },
             tool: 'Hoshin Kanri',
             options: [
-              { pt: 'Contradicao flagrante: fala-se de qualidade/segurança, mas exige-se expedir peças duvidosas no fim do mês.', fr: 'Contradiction flagrante : on prône la qualité/sécurité, mais on exige d’expédier des pièces douteuses en fin de mois.' },
+              { pt: 'Contradição flagrante: fala-se de qualidade/segurança, mas exige-se expedir peças duvidosas no fim do mês.', fr: 'Contradiction flagrante : on prône la qualité/sécurité, mais on exige d’expédier des pièces douteuses en fin de mois.' },
               { pt: 'Em momentos de atraso, os padrões de manutenção e qualidade são sacrificados pelo volume.', fr: 'En cas de retard, les standards de maintenance et qualité sont sacrifiés au profit du volume.' },
-              { pt: 'Coerencia mantida na segurança, mas ainda há pressao ambigua sobre produtividade vs. qualidade.', fr: 'Cohérence tenue sur la sécurité, mais pression encore ambiguë entre productivité et qualité.' },
+              { pt: 'Coerência mantida na segurança, mas ainda há pressão ambígua sobre produtividade vs. qualidade.', fr: 'Cohérence tenue sur la sécurité, mais pression encore ambiguë entre productivité et qualité.' },
               { pt: 'Hierarquia de valores respeitada na prática: segurança e qualidade prevalecem sempre sobre volume.', fr: 'Hiérarchie des valeurs respectée en pratique : sécurité et qualité priment toujours sur le volume.' },
-              { pt: 'Integridade cultural total: nenhuma pressao de curto prazo compromete os principios da empresa.', fr: 'Intégrité culturelle totale : aucune pression court terme ne compromet les principes de l’entreprise.' },
+              { pt: 'Integridade cultural total: nenhuma pressão de curto prazo compromete os princípios da empresa.', fr: 'Intégrité culturelle totale : aucune pression court terme ne compromet les principes de l’entreprise.' },
             ],
           },
           {
             id: 'L24',
-            principle: { pt: 'Eixo 5 • Transparência Economica & Desempenho', fr: 'Axe 5 • Transparence Économique' },
+            principle: { pt: 'Eixo 5 • Transparência Económica & Desempenho', fr: 'Axe 5 • Transparence Économique' },
             text: {
-              pt: 'Os resultados operacionais, custos de não-qualidade e desafios economicos são partilhados com transparência com as equipas?',
+              pt: 'Os resultados operacionais, custos de não-qualidade e desafios económicos são partilhados com transparência com as equipas?',
               fr: 'Les résultats opérationnels, coûts de non-qualité et enjeux économiques sont-ils partagés avec transparence aux équipes ?',
             },
             action: {
@@ -1163,10 +1191,10 @@
             tool: 'Gestão Visual SQCDP',
             options: [
               { pt: 'Opacidade total: colaboradores desconhecem completamente custos de refugo, clientes ou resultados.', fr: 'Opacité totale : les collaborateurs ignorent totalement coûts de rebuts, clients ou résultats.' },
-              { pt: 'Informacao partilhada apenas quando há mas noticias para pedir sacrificios.', fr: 'Information partagée uniquement lors de mauvaises nouvelles pour demander des efforts.' },
-              { pt: 'Comunicação trimestral global, mas sem traducao prática para a realidade de cada equipa.', fr: 'Communication trimestrielle globale, mais sans traduction concrète pour chaque équipe.' },
+              { pt: 'Informação partilhada apenas quando há más notícias para pedir sacrifícios.', fr: 'Information partagée uniquement lors de mauvaises nouvelles pour demander des efforts.' },
+              { pt: 'Comunicação trimestral global, mas sem tradução prática para a realidade de cada equipa.', fr: 'Communication trimestrielle globale, mais sans traduction concrète pour chaque équipe.' },
               { pt: 'Partilha regular e clara de desempenho, custos de perdas e feedback dos clientes nos rituais.', fr: 'Partage régulier et clair des performances, coûts des pertes et retours clients lors des rituels.' },
-              { pt: 'Transparência adulta e mobilizadora: equipas compreendem o negocio e celebram conquistas juntas.', fr: 'Transparence adulte et mobilisatrice : les équipes comprennent les enjeux et célèbrent les succès ensemble.' },
+              { pt: 'Transparência adulta e mobilizadora: equipas compreendem o negócio e celebram conquistas juntas.', fr: 'Transparence adulte et mobilisatrice : les équipes comprennent les enjeux et célèbrent les succès ensemble.' },
             ],
           },
           {
@@ -1184,24 +1212,24 @@
             options: [
               { pt: 'Guerra de silos: cada departamento protege os seus KPIs locais e culpa o setor vizinho.', fr: 'Guerre de silos : chaque service protège ses KPI locaux et rejette la faute sur le service voisin.' },
               { pt: 'Comunicação formal por emails defensivos («para ficar registado») em vez de resolver juntos.', fr: 'Communication formelle par emails défensifs (« pour laisser une trace ») au lieu de résoudre ensemble.' },
-              { pt: 'Boa relacao pessoal entre chefias, mas falta de processos transversais padronizados.', fr: 'Bonnes relations personnelles entre chefs, mais manque de processus transverses standardisés.' },
-              { pt: 'Objetivos partilhados entre funcoes e rituais transversais rapidos orientados ao fluxo.', fr: 'Objectifs partagés entre fonctions et rituels transverses rapides orientés flux.' },
-              { pt: 'Espirito de equipa única («One Team»): todas as areas colaboram sem barreiras para servir o cliente.', fr: 'Esprit d’équipe unique (« One Team ») : tous les services coopèrent sans barrière pour servir le client.' },
+              { pt: 'Boa relação pessoal entre chefias, mas falta de processos transversais padronizados.', fr: 'Bonnes relations personnelles entre chefs, mais manque de processus transverses standardisés.' },
+              { pt: 'Objetivos partilhados entre funções e rituais transversais rápidos orientados ao fluxo.', fr: 'Objectifs partagés entre fonctions et rituels transverses rapides orientés flux.' },
+              { pt: 'Espírito de equipa única («One Team»): todas as áreas colaboram sem barreiras para servir o cliente.', fr: 'Esprit d’équipe unique (« One Team ») : tous les services coopèrent sans barrière pour servir le client.' },
             ],
           },
         ],
       },
     ];
 
-    // Fichas tecnicas ferramentas Lideranca & Gemba
+    // Fichas técnicas ferramentas Liderança & Gemba
     const TOOLS_TECHNICAL_SPECS = {
       'Gemba Walk': {
         principleTag: { pt: 'Eixo 1 • Presença no Terreno', fr: 'Axe 1 • Présence Terrain' },
         title: 'Gemba Walk & Regra dos 3 Reais (Genchi Genbutsu)',
         pt: {
-          what: 'Ida estruturada e agendada dos lideres ao local onde o valor e criado para observar o processo real, ouvir os operadores e identificar entraves.',
-          when: 'Semanalmente em todos os níveis hierarquicos e imediatamente perante qualquer desvio crítico de segurança ou qualidade.',
-          impact: 'Substituir decisões baseadas em suposicoes por factos reais e demonstrar respeito visivel pelas equipas.',
+          what: 'Ida estruturada e agendada dos líderes ao local onde o valor é criado para observar o processo real, ouvir os operadores e identificar entraves.',
+          when: 'Semanalmente em todos os níveis hierárquicos e imediatamente perante qualquer desvio crítico de segurança ou qualidade.',
+          impact: 'Substituir decisões baseadas em suposições por factos reais e demonstrar respeito visível pelas equipas.',
         },
         fr: {
           what: 'Tournée structurée et planifiée des leaders là où la valeur est créée pour observer le processus réel, écouter les équipes et identifier les freins.',
@@ -1210,12 +1238,12 @@
         },
       },
       'Rituais AIC': {
-        principleTag: { pt: 'Eixo 2 • Animacao a Intervalo Curto', fr: 'Axe 2 • Animation à Intervalle Court' },
+        principleTag: { pt: 'Eixo 2 • Animação a Intervalo Curto', fr: 'Axe 2 • Animation à Intervalle Court' },
         title: 'Rituais AIC em Cascata (Top 5 / Top 15 / Top 30)',
         pt: {
-          what: 'Reuniões operacionais curtas, de pe e com hora fixa junto aos quadros visuais para analisar desvios do dia anterior e escalar bloqueios.',
-          when: 'Diariamente no arranque de cada turno ou manha (5 min na equipa, 15 min na area, 30 min na direção).',
-          impact: 'Acelerar a resolução de problemas no proprio dia e eliminar reuniões longas e improdutivas de gabinete.',
+          what: 'Reuniões operacionais curtas, de pé e com hora fixa junto aos quadros visuais para analisar desvios do dia anterior e escalar bloqueios.',
+          when: 'Diariamente no arranque de cada turno ou manhã (5 min na equipa, 15 min na área, 30 min na direção).',
+          impact: 'Acelerar a resolução de problemas no próprio dia e eliminar reuniões longas e improdutivas de gabinete.',
         },
         fr: {
           what: 'Points opérationnels courts, debout et à heure fixe devant les tableaux visuels pour traiter les écarts de la veille et escalader les blocages.',
@@ -1228,8 +1256,8 @@
         title: 'Quadro SQCDP & Regra dos 5 Segundos',
         pt: {
           what: 'Painel físico de equipa organizando Segurança, Qualidade, Custo, Prazo e Pessoas com indicadores simples Verde/Vermelho atualizados manualmente.',
-          when: 'Atualizado hora a hora ou turno a turno pela propria equipa e revisto em cada ritual AIC.',
-          impact: 'Tornar qualquer anormalidade visivel em menos de 5 segundos e disparar ações corretivas imediatas.',
+          when: 'Atualizado hora a hora ou turno a turno pela própria equipa e revisto em cada ritual AIC.',
+          impact: 'Tornar qualquer anormalidade visível em menos de 5 segundos e disparar ações corretivas imediatas.',
         },
         fr: {
           what: 'Tableau physique d’équipe structurant Sécurité, Qualité, Coût, Délai et Personnel avec codes simples Vert/Rouge renseignés manuellement.',
@@ -1241,9 +1269,9 @@
         principleTag: { pt: 'Eixo 3 • Resolução de Problemas', fr: 'Axe 3 • Résolution de Problèmes' },
         title: 'Análise 5 Porquês & Ciclo PDCA Padronizado',
         pt: {
-          what: 'Metodo prático de interrogacao sucessiva no terreno para identificar a causa raiz sistémica de um desvio e validar a eficácia da solucao a 30 dias.',
+          what: 'Método prático de interrogação sucessiva no terreno para identificar a causa raiz sistémica de um desvio e validar a eficácia da solução a 30 dias.',
           when: 'Sempre que um problema se repete ou ultrapassa o limiar definido no quadro SQCDP.',
-          impact: 'Erradicar o «modo bombeiro» e os remendos provisorios, garantindo que o mesmo problema não regressa.',
+          impact: 'Erradicar o «modo bombeiro» e os remendos provisórios, garantindo que o mesmo problema não regressa.',
         },
         fr: {
           what: 'Méthode pratique de questionnement successif sur le terrain pour identifier la cause racine systémique et vérifier le standard à 30 jours.',
@@ -1255,7 +1283,7 @@
         principleTag: { pt: 'Eixo 3 • Partilha Transversal', fr: 'Axe 3 • Partage Transverse' },
         title: 'Yokoten & Lição de Um Ponto (OPL)',
         pt: {
-          what: 'Ficha visual sintetica (1 pagina com foto/esquema) para replicar transversalmente uma boa prática ou prevenção de erro noutras linhas e turnos.',
+          what: 'Ficha visual sintética (1 página com foto/esquema) para replicar transversalmente uma boa prática ou prevenção de erro noutras linhas e turnos.',
           when: 'Após cada melhoria relevante ou resolução de falha que possa ocorrer em postos semelhantes.',
           impact: 'Multiplicar rapidamente os ganhos por toda a fábrica e acelerar a aprendizagem coletiva.',
         },
@@ -1266,12 +1294,12 @@
         },
       },
       'Matriz ILUO': {
-        principleTag: { pt: 'Eixo 4 • Polivalencia & Autonomia', fr: 'Axe 4 • Polyvalence & Autonomie' },
-        title: 'Matriz de Polivalencia ILUO & Formação TWI',
+        principleTag: { pt: 'Eixo 4 • Polivalência & Autonomia', fr: 'Axe 4 • Polyvalence & Autonomie' },
+        title: 'Matriz de Polivalência ILUO & Formação TWI',
         pt: {
-          what: 'Grelha visual que mapeia o dominio de cada colaborador por posto em 4 níveis: I (Iniciado), L (Limita-se a executar com apoio), U (Autónomo), O (Capaz de formar).',
-          when: 'Exposta no quadro da equipa e revista mensalmente para planear rotacoes e integração de novos colaboradores.',
-          impact: 'Eliminar a dependencia de pessoas unicas, absorver faltas sem perda de cadência e estruturar o onboarding.',
+          what: 'Grelha visual que mapeia o domínio de cada colaborador por posto em 4 níveis: I (Iniciado), L (Limita-se a executar com apoio), U (Autónomo), O (Capaz de formar).',
+          when: 'Exposta no quadro da equipa e revista mensalmente para planear rotações e integração de novos colaboradores.',
+          impact: 'Eliminar a dependência de pessoas únicas, absorver faltas sem perda de cadência e estruturar o onboarding.',
         },
         fr: {
           what: 'Grille visuelle cartographiant la maîtrise de chaque équipier par poste sur 4 niveaux : I (Initié), L (En cours), U (Autonome), O (Formateur).',
@@ -1283,9 +1311,9 @@
         principleTag: { pt: 'Eixo 4 • Liderança Coaching', fr: 'Axe 4 • Leadership Coaching' },
         title: 'Rotina de Coaching Toyota Kata',
         pt: {
-          what: 'Guiao estruturado de 5 perguntas abertas usado pelo gestor para desenvolver a capacidade analitica da equipa sem dar respostas prontas.',
-          when: 'Nas interacoes diárias de acompanhamento de melhorias e resolução de obstaculos no posto.',
-          impact: 'Transformar chefias diretivas em lideres-coaches e desenvolver autonomia real na linha de frente.',
+          what: 'Guião estruturado de 5 perguntas abertas usado pelo gestor para desenvolver a capacidade analítica da equipa sem dar respostas prontas.',
+          when: 'Nas interações diárias de acompanhamento de melhorias e resolução de obstáculos no posto.',
+          impact: 'Transformar chefias diretivas em líderes-coaches e desenvolver autonomia real na linha de frente.',
         },
         fr: {
           what: 'Trame structurée de 5 questions ouvertes utilisée par le manager pour développer l’autonomie analytique sans imposer la solution.',
@@ -1297,9 +1325,9 @@
         principleTag: { pt: 'Eixo 5 • Alinhamento Estratégico', fr: 'Axe 5 • Alignement Stratégique' },
         title: 'Desdobramento Hoshin Kanri & Foco em 3 Prioridades',
         pt: {
-          what: 'Metodo de desdobramento visual que liga as 3 prioridades estratégicas da empresa aos indicadores diários de cada equipa através de dialogo (Catchball).',
-          when: 'No planeamento anual e nas revisoes mensais de alinhamento entre direção, chefias e equipas.',
-          impact: 'Acabar com a dispersao de projetos e garantir que cada colaborador sabe como o seu trabalho contribui para o cliente.',
+          what: 'Método de desdobramento visual que liga as 3 prioridades estratégicas da empresa aos indicadores diários de cada equipa através de diálogo (Catchball).',
+          when: 'No planeamento anual e nas revisões mensais de alinhamento entre direção, chefias e equipas.',
+          impact: 'Acabar com a dispersão de projetos e garantir que cada colaborador sabe como o seu trabalho contribui para o cliente.',
         },
         fr: {
           what: 'Méthode de déploiement visuel reliant les 3 priorités stratégiques de l’entreprise aux indicateurs quotidiens de chaque équipe (Catchball).',
@@ -1338,16 +1366,16 @@
         navQuiz: '02. Questionário',
         navRadar: '03. Radar & Plano',
         backLink: 'Avaliações de Maturidade',
-        heroKicker: 'FERRAMENTA DE DIAGNOSTICO OPEX LEAN',
-        heroTitle: 'ESTILO DE GESTAO & CULTURA DE LIDERANCA',
-        heroDesc: 'Avaliação estruturada da postura de liderança no terreno (Gemba), animacao a intervalo curto (AIC), resolução de problemas na origem, autonomia das equipas (ILUO) e alinhamento estratégico. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
-        stat1: 'EIXOS LIDERANCA',
+        heroKicker: 'FERRAMENTA DE DIAGNÓSTICO OPEX LEAN',
+        heroTitle: 'ESTILO DE GESTÃO & CULTURA DE LIDERANÇA',
+        heroDesc: 'Avaliação estruturada da postura de liderança no terreno (Gemba), animação a intervalo curto (AIC), resolução de problemas na origem, autonomia das equipas (ILUO) e alinhamento estratégico. Receba um diagnóstico visual de 5 eixos, análise de gaps e plano de ação Gemba-First.',
+        stat1: 'EIXOS LIDERANÇA',
         stat2: 'PERGUNTAS',
-        stat3: 'DURACAO',
-        stat4: 'NIVEIS MATURIDADE',
+        stat3: 'DURAÇÃO',
+        stat4: 'NÍVEIS MATURIDADE',
         btnStart: 'Iniciar Diagnóstico (25 Perguntas)',
         btnDemo: 'Ver Exemplo Radar',
-        scaleHeader: 'ESCALA DE MATURIDADE GERENCIAL — NIVEIS 1 A 5',
+        scaleHeader: 'ESCALA DE MATURIDADE GERENCIAL — NÍVEIS 1 A 5',
         card1Title: 'Questionário',
         card1Desc: '25 comportamentos observáveis no terreno (5 perguntas por cada um dos 5 eixos de Liderança & Gemba). Para cada questão, selecione a afirmação de 1 a 5 que reflete a prática real.',
         card2Title: 'Pontuação',
@@ -1360,18 +1388,20 @@
         btnEditAnswers: '✎ Rever Respostas',
         radarCopyBtn: '📋 Copiar Resumo',
         radarPrintBtn: '🖨 Exportar / PDF',
-        globalScoreLabel: 'INDICE GLOBAL DE MATURIDADE',
+        globalScoreLabel: 'ÍNDICE GLOBAL DE MATURIDADE',
         legendOrg: 'A Sua Liderança',
         legendBench: 'Benchmark (3.50)',
         axesBreakdownTitle: 'Análise de Gaps nos 5 Eixos',
         axesAvgHint: 'Média de 5 perguntas / eixo',
-        roadmapKicker: 'ROTEIRO PRATICO GEMBA-FIRST',
+        roadmapKicker: 'ROTEIRO PRÁTICO GEMBA-FIRST',
         roadmapTitle: 'Plano de Ação Prioritário por Horizonte',
         toolHint: 'Clique nas ferramentas para ver a ficha prática',
-        drawerWhatLabel: 'O QUE E',
+        drawerWhatLabel: 'O QUE É',
         drawerWhenLabel: 'QUANDO APLICAR',
         drawerImpactLabel: 'IMPACTO NO TERRENO & P&L',
         drawerCloseBtn: 'Fechar',
+        contactStripPrompt: 'Partilhe este diagnóstico ou agende diretamente com Armandino Seixas:',
+        contactCalendarBtn: 'Calendário Direto',
       },
       fr: {
         navIntro: '01. Présentation',
@@ -1412,6 +1442,8 @@
         drawerWhenLabel: 'QUAND L’APPLIQUER',
         drawerImpactLabel: 'IMPACT TERRAIN & P&L',
         drawerCloseBtn: 'Fermer',
+        contactStripPrompt: 'Partagez ce diagnostic ou réservez directement avec Armandino Seixas :',
+        contactCalendarBtn: 'Agenda Direct',
       },
     };
 
@@ -1510,6 +1542,8 @@
 
       const btnPt = document.getElementById('btn-pt');
       const btnFr = document.getElementById('btn-fr');
+      if (btnPt) btnPt.setAttribute('aria-pressed', currentLang === 'pt' ? 'true' : 'false');
+      if (btnFr) btnFr.setAttribute('aria-pressed', currentLang === 'fr' ? 'true' : 'false');
       btnPt.className = lang === 'pt'
         ? 'px-2 py-1 rounded text-[11px] font-mono font-bold bg-brand-orange text-white transition cursor-pointer'
         : 'px-2 py-1 rounded text-[11px] font-mono font-bold text-gray-300 hover:text-white transition cursor-pointer';
@@ -1818,7 +1852,7 @@
           warningEl.classList.remove('hidden');
           if (warningText) {
             warningText.textContent = lang === 'pt'
-              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor minimo (1.00).`
+              ? `Respondeu a ${metrics.totalAnswered} de 25 perguntas. As perguntas pendentes assumem o valor mínimo (1.00).`
               : `Vous avez répondu à ${metrics.totalAnswered} sur 25 questions. Les questions en attente prennent la valeur minimale (1.00).`;
           }
         } else {
@@ -1827,7 +1861,7 @@
       }
 
       document.getElementById('res-global-score').textContent = metrics.globalScore.toFixed(2);
-      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NIVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
+      document.getElementById('res-level-badge').textContent = `${lang === 'pt' ? 'NÍVEL' : 'NIVEAU'} ${metrics.levelObj.level} — ${metrics.levelObj.name[lang].toUpperCase()}`;
       document.getElementById('res-level-summary').textContent = metrics.levelObj.description[lang];
 
       drawRadarChart(metrics.axisResults);
@@ -1908,8 +1942,8 @@
                   <p class="text-xs font-bold text-brand-charcoal leading-snug">${item.text[lang]}</p>
                   <p class="text-xs text-brand-slate leading-relaxed border-l-2 border-brand-orange pl-2">${item.action[lang]}</p>
                   <div class="pt-1">
-                    <button type="button" onclick="openToolDrawer('${item.tool}')" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
-                      ⚙ ${item.tool}
+                    <button type="button" data-tool-key="${escapeHtml(item.tool)}" onclick="openToolDrawer(this.getAttribute('data-tool-key'))" class="px-2 py-0.5 rounded bg-brand-charcoal hover:bg-brand-orange text-white font-mono text-[10px] font-bold transition cursor-pointer">
+                      ⚙ ${escapeHtml(item.tool)}
                     </button>
                   </div>
                 </div>
@@ -1918,6 +1952,8 @@
           </div>
         `).join('');
       }
+
+      updateContactLinks(metrics);
     }
 
     function selectAxisAndGo(idx) {
@@ -2004,11 +2040,18 @@
     }
 
     // =========================================================================
-    // MODAL FERRAMENTA LIDERANCA
+    // MODAL FERRAMENTA LIDERANÇA
     // =========================================================================
     function openToolDrawer(toolKey) {
       const spec = TOOLS_TECHNICAL_SPECS[toolKey];
       if (!spec) return;
+      const isEmbedded = document.documentElement.classList.contains('is-embedded') || (window.parent && window.parent !== window);
+      if (isEmbedded && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'OPEX_OPEN_TOOL_MODAL', toolKey, spec }, '*');
+          return;
+        } catch (e) {}
+      }
       const content = spec[currentLang];
       document.getElementById('drawer-principle-tag').textContent = spec.principleTag[currentLang];
       document.getElementById('drawer-tool-title').textContent = spec.title;
@@ -2016,6 +2059,7 @@
       document.getElementById('drawer-when-text').textContent = content.when;
       document.getElementById('drawer-impact-text').textContent = content.impact;
       document.getElementById('tool-drawer-overlay').classList.remove('hidden');
+      document.getElementById('drawer-close-x')?.focus();
     }
 
     function closeToolDrawer(event) {
@@ -2023,37 +2067,100 @@
       document.getElementById('tool-drawer-overlay').classList.add('hidden');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('tool-drawer-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          closeToolDrawer();
+        }
+      }
+    });
+
     // =========================================================================
-    // EXPORTACAO (COPIAR & PDF)
+    // EXPORTAÇÃO (COPIAR, CONTACTO & PDF)
     // =========================================================================
-    function copyReportSummary() {
+    function buildSummaryLines(metrics) {
       const lang = currentLang;
-      const metrics = computeMetrics();
-      const lines = [
-        `OPEX LEAN · ESTILO DE GESTAO & CULTURA DE LIDERANCA (opex-lean.eu)`,
-        `${lang === 'pt' ? 'Índice Global' : 'Índice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
+      return [
+        `OPEX LEAN · ${lang === 'pt' ? 'ESTILO DE GESTÃO & CULTURA DE LIDERANÇA' : 'STYLE DE MANAGEMENT & CULTURE MANAGÉRIALE'} (opex-lean.eu)`,
+        `${lang === 'pt' ? 'Índice Global' : 'Indice Global'}: ${metrics.globalScore.toFixed(2)} / 5.00 (${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]})`,
         '',
-        ...metrics.axisResults.map((a) => `- Eixo ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
+        ...metrics.axisResults.map((a) => `- ${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]}): ${a.score.toFixed(2)} / 5.00`),
         '',
         `${lang === 'pt' ? 'Top 3 Prioridades Gemba-First:' : 'Top 3 Priorités Gemba-First :'}`,
         ...metrics.priorities.slice(0, 3).map((p, i) => `${i + 1}. [${p.axisShort} · ${p.id}] ${p.action[lang]}`),
-      ];
+      ].join('\n');
+    }
 
+    function updateContactLinks(metrics) {
+      const lang = currentLang;
+      const summary = buildSummaryLines(metrics);
+      const subject = lang === 'pt'
+        ? `Diagnóstico Liderança & Gemba OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`
+        : `Diagnostic Leadership & Gemba OpEx Lean — ${metrics.globalScore.toFixed(2)}/5.00`;
+      const waEl = document.getElementById('contact-whatsapp-link');
+      const mailEl = document.getElementById('contact-email-link');
+      if (waEl) waEl.href = `https://wa.me/351912771681?text=${encodeURIComponent(summary)}`;
+      if (mailEl) mailEl.href = `mailto:geral@opex-lean.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+    }
+
+    function buildExportData(metrics) {
+      const lang = currentLang;
+      return {
+        title: lang === 'pt'
+          ? 'Estilo de Gestão & Cultura de Liderança'
+          : 'Style de Management & Culture Managériale',
+        subtitle: lang === 'pt'
+          ? 'Síntese Executiva & Plano de Ação Terreno'
+          : "Synthèse Exécutive & Plan d'Action Terrain",
+        globalScore: {
+          value: `${metrics.globalScore.toFixed(2)} / 5.00`,
+          label: lang === 'pt' ? 'ÍNDICE GLOBAL DE MATURIDADE' : 'INDICE GLOBAL DE MATURITÉ',
+          interpretation: `${lang === 'pt' ? 'Nível' : 'Niveau'} ${metrics.levelObj.level}: ${metrics.levelObj.name[lang]}`,
+        },
+        summaryText: metrics.levelObj.description[lang],
+        metrics: metrics.axisResults.map((a) => ({
+          label: `${lang === 'pt' ? 'Eixo' : 'Axe'} ${a.id} (${a.title[lang]})`,
+          value: `${a.score.toFixed(2)} / 5.00`,
+          max: 5,
+          percentage: (a.score / 5) * 100,
+        })),
+        recommendations: metrics.priorities.slice(0, 6).map(
+          (p) => `[${p.axisShort} · ${p.id}] ${p.action[lang]}`
+        ),
+        lang: lang === 'fr' ? 'fr-FR' : 'pt-PT',
+        fileNamePrefix: 'Leadership-Management',
+      };
+    }
+
+    function copyReportSummary(btn) {
+      const lang = currentLang;
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarCopyBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerCopy(targetBtn, buildExportData(metrics));
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
+        return;
+      }
       const ta = document.createElement('textarea');
-      ta.value = lines.join('\n');
+      ta.value = buildSummaryLines(metrics);
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
       document.body.appendChild(ta);
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(lang === 'pt' ? 'Resumo copiado!' : 'Résumé copié !');
+        showToast(lang === 'pt' ? '✓ Resumo copiado!' : '✓ Résumé copié !');
       } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function exportPrintableReport() {
-      window.print();
+    function exportPrintableReport(btn) {
+      const metrics = computeMetrics();
+      const targetBtn = btn || document.querySelector('[data-i18n="radarPrintBtn"]');
+      if (window.opexDiagnosticExport) {
+        window.opexDiagnosticExport.triggerPdf(targetBtn, buildExportData(metrics));
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
