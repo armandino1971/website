@@ -405,7 +405,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-opex-bg text-opex-dark">
+    <div className="min-h-screen flex flex-col bg-opex-bg text-opex-dark overflow-x-hidden max-w-full">
       <Navbar
         lang={lang}
         activeView={activeView}
@@ -470,12 +470,18 @@ export default function App() {
         onNavigate={(view) => handleNavigate(view)}
       />
 
-      <BackToTop
-        lang={lang}
-        bottomClassName={showCookieBanner ? 'bottom-60 sm:bottom-24' : 'bottom-20 sm:bottom-24'}
-      />
-
-      <FloatingWhatsApp lang={lang} cookieBannerVisible={showCookieBanner} />
+      <div
+        className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3 no-print pointer-events-none ${
+          showCookieBanner ? 'pb-40 sm:pb-0' : ''
+        }`}
+        style={{
+          right: 'max(1.25rem, env(safe-area-inset-right))',
+          bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
+        }}
+      >
+        <BackToTop lang={lang} />
+        <FloatingWhatsApp lang={lang} />
+      </div>
     </div>
   );
 }

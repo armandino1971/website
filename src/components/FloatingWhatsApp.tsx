@@ -3,10 +3,9 @@ import { WHATSAPP_NUMBER } from '../data/homeData';
 
 interface FloatingWhatsAppProps {
   lang: Language;
-  cookieBannerVisible?: boolean;
 }
 
-export function FloatingWhatsApp({ lang, cookieBannerVisible = false }: FloatingWhatsAppProps) {
+export function FloatingWhatsApp({ lang }: FloatingWhatsAppProps) {
   const label =
     lang === 'fr'
       ? 'Contacter Armandino sur WhatsApp'
@@ -23,14 +22,10 @@ export function FloatingWhatsApp({ lang, cookieBannerVisible = false }: Floating
   const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(prefilledText)}`;
 
   return (
-    <div
-      className={`fixed right-5 sm:right-6 z-40 no-print flex items-center gap-2.5 group transition-all ${
-        cookieBannerVisible ? 'bottom-44 sm:bottom-6' : 'bottom-5 sm:bottom-6'
-      }`}
-    >
+    <div className="relative flex items-center justify-end gap-2.5 group pointer-events-auto">
       <span
         aria-hidden="true"
-        className="hidden sm:inline-block pointer-events-none opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 px-3 py-1.5 rounded-lg bg-opex-dark text-white text-xs font-medium shadow-lg whitespace-nowrap border border-slate-700"
+        className="hidden sm:inline-block pointer-events-none opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 px-3 py-1.5 rounded-lg bg-opex-dark text-white text-xs font-medium shadow-lg max-w-[calc(100vw-2.5rem)] truncate border border-slate-700"
       >
         {shortTooltip}
       </span>
@@ -41,7 +36,7 @@ export function FloatingWhatsApp({ lang, cookieBannerVisible = false }: Floating
         rel="noopener noreferrer"
         aria-label={label}
         title={label}
-        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-opex-whatsapp hover:bg-opex-whatsapp-hover active:scale-95 text-white shadow-lg shadow-opex-dark/20 hover:shadow-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-opex-dark"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-opex-whatsapp hover:bg-opex-whatsapp-hover active:scale-95 text-white shadow-lg shadow-opex-dark/20 hover:shadow-xl flex items-center justify-center transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-opex-dark shrink-0"
       >
         <svg
           viewBox="0 0 32 32"
