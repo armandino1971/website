@@ -228,4 +228,166 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+
+  <!-- Páginas de Soluções e Dores Operacionais / Pages Douleur & Solutions Terrain -->
+
+  <!-- 01: Produtividade / Productivité -->
+  <url>
+    <loc>https://opex-lean.eu/produtividade</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/produtividade" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/productivite" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/produtividade" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/productivite</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/produtividade" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/productivite" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/produtividade" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 02: Gargalo de Produção / Goulot de Production -->
+  <url>
+    <loc>https://opex-lean.eu/gargalo-producao</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/gargalo-producao" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/goulot-production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/gargalo-producao" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/goulot-production</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/gargalo-producao" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/goulot-production" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/gargalo-producao" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 03: Reduzir Stocks & Tesouraria / Réduire les Stocks & Trésorerie -->
+  <url>
+    <loc>https://opex-lean.eu/reduzir-stocks</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/reduzir-stocks" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/reduire-stocks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/reduzir-stocks" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/reduire-stocks</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/reduzir-stocks" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/reduire-stocks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/reduzir-stocks" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 04: Prazos de Entrega / Délais de Livraison -->
+  <url>
+    <loc>https://opex-lean.eu/prazos-entrega</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/prazos-entrega" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/delais-livraison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/prazos-entrega" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/delais-livraison</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/prazos-entrega" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/delais-livraison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/prazos-entrega" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 05: Paragens Não Planeadas / Arrêts Non Planifiés -->
+  <url>
+    <loc>https://opex-lean.eu/paragens-nao-planeadas</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/paragens-nao-planeadas" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/arrets-non-planifies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/paragens-nao-planeadas" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/arrets-non-planifies</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/paragens-nao-planeadas" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/arrets-non-planifies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/paragens-nao-planeadas" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 06: Autonomia das Equipas / Autonomie des Équipes -->
+  <url>
+    <loc>https://opex-lean.eu/autonomia-equipas</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/autonomia-equipas" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/autonomie-equipes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/autonomia-equipas" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/autonomie-equipes</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/autonomia-equipas" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/autonomie-equipes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/autonomia-equipas" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 07: Trabalho em Silos / Travail en Silo -->
+  <url>
+    <loc>https://opex-lean.eu/trabalho-silos</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/trabalho-silos" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/travail-silo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/trabalho-silos" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/travail-silo</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/trabalho-silos" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/travail-silo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/trabalho-silos" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 08: Equipa Desmotivada / Équipe Démotivée -->
+  <url>
+    <loc>https://opex-lean.eu/equipa-desmotivada</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/equipa-desmotivada" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/equipe-demotivee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/equipa-desmotivada" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://opex-lean.eu/equipe-demotivee</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/equipa-desmotivada" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/equipe-demotivee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/equipa-desmotivada" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>
