@@ -49,6 +49,145 @@ const CASE_IMAGES = [
   '/src/assets/images/case_nutra_line_1795728320764.jpg',
 ];
 
+interface PainCardItem {
+  id: string;
+  image: string;
+  title: Record<Language, string>;
+  desc: Record<Language, string>;
+  link: Record<Language, string>;
+}
+
+const PAIN_CARDS: PainCardItem[] = [
+  {
+    id: 'produtividade',
+    image: '/img-produtividade.jpg',
+    title: {
+      pt: 'Produtividade',
+      fr: 'Productivité',
+    },
+    desc: {
+      pt: 'Elimine perdas de cadência, esperas e micro-paragens para libertar até +30% de capacidade sem novo CAPEX.',
+      fr: 'Éliminez les micro-arrêts, attentes et pertes de cadence pour récupérer jusqu’à +30 % de capacité sans CAPEX.',
+    },
+    link: {
+      pt: '/produtividade.html',
+      fr: '/productivite.html',
+    },
+  },
+  {
+    id: 'gargalo',
+    image: '/img-gargalo.jpg',
+    title: {
+      pt: 'Gargalo de produção',
+      fr: 'Goulot de production',
+    },
+    desc: {
+      pt: 'Identifique e desbloqueie o posto crítico que dita o ritmo de toda a fábrica sem recrutar nem investir.',
+      fr: "Identifiez et débloquez le poste critique qui cadence toute l'usine sans embaucher ni investir.",
+    },
+    link: {
+      pt: '/gargalo-producao.html',
+      fr: '/goulot-production.html',
+    },
+  },
+  {
+    id: 'stocks',
+    image: '/img-stocks.jpg',
+    title: {
+      pt: 'Stocks e tesouraria',
+      fr: 'Stocks et trésorerie',
+    },
+    desc: {
+      pt: 'Reduza o capital retido em stocks em até -35% protegendo integralmente a fiabilidade e o nível de serviço OTIF.',
+      fr: "Réduisez jusqu'à -35 % de capital immobilisé dans les stocks tout en sécurisant le taux de service OTIF.",
+    },
+    link: {
+      pt: '/reduzir-stocks.html',
+      fr: '/reduire-stocks.html',
+    },
+  },
+  {
+    id: 'prazos',
+    image: '/img-prazos.jpg',
+    title: {
+      pt: 'Prazos de entrega',
+      fr: 'Délais de livraison',
+    },
+    desc: {
+      pt: 'Encurte o lead time e acabe com as urgências diárias através de um fluxo puxado, nivelado e protegido.',
+      fr: 'Raccourcissez le lead time global et supprimez les commandes urgentes par un flux tiré, nivelé et protégé.',
+    },
+    link: {
+      pt: '/prazos-entrega.html',
+      fr: '/delais-livraison.html',
+    },
+  },
+  {
+    id: 'paragens',
+    image: '/img-paragens.jpg',
+    title: {
+      pt: 'Paragens não planeadas',
+      fr: 'Arrêts non planifiés',
+    },
+    desc: {
+      pt: 'Erradique as avarias repetitivas e faça a manutenção sair do modo bombeiro com padrões TPM no terreno.',
+      fr: 'Éradiquez les pannes répétitives et sortez la maintenance du mode pompier grâce aux standards TPM.',
+    },
+    link: {
+      pt: '/paragens-nao-planeadas.html',
+      fr: '/arrets-non-planifies.html',
+    },
+  },
+  {
+    id: 'autonomia',
+    image: '/img-autonomia.jpg',
+    title: {
+      pt: 'Autonomia das equipas',
+      fr: 'Autonomie des équipes',
+    },
+    desc: {
+      pt: 'Desenvolva a supervisão ativa e rituais no Gemba para reduzir a dependência direta das chefias.',
+      fr: "Installez la supervision active et des rituels terrain pour limiter la dépendance permanente aux chefs d'équipe.",
+    },
+    link: {
+      pt: '/autonomia-equipas.html',
+      fr: '/autonomie-equipes.html',
+    },
+  },
+  {
+    id: 'silos',
+    image: '/img-silos.jpg',
+    title: {
+      pt: 'Trabalho em silos',
+      fr: 'Travail en silo',
+    },
+    desc: {
+      pt: 'Alinhe produção, manutenção, qualidade e supply chain em torno dos mesmos 3 KPIs de terreno.',
+      fr: 'Alignez la production, la maintenance, la qualité et la supply chain autour des 3 mêmes KPI de performance.',
+    },
+    link: {
+      pt: '/trabalho-silos.html',
+      fr: '/travail-silo.html',
+    },
+  },
+  {
+    id: 'equipa-desmotivada',
+    image: '/img-equipa-desmotivada.jpg',
+    title: {
+      pt: 'Equipa desmotivada',
+      fr: 'Équipe démotivée',
+    },
+    desc: {
+      pt: 'Volte a envolver operadores e chefias com escuta no Gemba, resolução rápida e sem cultura de culpa.',
+      fr: "Remobilisez les opérateurs et chefs d'équipe grâce à l'écoute au Gemba, à l'action rapide et sans blâme.",
+    },
+    link: {
+      pt: '/equipa-desmotivada.html',
+      fr: '/equipe-demotivee.html',
+    },
+  },
+];
+
 function ResilientImage({
   src,
   alt,
@@ -471,6 +610,61 @@ export function HomeView({
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PAIN POINTS SECTION - Os vossos problemas no terreno / Vos problèmes terrain */}
+      <section id="problemas-terreno" className="py-20 lg:py-24 bg-opex-bg border-b border-slate-200 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12">
+            <p className="text-xs font-semibold uppercase tracking-wider text-opex-orange">
+              {lang === 'fr' ? 'DÉFIS OPÉRATIONNELS EN ATELIER' : 'DESAFIOS OPERACIONAIS NO TERRENO'}
+            </p>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-opex-dark mt-2 text-balance">
+              {lang === 'fr' ? 'Vos problèmes terrain' : 'Os vossos problemas no terreno'}
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 mt-3 leading-relaxed">
+              {lang === 'fr'
+                ? '0 slide, 100 % concret : découvrez nos démarches chirurgicales pour débloquer la performance sur vos postes critiques.'
+                : '0 slides, 100 % prático: conheça a nossa abordagem cirúrgica para desbloquear a performance nos seus postos críticos.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PAIN_CARDS.map((card) => (
+              <a
+                key={card.id}
+                href={card.link[lang]}
+                className="bg-white rounded-xl border border-slate-200 hover:border-opex-orange hover:shadow-lg transition-all overflow-hidden flex flex-col group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-opex-orange"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-200 relative">
+                  <img
+                    src={card.image}
+                    alt={card.title[lang]}
+                    width={600}
+                    height={375}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-display font-extrabold text-lg text-opex-dark group-hover:text-opex-orange transition-colors mb-2 leading-snug">
+                      {card.title[lang]}
+                    </h3>
+                    <p className="text-xs sm:text-[13.5px] text-slate-600 leading-relaxed mb-4">
+                      {card.desc[lang]}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-opex-orange group-hover:text-opex-orange-hover transition-colors pt-1">
+                    <span>{lang === 'fr' ? 'Découvrir la démarche' : 'Ver abordagem no terreno'}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>

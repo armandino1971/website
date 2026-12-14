@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Réduire les stocks et libérer la trésorerie sans dégrader le service | OpEx Lean</title>
+  <meta name="description" content="Réduire les stocks industriels et le BFR: diagnostic de 15 jours, -35% de capital immobilisé, 3 KPI et garantie de 50% au jour 90.">
+  <link rel="canonical" href="https://opex-lean.eu/reduire-stocks.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/reduzir-stocks.html">
+  <link rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/reduire-stocks.html">
+  <link rel="alternate" hreflang="x-default" href="https://opex-lean.eu/reduzir-stocks.html">
+  <link rel="icon" type="image/png" href="/assets/aistudio/logo-opex-lean_d2b62a02.png">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpEx Lean">
+  <meta property="og:title" content="Réduire les stocks et libérer la trésorerie sans dégrader le service | OpEx Lean">
+  <meta property="og:description" content="Réduire les stocks industriels et le BFR: diagnostic de 15 jours, -35% de capital immobilisé, 3 KPI et garantie de 50% au jour 90.">
+  <meta property="og:url" content="https://opex-lean.eu/reduire-stocks.html">
+  <meta property="og:image" content="https://opex-lean.eu/img-stocks.jpg">
+  <meta property="og:locale" content="fr_FR">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+:root {
+  --orange: #D75700;
+  --orange-hover: #C24E00;
+  --orange-light: #FFF5EE;
+  --ink: #1E2229;
+  --ink-light: #2A303C;
+  --grey: #424B5A;
+  --grey-light: #64748B;
+  --bg: #EEEEEE;
+  --card: #171D26;
+  --line: #D5D8DE;
+  --line-light: #E2E8F0;
+  --whatsapp: #25D366;
+  --whatsapp-hover: #1EBE5D;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media (min-width: 640px) { .wrap { padding: 0 32px; } }
+@media (min-width: 1024px) { .wrap { padding: 0 48px; } }
+
+/* HEADER & NAVBAR */
+header {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-light);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.logo img {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+.logo .lean {
+  color: var(--orange);
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 16px;
+}
+nav a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+nav a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+nav a.hot {
+  color: var(--orange);
+  font-weight: 700;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.lang {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F5F9;
+  border: 1px solid var(--line-light);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang a {
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #64748B;
+  transition: all 0.15s ease;
+}
+.lang a.on {
+  background: var(--ink);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--orange);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 13px 24px;
+  font-size: 15px;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 1px 3px rgba(215,87,0,0.25);
+  cursor: pointer;
+  border: none;
+}
+.btn:hover {
+  background: var(--orange-hover);
+}
+.btn.header {
+  padding: 8px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  nav { display: none; }
+}
+@media (max-width: 640px) {
+  .btn.header { display: none; }
+}
+
+/* HERO SECTION */
+.hero {
+  padding: 56px 0 64px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  h1 { font-size: 50px; }
+}
+h1 .o, h2.sec .o, .final h2 .o, .cta h2 .o {
+  color: var(--orange);
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--grey);
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+.checks {
+  list-style: none;
+  margin-top: 20px;
+}
+.checks li {
+  display: flex;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--grey);
+  margin-bottom: 14px;
+  max-width: 740px;
+}
+.checks b {
+  color: var(--ink);
+}
+.checks .ck {
+  color: var(--orange);
+  font-weight: 800;
+  flex: none;
+  font-size: 17px;
+}
+
+/* DARK COMMITMENT CARD */
+.dark-card {
+  background: var(--card);
+  border-radius: 20px;
+  color: #FFFFFF;
+  box-shadow: 0 24px 50px rgba(23,32,43,0.22);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.dark-card-media {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 2px solid var(--orange);
+}
+.dark-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dark-card-content {
+  padding: 28px 32px 14px;
+}
+.dark-card small {
+  display: block;
+  color: var(--orange);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.dark-card h2 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+.stat {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  align-items: start;
+}
+.stat .num {
+  color: var(--orange);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.stat h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #FFFFFF;
+}
+.stat p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #B9C2CC;
+}
+
+/* CONTENT SECTIONS */
+section.block {
+  padding: 68px 0;
+}
+section.white {
+  background: #FFFFFF;
+}
+.kicker {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+h2.sec {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  max-width: 880px;
+  color: var(--ink);
+}
+@media (min-width: 768px) {
+  h2.sec { font-size: 38px; }
+}
+.sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--grey);
+  max-width: 820px;
+  margin-bottom: 38px;
+}
+
+/* CARDS GRID */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .cards { grid-template-columns: 1fr; }
+}
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+section.white .card {
+  background: var(--bg);
+  border-color: #E2E8F0;
+}
+.card .n {
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--grey);
+}
+.card p + p {
+  margin-top: 12px;
+}
+.card p.levier {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+section.white .card p.levier {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+}
+.card p.levier b {
+  color: var(--ink);
+}
+
+/* STEPS / METHODOLOGY */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .steps { grid-template-columns: 1fr; }
+}
+.step {
+  background: var(--card);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 34px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.step .when {
+  color: var(--orange);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.step h3 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+}
+.step p, .step li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #C4CDD6;
+}
+.step ul {
+  list-style: none;
+  margin-top: 16px;
+}
+.step li {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.step .ck {
+  color: var(--orange);
+  font-weight: 800;
+  flex: none;
+}
+
+/* GUARANTEE BOX */
+.guarantee {
+  margin-top: 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .guarantee {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px;
+  }
+}
+.guarantee .big {
+  color: var(--orange);
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.guarantee h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.guarantee p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--grey);
+}
+
+/* REAL CASE BOX */
+.case {
+  background: var(--card);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 38px 42px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 36px;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+@media (max-width: 640px) {
+  .case {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 22px;
+  }
+}
+.case .num {
+  color: var(--orange);
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.case h3 {
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #FFFFFF;
+}
+.case p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #C4CDD6;
+  max-width: 860px;
+}
+
+/* FAQ ACCORDIONS */
+.faq {
+  display: grid;
+  gap: 14px;
+  max-width: 960px;
+}
+.faq details {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 24px;
+  transition: all 0.2s ease;
+}
+.faq details[open] {
+  border-color: var(--orange);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+.faq summary {
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 20px;
+  margin-left: 16px;
+  transition: transform 0.2s ease;
+}
+.faq details[open] summary::after {
+  content: "−";
+}
+.faq p {
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--grey);
+}
+
+.btn.white { background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,0.05); } .btn.white:hover { background: #F8FAFC; border-color: #CBD5E1; } /* FINAL CTA */
+.final, .cta {
+  background: var(--card);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 54px 36px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(23,32,43,0.2);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.final h2, .cta h2 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+}
+.final p, .cta p {
+  font-size: 17px;
+  color: #CBD5E1;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+.slogan {
+  margin-top: 26px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  letter-spacing: 0.02em;
+}
+
+/* FOOTER */
+.site-footer {
+  background: #1E2229;
+  color: #CBD5E1;
+  border-top: 1px solid #334155;
+  padding: 56px 0 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 36px;
+}
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+.footer-desc {
+  font-size: 13.5px;
+  color: #94A3B8;
+  line-height: 1.6;
+  margin: 14px 0 16px;
+}
+.footer-col h4 {
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.footer-col ul {
+  list-style: none;
+}
+.footer-col li {
+  font-size: 13.5px;
+  color: #94A3B8;
+  margin-bottom: 9px;
+  line-height: 1.5;
+}
+.footer-col a {
+  color: #94A3B8;
+  transition: color 0.15s ease;
+}
+.footer-col a:hover {
+  color: #FFFFFF;
+}
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-socials a {
+  display: inline-flex;
+  transition: opacity 0.15s ease;
+}
+.footer-socials a:hover {
+  opacity: 0.85;
+}
+.footer-seo {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 36px;
+  padding-top: 20px;
+  font-size: 12px;
+  color: #64748B;
+  line-height: 1.6;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 16px;
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #64748B;
+}
+.footer-legal {
+  display: flex;
+  gap: 18px;
+}
+.footer-legal a:hover {
+  color: #FFFFFF;
+}
+
+/* FLOATING BUTTONS */
+.floating-group {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+.btn-float-top {
+  pointer-events: auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #FFFFFF;
+  border: 1px solid #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-float-top:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+.btn-float-wa {
+  pointer-events: auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(37,211,102,0.35);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-float-wa:hover {
+  background: var(--whatsapp-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37,211,102,0.45);
+}
+</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Réduire les stocks et libérer la trésorerie sans dégrader le service | OpEx Lean",
+    "provider": {
+      "@type": "Organization",
+      "name": "OpEx Lean",
+      "url": "https://opex-lean.eu/"
+    },
+    "areaServed": ["PT", "FR"],
+    "description": "Réduire les stocks industriels et le BFR: diagnostic de 15 jours, -35% de capital immobilisé, 3 KPI et garantie de 50% au jour 90."
+  }
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="wrap header-in">
+      <a class="logo" href="https://opex-lean.eu/?lang=fr">
+        <picture>
+          <source srcset="/assets/aistudio/logo-opex-lean_d2b62a02.webp" type="image/webp">
+          <img src="/assets/aistudio/logo-opex-lean_d2b62a02.png" alt="OpEx Lean" width="38" height="38" decoding="async">
+        </picture>
+        <span>OpEx <span class="lean">Lean</span></span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <a href="https://opex-lean.eu/?lang=fr#abordagem">Approche</a>
+        <a href="https://opex-lean.eu/?lang=fr#metodologia">Méthodologie</a>
+        <a href="https://opex-lean.eu/?lang=fr#casos">Cas Réels</a>
+        <a href="https://opex-lean.eu/?view=founder&lang=fr">Direction Exécutive</a>
+        <a class="hot" href="https://opex-lean.eu/?view=hub&lang=fr">Auto diagnostics</a>
+        <a href="https://opex-lean.eu/?lang=fr#simulador">Vos Gains Potentiels</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Sélecteur de langue">
+          <a class="" href="/reduzir-stocks.html">PT-PT</a>
+          <a class="on" href="/reduire-stocks.html">FR</a>
+        </div>
+        <a class="btn header" href="https://opex-lean.eu/?lang=fr#diagnostico">
+          Diagnostic Opérationnel
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN BODY -->
+  <main id="top">
+    <section class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Stocks · Trésorerie · Flux</p>
+<h1>Réduire les stocks et libérer la trésorerie <span class="o">sans dégrader le service.</span></h1>
+<p class="lead">Un magasin plein et, malgré tout, des ruptures sur les références qui comptent. Le problème n'est presque jamais un manque de stock : c'est trop de stock au mauvais endroit, acheté trop tôt, en lots trop gros, pour compenser un flux que personne ne voit de bout en bout. Nous traitons la cause sur le terrain, sans couper à l'aveugle ni mettre le service client en danger.</p>
+<ul class="checks"><li><span class="ck">✓</span><span><b>Diagnostic terrain en 15 jours :</b> photographie réelle des stocks, des lots et des flux, avec vos équipes.</span></li><li><span class="ck">✓</span><span><b>Plan de 90 jours :</b> baisse progressive du capital immobilisé, en protégeant les références critiques.</span></li><li><span class="ck">✓</span><span><b>Engagement contractuel :</b> 3 KPI convenus avec vous et garantie de remboursement de 50% au jour 90 s'ils ne sont pas atteints.</span></li></ul>
+<p class="slogan">Vos résultats sont nos engagements — 0 slides. 100% terrain.</p>
+</div>
+<aside class="dark-card">
+  <div class="dark-card-media">
+    <img src="/img-stocks.jpg" alt="Gestion et réduction des stocks en atelier industriel" class="dark-card-img" width="800" height="450" loading="eager" decoding="async">
+  </div>
+  <div class="dark-card-content">
+    
+<div class="cap"><small>Résultats visibles en 90 jours</small><h2>Ce qui change dans votre exploitation</h2></div>
+<div class="stat"><div class="num">+30%</div><div><h3>Productivité et OEE</h3><p>Capacité cachée récupérée sur les goulots, sans investissement lourd.</p></div></div><div class="stat"><div class="num">-35%</div><div><h3>Capital immobilisé</h3><p>Réduction des stocks et des en-cours, en maintenant la fiabilité de livraison.</p></div></div><div class="stat"><div class="num">50%</div><div><h3>Garantie au jour 90</h3><p>Remboursement de 50% des honoraires si les 3 KPI contractuels ne sont pas atteints.</p></div></div>
+
+  </div>
+</aside>
+</div></section>
+<section class="block white"><div class="wrap"><p class="kicker">Symptômes</p><h2 class="sec">Vous reconnaissez votre usine <span class="o">dans ce portrait ?</span></h2><p class="sub">Ces signes apparaissent presque toujours ensemble. Chacun, isolé, semble un simple désagrément ; ensemble, ils montrent que le stock paie pour des problèmes de flux, de planification et de règles d'achat que plus personne ne remet en question.</p><div class="cards"><article class="card"><h3>Magasin plein, ligne arrêtée</h3><p>Des palettes partout, des allées encombrées, un stock de produits finis qui gonfle, mais la production s'arrête faute d'une référence bon marché. L'argent est immobilisé là où il ne sert pas et manque là où il bloque.</p></article><article class="card"><h3>Ruptures et urgences permanentes</h3><p>Achats urgents, transports spéciaux et heures supplémentaires sont devenus la routine. Chaque urgence sauve la journée et désorganise la semaine suivante, parce que personne ne traite la raison qui l'a provoquée.</p></article><article class="card"><h3>Des obsolètes que personne n'assume</h3><p>Des références arrêtées depuis des mois ou des années restent sur les étagères et au bilan. Sans règle de sortie ni responsable clair, l'obsolète s'accumule et cache le stock utile au milieu du bruit.</p></article><article class="card"><h3>Trésorerie tendue malgré des ventes saines</h3><p>Le chiffre d'affaires progresse, mais la caisse ne suit pas. Le besoin en fonds de roulement absorbe la croissance : on achète plus tôt, on produit en lots plus gros et on attend plus longtemps pour transformer le stock en argent.</p></article><article class="card"><h3>Des inventaires qui ne tombent jamais juste</h3><p>Le système annonce une quantité, l'étagère en montre une autre et personne ne sait à laquelle se fier. Sans fiabilité d'inventaire, chaque décision d'achat ou de production naît avec une marge de sécurité supplémentaire, et le stock grossit pour compenser la méfiance envers les données.</p></article></div></div></section>
+<section class="block"><div class="wrap"><p class="kicker">Causes</p><h2 class="sec">Le stock ne grossit pas par accident. <span class="o">Il grossit par système.</span></h2><p class="sub">Ce n'est presque jamais la mauvaise décision d'une seule personne. C'est le résultat logique de règles anciennes : lots minimums élevés, délais fournisseurs mal connus, prévisions que personne ne révise et peur de manquer le client. Changer les règles change le niveau de stock.</p><div class="cards"><article class="card"><h3>Des lots trop gros</h3><p>Des temps de changement longs poussent aux grandes séries. Chaque grande série remplit le magasin d'une référence et laisse les autres attendre, ce qui impose davantage de stock de sécurité partout.</p></article><article class="card"><h3>Stocks de sécurité sans calcul</h3><p>Des niveaux définis par habitude ou par peur, identiques pour les références stables et pour les références erratiques. Sans segmentation ABC/XYZ, on protège tout de la même façon et on paie cette protection en capital dormant.</p></article><article class="card"><h3>Planification déconnectée du terrain</h3><p>Le plan naît dans le système, mais la réalité de la ligne, des pannes et des fournisseurs vit ailleurs. Quand le plan n'est pas crédible, chaque service crée son propre coussin de stock.</p></article><article class="card"><h3>Achats en quantité, pas en flux</h3><p>Les remises sur volume et les commandes groupées ressemblent à une économie sur le prix unitaire et coûtent cher en stockage, en obsolescence et en trésorerie. Le coût total est rarement calculé jusqu'au bout.</p></article><article class="card"><h3>Personne n'est propriétaire du niveau de stock</h3><p>Les achats sont jugés sur le prix, la production sur l'utilisation des machines et le commerce sur la disponibilité. Sans responsable du capital immobilisé total, chaque service optimise son indicateur et le stock hérite de la somme de toutes les protections.</p></article></div></div></section>
+<section class="block white"><div class="wrap"><p class="kicker">Méthode</p><h2 class="sec">15 jours pour voir clair. <span class="o">90 jours pour libérer la trésorerie.</span></h2><p class="sub">Nous travaillons au Gemba, avec vos équipes, sans arrêter la production et sans exiger de nouveau logiciel. D'abord nous mesurons où l'argent dort et pourquoi ; ensuite nous réduisons par étapes, référence par référence, toujours avec le niveau de service sous contrôle.</p><div class="steps"><article class="step"><div class="n">Jours 1 à 15</div><h3>Diagnostic</h3><p>Nous cartographions le flux réel, segmentons les références, mesurons la couverture et les obsolètes, et identifions les lots et les règles qui génèrent du stock. À la fin, nous convenons avec vous de 3 KPI mesurables pour le jour 90.</p></article><article class="step"><div class="n">Jours 16 à 45</div><h3>Stabilisation</h3><p>Nous ajustons les stocks de sécurité par segment, attaquons les temps de changement qui forcent les gros lots et installons des rituels courts de suivi. Les premières références commencent à baisser sans ruptures.</p></article><article class="step"><div class="n">Jours 46 à 75</div><h3>Flux tiré</h3><p>Nous introduisons des signaux de réapprovisionnement simples et visuels là où ils ont du sens, nivelons la planification et traitons les fournisseurs critiques. Le stock répond alors à la consommation réelle, pas à la peur.</p></article><article class="step"><div class="n">Jours 76 à 90</div><h3>Consolidation</h3><p>Nous validons les 3 KPI avec vous, transférons les règles et les rituels aux équipes internes et laissons un plan de continuité. Si les KPI convenus ne sont pas atteints, la garantie de 50% s'applique.</p></article></div></div></section>
+
+<section class="block white"><div class="wrap"><p class="kicker">Questions fréquentes</p><h2 class="sec">Ce que les dirigeants <span class="o">nous demandent</span></h2><p class="sub">Des réponses directes, sans détour. Le reste, nous le voyons ensemble, sur le terrain, avec vos chiffres réels.</p><div class="faq"><article><h3>Réduire le stock ne va-t-il pas provoquer des ruptures ?</h3><p>Non, si la réduction se fait par segment et par cause. Nous protégeons les références critiques, calculons le stock de sécurité avec des données réelles et ne baissons que là où le flux est déjà stabilisé. Couper le même pourcentage partout, voilà ce qui crée des ruptures.</p></article><article><h3>Faut-il acheter un logiciel ou des machines ?</h3><p>Non. Nous commençons par le management visuel, des règles simples de réapprovisionnement, la réduction des temps de changement et des rituels de suivi. Un investissement seulement si le diagnostic prouve, chiffres à l'appui, qu'il se rembourse.</p></article><article><h3>En combien de temps voit-on la trésorerie libérée ?</h3><p>Les premières références baissent dès les premières semaines, à mesure que les lots et les niveaux de sécurité sont corrigés. Le résultat consolidé, mesuré sur les 3 KPI convenus, se valide au jour 90.</p></article><article><h3>Comment fonctionne la garantie de 50% ?</h3><p>À la fin du diagnostic de 15 jours, nous définissons avec vous 3 KPI mesurables. Si au jour 90 les objectifs convenus ne sont pas atteints, nous remboursons 50% des honoraires. C'est écrit au contrat, sans petites lignes.</p></article><article><h3>En combien de temps le magasin devient-il plus léger ?</h3><p>Sur les références à rotation rapide, la différence se voit en quelques semaines, car les nouveaux niveaux de réapprovisionnement agissent dès le cycle suivant. Sur les références lentes et les obsolètes, le travail est affaire de décision et de sortie organisée : nous définissons des règles claires, des responsables et des échéances, pour que le capital dormant ne s'accumule pas à nouveau en silence après notre départ. L'objectif au jour 90 n'est pas un magasin vide le jour de la photo, c'est un système de règles qui maintient le stock au bon niveau, semaine après semaine, avec vos équipes aux commandes des rituels.</p></article></div></div></section>
+
+    
+    <!-- OTHER PAIN POINTS SECTION -->
+    <section class="block white" id="outros-desafios">
+      <div class="wrap">
+        <div class="kicker">Autres problèmes terrain</div>
+        <h2 class="sec">Autres défis résolus <span class="o">au Gemba</span></h2>
+        <p class="sub">Découvrez nos démarches de terrain pour les 7 autres problématiques de productivité, maintenance et supply chain.</p>
+        <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px;">
+        <a href="/productivite.html" class="card" style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:inherit; overflow:hidden; padding:0; border-radius:14px; border:1px solid var(--line); background:#FFFFFF; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+          <div style="width:100%; aspect-ratio:16/9; overflow:hidden; background:#F1F5F9; border-bottom:1px solid var(--line);">
+            <img src="/img-produtividade.jpg" alt="Productivité" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" decoding="async">
+          </div>
+          <div style="padding:20px 22px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800; color:var(--ink); margin-bottom:8px; line-height:1.3;">Productivité</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:var(--grey); margin-bottom:16px;">Éliminez les micro-arrêts, attentes et pertes de cadence pour récupérer jusqu’à +30 % de capacité sans CAPEX.</p>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--orange); padding-top:4px;">
+              <span>Découvrir la démarche</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="/goulot-production.html" class="card" style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:inherit; overflow:hidden; padding:0; border-radius:14px; border:1px solid var(--line); background:#FFFFFF; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+          <div style="width:100%; aspect-ratio:16/9; overflow:hidden; background:#F1F5F9; border-bottom:1px solid var(--line);">
+            <img src="/img-gargalo.jpg" alt="Goulot de production" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" decoding="async">
+          </div>
+          <div style="padding:20px 22px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800; color:var(--ink); margin-bottom:8px; line-height:1.3;">Goulot de production</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:var(--grey); margin-bottom:16px;">Identifiez et débloquez le poste critique qui cadence toute l'usine sans embaucher ni investir.</p>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--orange); padding-top:4px;">
+              <span>Découvrir la démarche</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="/delais-livraison.html" class="card" style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:inherit; overflow:hidden; padding:0; border-radius:14px; border:1px solid var(--line); background:#FFFFFF; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+          <div style="width:100%; aspect-ratio:16/9; overflow:hidden; background:#F1F5F9; border-bottom:1px solid var(--line);">
+            <img src="/img-prazos.jpg" alt="Délais de livraison" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" decoding="async">
+          </div>
+          <div style="padding:20px 22px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800; color:var(--ink); margin-bottom:8px; line-height:1.3;">Délais de livraison</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:var(--grey); margin-bottom:16px;">Raccourcissez le lead time global et supprimez les commandes urgentes par un flux tiré, nivelé et protégé.</p>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--orange); padding-top:4px;">
+              <span>Découvrir la démarche</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="/arrets-non-planifies.html" class="card" style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:inherit; overflow:hidden; padding:0; border-radius:14px; border:1px solid var(--line); background:#FFFFFF; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+          <div style="width:100%; aspect-ratio:16/9; overflow:hidden; background:#F1F5F9; border-bottom:1px solid var(--line);">
+            <img src="/img-paragens.jpg" alt="Arrêts non planifiés" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" decoding="async">
+          </div>
+          <div style="padding:20px 22px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800; color:var(--ink); margin-bottom:8px; line-height:1.3;">Arrêts non planifiés</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:var(--grey); margin-bottom:16px;">Éradiquez les pannes répétitives et sortez la maintenance du mode pompier grâce aux standards TPM.</p>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--orange); padding-top:4px;">
+              <span>Découvrir la démarche</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="/autonomie-equipes.html" class="card" style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:inherit; overflow:hidden; padding:0; border-radius:14px; border:1px solid var(--line); background:#FFFFFF; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+          <div style="width:100%; aspect-ratio:16/9; overflow:hidden; background:#F1F5F9; border-bottom:1px solid var(--line);">
+            <img src="/img-autonomia.jpg" alt="Autonomie des équipes" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" decoding="async">
+          </div>
+          <div style="padding:20px 22px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800; color:var(--ink); margin-bottom:8px; line-height:1.3;">Autonomie des équipes</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:var(--grey); margin-bottom:16px;">Installez la supervision active et des rituels terrain pour limiter la dépendance permanente aux chefs d'équipe.</p>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--orange); padding-top:4px;">
+              <span>Découvrir la démarche</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="/travail-silo.html" class="card" style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:inherit; overflow:hidden; padding:0; border-radius:14px; border:1px solid var(--line); background:#FFFFFF; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+          <div style="width:100%; aspect-ratio:16/9; overflow:hidden; background:#F1F5F9; border-bottom:1px solid var(--line);">
+            <img src="/img-silos.jpg" alt="Travail en silo" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" decoding="async">
+          </div>
+          <div style="padding:20px 22px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800; color:var(--ink); margin-bottom:8px; line-height:1.3;">Travail en silo</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:var(--grey); margin-bottom:16px;">Alignez la production, la maintenance, la qualité et la supply chain autour des 3 mêmes KPI de performance.</p>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--orange); padding-top:4px;">
+              <span>Découvrir la démarche</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="/equipe-demotivee.html" class="card" style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:inherit; overflow:hidden; padding:0; border-radius:14px; border:1px solid var(--line); background:#FFFFFF; transition:transform 0.2s ease, box-shadow 0.2s ease;">
+          <div style="width:100%; aspect-ratio:16/9; overflow:hidden; background:#F1F5F9; border-bottom:1px solid var(--line);">
+            <img src="/img-equipa-desmotivada.jpg" alt="Équipe démotivée" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" decoding="async">
+          </div>
+          <div style="padding:20px 22px 18px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800; color:var(--ink); margin-bottom:8px; line-height:1.3;">Équipe démotivée</h3>
+              <p style="font-size:13.5px; line-height:1.55; color:var(--grey); margin-bottom:16px;">Remobilisez les opérateurs et chefs d'équipe grâce à l'écoute au Gemba, à l'action rapide et sans blâme.</p>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--orange); padding-top:4px;">
+              <span>Découvrir la démarche</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="contacto"><div class="wrap"><div class="cta">
+<div><h2>Commencez par une conversation gratuite de 20 minutes.</h2><p>Sans engagement et sans présentation commerciale. Décrivez-nous votre situation : nous vous dirons franchement si nous pouvons aider, où dort probablement l'argent et quelle serait la première étape sur le terrain. Si vous préférez, nous faisons une première visite au Gemba.</p></div>
+<div><a class="btn" href="https://wa.me/351912771681?text=Bonjour%20Armandino%2C%20je%20souhaite%20une%20conversation%20gratuite%20de%2020%20minutes." target="_blank" rel="noopener">Demander la conversation gratuite</a></div>
+</div><div class="slogan">Vos résultats sont nos engagements. 0 slides. 100 % terrain.</div></div></section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="https://opex-lean.eu/?lang=fr" style="color:#FFFFFF;">
+            <picture>
+              <source srcset="/assets/aistudio/logo-opex-lean_d2b62a02.webp" type="image/webp">
+              <img src="/assets/aistudio/logo-opex-lean_d2b62a02.png" alt="OpEx Lean" width="36" height="36" loading="lazy" decoding="async">
+            </picture>
+            <span>OpEx <span class="lean">Lean</span></span>
+          </a>
+          <p class="footer-desc">Excellence Opérationnelle, Lean Terrain, Supply Chain & Management de Transition en France, au Portugal et en Europe. 0 Slide · 100 % Terrain · Garantie J90.</p>
+          <div class="lang" style="margin-top:4px;">
+            <a class="" href="/reduzir-stocks.html">PT-PT</a>
+            <a class="on" href="/reduire-stocks.html">FR</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="https://opex-lean.eu/?lang=fr#top">Accueil</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#abordagem">Approche</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#metodologia">Méthodologie</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#casos">Cas Réels</a></li>
+            <li><a href="https://opex-lean.eu/?view=founder&lang=fr" style="color:var(--orange);font-weight:600;">Direction Exécutive</a></li>
+            <li><a href="https://opex-lean.eu/?view=hub&lang=fr" style="color:var(--orange);font-weight:600;">Auto diagnostics</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#simulador">Vos Gains Potentiels</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#ferramentas">73 Fiches Terrain</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#casos">Témoignages</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#diagnostico">Diagnostic Opérationnel</a></li>
+            <li><a href="https://opex-lean.eu/?lang=fr#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Zones d’Intervention</h4>
+          <ul>
+            <li>France (National)</li>
+            <li>Portugal (Lisbonne, Porto, Centre)</li>
+            <li>Europe & Espagne</li>
+            <li>Mobilité 100 % Terrain</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Direct</h4>
+          <div class="footer-socials">
+            <a href="https://wa.me/351912771681?text=Bonjour%20Armandino%2C%20je%20souhaite%20%C3%A9changer%20sur%20l%E2%80%99Excellence%20Op%C3%A9rationnelle%20et%20le%20Lean%20dans%20mon%20entreprise." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: +351 912 771 681" title="WhatsApp: +351 912 771 681">
+              <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#25D366"/><path fill="#FFFFFF" d="M16.004 5.2c-5.958 0-10.8 4.842-10.8 10.8 0 1.904.499 3.764 1.446 5.403L5.2 26.8l5.524-1.448a10.75 10.75 0 0 0 5.28 1.38h.005c5.954 0 10.795-4.842 10.795-10.8 0-2.885-1.124-5.597-3.164-7.638A10.73 10.73 0 0 0 16.004 5.2Zm6.291 15.385c-.265.746-1.539 1.426-2.133 1.512-.543.079-1.23.113-1.984-.127-.459-.145-1.046-.34-1.799-.666-3.166-1.367-5.233-4.558-5.392-4.77-.159-.213-1.287-1.713-1.287-3.267 0-1.554.815-2.319 1.104-2.636.29-.315.633-.395.842-.395.21 0 .422.002.606.012.194.01.454-.074.71.542.263.634.896 2.189.976 2.347.079.159.131.343.027.554-.105.212-.159.342-.316.528-.158.184-.332.412-.474.553-.158.159-.324.33-.138.647.184.315.818 1.35 1.758 2.189 1.208 1.076 2.226 1.41 2.541 1.569.316.159.501.132.685-.079.184-.211.792-.923 1.003-1.239.21-.315.422-.263.71-.158.29.106 1.844.871 2.16 1.028.316.158.527.237.606.369.079.132.079.765-.186 1.51Z"/></svg>
+            </a>
+            <a href="mailto:geral@opex-lean.eu" aria-label="Email: geral@opex-lean.eu" title="Email: geral@opex-lean.eu">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#D75700"/><path fill="#FFFFFF" d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11Zm2.2.5 5.8 4.35L17.8 7H6.2Zm12.3 1.6-5.92 4.44a1 1 0 0 1-1.16 0L5.5 8.6V17.5c0 .28.22.5.5.5h12c.28 0 .5-.22.5-.5V8.6Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — OpEx Lean" title="LinkedIn — OpEx Lean">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#FFFFFF" d="M8.05 18.5H5.35V9.8h2.7v8.7ZM6.7 8.62a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12ZM19 18.5h-2.7v-4.23c0-1.01-.02-2.31-1.4-2.31-1.41 0-1.62 1.1-1.62 2.24v4.3h-2.7V9.8h2.59v1.19h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.24 1.8 3.24 4.13v4.78Z"/></svg>
+            </a>
+          </div>
+          <ul style="margin-top:14px;">
+            <li>
+              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Diagnostic%20Op%C3%A9rationnel%20OpEx%20Lean&add=geral@opex-lean.eu" target="_blank" rel="noopener noreferrer" style="color:var(--orange);font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                <span>📅</span>
+                <span>Planifier une réunion de 30 minutes</span>
+              </a>
+            </li>
+            <li style="margin-top:8px;">Oeiras / Lisbonne · Portugal</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-seo">
+        <p>OPEX Lean · Conseil Exécutif en Excellence Opérationnelle, Lean Management Gemba, Réduction des Coûts, Achats & Supply Chain et Management de Transition (FR / PT-PT).</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 OpEx Lean (opex-lean.eu). Tous direitos réservés.</p>
+        <div class="footer-legal">
+          <a href="https://opex-lean.eu/?view=privacy&lang=fr">Confidentialité & RGPD</a>
+          <span style="color:#64748B;">Gestion des Cookies</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <div class="floating-group" style="position:fixed; right:max(1.25rem, env(safe-area-inset-right)); bottom:max(1.25rem, env(safe-area-inset-bottom)); z-index:99; display:flex; flex-direction:column; align-items:flex-end; gap:12px; pointer-events:none;">
+    <button type="button" class="btn-float-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut" title="Retour en haut">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <a class="btn-float-wa" href="https://wa.me/351912771681?text=Bonjour%20Armandino%2C%20je%20souhaite%20%C3%A9changer%20sur%20l%E2%80%99Excellence%20Op%C3%A9rationnelle%20et%20le%20Lean%20dans%20mon%20entreprise." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="Contacter Armandino sur WhatsApp">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.058 0-12.8 5.742-12.8 12.8 0 2.256.592 4.46 1.714 6.404L3.2 28.8l6.548-1.716a12.74 12.74 0 0 0 6.256 1.636h.006c7.056 0 12.794-5.742 12.794-12.8 0-3.42-1.332-6.634-3.75-9.052A12.72 12.72 0 0 0 16.004 3.2Zm7.456 18.234c-.314.884-1.824 1.69-2.528 1.792-.644.094-1.458.134-2.352-.15-.544-.172-1.24-.404-2.132-.79-3.752-1.62-6.202-5.402-6.39-5.654-.188-.252-1.526-2.03-1.526-3.872 0-1.842.966-2.748 1.308-3.124.344-.374.75-.468.998-.468.25 0 .5.002.718.014.23.012.538-.088.842.642.312.752 1.062 2.594 1.156 2.782.094.188.156.406.032.656-.124.252-.188.406-.374.626-.188.218-.394.488-.562.656-.188.188-.384.39-.164.766.218.374.97 1.6 2.084 2.594 1.432 1.276 2.638 1.672 3.012 1.86.374.188.594.156.812-.094.218-.25.938-1.094 1.188-1.468.25-.374.5-.312.842-.188.344.126 2.186 1.032 2.56 1.218.374.188.624.282.718.438.094.156.094.906-.22 1.79Z"/></svg>
+    </a>
+  </div>
+</body>
+</html>
