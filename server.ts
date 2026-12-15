@@ -247,6 +247,8 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    app.use(express.static(publicDir, { extensions: ['html'], index: false }));
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -255,7 +257,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { extensions: ['html'] }));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.resolve(distDir, 'index.html'));
     });

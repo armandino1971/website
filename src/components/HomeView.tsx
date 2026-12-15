@@ -1,4 +1,4 @@
-import { FormEvent, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { FormEvent, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,15 +17,13 @@ import {
 } from 'lucide-react';
 import { AppView, DiagnosticSubmission, Language } from '../types';
 import { useModalA11y } from '../utils/useModalA11y';
+import { lazyWithRetry } from '../utils/lazyWithRetry';
+import { ErrorBoundary } from './ErrorBoundary';
+import { CashTrsSimulator } from './CashTrsSimulator';
+import { Fiches73Section } from './Fiches73Section';
 
-const ToolsCatalogModal = lazy(() =>
+const ToolsCatalogModal = lazyWithRetry(() =>
   import('./ToolsCatalogModal').then((m) => ({ default: m.ToolsCatalogModal }))
-);
-const Fiches73Section = lazy(() =>
-  import('./Fiches73Section').then((m) => ({ default: m.Fiches73Section }))
-);
-const CashTrsSimulator = lazy(() =>
-  import('./CashTrsSimulator').then((m) => ({ default: m.CashTrsSimulator }))
 );
 import {
   CALENDAR_CONTACT_URL,
@@ -70,8 +68,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: 'Éliminez les micro-arrêts, attentes et pertes de cadence pour récupérer jusqu’à +30 % de capacité sans CAPEX.',
     },
     link: {
-      pt: '/produtividade.html',
-      fr: '/productivite.html',
+      pt: '/produtividade',
+      fr: '/productivite',
     },
   },
   {
@@ -86,8 +84,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: "Identifiez et débloquez le poste critique qui cadence toute l'usine sans embaucher ni investir.",
     },
     link: {
-      pt: '/gargalo-producao.html',
-      fr: '/goulot-production.html',
+      pt: '/gargalo-producao',
+      fr: '/goulot-production',
     },
   },
   {
@@ -102,8 +100,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: "Réduisez jusqu'à -35 % de capital immobilisé dans les stocks tout en sécurisant le taux de service OTIF.",
     },
     link: {
-      pt: '/reduzir-stocks.html',
-      fr: '/reduire-stocks.html',
+      pt: '/reduzir-stocks',
+      fr: '/reduire-stocks',
     },
   },
   {
@@ -118,8 +116,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: 'Raccourcissez le lead time global et supprimez les commandes urgentes par un flux tiré, nivelé et protégé.',
     },
     link: {
-      pt: '/prazos-entrega.html',
-      fr: '/delais-livraison.html',
+      pt: '/prazos-entrega',
+      fr: '/delais-livraison',
     },
   },
   {
@@ -134,8 +132,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: 'Éradiquez les pannes répétitives et sortez la maintenance du mode pompier grâce aux standards TPM.',
     },
     link: {
-      pt: '/paragens-nao-planeadas.html',
-      fr: '/arrets-non-planifies.html',
+      pt: '/paragens-nao-planeadas',
+      fr: '/arrets-non-planifies',
     },
   },
   {
@@ -150,8 +148,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: "Installez la supervision active et des rituels terrain pour limiter la dépendance permanente aux chefs d'équipe.",
     },
     link: {
-      pt: '/autonomia-equipas.html',
-      fr: '/autonomie-equipes.html',
+      pt: '/autonomia-equipas',
+      fr: '/autonomie-equipes',
     },
   },
   {
@@ -166,8 +164,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: 'Alignez la production, la maintenance, la qualité et la supply chain autour des 3 mêmes KPI de performance.',
     },
     link: {
-      pt: '/trabalho-silos.html',
-      fr: '/travail-silo.html',
+      pt: '/trabalho-silos',
+      fr: '/travail-silo',
     },
   },
   {
@@ -182,8 +180,8 @@ const PAIN_CARDS: PainCardItem[] = [
       fr: "Remobilisez les opérateurs et chefs d'équipe grâce à l'écoute au Gemba, à l'action rapide et sans blâme.",
     },
     link: {
-      pt: '/equipa-desmotivada.html',
-      fr: '/equipe-demotivee.html',
+      pt: '/equipa-desmotivada',
+      fr: '/equipe-demotivee',
     },
   },
 ];
@@ -1264,24 +1262,10 @@ export function HomeView({
       </section>
 
       {/* 5. INTERACTIVE CASH & TRS (OEE) FINANCIAL SIMULATOR */}
-      <Suspense
-        fallback={
-          <section
-            id="roi"
-            className="py-16 lg:py-20 bg-opex-bg border-b border-slate-200 scroll-mt-20"
-            aria-busy="true"
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="h-72 rounded-2xl bg-white border border-slate-200 animate-pulse" />
-            </div>
-          </section>
-        }
-      >
-        <CashTrsSimulator
-          lang={lang}
-          onTransferToDiagnostic={handleTransferRoiToForm}
-        />
-      </Suspense>
+      <CashTrsSimulator
+        lang={lang}
+        onTransferToDiagnostic={handleTransferRoiToForm}
+      />
 
       {/* 6. DIAGNOSTIC TOOLS HUB INVITATION (AUTO-ÉVALUATION BEFORE 73 FICHES) */}
       <section
@@ -1391,47 +1375,33 @@ export function HomeView({
       </section>
 
       {/* 7. 73 ILLUSTRATED FIELD SHEETS (FICHES TERRAIN) */}
-      <Suspense
-        fallback={
-          <section
-            id="ferramentas"
-            className="py-16 lg:py-20 bg-white border-b border-slate-200 scroll-mt-20"
-            aria-busy="true"
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="h-72 rounded-2xl bg-opex-bg border border-slate-200 animate-pulse" />
-            </div>
-          </section>
-        }
-      >
-        <Fiches73Section
-          lang={lang}
-          onChangeLang={onChangeLang}
-          kicker={t.toolsSection.kicker}
-          title={t.toolsSection.title}
-          subtitle={t.toolsSection.subtitle}
-          openCatalogBtn={t.toolsSection.openCatalogBtn}
-          openDiagnosticBtn={t.toolsSection.openDiagnosticBtn}
-          onOpenFullCatalog={() => setCatalogOpen(true)}
-          onOpenPrinciples={() => onNavigate('hub')}
-          onDeployFiche={(ficheTitle) => {
-            const prefix =
-              lang === 'fr'
-                ? `[Fiche terrain ciblée : ${ficheTitle}] `
-                : `[Ficha de terreno selecionada: ${ficheTitle}] `;
-            setFormState((prev) => ({
-              ...prev,
-              notes: prev.notes.includes(ficheTitle) ? prev.notes : `${prefix}${prev.notes}`,
-            }));
-            setTransferNotice(
-              lang === 'fr'
-                ? `Fiche terrain « ${ficheTitle} » ajoutée à votre demande.`
-                : `Ficha de terreno "${ficheTitle}" adicionada ao seu pedido.`
-            );
-            onNavigate('home', 'diagnostico');
-          }}
-        />
-      </Suspense>
+      <Fiches73Section
+        lang={lang}
+        onChangeLang={onChangeLang}
+        kicker={t.toolsSection.kicker}
+        title={t.toolsSection.title}
+        subtitle={t.toolsSection.subtitle}
+        openCatalogBtn={t.toolsSection.openCatalogBtn}
+        openDiagnosticBtn={t.toolsSection.openDiagnosticBtn}
+        onOpenFullCatalog={() => setCatalogOpen(true)}
+        onOpenPrinciples={() => onNavigate('hub')}
+        onDeployFiche={(ficheTitle) => {
+          const prefix =
+            lang === 'fr'
+              ? `[Fiche terrain ciblée : ${ficheTitle}] `
+              : `[Ficha de terreno selecionada: ${ficheTitle}] `;
+          setFormState((prev) => ({
+            ...prev,
+            notes: prev.notes.includes(ficheTitle) ? prev.notes : `${prefix}${prev.notes}`,
+          }));
+          setTransferNotice(
+            lang === 'fr'
+              ? `Fiche terrain « ${ficheTitle} » ajoutée à votre demande.`
+              : `Ficha de terreno "${ficheTitle}" adicionada ao seu pedido.`
+          );
+          onNavigate('home', 'diagnostico');
+        }}
+      />
 
       {/* Lean Success Story Deep-Dive Modal */}
       {selectedCaseIdx !== null && t.cases.items[selectedCaseIdx] && (() => {
@@ -1620,31 +1590,33 @@ export function HomeView({
       })()}
 
       {catalogOpen && (
-        <Suspense fallback={null}>
-          <ToolsCatalogModal
-            open={catalogOpen}
-            lang={lang}
-            onChangeLang={onChangeLang}
-            onClose={() => setCatalogOpen(false)}
-            onDeployTool={(toolTitle) => {
-              setCatalogOpen(false);
-              const prefix =
-                lang === 'fr'
-                  ? `[Fiche terrain ciblée : ${toolTitle}] `
-                  : `[Ficha de terreno selecionada: ${toolTitle}] `;
-              setFormState((prev) => ({
-                ...prev,
-                notes: prev.notes.includes(toolTitle) ? prev.notes : `${prefix}${prev.notes}`,
-              }));
-              setTransferNotice(
-                lang === 'fr'
-                  ? `Fiche terrain « ${toolTitle} » ajoutée à votre demande.`
-                  : `Ficha de terreno "${toolTitle}" adicionada ao seu pedido.`
-              );
-              onNavigate('home', 'diagnostico');
-            }}
-          />
-        </Suspense>
+        <ErrorBoundary lang={lang} onReset={() => setCatalogOpen(false)}>
+          <Suspense fallback={null}>
+            <ToolsCatalogModal
+              open={catalogOpen}
+              lang={lang}
+              onChangeLang={onChangeLang}
+              onClose={() => setCatalogOpen(false)}
+              onDeployTool={(toolTitle) => {
+                setCatalogOpen(false);
+                const prefix =
+                  lang === 'fr'
+                    ? `[Fiche terrain ciblée : ${toolTitle}] `
+                    : `[Ficha de terreno selecionada: ${toolTitle}] `;
+                setFormState((prev) => ({
+                  ...prev,
+                  notes: prev.notes.includes(toolTitle) ? prev.notes : `${prefix}${prev.notes}`,
+                }));
+                setTransferNotice(
+                  lang === 'fr'
+                    ? `Fiche terrain « ${toolTitle} » ajoutée à votre demande.`
+                    : `Ficha de terreno "${toolTitle}" adicionada ao seu pedido.`
+                );
+                onNavigate('home', 'diagnostico');
+              }}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
 
       {/* 8. DIAGNOSTIC FORM & FAQ */}

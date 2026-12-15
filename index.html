@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt" class="scroll-smooth overflow-x-hidden max-w-full">
+<html lang="pt-PT" class="scroll-smooth overflow-x-hidden max-w-full">
   <head>
     <meta charset="UTF-8" />
     <script>
@@ -62,8 +62,8 @@
     />
 
     <link id="canonical-link" rel="canonical" href="https://opex-lean.eu/" />
-    <link id="hreflang-pt" rel="alternate" hreflang="pt" href="https://opex-lean.eu/" />
-    <link id="hreflang-fr" rel="alternate" hreflang="fr" href="https://opex-lean.eu/?lang=fr" />
+    <link id="hreflang-pt" rel="alternate" hreflang="pt-PT" href="https://opex-lean.eu/" />
+    <link id="hreflang-fr" rel="alternate" hreflang="fr-FR" href="https://opex-lean.eu/?lang=fr" />
     <link id="hreflang-default" rel="alternate" hreflang="x-default" href="https://opex-lean.eu/" />
 
     <!-- OpenGraph Social Cards -->
@@ -80,9 +80,9 @@
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="OPEX Lean — Consultoria em Lean Management e Excelência Operacional" />
+    <meta id="og-image-alt" property="og:image:alt" content="OPEX Lean — Consultoria em Lean Management e Excelência Operacional" />
     <meta id="og-locale" property="og:locale" content="pt_PT" />
-    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta id="og-locale-alt" property="og:locale:alternate" content="fr_FR" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -106,7 +106,7 @@
     />
 
     <!-- Schema.org Structured Data (WebSite, ProfessionalService, Person, WebApplication, FAQPage, BreadcrumbList) -->
-    <script type="application/ld+json">
+    <script id="structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -114,7 +114,7 @@
             "@type": "WebSite",
             "@id": "https://opex-lean.eu/#website",
             "url": "https://opex-lean.eu/",
-            "name": "OpEx Lean",
+            "name": "OPEX Lean",
             "description": "Lean Management, excelência operacional e gestão de transição em Portugal e França.",
             "inLanguage": ["pt-PT", "fr-FR"],
             "publisher": { "@id": "https://opex-lean.eu/#organization" }
@@ -125,11 +125,12 @@
             "name": "OPEX Lean — Consultoria Lean Management & Excellence Opérationnelle",
             "alternateName": [
               "OPEX Lean",
+              "OpEx Lean",
               "Armandino Seixas"
             ],
             "url": "https://opex-lean.eu/",
             "logo": "https://opex-lean.eu/assets/aistudio/logo-opex-lean_d2b62a02.png",
-            "image": "https://opex-lean.eu/assets/aistudio/armandino_3d0f8cc6.png",
+            "image": "https://opex-lean.eu/src/assets/images/hero_gemba_factory_1795511926506.jpg",
             "telephone": "+351912771681",
             "email": "geral@opex-lean.eu",
             "priceRange": "$$",
@@ -161,44 +162,6 @@
               "addressCountry": "PT"
             },
             "founder": { "@id": "https://opex-lean.eu/#founder" },
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": "Serviços de Consultoria Lean, Rentabilidade & Direção de Transição",
-              "itemListElement": [
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Conversa Executiva (20 min) & Visita Gemba Inicial (2h Gratuita)",
-                    "description": "Qualificação rápida sem compromisso para avaliar o potencial de ganho e preparar o diagnóstico operacional de 15 dias no terreno."
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Diagnóstico Flash no Terreno (15 Dias) & Contrato 3 KPI",
-                    "description": "Imersão física no Gemba (VSM, cronometragem real e identificação de gargalos) com entrega ao D15 de um contrato quantificado sobre 3 KPI-alvo."
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Transformação Lean & Ganhos de EBITDA em 90 Dias (Garantia 50%)",
-                    "description": "Implementação no terreno (90% Gemba) de 5S, rituais SQCDP, Kaizen, SMED e supervisão ativa com garantia contratual de reembolso de 50% aos 90 dias."
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Direção de Transição (Gap Management) & Compras / Supply Chain",
-                    "description": "Direção operacional interina de unidade ou compras para estabilização de P&L, reestruturação ágil e gestão da mudança em Portugal, França e Europa."
-                  }
-                }
-              ]
-            },
             "knowsAbout": [
               "Conseil en Lean Management",
               "Excellence Opérationnelle",
@@ -215,7 +178,8 @@
             "@type": "Person",
             "@id": "https://opex-lean.eu/#founder",
             "name": "Armandino Seixas",
-            "jobTitle": "Fundador OpEx Lean · Ex-DG, DRH & Diretor de Compras · Lean Six Sigma Green Belt",
+            "jobTitle": "Consultor Sénior em Excelência Operacional, Lean Management & Transição — Fundador da OPEX Lean",
+            "image": "https://opex-lean.eu/assets/aistudio/armandino_3d0f8cc6.png",
             "url": "https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/",
             "sameAs": [
               "https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/"
@@ -224,11 +188,12 @@
           },
           {
             "@type": "WebApplication",
-            "name": "OpEx Lean — Hub de Diagnósticos, Simulador Cash & TRS e Matriz 6 Eixos",
+            "@id": "https://opex-lean.eu/?view=hub#webapp",
+            "name": "OpEx Lean — Hub de Ferramentas de Diagnóstico",
             "url": "https://opex-lean.eu/?view=hub",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "All",
-            "description": "Suite gratuita bilingue (PT/FR) com 6 auditorias de maturidade operacional (Lean, Liderança, Planeamento, Compras, Manutenção TPM & TRS, Qualidade), Simulador Cash & TRS e 73 Fichas Técnicas de Terreno.",
+            "description": "Aceda aos 6 diagnósticos OpEx Lean: Maturidade Lean, Liderança, Planeamento, Compras, Manutenção TPM & TRS, Qualidade Terreno & CNQ.",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -237,69 +202,54 @@
           },
           {
             "@type": "FAQPage",
+            "inLanguage": "pt-PT",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Qual é a diferença entre a conversa inicial gratuita (20 min / visita 2h) e o Diagnóstico Flash de 15 dias?",
+                "name": "Como funciona na prática a cláusula contratual de 50% ao Dia 90?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "A conversa executiva de 20 minutos (ou visita Gemba inicial de 2h) é gratuita e sem compromisso: serve para validar prioridades e elegibilidade. O Diagnóstico Flash no Terreno (Dias 1 a 15) é a primeira fase operacional da missão, com observação física, cronometragem real e contrato de 3 KPI-alvo ao 15.º dia."
+                  "text": "Nos primeiros 15 dias definimos e validamos com a Direção e o Controlo de Gestão 3 KPIs objetivos e auditáveis (ex.: OEE da linha gargalo, Lead Time ou redução de valor de stock e OTIF). Se ao Dia 90 as metas acordadas não forem alcançadas, reembolsamos ou abatem-se contratualmente 50% dos honorários da missão."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Em quanto tempo surgem os primeiros resultados e qual é o retorno sobre o investimento (ROI)?",
+                "name": "É necessário investir em novas máquinas ou software caro (MES/ERP)?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "As primeiras vitórias rápidas (eliminação de irritantes, organização 5S, rituais SQCDP) surgem entre a 2.ª e a 4.ª semana. Os ganhos consolidados de produtividade, prazos e EBITDA validam-se aos 90 dias, com retorno médio histórico de 1:3 a 12 meses."
+                  "text": "Não. A nossa regra base é extrair primeiro entre +15% e +30% de capacidade oculta e tesouraria dos ativos atuais (redução de trocas SMED, eliminação de micro-paragens, re-slotting de armazém e gestão visual física) antes de recomendar qualquer CAPEX."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Como funciona exatamente a garantia contratual de reembolso de 50 %?",
+                "name": "O trabalho é feito à distância ou presencialmente no chão de fábrica?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Ao 15.º dia do diagnóstico inicial no terreno, definimos 3 KPI mensuráveis sobre base histórica (produtividade, nível de serviço/prazos, margem/custos). Se aos 90 dias os objetivos acordados não forem atingidos por nossa responsabilidade, reembolsamos 50 % dos honorários."
+                  "text": "A presença é no terreno (Gemba) junto às linhas, armazéns e equipas em Portugal, França e projetos internacionais. Passamos mais de 85% do tempo na oficina ou armazém com operadores e chefias, não encerrados em gabinetes."
                 }
               },
               {
                 "@type": "Question",
-                "name": "É necessário comprar software (ERP/MES) ou máquinas caras (CAPEX)?",
+                "name": "Em quanto tempo se observam os primeiros resultados?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Não. Priorizamos sempre a melhoria direta da margem e fluidez dos fluxos existentes através de gestão visual física (quadros SQCDP), balanceamento de postos, SMED e eliminação de esperas antes de qualquer investimento CAPEX."
+                  "text": "Os primeiros Quick Wins operacionais (organização de fluxos, rituais AIC diários, eliminação de bloqueios evidentes) surgem logo nas duas primeiras semanas. Os impactos consolidados em produtividade, OTIF e libertação de caixa consolidam-se entre os 45 e os 90 dias."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Como garantem que as mudanças não regridem após a conclusão da missão?",
+                "name": "Como garantem que as equipas mantêm os resultados após a vossa saída?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Passamos 90 % do tempo junto às equipas no terreno, formando os supervisores em supervisão ativa, rituais diários de 15 minutos, resolução de problemas A3 e auditorias Gemba semanais conduzidas pela própria liderança interna."
+                  "text": "Nunca executamos «no lugar» da equipa interna de forma isolada. Formamos os supervisores no posto de trabalho em supervisão ativa, construímos padrões visuais simples com os operadores e transferimos rituais SQCDP diários e auditorias curtas antes de fechar a missão."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Qual é o tempo exigido à Direção-Geral durante os 90 dias?",
+                "name": "Também assumem missões de Gap Management / Direção Interina?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Apenas 15 a 30 minutos semanais no terreno e uma revisão periódica sobre a folha de rota dos 3 KPI, libertando a agenda executiva das reuniões de crise."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "O Lean aplica-se apenas a fábricas ou também a Serviços, Logística e Compras?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Aplica-se a toda a cadeia de valor: adaptamos o VSM, Kanban e os rituais de gestão visual a logística, compras, retalho, banca, RH e administração de vendas (Lean Services), gerando 30 % a 50 % de redução nos prazos internos."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Em que países atuam e em que consiste a Direção de Transição?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Atuamos diretamente no terreno em Portugal, França e Europa, em português ou francês. Em Direção de Transição (Gap Management), assumimos operacionalmente a direção de unidade, operações ou compras até estabilizar o P&L e recrutar/formar o sucessor."
+                  "text": "Sim. Em casos de ausência súbita, reestruturação urgente ou arranque de unidade, assumimos rapidamente funções executivas de Direção de Operações, Unidade Industrial, Supply Chain ou Compras garantindo continuidade imediata e preparação da sucessão."
                 }
               }
             ]
@@ -322,19 +272,313 @@
               {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Fundador · Armandino Seixas",
+                "name": "Direção Executiva · Armandino Seixas",
                 "item": "https://opex-lean.eu/?view=founder"
               },
               {
                 "@type": "ListItem",
                 "position": 4,
-                "name": "Autodiagnóstico 6 Eixos & Evolução Temporal",
+                "name": "Autodiagnóstico 6 Eixos & 73 Fichas",
                 "item": "https://opex-lean.eu/?view=principles"
               }
             ]
           }
         ]
       }
+    </script>
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          var rawLang = (params.get('lang') || '').toLowerCase();
+          var isFr = rawLang === 'fr' || rawLang === 'fr-fr';
+          var rawView = (params.get('view') || '').toLowerCase();
+          var view = 'home';
+          if (rawView === 'founder' || rawView === 'fondateur' || rawView === 'fundador') view = 'founder';
+          else if (rawView === 'hub' || rawView === 'outils' || rawView === 'diagnosticos' || rawView === 'diagnostics') view = 'hub';
+          else if (rawView === 'principles' || rawView === 'autodiagnostico' || rawView === '9-principios' || rawView === 'diagnostic' || rawView === 'diagnostico') view = 'principles';
+          else if (rawView === 'privacy' || rawView === 'privacidade') view = 'privacy';
+
+          var rawTool = (params.get('tool') || '').toLowerCase();
+          var validTools = ['maturidade-lean', 'lideranca', 'planeamento', 'compras', 'manutencao', 'qualidade'];
+          var tool = view === 'hub' && validTools.indexOf(rawTool) !== -1 ? rawTool : '';
+
+          if (!isFr && view === 'home' && window.location.pathname === '/') return;
+
+          var origin = 'https://opex-lean.eu';
+          var buildHref = function (l) {
+            var q = new URLSearchParams();
+            if (view !== 'home') q.set('view', view);
+            if (tool) q.set('tool', tool);
+            if (l === 'fr') q.set('lang', 'fr');
+            var s = q.toString();
+            return origin + '/' + (s ? '?' + s : '');
+          };
+
+          var ptUrl = buildHref('pt');
+          var frUrl = buildHref('fr');
+          var resolvedUrl = isFr ? frUrl : ptUrl;
+
+          var toolMeta = {
+            'maturidade-lean': {
+              pt: ['OpEx Lean | Auditoria 01: Maturidade Lean & Operacional (30 Perguntas)', 'Avalie os 6 Eixos do sistema Lean no terreno (5S, VSM, Fluxo Puxado, Jidoka, A3) e receba um Radar imediato face ao benchmark 3.50.'],
+              fr: ['OpEx Lean | Audit 01 : Maturité Lean & Opérationnelle (30 Questions)', 'Évaluez les 6 Axes du système Lean en atelier (5S, VSM, Flux Tiré, Jidoka, A3) et obtenez votre Radar immédiat face au benchmark 3.50.']
+            },
+            'lideranca': {
+              pt: ['OpEx Lean | Auditoria 02: Liderança & Estilo de Gestão no Terreno', 'Meça a maturidade gerencial em 5 pilares: presença Gemba, rituais diários AIC/SQCDP, autonomia das equipas e segurança psicológica.'],
+              fr: ['OpEx Lean | Audit 02 : Leadership & Style de Management Terrain', 'Mesurez votre posture managériale sur 5 piliers : Gemba Walk, rituels AIC quotidiens, autonomie des équipes et culture sans blâme.']
+            },
+            'planeamento': {
+              pt: ['OpEx Lean | Auditoria 03: Planeamento Integrado, S&OP & OTIF', 'Diagnostique o alinhamento entre procura, PIC/S&OP, MPS, programação fina de fábrica, dados mestres e taxa de serviço OTIF.'],
+              fr: ['OpEx Lean | Audit 03 : Planification Intégrée, PIC/S&OP & OTIF', 'Diagnostiquez la synchronisation entre demande commerciale, PIC (S&OP), PDP/APS, ordonnancement et fiabilité des données.']
+            },
+            'compras': {
+              pt: ['OpEx Lean | Auditoria 04: Compras, TCO & Aprovisionamento', 'Avalie a gestão de categorias, negociação TCO, desempenho de fornecedores, contratos e redução de custos de aquisição.'],
+              fr: ['OpEx Lean | Audit 04 : Achats, Coût Global (TCO) & Approvisionnements', 'Évaluez la maturité de votre fonction Achats : familles d’achats, négociation TCO, panel fournisseurs, contrats et stocks.']
+            },
+            'manutencao': {
+              pt: ['OpEx Lean | Auditoria 05: Manutenção TPM, OEE/TRS & SMED', 'Identifique perdas de disponibilidade, avarias crónicas, manutenção autónoma TPM e redução de setups (SMED) em 30 perguntas.'],
+              fr: ['OpEx Lean | Audit 05 : Maintenance TPM, TRS/OEE & SMED', 'Identifiez les pertes machine, micro-arrêts, maintenance autonome TPM et chantiers SMED pour libérer de la capacité sans CAPEX.']
+            },
+            'qualidade': {
+              pt: ['OpEx Lean | Auditoria 06: Qualidade Terreno, Poka-Yoke & CNQ', 'Meça o custo da não-qualidade (CNQ), refugos, retrabalho, prevenção Poka-Yoke na fonte e eficácia de ações 8D/A3.'],
+              fr: ['OpEx Lean | Audit 06 : Qualité Terrain, Poka-Yoke & Coût Non-Qualité', 'Mesurez vos coûts de non-qualité (CNQ), rebuts, retouches, détrompeurs Poka-Yoke à la source et résolution 8D/A3.']
+            }
+          };
+
+          var title = isFr
+            ? 'Armandino Seixas | Consultant Lean Management, Excellence Opérationnelle & Transition — OPEX Lean'
+            : 'Armandino Seixas | Consultor Lean Management, Excelência Operacional & Transição — OPEX Lean';
+          var desc = isFr
+            ? 'Lean Management, excellence opérationnelle et management de transition en France et au Portugal. 0 slide, 100 % terrain au Gemba : diagnostic de 15 jours, supervision active et garantie de résultats.'
+            : 'Lean Management, excelência operacional e gestão de transição em Portugal e França. 0 slides, 100 % terreno no Gemba: diagnóstico de 15 dias, supervisão ativa e garantia de resultados.';
+
+          if (view === 'principles') {
+            title = isFr
+              ? 'OpEx Lean | Penser Lean : 9 Principes — Diagnostic 6 Axes (30 Questions)'
+              : 'OpEx Lean | Pensar Lean: 9 Princípios — Diagnóstico 6 Eixos (30 Perguntas)';
+            desc = isFr
+              ? 'Évaluez votre maturité Lean sur 6 Axes (30 Questions Gemba), comparez au Benchmark 3.50, générez un plan d’action à 90 jours et explorez les 73 fiches terrain.'
+              : 'Avalie a maturidade Lean em 6 Eixos (30 Perguntas Gemba), compare com o Benchmark 3.50, gere um plano a 90 dias e explore as 73 fichas de terreno.';
+          } else if (view === 'hub') {
+            if (tool && toolMeta[tool]) {
+              var tm = toolMeta[tool][isFr ? 'fr' : 'pt'];
+              title = tm[0];
+              desc = tm[1];
+            } else {
+              title = isFr ? 'OpEx Lean | Hub des Outils de Diagnostic' : 'OpEx Lean | Hub de Ferramentas de Diagnóstico';
+              desc = isFr
+                ? 'Accédez aux 6 diagnostics OpEx Lean : Maturité Lean, Leadership, Planification, Achats, Maintenance TPM & TRS, Qualité Terrain & CNQ.'
+                : 'Aceda aos 6 diagnósticos OpEx Lean: Maturidade Lean, Liderança, Planeamento, Compras, Manutenção TPM & TRS, Qualidade Terreno & CNQ.';
+            }
+          } else if (view === 'privacy') {
+            title = isFr ? 'OpEx Lean | Confidentialité RGPD & Mentions Légales' : 'OpEx Lean | Privacidade RGPD & Menções Legais';
+            desc = isFr
+              ? 'Politique de confidentialité RGPD (UE 2016/679), gestion des cookies et mentions légales d’OpEx Lean pour ses interventions en France, au Portugal et à l’international.'
+              : 'Política de privacidade RGPD (UE 2016/679), gestão de cookies e menções legais da OpEx Lean para atuações em Portugal, França e espaço internacional.';
+          }
+
+          document.documentElement.lang = isFr ? 'fr-FR' : 'pt-PT';
+          document.title = title;
+          var setAttr = function (sel, val, attr) {
+            var el = document.querySelector(sel);
+            if (el) el.setAttribute(attr || 'content', val);
+          };
+          setAttr('meta[name="description"]', desc);
+          setAttr('#canonical-link', resolvedUrl, 'href');
+          setAttr('#hreflang-pt', ptUrl, 'href');
+          setAttr('#hreflang-fr', frUrl, 'href');
+          setAttr('#hreflang-default', ptUrl, 'href');
+          setAttr('#og-url', resolvedUrl);
+          setAttr('#og-title', title);
+          setAttr('#og-description', desc);
+          setAttr('#og-locale', isFr ? 'fr_FR' : 'pt_PT');
+          setAttr('#og-locale-alt', isFr ? 'pt_PT' : 'fr_FR');
+          setAttr('#og-image-alt', isFr ? 'OPEX Lean — Conseil en Lean Management et Excellence Opérationnelle' : 'OPEX Lean — Consultoria em Lean Management e Excelência Operacional');
+          setAttr('#twitter-title', title);
+          setAttr('#twitter-description', desc);
+
+          var ldEl = document.getElementById('structured-data');
+          if (ldEl) {
+            var baseLd = JSON.parse(ldEl.textContent || '{}');
+            var graph = Array.isArray(baseLd['@graph']) ? baseLd['@graph'] : [];
+            var localeCode = isFr ? 'fr-FR' : 'pt-PT';
+
+            var orgDesc = isFr
+              ? 'Lean Management, excellence opérationnelle et management de transition en France et au Portugal. 0 slide, 100 % terrain au Gemba : diagnostic de 15 jours, supervision active et garantie de résultats.'
+              : 'Lean Management, excelência operacional e gestão de transição em Portugal e França. 0 slides, 100 % terreno no Gemba: diagnóstico de 15 dias, supervisão ativa e garantia de resultados.';
+            var siteDesc = isFr
+              ? 'Lean Management, excellence opérationnelle et management de transition en France et au Portugal.'
+              : 'Lean Management, excelência operacional e gestão de transição em Portugal e França.';
+
+            var frFaq = [
+              {
+                q: 'Comment fonctionne concrètement la garantie de 50 % à J90 ?',
+                a: 'Sous 15 jours, nous définissons avec votre Direction et le contrôle de gestion 3 KPI chiffrés et auditables (par ex. TRS goulot, Lead Time, valeur de stock ou OTIF). Si les cibles contractualisées ne sont pas atteintes au Jour 90, 50 % des honoraires de la mission sont remboursés ou déduits.'
+              },
+              {
+                q: 'Faut-il acheter de nouvelles machines ou changer d’ERP/MES ?',
+                a: 'Non. Notre priorité est d’extraire d’abord +15 % à +30 % de capacité cachée et de trésorerie à périmètre machine constant (SMED, suppression des micro-arrêts, slotting entrepôt, management visuel physique) avant d’envisager le moindre Capex.'
+              },
+              {
+                q: 'Intervenez-vous en présentiel sur site ou à distance ?',
+                a: 'Nous intervenons physiquement sur vos sites en France, au Portugal et à l’international. Plus de 85 % du temps est passé dans les ateliers, sur les quais et avec vos chefs d’équipe, jamais cloîtré en salle.'
+              },
+              {
+                q: 'Sous quel délai voit-on les premiers résultats ?',
+                a: 'Les premiers Quick Wins (réorganisation de flux, rituels AIC, suppression de blocages immédiats) sont visibles sous 15 jours. Les gains consolidés sur le TRS, les délais et les stocks se matérialisent entre J45 et J90.'
+              },
+              {
+                q: 'Comment évitez-vous la rechute après le départ du consultant ?',
+                a: 'Nous ne faisons jamais « à la place » de vos équipes. Chaque chef d’équipe est coaché au poste à la supervision active, les standards visuels sont co-construits avec les opérateurs et les rituels SQCDP tournent en autonomie complète avant la clôture.'
+              },
+              {
+                q: 'Proposez-vous aussi du Management de Transition / Gap Management ?',
+                a: 'Oui. En cas de vacance de poste critique, de crise client ou de redressement urgent, nous prenons rapidement les fonctions de Directeur Industriel, Supply Chain ou Achats par intérim jusqu’au passage de relais au titulaire.'
+              }
+            ];
+
+            var nextGraph = [];
+            for (var i = 0; i < graph.length; i++) {
+              var node = graph[i];
+              var nType = node['@type'];
+              if (nType === 'WebSite') {
+                node.description = siteDesc;
+                nextGraph.push(node);
+              } else if (Array.isArray(nType) && nType.indexOf('ProfessionalService') !== -1) {
+                node.name = isFr
+                  ? 'OPEX Lean — Conseil en Lean Management & Excellence Opérationnelle'
+                  : 'OPEX Lean — Consultoria Lean Management & Excellence Opérationnelle';
+                node.description = orgDesc;
+                nextGraph.push(node);
+              } else if (nType === 'Person') {
+                node.jobTitle = isFr
+                  ? 'Consultant Senior en Excellence Opérationnelle, Lean Management & Transition — Fondateur d’OPEX Lean'
+                  : 'Consultor Sénior em Excelência Operacional, Lean Management & Transição — Fundador da OPEX Lean';
+                nextGraph.push(node);
+              }
+            }
+
+            var langSuffix = isFr ? '&lang=fr' : '';
+            if (view === 'home') {
+              nextGraph.push({
+                '@type': 'WebApplication',
+                '@id': origin + '/?view=hub' + langSuffix + '#webapp',
+                'name': isFr ? 'OpEx Lean — Hub des Outils de Diagnostic' : 'OpEx Lean — Hub de Ferramentas de Diagnóstico',
+                'url': origin + '/?view=hub' + langSuffix,
+                'inLanguage': localeCode,
+                'applicationCategory': 'BusinessApplication',
+                'operatingSystem': 'All',
+                'description': isFr
+                  ? 'Accédez aux 6 diagnostics OpEx Lean : Maturité Lean, Leadership, Planification, Achats, Maintenance TPM & TRS, Qualité Terrain & CNQ.'
+                  : 'Aceda aos 6 diagnósticos OpEx Lean: Maturidade Lean, Liderança, Planeamento, Compras, Manutenção TPM & TRS, Qualidade Terreno & CNQ.',
+                'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR' }
+              });
+              if (isFr) {
+                nextGraph.push({
+                  '@type': 'FAQPage',
+                  'inLanguage': 'fr-FR',
+                  'mainEntity': frFaq.map(function (item) {
+                    return {
+                      '@type': 'Question',
+                      'name': item.q,
+                      'acceptedAnswer': { '@type': 'Answer', 'text': item.a }
+                    };
+                  })
+                });
+              } else {
+                for (var j = 0; j < graph.length; j++) {
+                  if (graph[j]['@type'] === 'FAQPage') {
+                    graph[j].inLanguage = 'pt-PT';
+                    nextGraph.push(graph[j]);
+                    break;
+                  }
+                }
+              }
+              nextGraph.push({
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                  {
+                    '@type': 'ListItem',
+                    'position': 1,
+                    'name': isFr ? 'OpEx Lean — Conseil Lean & Excellence Opérationnelle' : 'OpEx Lean — Consultoria Lean & Excelência Operacional',
+                    'item': isFr ? origin + '/?lang=fr' : origin + '/'
+                  },
+                  {
+                    '@type': 'ListItem',
+                    'position': 2,
+                    'name': isFr ? 'Hub des Outils de Diagnostic' : 'Hub de Ferramentas de Diagnóstico (6 Auditorias)',
+                    'item': origin + '/?view=hub' + langSuffix
+                  },
+                  {
+                    '@type': 'ListItem',
+                    'position': 3,
+                    'name': isFr ? 'Direction Exécutive · Armandino Seixas' : 'Direção Executiva · Armandino Seixas',
+                    'item': origin + '/?view=founder' + langSuffix
+                  },
+                  {
+                    '@type': 'ListItem',
+                    'position': 4,
+                    'name': isFr ? 'Autodiagnostic 6 Axes & 73 Fiches' : 'Autodiagnóstico 6 Eixos & 73 Fichas',
+                    'item': origin + '/?view=principles' + langSuffix
+                  }
+                ]
+              });
+            } else {
+              if (view === 'hub' || view === 'principles') {
+                nextGraph.push({
+                  '@type': 'WebApplication',
+                  '@id': resolvedUrl + '#webapp',
+                  'name': title,
+                  'url': resolvedUrl,
+                  'inLanguage': localeCode,
+                  'applicationCategory': 'BusinessApplication',
+                  'operatingSystem': 'All',
+                  'description': desc,
+                  'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR' }
+                });
+              } else if (view === 'founder') {
+                nextGraph.push({
+                  '@type': 'ProfilePage',
+                  'url': resolvedUrl,
+                  'inLanguage': localeCode,
+                  'mainEntity': { '@id': origin + '/#founder' }
+                });
+              }
+              var viewLabel = view === 'founder'
+                ? (isFr ? 'Direction Exécutive' : 'Direção Executiva')
+                : view === 'principles'
+                  ? (isFr ? '73 Fiches Terrain' : '73 Fichas Terreno')
+                  : view === 'privacy'
+                    ? (isFr ? 'Confidentialité & RGPD' : 'Privacidade & RGPD')
+                    : (tool && toolMeta[tool]
+                        ? toolMeta[tool][isFr ? 'fr' : 'pt'][0].replace(/^OpEx Lean \| /, '')
+                        : (isFr ? 'Auto Diagnostics' : 'Auto Diagnósticos'));
+              nextGraph.push({
+                '@type': 'BreadcrumbList',
+                'itemListElement': [
+                  {
+                    '@type': 'ListItem',
+                    'position': 1,
+                    'name': isFr ? 'Accueil · OpEx Lean' : 'Início · OpEx Lean',
+                    'item': isFr ? origin + '/?lang=fr' : origin + '/'
+                  },
+                  {
+                    '@type': 'ListItem',
+                    'position': 2,
+                    'name': viewLabel,
+                    'item': resolvedUrl
+                  }
+                ]
+              });
+            }
+
+            ldEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': nextGraph });
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      })();
     </script>
   </head>
   <body class="bg-opex-bg text-opex-dark antialiased selection:bg-opex-orange selection:text-white overflow-x-hidden max-w-full">

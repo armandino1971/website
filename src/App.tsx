@@ -3,8 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { AppView, Language } from './types';
+import { homeCopy } from './data/homeData';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 import { Navbar } from './components/Navbar';
 import { HomeView } from './components/HomeView';
 import { Footer } from './components/Footer';
@@ -13,16 +15,16 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { BackToTop } from './components/BackToTop';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
-const FounderView = lazy(() =>
+const FounderView = lazyWithRetry(() =>
   import('./components/FounderView').then((m) => ({ default: m.FounderView }))
 );
-const PrinciplesView = lazy(() =>
+const PrinciplesView = lazyWithRetry(() =>
   import('./components/PrinciplesView').then((m) => ({ default: m.PrinciplesView }))
 );
-const DiagnosticHubView = lazy(() =>
+const DiagnosticHubView = lazyWithRetry(() =>
   import('./components/DiagnosticHubView').then((m) => ({ default: m.DiagnosticHubView }))
 );
-const PrivacyView = lazy(() =>
+const PrivacyView = lazyWithRetry(() =>
   import('./components/PrivacyView').then((m) => ({ default: m.PrivacyView }))
 );
 
@@ -154,7 +156,7 @@ function getInitialHubTool(): string | null {
 }
 
 function buildUrl(view: AppView, lang: Language, sectionId?: string, hubToolId?: string | null): string {
-  const basePath = window.location.pathname || '/';
+  const basePath = '/';
   const query = new URLSearchParams();
   if (view !== 'home') query.set('view', view);
   if (view === 'hub' && hubToolId && VALID_HUB_TOOLS.has(hubToolId)) {
@@ -169,6 +171,210 @@ function buildUrl(view: AppView, lang: Language, sectionId?: string, hubToolId?:
 function setMetaContent(selector: string, content: string, attr: 'content' | 'href' = 'content') {
   const el = document.querySelector(selector);
   if (el) el.setAttribute(attr, content);
+}
+
+function buildStructuredData(
+  lang: Language,
+  activeView: AppView,
+  canonicalOrigin: string,
+  resolvedUrl: string,
+  pageTitle: string,
+  pageDesc: string,
+  hubToolId: string | null
+) {
+  const isFr = lang === 'fr';
+  const localeCode = isFr ? 'fr-FR' : 'pt-PT';
+  const homeUrl = isFr ? `${canonicalOrigin}/?lang=fr` : `${canonicalOrigin}/`;
+  const localeCopy = homeCopy[lang];
+
+  const orgDesc = isFr
+    ? 'Lean Management, excellence opérationnelle et management de transition en France et au Portugal. 0 slide, 100 % terrain au Gemba : diagnostic de 15 jours, supervision active et garantie de résultats.'
+    : 'Lean Management, excelência operacional e gestão de transição em Portugal e França. 0 slides, 100 % terreno no Gemba: diagnóstico de 15 dias, supervisão ativa e garantia de resultados.';
+  const siteDesc = isFr
+    ? 'Lean Management, excellence opérationnelle et management de transition en France et au Portugal.'
+    : 'Lean Management, excelência operacional e gestão de transição em Portugal e França.';
+
+  const organizationNode = {
+    '@type': ['ProfessionalService', 'ConsultingService'],
+    '@id': `${canonicalOrigin}/#organization`,
+    name: isFr
+      ? 'OPEX Lean — Conseil en Lean Management & Excellence Opérationnelle'
+      : 'OPEX Lean — Consultoria Lean Management & Excellence Opérationnelle',
+    alternateName: ['OPEX Lean', 'OpEx Lean', 'Armandino Seixas'],
+    url: `${canonicalOrigin}/`,
+    logo: `${canonicalOrigin}/assets/aistudio/logo-opex-lean_d2b62a02.png`,
+    image: `${canonicalOrigin}/src/assets/images/hero_gemba_factory_1795511926506.jpg`,
+    telephone: '+351912771681',
+    email: 'geral@opex-lean.eu',
+    priceRange: '$$',
+    description: orgDesc,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'consulting inquiries',
+        email: 'geral@opex-lean.eu',
+        telephone: '+351912771681',
+        areaServed: ['FR', 'PT'],
+        availableLanguage: ['French', 'Portuguese'],
+      },
+    ],
+    audience: {
+      '@type': 'BusinessAudience',
+      audienceType:
+        'Dirigeants PME, Directeurs Industriels, Responsables de Site, Diretores Industriais, Diretores de Operações',
+    },
+    areaServed: [
+      { '@type': 'Country', name: 'France' },
+      { '@type': 'Country', name: 'Portugal' },
+      { '@type': 'AdministrativeArea', name: 'Europe' },
+    ],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Rua Dr. Manuel Rodrigues, n.º 3, 2.º Dto.',
+      addressLocality: 'Caxias / Oeiras / Lisboa',
+      postalCode: '2760-048',
+      addressCountry: 'PT',
+    },
+    founder: { '@id': `${canonicalOrigin}/#founder` },
+    knowsAbout: [
+      'Conseil en Lean Management',
+      'Excellence Opérationnelle',
+      'Amélioration des résultats industriels',
+      'Rentabilité industrielle et EBITDA',
+      "Gestion d'équipe de production et management terrain",
+      'Consultoria Lean Management Portugal',
+      'Melhoria de resultados e rentabilidade',
+      'Gestão de equipas industriais',
+      'Kaizen, Gemba, SMED, 5S, SQCDP, VSM, OEE, TRS, Kanban',
+    ],
+  };
+
+  const founderNode = {
+    '@type': 'Person',
+    '@id': `${canonicalOrigin}/#founder`,
+    name: 'Armandino Seixas',
+    jobTitle: isFr
+      ? 'Consultant Senior en Excellence Opérationnelle, Lean Management & Transition — Fondateur d’OPEX Lean'
+      : 'Consultor Sénior em Excelência Operacional, Lean Management & Transição — Fundador da OPEX Lean',
+    image: `${canonicalOrigin}/assets/aistudio/armandino_3d0f8cc6.png`,
+    url: 'https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/',
+    sameAs: ['https://www.linkedin.com/in/armandino-seixas-lean-performance-advisor/'],
+    knowsLanguage: ['pt-PT', 'fr-FR', 'en', 'es'],
+  };
+
+  const websiteNode = {
+    '@type': 'WebSite',
+    '@id': `${canonicalOrigin}/#website`,
+    url: `${canonicalOrigin}/`,
+    name: 'OPEX Lean',
+    description: siteDesc,
+    inLanguage: ['pt-PT', 'fr-FR'],
+    publisher: { '@id': `${canonicalOrigin}/#organization` },
+  };
+
+  const graph: Record<string, unknown>[] = [websiteNode, organizationNode, founderNode];
+
+  if (activeView === 'home') {
+    graph.push({
+      '@type': 'FAQPage',
+      inLanguage: localeCode,
+      mainEntity: localeCopy.faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: isFr
+            ? 'OpEx Lean — Conseil Lean & Excellence Opérationnelle'
+            : 'OpEx Lean — Consultoria Lean & Excelência Operacional',
+          item: homeUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: isFr ? 'Hub des Outils de Diagnostic' : 'Hub de Ferramentas de Diagnóstico',
+          item: `${canonicalOrigin}/?view=hub${isFr ? '&lang=fr' : ''}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: isFr ? 'Direction Exécutive · Armandino Seixas' : 'Direção Executiva · Armandino Seixas',
+          item: `${canonicalOrigin}/?view=founder${isFr ? '&lang=fr' : ''}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          name: isFr ? 'Autodiagnostic 6 Axes & 73 Fiches' : 'Autodiagnóstico 6 Eixos & 73 Fichas',
+          item: `${canonicalOrigin}/?view=principles${isFr ? '&lang=fr' : ''}`,
+        },
+      ],
+    });
+  } else {
+    if (activeView === 'hub' || activeView === 'principles') {
+      graph.push({
+        '@type': 'WebApplication',
+        '@id': `${resolvedUrl}#webapp`,
+        name: pageTitle,
+        url: resolvedUrl,
+        inLanguage: localeCode,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'All',
+        description: pageDesc,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'EUR',
+        },
+      });
+    } else if (activeView === 'founder') {
+      graph.push({
+        '@type': 'ProfilePage',
+        url: resolvedUrl,
+        inLanguage: localeCode,
+        mainEntity: { '@id': `${canonicalOrigin}/#founder` },
+      });
+    }
+
+    const viewLabel =
+      activeView === 'founder'
+        ? localeCopy.nav.founder
+        : activeView === 'principles'
+          ? localeCopy.nav.tools
+          : activeView === 'privacy'
+            ? localeCopy.footer.privacy
+            : hubToolId && HUB_TOOL_SEO[hubToolId]
+              ? HUB_TOOL_SEO[hubToolId][lang].title.replace(/^OpEx Lean \| /, '')
+              : localeCopy.nav.hub;
+
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: isFr ? 'Accueil · OpEx Lean' : 'Início · OpEx Lean',
+          item: homeUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: viewLabel,
+          item: resolvedUrl,
+        },
+      ],
+    });
+  }
+
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
 function scrollToSectionStart(sectionId: string) {
@@ -196,7 +402,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'fr' ? 'fr' : 'pt';
+    document.documentElement.lang = lang === 'fr' ? 'fr-FR' : 'pt-PT';
     try {
       localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {
@@ -263,11 +469,16 @@ export default function App() {
     setMetaContent('#twitter-title', pageTitle);
     setMetaContent('#twitter-description', pageDesc);
     setMetaContent('#og-locale', lang === 'fr' ? 'fr_FR' : 'pt_PT');
+    setMetaContent('#og-locale-alt', lang === 'fr' ? 'pt_PT' : 'fr_FR');
+    setMetaContent(
+      '#og-image-alt',
+      lang === 'fr'
+        ? 'OPEX Lean — Conseil en Lean Management et Excellence Opérationnelle'
+        : 'OPEX Lean — Consultoria em Lean Management e Excelência Operacional'
+    );
 
     try {
-      const canonicalOrigin = window.location.hostname.includes('opex-lean.eu')
-        ? window.location.origin
-        : 'https://opex-lean.eu';
+      const canonicalOrigin = 'https://opex-lean.eu';
       const resolvedUrl = `${canonicalOrigin}${buildUrl(activeView, lang, undefined, hubToolId)}`;
       const ptUrl = `${canonicalOrigin}${buildUrl(activeView, 'pt', undefined, hubToolId)}`;
       const frUrl = `${canonicalOrigin}${buildUrl(activeView, 'fr', undefined, hubToolId)}`;
@@ -279,6 +490,19 @@ export default function App() {
       const socialImg = `${canonicalOrigin}/src/assets/images/hero_gemba_factory_1795511926506.jpg`;
       setMetaContent('#og-image', socialImg);
       setMetaContent('#twitter-image', socialImg);
+
+      const ldJsonEl = document.getElementById('structured-data');
+      if (ldJsonEl) {
+        ldJsonEl.textContent = buildStructuredData(
+          lang,
+          activeView,
+          canonicalOrigin,
+          resolvedUrl,
+          pageTitle,
+          pageDesc,
+          hubToolId
+        );
+      }
     } catch {
       // ignore location errors
     }
@@ -415,13 +639,15 @@ export default function App() {
 
       <main className="flex-1">
         {activeView === 'home' && (
-          <HomeView
-            lang={lang}
-            onChangeLang={handleChangeLang}
-            onNavigate={handleNavigate}
-            prefillNotes={prefillDiagnosticNotes}
-            onConsumedPrefill={() => setPrefillDiagnosticNotes(null)}
-          />
+          <ErrorBoundary lang={lang} onReset={() => handleNavigate('home')}>
+            <HomeView
+              lang={lang}
+              onChangeLang={handleChangeLang}
+              onNavigate={handleNavigate}
+              prefillNotes={prefillDiagnosticNotes}
+              onConsumedPrefill={() => setPrefillDiagnosticNotes(null)}
+            />
+          </ErrorBoundary>
         )}
         {activeView !== 'home' && (
           <ErrorBoundary lang={lang} onReset={() => handleNavigate('home')}>
